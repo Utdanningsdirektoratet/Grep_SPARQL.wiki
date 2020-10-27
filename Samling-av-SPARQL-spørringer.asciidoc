@@ -928,19 +928,3 @@ WHERE {
 LIMIT 100
 # endring: Fjernet linje 12 og 15 fordi vi her ikke lagrer data på "url-data"-nivå
 ----
-
-=== noe
-
-.Gemfile.lock
-----
-GEM
-  remote: https://rubygems.org/
-  specs:
-    asciidoctor (1.5.6.1)
-
-PLATFORMS
-  ruby
-
-DEPENDENCIES
-  asciidoctor (~> 1.5.6.1)
-----
