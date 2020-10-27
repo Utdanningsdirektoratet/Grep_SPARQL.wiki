@@ -1,0 +1,5 @@
+= Velkommen til Greps SPARQL-wiki!
+
+Todo: Skrive en hyggelig velkomst ;-)
+
+Foreløpig har vi bare laget en https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Samling-av-SPARQL-sp%C3%B8rringer[Samling av SPARQL-spørringer]
