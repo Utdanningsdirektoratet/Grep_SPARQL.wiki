@@ -53,7 +53,6 @@ SELECT DISTINCT ?property
 WHERE {
   ?s ?property ?o .
 }
-# ingen endring
 ----
 === Mer matnyttig: Hvilke properties blir brukt av en bestemt type
 ----
@@ -163,7 +162,6 @@ MINUS { ?laereplan u:har-erstatter ?erstatter. }
 FILTER regex(str(?status), "publisert", "i")
 FILTER (lang(?tittel) = "default")
 } ORDER BY ?kode
-# ingen endring
 ----
 === Engelsk oversettelse av angitt "tittel"
 ----
