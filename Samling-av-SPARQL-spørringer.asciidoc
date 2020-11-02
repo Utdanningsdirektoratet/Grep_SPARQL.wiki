@@ -22,8 +22,8 @@ Eksempler på SPARQL-spørringer som kan testes mot repoet "NavnFiksing" på htt
 === List opp typer (rdf-måten med prefix)
 
 ----
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-# SELECT DISTINCT ?type
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+SELECT DISTINCT ?type
 WHERE { 
 ?s rdf:type ?type 
 }
