@@ -1,0 +1,556 @@
+.Åpne tabell 1: Læreplan (LK20)
+[%collapsible]
+====
+[cols="1,1,2", options="header"] 
+.Læreplan (LK20)
+|===
+|JSON
+|JSON-LD
+|Type
+
+|id
+|id
+|String
+
+|kode
+|kode
+|String
+
+|uri
+|uri 
+|String (url i sparql)
+
+|url-data
+|url-data
+|String (url i sparql)
+
+|tittel
+|-
+|-
+
+|tittel.spraak
+|-
+|-
+
+|tittel.verdi
+|tittel [*]
+|Array av språkversjoenrt tekst
+
+|kortform
+|-
+|-
+
+|kortform.spraak
+|-
+|-
+
+
+|kortform.verdi
+|tittel [*]
+|Array av språkversjoenrt tekst
+
+|grep-type
+|grep-type
+|String (url i sparql)
+
+|status
+|status
+|String (url i sparql)
+
+|sist-endret
+|sist-endret
+|String (url i sparql)
+
+|sist-endret
+|sist-endret
+|DATETIME ('YYYY-MM-DD hh:mm:ss.fraction')
+
+|fastsettelsesinformasjon
+|-
+|-
+
+|fastsettelsesinformasjon.fastsatt-dato
+|fastsatt-dato
+|DATETIME ('YYYY-MM-DD hh:mm:ss.fraction')
+
+|fastsettelsesinformasjon.fastsettelsestekst.spraak
+|-
+|-
+
+|fastsettelsesinformasjon.fastsettelsestekst.verdi
+|fastsettelsestekst [*]
+|Array av språkversjoenrt tekst
+
+|fastsettelsesinformasjon.fastsatt-spraak
+|-
+|-
+
+|fastsettelsesinformasjon.fastsatt-spraak.kode
+|-
+|-
+
+|fastsettelsesinformasjon.fastsatt-spraak.uri
+|fastsatt-spraak
+|uri-referanse (eksempel: 'http://psi.udir.no/kl06/nob')
+
+|fastsettelsesinformasjon.fastsatt-spraak.url-data
+|-
+|-
+
+|fastsettelsesinformasjon.fastsatt-spraak.url-data
+|-
+|-
+
+|fastsettelsesinformasjon.fastsatt-spraak.id
+|-
+|-
+
+|fastsettelsesinformasjon.fastsatt-spraak.grep-type
+|-
+|-
+
+|fastsettelsesinformasjon.fastsatt-spraak.status
+|-
+|-
+
+|fastsatt-dato-overskrift
+|-
+|-
+
+|fagtype
+|-
+|-
+
+|fagtype.kode
+|-
+|-
+
+
+|fagtype.uri
+|fagtype [*]
+|Array av uri-referanser
+
+|fagtype.url-data
+|-
+|-
+
+|fagtype.tittel
+|-
+|-
+
+|fagtype.gyldighet {...}
+|-
+|-
+
+|fagtype.id
+|-
+|-
+
+|fagtype.grep-type
+|-
+|-
+
+|fagtype.status
+|-
+|-
+
+|tilgjengelige-spraak
+|-
+|-
+
+|tilgjengelige-spraak.kode
+|-
+|
+
+|tilgjengelige-spraak.uri
+|tilgjengelige-spraak[*]
+|Array av uri-referanser
+
+|tilgjengelige-spraak.url-data
+|-
+|-
+
+|tilgjengelige-spraak.tittel
+|-
+|-
+
+|tilgjengelige-spraak.gyldighet {...}
+|-
+|-
+
+|tilgjengelige-spraak.id
+|-
+|-
+
+|tilgjengelige-spraak.grep-type
+|-
+|-
+
+|tilgjengelige-spraak.status
+|-
+|-
+
+|opplaeringsnivaa
+|-
+|-
+
+|opplaeringsnivaa.kode
+|-
+|-
+
+|opplaeringsnivaa.uri
+| [*]
+|Array av uri-referanser
+
+|opplaeringsnivaa.url-data
+|-
+|-
+
+|opplaeringsnivaa.tittel
+|-
+|-
+
+|opplaeringsnivaa.gyldighet {...}
+|-
+|-
+
+|opplaeringsnivaa.id
+|-
+|-
+
+|opplaeringsnivaa.grep-type
+|-
+|-
+
+|opplaeringsnivaa.status
+|-
+|-
+
+|gyldighetsperiode
+|-
+|-
+
+|gyldighetsperiode.gyldig-fra
+|-
+|-
+
+|gyldighetsperiode.gyldig-fra.overskrift
+|-
+|-
+
+|gyldighetsperiode.gyldig-fra.dato
+|gyldig-fra
+|DATETIME ('YYYY-MM-DD hh:mm:ss.fraction')
+
+|gyldighetsperiode.gyldig-til
+|-
+|-
+
+|gyldighetsperiode.gyldig-til.overskrift
+|-
+|-
+
+|gyldighetsperiode.gyldig-til.dato
+|gyldig-fra
+|DATETIME ('YYYY-MM-DD hh:mm:ss.fraction')
+
+|erstatter
+|-
+|-
+
+|erstatter.kode
+|-
+|-
+
+|erstatter.uri
+| [*]
+|Array av uri-referanser
+
+|erstatter.url-data
+|-
+|-
+
+|erstatter.tittel
+|-
+|-
+
+|erstatter.gyldighet {...}
+|-
+|-
+
+|erstatter.id
+|-
+|-
+
+|erstatter.grep-type
+|
+|
+
+|erstatter.status
+|-
+|-
+
+|erstattes-av
+|-
+|-
+
+|erstattes-av.kode
+|-
+|-
+
+|erstattes-av.uri
+| [*]
+|Array av uri-referanser
+
+|erstattes-av.url-data
+|-
+|-
+
+|erstattes-av.tittel
+|-
+|-
+
+|erstattes-av.gyldighet {...}
+|-
+|-
+
+|erstattes-av.id
+|-
+|-
+
+|erstattes-av.grep-type
+|
+|
+
+|erstattes-av.status
+|-
+|-
+
+|siste-eksamen
+|siste-eksamen
+|DATETIME ('YYYY-MM-DD hh:mm:ss.fraction')
+
+|merkelapper
+|-
+|-
+
+|merkelapper.kode
+|-
+|-
+
+|merkelapper.uri
+| [*]
+|Array av uri-referanser
+
+|merkelapper.url-data
+|-
+|-
+
+|merkelapper.tittel
+|-
+|-
+
+|merkelapper.gyldighet {...}
+|-
+|-
+
+|merkelapper.id
+|-
+|-
+
+|merkelapper.grep-type
+|
+|
+
+|merkelapper.status
+|-
+|-
+
+|om-faget-kapittel
+|-
+|-
+
+|om-faget-kapittel.overskrift {...}
+|-
+|-
+
+|om-faget-kapittel.fagets-relevans-og-verdier
+|-
+|-
+
+|om-faget-kapittel.fagets-relevans-og-verdier-overskrift {...}
+|-
+|-
+
+|om-faget-kapittel.forskrift
+|-
+|-
+
+|om-faget-kapittel.forskrift
+|-
+|-
+
+|om-faget-kapittel.fagets-relevans
+|-
+|-
+
+|om-faget-kapittel.fagets-relevans.beskrivelse
+|-
+|-
+
+|om-faget-kapittel.fagets-relevans.beskrivelse.tekst
+|fagets-relevans [*]
+|Array av språkversjoenrt tekst
+
+|om-faget-kapittel.fagets-relevans.forklaring []
+|-
+|-
+
+|om-faget-kapittel.fagets-relevans.beskrivelse.forskrift
+|-
+|-
+
+|om-faget-kapittel.verdier-og-prinsipper
+|-
+|-
+
+|om-faget-kapittel.verdier-og-prinsipper.beskrivelse
+|-
+|-
+
+|om-faget-kapittel.verdier-og-prinsipper.beskrivelse.tekst
+|fagets-relevans [*]
+|Array av språkversjoenrt tekst
+
+|om-faget-kapittel.verdier-og-prinsipper.forklaring []
+|-
+|-
+
+|om-faget-kapittel.verdier-og-prinsipper.beskrivelse.forskrift
+|-
+|-
+
+|om-faget-kapittel.kjerneelementer-i-faget
+|-
+|-
+
+|om-faget-kapittel.kjerneelementer-i-faget.overskrift {...}
+|-
+|-
+
+|om-faget-kapittel.kjerneelementer-i-faget.kjerneelementer []
+|kjerneelementer [*]
+|Array av uri-referanser
+
+|om-faget-kapittel.tverrfaglige-temaer-i-faget
+|-
+|-
+
+|om-faget-kapittel.tverrfaglige-temaer-i-faget.overskrift {...}
+|-
+|-
+
+|om-faget-kapittel.tverrfaglige-temaer-i-faget.kjerneelementer []
+|kjerneelementer [*]
+|Array av uri-referanser
+
+|om-faget-kapittel.grunnleggende-ferdigheter-i-faget
+|-
+|-
+
+|om-faget-kapittel.grunnleggende-ferdigheter-i-faget.overskrift {...}
+|-
+|-
+
+|om-faget-kapittel.grunnleggende-ferdigheter-i-faget.kjerneelementer []
+|kjerneelementer [*]
+|Array av uri-referanser
+
+|kompetansemaal-kapittel
+|-
+|-
+
+|kompetansemaal-kapittel.overskrift {...}
+|-
+|-
+
+|kompetansemaal-kapittel.forkrift
+|-
+|-
+
+|kompetansemaal-kapittel.kompetansemaalsett [
+|-
+|-
+
+|kompetansemaal-kapittel.kompetansemaalsett.kode
+|-
+|-
+
+|kompetansemaal-kapittel.kompetansemaalsett.uri
+| [*]
+|Array av uri-referanser
+
+|kompetansemaal-kapittel.kompetansemaalsett.url-data
+|-
+|-
+
+|kompetansemaal-kapittel.kompetansemaalsett.tittel
+|-
+|-
+
+|kompetansemaal-kapittel.kompetansemaalsett.gyldighet
+|-
+|-
+
+|kompetansemaal-kapittel.kompetansemaalsett.id
+|-
+|-
+
+|kompetansemaal-kapittel.kompetansemaalsett.grep-type
+|-
+|-
+
+|kompetansemaal-kapittel.kompetansemaalsett.status ]
+|-
+|-
+
+|vurderingsordning-kapittel
+|-
+|-
+
+|vurderingsordning-kapittel.overskrift {...}
+|-
+|-
+
+|vurderingsordning-kapittel.forskrift
+|-
+|-
+
+|vurderingsordning-kapittel.beskrivelse
+|-
+|-
+
+|vurderingsordning-kapittel.beskrivelse.tekst
+|-
+|-
+
+|vurderingsordning-kapittel.beskrivelse.tekst.spraak
+|-
+|-
+
+|vurderingsordning-kapittel.beskrivelse.tekst.verdi
+|vurderingsordning  [*]
+|Array av språkversjoenrt tekst
+
+|vurderingsordning-kapittel.forklaring
+|-
+|-
+
+|tilleggsopplysninger
+|tilleggsopplysninger
+|String
+
+|===
+====
+
+Flere grep-typer komer
