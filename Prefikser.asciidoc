@@ -1,0 +1,32 @@
+# Liste over de tre vanligste prefiksene vi bruker i våre spørringer:
+
+----
+prefix u: <http://psi.udir.no/ontologi/kl06/>
+prefix d: <http://psi.udir.no/kl06/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+----
+
+## Forklaring:
+Det betyr for eksempel at du i stedet for å skrive
+----
+# List årstrinn:
+SELECT ?url ?tittel WHERE {
+?url <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> u:aarstrinn;
+<http://psi.udir.no/ontologi/kl06/tittel> ?tittel
+FILTER (lang(?tittel) = "default")
+}
+----
+
+heller kan skrive
+----
+# List årstrinn:
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix u: <http://psi.udir.no/ontologi/kl06/>
+SELECT ?url ?tittel WHERE {
+?url rdf:type u:aarstrinn;
+u:tittel ?tittel
+FILTER (lang(?tittel) = "default")
+}
+----
+
+Da erstatter "rdf:" <http://www.w3.org/1999/02/22-rdf-syntax-ns#>, og det som skrives etter ":" i "rdf:", legges til i slutten av strengen, slik at det som sendes ut i spørringen egentlig er <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> i eksempelet over.
