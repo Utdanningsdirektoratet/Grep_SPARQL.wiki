@@ -20,7 +20,9 @@ Eksempler på SPARQL-spørringer som kan testes mot
 
 * repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql (data oppdateres ca ukentlig)
 * Beta: https://beta-data.udir.no/kl06/sparql (data oppdateres nattlig)
-* Produksjon: https://data.udir.no/kl06/sparql (Bruk denne kun til produksjonsformål) (data oppdateres nattlig) 
+* Produksjon: https://data.udir.no/kl06/sparql (Bruk denne kun til produksjonsformål) (data oppdateres nattlig)
+
+Om prefikser i spørringene, se link:prefixer.asciidoc[Prefikser].
 
 == Utforskende SPARQL-spørringer
 === List opp typer (rdf-måten med prefix)
@@ -45,10 +47,10 @@ SELECT DISTINCT ?type { ?s a ?type }
 ----
 === List opp typer på Grep-måten (med grep-typer)
 ----
-PREFIX ontologi: <http://psi.udir.no/ontologi/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?type
 WHERE {
-?s ontologi:grep-type ?type
+?s u:grep-type ?type
 }
 ----
 === List opp alle properties
@@ -336,10 +338,10 @@ FILTER (lang(?mtittel) = "default")
 ----
 === Gitt en fagkode, gi meg gjeldende læreplan (LK06)
 ----
-PREFIX data: <http://psi.udir.no/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?fagkodetittel ?zkode ?ztittel ?lp ?lptittel  WHERE {
-data:NOR0214 u:tittel ?fagkodetittel ;
+d:NOR0214 u:tittel ?fagkodetittel ;
 u:opplaeringsfag ?zkode
 FILTER (lang(?fagkodetittel) = 'default') .
  
@@ -446,7 +448,7 @@ WHERE {
 ----
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX kode: <http://psi.udir.no/kl06/>
-PREFIX data: <http://data.udir.no/ontologi/kl06>
+PREFIX d: <http://data.udir.no/ontologi/kl06>
  
 SELECT DISTINCT ?lptittel ?trinn
 WHERE {
