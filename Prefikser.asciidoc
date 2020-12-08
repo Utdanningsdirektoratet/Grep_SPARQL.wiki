@@ -29,4 +29,10 @@ FILTER (lang(?tittel) = "default")
 }
 ----
 
-Da erstatter "rdf:" <http://www.w3.org/1999/02/22-rdf-syntax-ns#>, og det som skrives etter ":" i "rdf:", legges til i slutten av strengen, slik at det som sendes ut i spørringen egentlig er <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> i eksempelet over.
+Da erstatter "u:" <http://psi.udir.no/ontologi/kl06/>, og det som skrives etter ":" i "u:", legges til i slutten av strengen, slik at det som sendes ut i spørringen egentlig er <http://psi.udir.no/ontologi/kl06/aarstrinn> i eksempelet over.
+
+Man kan gjerne droppe å skrive 
+----
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+----
+siden "rdf:" er en innebygget standard prefiks for (alle?) SPARQL-grensesnitt. Du vil derfor finne flere spørringer i samlingen der "rdf:" er skrevet direkte i spørringen uten innledende PREFIX for den.
