@@ -614,4 +614,4 @@ I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. H
 |===
 ====
 
-Har du forlag til forbedring av denne beskrivelsen, er det bare å ta kontakt med oss, evt. opprette en "issue" her i Github
+Har du forslag til forbedring av denne beskrivelsen, er det bare å ta kontakt med oss, evt. opprette en "issue" her i Github
