@@ -25,7 +25,9 @@ d:NOR01-06 rdf:type u:laereplan_lk20 .
 
 For å enklere få overført dataene fra Grep til vår "triple store" måtte vi derfor konvertere dataene til en flatere struktur. Vi har valgt å gjøre det via formatet JSON-LD. JSON-LD er i prinsippet det samme som vanlig JSON, med unntak av av starten av innholdet i .jsonld-fila som bringer inn elementet @context - som gjør det til en Linked Data-fil (derfor LD i JSON-LD). 
 
-Vi fant at den enkleste måten å gjøre dette på, var å lage en automatisk rutine som "løfter" og "forflater" den hierarkiske dokumentstrukturen som er i JSON, slik at outputen til JSON-LD ob videre til trippel-databasen blir så "flat" og datasentrisk som mulig. De som er kjent med RDF og SPARQL vil da forstå at dette vil gjøre at vi unngår en masse såkalte blanke noder (blanke noder er vanskelig å søke i). Vi beskriver ikke dette nærmere her, men nøyer oss med å si at det finnes en god del dokumentasjon på nettet om både RDF, SPARQL og blanke noder ("blank nodes" på engelsk). Vi har i hvert fall prøvd å unngå dem så godt vi har kunnet, med unntak av "gyldig-fra" og "gyldig-til" på referanse-objekter (TODO: lenke til artikkel om blanke noder for gyldighet på referanseobjekter).
+Vi fant at den enkleste måten å gjøre dette på, var å lage en automatisk rutine som "løfter" og "forflater" den hierarkiske dokumentstrukturen som er i JSON, slik at outputen til JSON-LD, og videre til trippel-databasen, blir så "flat" og "datasentrisk" som mulig. De som er kjent med RDF og SPARQL vil da forstå at dette vil gjøre at vi unngår en masse såkalte "blanke noder" (blanke noder er vanskelig å søke i). Vi beskriver ikke dette nærmere her, men nøyer oss med å si at det finnes en god del dokumentasjon på nettet om både RDF, SPARQL og blanke noder ("blank nodes" på engelsk). Vi har i hvert fall prøvd å unngå dem så godt vi har kunnet, med unntak av "gyldig-fra" og "gyldig-til" på referanse-objekter. Der gir de blanke nodene en verdi.
+
+(_TODO: lenke til artikkel om blanke noder for gyldighet på referanseobjekter_)
 
 ### Eksempel på "løfting":
 Hvis en noe ser slik ut i .json
