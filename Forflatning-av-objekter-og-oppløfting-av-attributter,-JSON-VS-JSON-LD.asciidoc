@@ -2,7 +2,11 @@ Som kjent er .json default-formatet for REST-kall mot Grep. Dette formatet gir e
 
 Da vi skulle gjenskape disse dataene i et RDF SPARQL-endepunkt (triple store), måtte vi ha i mente at måten å lagre data på i denne sammenhengen i prinsippet er som å lage en tabell med tre kolonner: *subjekt*, *predikat* (eller property) og *objekt* (eller verdi/value) - eller uttrykt med SPARQL: *?s*, *?p*, *?o*.
 
-Dataene lagres da gjennom en rekke statements (påstander) av typen d:NOR01-06 rdf:type u:laereplan_lk20 (altså NOR01-06 er av typen 'laereplan_lk20', og f.eks d:NOR01-06 u:tittel "Læreplan i norsk" osv. Oversatt til tabell, ser det slik ut:
+Dataene lagres da gjennom en rekke statements (påstander) av typen 
+[quote]
+d:NOR01-06 rdf:type u:laereplan_lk20 .
+
+(altså at NOR01-06 er av typen 'laereplan_lk20', og f.eks d:NOR01-06 u:tittel "Læreplan i norsk" osv., som vist i tabellen nedenfor:
 
 .triple store
 |===
@@ -57,7 +61,7 @@ endres det til dette i .jsonld
 ----
 Dataene er uansett lagret i objektet "http://psi.udir.no/kl06/nob", og trenger ikke gjentas her i denne (som i eksempelet) læreplanen. Det eneste vi trenger, er referansen til http://psi.udir.no/kl06/nob.
 
-I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. Her har vi også tatt med en kolonne "Type" som blant annet angir hvilken datatype du kan forvente å finne i verdier for disse egenskapene.
+I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. Her har vi også tatt med en kolonne "Type" som blant annet angir hvilken datatype du kan forvente å finne i verdier for disse egenskapene (klikk for å åpne tabellen).
 
 .Åpne tabell 2: Læreplan (LK20)
 [%collapsible]
