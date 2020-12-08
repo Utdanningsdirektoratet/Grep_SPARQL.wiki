@@ -1,6 +1,8 @@
 Som kjent er .json default-formatet for REST-kall mot Grep. Dette formatet gir en hierarkisk struktur, som du kan traversere gjennom når du bruker dataene til skape noe med f.eks. javascript.
 
-Da vi skulle gjenskape disse dataene i et RDF SPARQL-endepunkt (triple store), måtte vi ha i mente at måten å lagre data på i denne sammenhengen i prinsippet er som å lage en tabell med tre kolonner: *subjekt*, *predikat* (eller property) og *objekt* (eller verdi/value) - eller uttrykt med SPARQL: *?s*, *?p*, *?o*.
+Da vi skulle gjenskape disse dataene i et RDF SPARQL-endepunkt (triple store), måtte vi ha i mente at måten å lagre data på i denne sammenhengen i prinsippet er som å lage en tabell med tre kolonner: *subjekt*, *predikat* (eller property) og *objekt* (eller verdi/value) - eller uttrykt med SPARQL: 
+[quote]
+*?s*, *?p*, *?o*.
 
 Dataene lagres da gjennom en rekke statements (påstander) av typen 
 [quote]
