@@ -16,7 +16,10 @@ toc::[ ]
 ====
 
 
-Eksempler på SPARQL-spørringer som kan testes mot repoet "NavnFiksing" på http://sandkasse-data.udir.no:7200/sparql
+Eksempler på SPARQL-spørringer som kan testes mot
+* repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql (data oppdateres ca ukentlig)
+* Beta: https://beta-data.udir.no/kl06/sparql (data oppdateres nattlig)
+* Produksjon: https://data.udir.no/kl06/sparql (Bruk denne kun til produksjonsformål) (data oppdateres nattlig) 
 
 == Utforskende SPARQL-spørringer
 === List opp typer (rdf-måten med prefix)
