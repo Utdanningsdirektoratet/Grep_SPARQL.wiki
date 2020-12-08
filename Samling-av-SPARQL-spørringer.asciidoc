@@ -22,7 +22,7 @@ Eksempler på SPARQL-spørringer som kan testes mot
 * Beta: https://beta-data.udir.no/kl06/sparql (data oppdateres nattlig)
 * Produksjon: https://data.udir.no/kl06/sparql (Bruk denne kun til produksjonsformål) (data oppdateres nattlig)
 
-Om prefikser i spørringene, se link:prefixer.asciidoc[Prefikser].
+Om prefikser i spørringene, se link:../prefixer.asciidoc[Prefikser].
 
 == Utforskende SPARQL-spørringer
 === List opp typer (rdf-måten med prefix)
