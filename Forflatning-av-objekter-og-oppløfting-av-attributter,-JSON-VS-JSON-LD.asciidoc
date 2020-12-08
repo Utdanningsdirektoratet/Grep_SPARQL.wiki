@@ -1,4 +1,65 @@
-.Åpne tabell 1: Læreplan (LK20)
+Som kjent er .json default-formatet for REST-kall mot Grep. Dette formatet gir en hierarkisk struktur, som du kan traversere gjennom når du bruker dataene til skape noe med f.eks. javascript.
+
+Da vi skulle gjenskape disse dataene i et RDF SPARQL-endepunkt (triple store), måtte vi ha i mente at måten å lagre data på i denne sammenhengen i prinsippet er som å lage en tabell med tre kolonner: *subjekt*, *predikat* (eller property) og *objekt* (eller verdi/value) - eller uttrykt med SPARQL: *?s*, *?p*, *?o*.
+
+Dataene lagres da gjennom en rekke statements (påstander) av typen d:NOR01-06 rdf:type u:laereplan_lk20 (altså NOR01-06 er av typen 'laereplan_lk20', og f.eks d:NOR01-06 u:tittel "Læreplan i norsk" osv. Oversatt til tabell, ser det slik ut:
+
+.triple store
+|===
+|?s |?p |?o 
+
+|d:NOR01-06
+|rdf:type
+|u:laereplan_lk20
+
+|d:NOR01-06
+|u:tittel
+|"Læreplan i norsk"
+|===
+
+For å enklere få overført dataene fra Grep til vår "triple store" måtte vi derfor konvertere dataene til en flatere struktur. Vi har valgt å gjøre det via formatet JSON-LD. JSON-LD er i prinsippet det samme som vanlig JSON, med unntak av av starten av innholdet i .jsonld-fila som bringer inn elementet @context - som gjør det til en Linked Data-fil (derfor LD i JSON-LD). 
+
+Vi fant at den enkleste måten å gjøre dette på, var å lage en automatisk rutine som "løfter" og "forflater" den hierarkiske dokumentstrukturen som er i JSON, slik at outputen til JSON-LD ob videre til trippel-databasen blir så "flat" og datasentrisk som mulig. De som er kjent med RDF og SPARQL vil da forstå at dette vil gjøre at vi unngår en masse såkalte blanke noder (blanke noder er vanskelig å søke i). Vi beskriver ikke dette nærmere her, men nøyer oss med å si at det finnes en god del dokumentasjon på nettet om både RDF, SPARQL og blanke noder ("blank nodes" på engelsk). Vi har i hvert fall prøvd å unngå dem så godt vi har kunnet, med unntak av "gyldig-fra" og "gyldig-til" på referanse-objekter (TODO: lenke til artikkel om blanke noder for gyldighet på referanseobjekter).
+
+### Eksempel på "løfting":
+Hvis en noe ser slik ut i .json
+[source,json]
+----
+"fastsettelsesinformasjon": {
+   "fastsatt-dato": "2019-11-15T00:00:00",
+   }
+----
+endres det til dette i .jsonld
+[source,jsonld]
+----
+"fastsatt-dato": "2019-11-15T00:00:00",
+----
+
+### Eksempel på "forflating":
+Hvis en noe ser slik ut i .json
+[source,json]
+----
+"fastsatt-spraak": {
+"kode": "nob",
+"uri": "http://psi.udir.no/kl06/nob",
+"url-data": "https://data.udir.no/kl06/v201906/spraak/nob",
+"tittel": "Bokmål",
+"gyldighet": {
+"gyldig-fra": null,
+"gyldig-til": null
+},
+----
+endres det til dette i .jsonld
+[source,jsonld]
+----
+"fastsatt-spraak": {
+  "uriId": "http://psi.udir.no/kl06/nob"
+----
+Dataene er uansett lagret i objektet "http://psi.udir.no/kl06/nob", og trenger ikke gjentas her i denne (som i eksempelet) læreplanen. Det eneste vi trenger, er referansen til http://psi.udir.no/kl06/nob.
+
+I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. Her har vi også tatt med en kolonne "Type" som blant annet angir hvilken datatype du kan forvente å finne i verdier for disse egenskapene.
+
+.Åpne tabell 2: Læreplan (LK20)
 [%collapsible]
 ====
 [cols="1,1,2", options="header"] 
@@ -553,4 +614,4 @@
 |===
 ====
 
-Flere grep-typer komer
+Har du forlag til forbedring av denne beskrivelsen, er det bare å ta kontakt med oss, evt. opprette en "issue" her i Github
