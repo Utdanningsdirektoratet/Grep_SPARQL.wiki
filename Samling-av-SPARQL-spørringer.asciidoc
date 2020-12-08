@@ -16,16 +16,13 @@ toc::[ ]
 ====
 
 
-Eksempler på SPARQL-spørringer som kan kjøres mot 
-* repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql
-* Betatest: https://beta-data.udir.no/kl06/sparql
-* Produksjon: https://data.udir.no/kl06/sparql
+Eksempler på SPARQL-spørringer som kan testes mot repoet "NavnFiksing" på http://sandkasse-data.udir.no:7200/sparql
 
 == Utforskende SPARQL-spørringer
 === List opp typer (rdf-måten med prefix)
 
 ----
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
 SELECT DISTINCT ?type
 WHERE { 
 ?s rdf:type ?type 
@@ -33,7 +30,6 @@ WHERE {
 ----
 === eller
 ----
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT DISTINCT ?type
 WHERE { 
 ?s rdf:type ?type 
@@ -45,10 +41,10 @@ SELECT DISTINCT ?type { ?s a ?type }
 ----
 === List opp typer på Grep-måten (med grep-typer)
 ----
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX ontologi: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?type
 WHERE {
-?s u:grep-type ?type
+?s ontologi:grep-type ?type
 }
 ----
 === List opp alle properties
@@ -60,10 +56,9 @@ WHERE {
 ----
 === Mer matnyttig: Hvilke properties blir brukt av en bestemt type
 ----
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?property
 WHERE {
-  ?s a u:laereplan;
+  ?s a <http://psi.udir.no/ontologi/kl06/laereplan>;
      ?property ?o .
 }
 ----
@@ -337,10 +332,10 @@ FILTER (lang(?mtittel) = "default")
 ----
 === Gitt en fagkode, gi meg gjeldende læreplan (LK06)
 ----
-PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX data: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?fagkodetittel ?zkode ?ztittel ?lp ?lptittel  WHERE {
-d:NOR0214 u:tittel ?fagkodetittel ;
+data:NOR0214 u:tittel ?fagkodetittel ;
 u:opplaeringsfag ?zkode
 FILTER (lang(?fagkodetittel) = 'default') .
  
@@ -447,7 +442,7 @@ WHERE {
 ----
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX kode: <http://psi.udir.no/kl06/>
-PREFIX d: <http://data.udir.no/ontologi/kl06>
+PREFIX data: <http://data.udir.no/ontologi/kl06>
  
 SELECT DISTINCT ?lptittel ?trinn
 WHERE {
