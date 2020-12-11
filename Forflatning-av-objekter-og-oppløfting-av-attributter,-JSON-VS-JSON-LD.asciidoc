@@ -103,7 +103,7 @@ I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. H
 
 |tittel.verdi
 |tittel [*]
-|Array av språkversjoenrt tekst
+|Array av språkversjonert tekst
 
 |kortform
 |-
@@ -116,7 +116,7 @@ I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. H
 
 |kortform.verdi
 |tittel [*]
-|Array av språkversjoenrt tekst
+|Array av språkversjonert tekst
 
 |grep-type
 |grep-type
@@ -148,7 +148,7 @@ I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. H
 
 |fastsettelsesinformasjon.fastsettelsestekst.verdi
 |fastsettelsestekst [*]
-|Array av språkversjoenrt tekst
+|Array av språkversjonert tekst
 
 |fastsettelsesinformasjon.fastsatt-spraak
 |-
@@ -469,7 +469,7 @@ I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. H
 
 |om-faget-kapittel.fagets-relevans.beskrivelse.tekst
 |fagets-relevans [*]
-|Array av språkversjoenrt tekst
+|Array av språkversjonert tekst
 
 |om-faget-kapittel.fagets-relevans.forklaring []
 |-
@@ -489,7 +489,7 @@ I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. H
 
 |om-faget-kapittel.verdier-og-prinsipper.beskrivelse.tekst
 |fagets-relevans [*]
-|Array av språkversjoenrt tekst
+|Array av språkversjonert tekst
 
 |om-faget-kapittel.verdier-og-prinsipper.forklaring []
 |-
@@ -609,7 +609,7 @@ I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. H
 
 |vurderingsordning-kapittel.beskrivelse.tekst.verdi
 |vurderingsordning  [*]
-|Array av språkversjoenrt tekst
+|Array av språkversjonert tekst
 
 |vurderingsordning-kapittel.forklaring
 |-
