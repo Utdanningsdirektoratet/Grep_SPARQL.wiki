@@ -23,7 +23,7 @@ d:NOR01-06 rdf:type u:laereplan_lk20 .
 |"Læreplan i norsk"
 |===
 
-("u:" og "d:" i eksemplene er såkalte prefikser som du kan lese mer om på siden [Prefikser]. 
+("u:" og "d:" i eksemplene er såkalte prefikser som du kan lese mer om på siden link:../Prefikser[Prefikser].
 
 For å enklere få overført dataene fra Grep til vår "triple store" måtte vi derfor konvertere dataene til en flatere struktur. Vi har valgt å gjøre det via formatet JSON-LD. JSON-LD er i prinsippet det samme som vanlig JSON, med unntak av av starten av innholdet i .jsonld-fila som bringer inn elementet @context - som gjør det til en Linked Data-fil (derfor LD i JSON-LD). Mer om @context på https://w3c.github.io/json-ld-syntax/#the-context.
 
