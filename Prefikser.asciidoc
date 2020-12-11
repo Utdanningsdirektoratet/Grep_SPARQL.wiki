@@ -7,8 +7,8 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 ----
 
 ### Hvorfor u: og d:?
-* u: står for "uri" (propertier med "uri:" i datasettet (slik som i REST))
-* d: står for "url-data" (propertier med "url-data:" i datasettet (slik som i REST))
+* u: står for "uri" (egenskaper med "uri:" i datasettet (slik som i REST))
+* d: står for "url-data" (egenskaper med "url-data:" i datasettet (slik som i REST))
 
 ## Forklaring:
 Det betyr for eksempel at du i stedet for å skrive
@@ -39,4 +39,4 @@ Man kan gjerne droppe å skrive
 ----
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 ----
-siden "rdf:" er en innebygget standard prefiks for (alle?) SPARQL-grensesnitt. Du vil derfor finne flere spørringer i samlingen der "rdf:" er skrevet direkte i spørringen uten innledende PREFIX for den.
+siden "rdf:" er en innebygget standard-prefiks for (alle?) SPARQL-grensesnitt. Du vil derfor finne flere spørringer i samlingen der "rdf:" er skrevet direkte i spørringen uten innledende PREFIX for den.
