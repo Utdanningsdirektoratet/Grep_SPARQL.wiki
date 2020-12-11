@@ -7,25 +7,27 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 ----
 
 ### Hvorfor u: og d:?
-* u: står for "uri" (egenskaper med "uri:" i datasettet (slik som i REST))
-* d: står for "url-data" (egenskaper med "url-data:" i datasettet (slik som i REST))
+<http://psi.udir.no/ontologi/kl06/[navn_på_type]> og <http://psi.udir.no/kl06/[en_eller_annen_kode]> er URIer som brukes i Greps SPARQL-univers. Den første representerer typer, den andre, forekomster for typer. Prefiksene vi bruker internt hos oss er:
+* "u:" som står for "uri for typen" (egenskaper med "grep-type:" i datasettet (slik som i REST))
+* "d:" som står for "uri for +++<u>data</u>+++" (egenskaper med "uri:" i datasettet (slik som i REST))
+Du står selvsagt fritt til å dikte opp dine egne prefixer, f.eks "ontologi: <http://psi.udir.no/ontologi/kl06/>" og "data: <http://psi.udir.no/kl06/>" eller hva du måtte foretrekke.
 
-## Forklaring:
-Det betyr for eksempel at du i stedet for å skrive
+## Hvorfor prefikser?
+Ved å bruke prefikser, trenger vi ikke å skrive hele URIen hver gang du trenger den i spørringen. Så i stedet for å skrive:
 ----
 # List årstrinn:
 SELECT ?url ?tittel WHERE {
-?url <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> u:aarstrinn;
+?url <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://psi.udir.no/ontologi/kl06/aarstrinn>;
 <http://psi.udir.no/ontologi/kl06/tittel> ?tittel
 FILTER (lang(?tittel) = "default")
 }
 ----
 
-heller kan skrive
+kan du heller skrive:
 ----
 # List årstrinn:
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-prefix u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?url ?tittel WHERE {
 ?url rdf:type u:aarstrinn;
 u:tittel ?tittel
@@ -35,8 +37,27 @@ FILTER (lang(?tittel) = "default")
 
 Da erstatter "u:" <http://psi.udir.no/ontologi/kl06/>, og det som skrives etter ":" i "u:", legges til i slutten av strengen, slik at det som sendes ut i spørringen egentlig er <http://psi.udir.no/ontologi/kl06/aarstrinn> i eksempelet over.
 
-Man kan gjerne droppe å skrive 
+Man kan gjerne droppe å skrive:
 ----
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 ----
-siden "rdf:" er en innebygget standard-prefiks for (alle?) SPARQL-grensesnitt. Du vil derfor finne flere spørringer i samlingen der "rdf:" er skrevet direkte i spørringen uten innledende PREFIX for den.
+siden "rdf:" er en innebygget standard-prefiks for (alle?) SPARQL-grensesnitt. Du vil derfor finne flere spørringer i link:../Samling-av-SPARQL-spørringer[eksempelsamlingen] der "rdf:" er skrevet direkte i spørringen uten innledende PREFIX for den.
+
+### Vi tar også med et eksempel med "d:"
+----
+# Fra et spesifikt fagområde til læreplan
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+SELECT DISTINCT ?lp ?tittel ?status
+WHERE {
+?of rdf:type u:opplaeringsfag;
+    u:fagomraade-referanser d:FOMR404 ;
+    u:laereplan-referanse ?lp .
+?lp u:tittel ?tittel ;
+    u:grep-type ?type ;
+    u:status ?status
+    FILTER (lang(?tittel) = "default")
+
+} ORDER BY ?type ?lp
+----
