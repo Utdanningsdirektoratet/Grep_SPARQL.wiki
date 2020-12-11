@@ -7,7 +7,7 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 ----
 
 ### Hvorfor u: og d:?
-`+<http://psi.udir.no/ontologi/kl06/[navn_på_type]>+` og `+<http://psi.udir.no/kl06/[en_eller_annen_kode]>+` er URIer som brukes i Greps SPARQL-univers. Den første representerer typer, den andre, forekomster for typer. Prefiksene vi bruker internt hos oss er:
+`+<http://psi.udir.no/ontologi/kl06/[navn_på_type]>+` og `+<http://psi.udir.no/kl06/[en_eller_annen_kode]>+` er URIer som brukes i Greps SPARQL-univers. Den første representerer typer, den andre, forekomster av typer. Prefiksene vi bruker internt hos oss er:
 
 * "u:" som står for "uri for typen" (egenskaper med "grep-type:" i datasettet (slik som i REST))
 * "d:" som står for "uri for +++<u>data</u>+++" (egenskaper med "uri:" i datasettet (slik som i REST))
