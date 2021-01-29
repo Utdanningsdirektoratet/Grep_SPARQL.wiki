@@ -360,6 +360,28 @@ FILTER (lang(?fagkodetittel) = 'default') .
 }
 # endring: Hoppet over kompetansemålsett
 ----
+=== Gitt en fagkode, gi meg gjeldende læreplan (både LK06 og LK20)
+----
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT ?fagkodetittel ?zkode ?ztittel ?lp ?lplink ?lptype WHERE {
+
+d:NOR1231 u:tittel ?fagkodetittel ;
+    u:opplaeringsfag ?zkode .
+FILTER (lang(?fagkodetittel) = 'default')
+
+?zkode u:laereplan-referanse ?lp ;
+    u:tittel ?ztittel ;
+    u:status ?lpstatus .
+    FILTER (lang(?ztittel) = 'default')
+    FILTER regex(str(?lpstatus), "publisert")
+
+?lp u:url-data ?lplink ;
+#    a ?lptype . (bare en variant av linjen under (samme som rdf:type))
+    u:grep-type ?lptype .
+#    a u:laereplan_lk20 . (hvis du vil filtrere på LK20-planer, evt "a u:laereplan" hvis kun LK06)
+}
+----
 === List aarstrinn
 ----
 prefix u: <http://psi.udir.no/ontologi/kl06/>
