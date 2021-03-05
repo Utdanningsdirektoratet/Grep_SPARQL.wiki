@@ -241,6 +241,29 @@ SELECT DISTINCT ?kmkode ?kmtekst ?laereplantittel ?laereplan WHERE {
     FILTER (lang(?kmtekst) = "default")
     FILTER (lang(?laereplantittel) = "default")
  } ORDER BY ?laereplan ?kmkode
+----
+=== Kompetansemål som er koblet til flere gitte grunnleggende ferdigheter, listet i linje 10
+----
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select distinct ?lp ?lpTittel ?kmsKode ?kmsTittel ?km ?tittel  where { 
+?KM a u:kompetansemaal_lk20 ;
+    u:kode ?km ;
+    u:tittel ?tittel ;
+    u:tilhoerer-kompetansemaalsett ?kms ;
+    u:tilhoerer-laereplan ?lp ;
+    u:tilknyttede-grunnleggende-ferdigheter d:GF1, d:GF2, d:GF3, d:GF4, d:GF5 .
+    FILTER (lang(?tittel) = "default")
+
+#    MINUS { ?KM u:tilknyttede-grunnleggende-ferdigheter [] . }
+?lp u:tittel ?lpTittel ;
+    u:kode ?lpKode .
+    FILTER (lang(?lpTittel) = "default")
+?kms u:tittel ?kmsTittel ;
+     u:kode ?kmsKode . 
+    FILTER (lang(?kmsTittel) = "default")
+
+} ORDER BY ?lp ?kms ?km
 ---- 
 === List læreplaner (LK06) som er fastsatt av Kunnskapsdepartementet
 ----
