@@ -8,14 +8,14 @@ Onsdag 12. mai, etter kl. 10:00, endrer vi RDF-SPARQL-tjenesten vår. Her er kor
 
 ## Vi har åpnet Beta-miljøet for testing
 #### Grensesnitt: SPARQL Workbench (GraphDB-UI):
-URL: [https://sparql-beta-data.udir.no/sparql](https://sparql-beta-data.udir.no/sparq)
+URL: [https://sparql-beta-data.udir.no/sparql](https://sparql-beta-data.udir.no/sparql)
 
 #### Grensesnitt: API / SPARQL-endepunkt (maskinelt):
 URL: [https://sparql-beta-data.udir.no/repositories/201906](https://sparql-beta-data.udir.no/repositories/201906)
 
 ### Testing i Beta - Eksempler:
 #### Via Workbench:
-Gå til [https://sparql-beta-data.udir.no/sparql](https://sparql-beta-data.udir.no/sparq), og legg følgende inn i "spørrefeltet"
+Gå til [https://sparql-beta-data.udir.no/sparql](https://sparql-beta-data.udir.no/sparql), og legg følgende inn i "spørrefeltet"
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/> 
 prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
