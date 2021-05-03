@@ -33,7 +33,7 @@ og klikk "Run".
 #### Via Insomnia:
 - Opprett en ny request (kall den hva du vil), og velg GET som metode
 - GET: Legg inn URL: "https://sparql-beta-data.udir.no/repositories/201906"
-- Fanen Query: legg til "query", og klikk på pila til høyre for "value" og velg "Text Multi-line". Klikk deretter "Click to Edit", og lim inn en spørring du har kopiert fra [Workbench](https://sparql-beta-data.udir.no/sparq)) (ikke encodet)
+- Fanen Query: legg til "query", og klikk på pila til høyre for "value" og velg "Text Multi-line". Klikk deretter "Click to Edit", og lim inn en spørring du har kopiert fra [Workbench](https://sparql-beta-data.udir.no/sparq) (ikke encodet)
 - Fanen "Header": Legg inn
 	- Accept og verdien "application/json"
 	- Content-Type og verdien "application/x-www-form-urlencoded"
