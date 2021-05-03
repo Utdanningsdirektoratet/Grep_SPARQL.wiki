@@ -1,4 +1,3 @@
-# Endringer i Greps RDF SPARQL-tjeneste 
 Gjelder fra 12. mai 2021  
 
 Onsdag 12. mai, etter kl. 10:00, endrer vi RDF-SPARQL-tjenesten vår. Her er kortversjonen:
