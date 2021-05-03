@@ -27,13 +27,13 @@ og klikk "Run".
 
 #### Via Postman:
 - Bruk GET-metoden, og legg inn request URL: "https://sparql-beta-data.udir.no/repositories/201906"
-- I fanen "Params": Legg inn nøkkelen "query", der verdien er en URL-encoding|URL-kodet versjon av selve spørringen (ta f.eks kopi av spørringen du har testet i [Workbench](https://sparql-beta-data.udir.no/sparq))
+- I fanen "Params": Legg inn nøkkelen "query", der verdien er en URL-encoding|URL-kodet versjon av selve spørringen (ta f.eks kopi av spørringen du har testet i [Workbench](https://sparql-beta-data.udir.no/sparql))
 - I fanen "Headers": Legg inn nøkkelen "Accept" med verdien "application/json"
 
 #### Via Insomnia:
 - Opprett en ny request (kall den hva du vil), og velg GET som metode
 - GET: Legg inn URL: "https://sparql-beta-data.udir.no/repositories/201906"
-- Fanen Query: legg til "query", og klikk på pila til høyre for "value" og velg "Text Multi-line". Klikk deretter "Click to Edit", og lim inn en spørring du har kopiert fra [Workbench](https://sparql-beta-data.udir.no/sparq) (ikke encodet)
+- Fanen Query: legg til "query", og klikk på pila til høyre for "value" og velg "Text Multi-line". Klikk deretter "Click to Edit", og lim inn en spørring du har kopiert fra [Workbench](https://sparql-beta-data.udir.no/sparql) (ikke encodet)
 - Fanen "Header": Legg inn
 	- Accept og verdien "application/json"
 	- Content-Type og verdien "application/x-www-form-urlencoded"
