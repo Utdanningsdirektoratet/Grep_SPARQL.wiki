@@ -1,7 +1,7 @@
 # Endringer i Greps RDF SPARQL-tjeneste 
 Gjelder fra 12. mai 2021  
 
-Onsdag 12. mai, etter 10:00, endrer vi RDF-SPARQL-tjenesten vår. Her er kortversjonen:
+Onsdag 12. mai, etter kl. 10:00, endrer vi RDF-SPARQL-tjenesten vår. Her er kortversjonen:
 1. Vi bytter fra vårt egenbygde UI, til GraphDb "ut av boksen".
 2. http://data.udir.no/kl06/sparql redirectes til https://sparql-data.udir.no/sparql
 3. URL for maskinelt sparql-endepunkt endres fra http://data.udir.no/kl06/sparql/query til https://sparql-data.udir.no/repositories/201906
