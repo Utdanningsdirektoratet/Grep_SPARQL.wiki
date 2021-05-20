@@ -2,8 +2,7 @@
 Eksempler på SPARQL-spørringer som kan testes mot
 -repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql (data oppdateres ca ukentlig)
 -Beta: https://beta-data.udir.no/kl06/sparql (data oppdateres nattlig)
--Produksjon: https://data.udir.no/kl06/sparql (Bruk denne kun til produksjonsformål) (data oppdateres nattlig)
-[[Link til intern side]]
+-Produksjon: https://sparql-data.udir.no/sparql (Bruk denne kun til produksjonsformål) (data oppdateres nattlig)
 
 
 Om prefikser i spørringene, se link: https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Prefikser[Prefikser].
