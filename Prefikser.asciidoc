@@ -1,37 +1,37 @@
-# Liste over de tre vanligste prefiksene vi bruker i våre spørringer:
+# De tre vanligste prefiksene vi bruker i spørringene våre:
 
-----
+```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 prefix d: <http://psi.udir.no/kl06/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-----
+```
 
 ### Hvorfor u: og d:?
-`+<http://psi.udir.no/ontologi/kl06/[navn_på_type]>+` og `+<http://psi.udir.no/kl06/[en_eller_annen_kode]>+` er URIer som brukes i Greps SPARQL-univers. Den første representerer typer, den andre, forekomster av typer. Prefiksene vi bruker internt hos oss er:
+`+<http://psi.udir.no/ontologi/kl06/[navn_på_type]>+` og `+<http://psi.udir.no/kl06/[en_eller_annen_kode]>+` er URIer som brukes i Greps SPARQL-univers. Den første representerer typer. Den andre representerer forekomster av typer. Prefiksene vi bruker internt hos oss er:
 
 * "u:" som står for "uri for typen" (egenskaper med "grep-type:" i datasettet (slik som i REST))
 * "d:" som står for "uri for +++<u>data</u>+++" (egenskaper med "uri:" i datasettet (slik som i REST))
 
 Du står selvsagt fritt til å dikte opp dine egne prefikser, f.eks:
-----
+```sparql
 PREFIX ontologi: <http://psi.udir.no/ontologi/kl06/>
 PREFIX data: <http://psi.udir.no/kl06/>
-----
+```
 ...eller hva du måtte foretrekke.
 
 ## Hvorfor prefikser?
 Ved å bruke prefikser, trenger vi ikke å skrive hele URIen hver gang du trenger den i spørringen. Så i stedet for å skrive:
-----
+```sparql
 # List årstrinn:
 SELECT ?url ?tittel WHERE {
 ?url <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://psi.udir.no/ontologi/kl06/aarstrinn>;
 <http://psi.udir.no/ontologi/kl06/tittel> ?tittel
 FILTER (lang(?tittel) = "default")
 }
-----
+```
 
 kan du heller skrive:
-----
+```sparql
 # List årstrinn:
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -40,19 +40,19 @@ SELECT ?url ?tittel WHERE {
 u:tittel ?tittel
 FILTER (lang(?tittel) = "default")
 }
-----
+```
 Det har kanskje ikke så mye for seg i korte spørringer som dette, men i lange og komplekse spørringer vil bruk av prefikser lette både skrivingen og  lesingen av den.
 
 Da erstatter "u:" `+<http://psi.udir.no/ontologi/kl06/>+`, og det som skrives etter "u:", legges til i slutten av strengen, slik at det som sendes ut i spørringen egentlig er `+<http://psi.udir.no/ontologi/kl06/aarstrinn>+` i eksempelet over.
 
 Man kan gjerne droppe å skrive:
-----
+```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-----
+```
 siden "rdf:" er en innebygget standard-prefiks for (alle?) SPARQL-grensesnitt. Du vil derfor finne flere spørringer i link:../Samling-av-SPARQL-spørringer[eksempelsamlingen] der "rdf:" er skrevet direkte i spørringen uten innledende PREFIX for den.
 
 ### Vi tar også med et eksempel med "d:"
-----
+```sparql
 # Gå fra et spesifikt fagområde til læreplan
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -68,7 +68,7 @@ WHERE {
     FILTER (lang(?tittel) = "default")
 
 } ORDER BY ?type ?lp
-----
+```
 
 
 [quote]
