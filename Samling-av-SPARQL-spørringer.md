@@ -1,11 +1,12 @@
 # Samling av SPARQL-spørringer
+
 Eksempler på SPARQL-spørringer som kan testes mot
--repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql (data oppdateres ved behov)
--Beta: https://beta-data.udir.no/kl06/sparql (data oppdateres nattlig)
--Produksjon: https://sparql-data.udir.no/sparql (Bruk denne kun til produksjonsformål) (data oppdateres nattlig)
+* Sandkassen: repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql (data oppdateres ved behov)
+* Beta: https://beta-data.udir.no/kl06/sparql (data oppdateres nattlig)
+* Produksjon: https://sparql-data.udir.no/sparql (bruk denne kun til produksjonsformål) (data oppdateres nattlig)
 
 
-Om prefikser i spørringene, se link: https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Prefikser[Prefikser].
+Om prefikser i spørringene, se [[Prefikser]].
 
 ## Utforskende SPARQL-spørringer
 #### List opp typer (rdf-måten med prefix)
