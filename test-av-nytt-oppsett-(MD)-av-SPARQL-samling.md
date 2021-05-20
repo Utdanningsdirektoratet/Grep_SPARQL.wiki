@@ -263,7 +263,6 @@ u:fastsettelsestekst ?fastsatt_av .
     FILTER (lang(?tittel) = "default")
     FILTER (lang(?fastsatt_av) = "default")
 }
-# endring: "@nob" i det første filteret fungerer ikke: FILTER regex(?fastsatt_av, "av K" @nob, "i")
 ```
 #### Antall publiserte læreplaner
 ```sparql
@@ -451,7 +450,6 @@ kode:NOR1Z37 ?p ?o ;
 u:tilhoerende-kompetansemaalsett ?ksett .
 ?ksett u:etter-aarstrinn ?trinn .
 }
-# endring: fjernet konseptet /reversert, + har-etter-fag -> tilhoerende-kompetansemaalsett
 ```
 #### List kompetansemål for en gitt læreplan (sortert på trinn og kompetansemålsett (LK06)
 ```sparql
@@ -460,10 +458,10 @@ PREFIX kode: <http://psi.udir.no/kl06/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT DISTINCT ?lpkode ?lptittel ?trinn ?kms ?km ?kmtittel
 WHERE {
-# ?km u:laereplan-referanser ?lp ;          | erstattes med linjen nedenfor i repo: NavnFiksing i http://sandkasse-data.udir.no:7200/sparql
+# ?km u:laereplan-referanser ?lp ;
 ?km u:tilhoerer-laereplan ?lp ;
     u:tittel ?kmtittel ;
-#   u:tilhoerende-kompetansemaalsett ?kms . | erstattes med linjen nedenfor i repo: NavnFiksing i http://sandkasse-data.udir.no:7200/sparql
+#   u:tilhoerende-kompetansemaalsett ?kms .
     u:tilhoerer-kompetansemaalsett ?kms .
     FILTER (lang(?kmtittel) = "default")
     FILTER regex(str(?lp), "NOR1-05", "i")
@@ -496,7 +494,7 @@ FILTER (lang(?trinn) = 'default')
 ?km u:tittel ?kmtittel .
 FILTER (lang(?kmtittel) = 'default')
  
-# ?km u:tilhoerende-kompetansemaalsett ?kms .         | erstattes med linjen nedenfor i repo: NavnFiksing i http://sandkasse-data.udir.no:7200/sparql
+# ?km u:tilhoerende-kompetansemaalsett ?kms .
 ?km u:tilhoerer-kompetansemaalsett ?kms .
  
 }
@@ -512,22 +510,19 @@ WHERE {
  
 kode:K15426 u:tittel ?kompetansemaal ;
 u:kode ?kmkode ;
-# u:laereplan-referanser ?lp ;                    | erstattes med linjen nedenfor i repo: NavnFiksing i http://sandkasse-data.udir.no:7200/sparql
+# u:laereplan-referanser ?lp ;
 u:tilhoerer-laereplan ?lp ;
-# u:tilhoerende-kompetansemaalsett ?kms .         | erstattes med linjen nedenfor i repo: NavnFiksing i http://sandkasse-data.udir.no:7200/sparql
+# u:tilhoerende-kompetansemaalsett ?kms .
 u:tilhoerer-kompetansemaalsett ?kms .
  
 ?kms u:tittel ?kmstittel .
 FILTER (lang(?kompetansemaal) = 'default')
 FILTER (lang(?kmstittel) = 'default')
  
-# ?kms grep-r:har-kompetansemaalsett ?lp .
- 
 ?lp u:tittel ?laereplan ;
 u:kode ?lpkode .
 FILTER (lang(?laereplan) = 'default')
 }
-# endring: Må spørre etter LP under KM (linje 9) i stedet for KMS (i linje 18) fordi kms ikke lenger har LP-referanse
 ```
 #### Fra kompetansemål til trinn
 ```sparql
@@ -536,7 +531,7 @@ PREFIX kode: <http://psi.udir.no/kl06/>
  
 SELECT ?tittel ?trinn WHERE {
 kode:K1 u:tittel ?tittel ;
-# u:tilhoerende-kompetansemaalsett ?kms .                    | erstattes med linjen nedenfor i repo: NavnFiksing i http://sandkasse-data.udir.no:7200/sparql
+# u:tilhoerende-kompetansemaalsett ?kms .
 u:tilhoerer-kompetansemaalsett ?kms .
 FILTER (lang(?tittel) = 'default')
  
@@ -775,7 +770,7 @@ u:kompetansemaalsett ?kompetansemaalsett.
 ?opplaeringsfag u:programomraader-referanse ?programomraade .
 ?programomraade u:kode ?programomraade_kode ;
 u:tittel ?opplfag_tittel .
-FILTER regex(?programomraade_kode, "DHTRB3```")
+FILTER regex(?programomraade_kode, "DHTRB3----")
 FILTER (lang(?tittel) = "default")
 } ORDER BY  ?laereplan
 ```
@@ -784,7 +779,7 @@ FILTER (lang(?tittel) = "default")
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
 PREFIX kode:<http://psi.udir.no/kl06/>
 SELECT DISTINCT ?of ?tittel WHERE {
- ?of  ?o kode:DHTRB3``` .
+ ?of  ?o kode:DHTRB3---- .
  ?of u:grep-type u:opplaeringsfag ;
      u:tittel ?tittel ;
      ?b ?fagtype .
@@ -825,7 +820,7 @@ FILTER (lang(?tittel) = "default")
 ?opplaeringsfag u:programomraader-referanse ?programomraade .
  
 ?programomraade u:kode ?programomraadekode .
-FILTER regex(str(?programomraadekode), "BABAT1```")
+FILTER regex(str(?programomraadekode), "BABAT1----")
 }
 ORDER BY ?fagkode
 ```
@@ -860,9 +855,9 @@ UNION
   u:tittel ?kmtekst ;
   u:kode ?kode ; u:url-data ?data ;
   u:grep-type ?type ;
-#  u:laereplan-referanser ?lpB ;                    | erstattes med linjen nedenfor i repo: NavnFiksing i http://sandkasse-data.udir.no:7200/sparql
+#  u:laereplan-referanser ?lpB ;
   u:tilhoerer-laereplan ?lpB ;
-#  u:tilhoerende-kompetansemaalsett ?kms .          | erstattes med linjen nedenfor i repo: NavnFiksing i http://sandkasse-data.udir.no:7200/sparql
+#  u:tilhoerende-kompetansemaalsett ?kms .
   u:tilhoerende-kompetansemaalsett ?kms .
  
   ?kms u:tittel ?kompetansemaalsett .
