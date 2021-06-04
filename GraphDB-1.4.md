@@ -88,7 +88,7 @@ d:semester_hoest_2006 ?property ?value.
 ```
 og deretter klikker "Kjør spørring",
 Så skal jeg kunne se at jeg i hhv "property"- og "value"-kolonnen får navn på proprties og verdier som tilhører https://data.udir.no/kl06/v201906/semester/semester_hoest_2006.
-#### GREPF-1327: Mangler info om kryssløp på programområder ^GREPF-1327
+## GREPF-1327: Mangler info om kryssløp på programområder
 I utflatingsprosessen for "bygger-paa-programomraade", som er en kobling mellom programområder, får vi i jsonld (og dermed i SPARQL-grensesnittet) ikke med "loepstype.beskrivelse.verdi: "Kryssløp" som i vanlig json.
 
 Eksempel:
