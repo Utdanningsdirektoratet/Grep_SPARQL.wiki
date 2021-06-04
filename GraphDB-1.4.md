@@ -4,7 +4,7 @@ Dette er en oversikt over saker som kommer med i releasen GraphDB 1.4 (dato ikke
 Repoet er fortsatt 201906, og ingen av sakene krever at datakonsumentene våre trenger å skrive om spørringene sine. De løser likevel problematikk som er etterspurt. 
 
 Her er oversikten:
-- [[GREPF-1283GraphDB-1.4#grepf-1283-mangler-tilhoerer-laereplan-property-for-typen-kompetansemaalsett]]: Mangler "tilhoerer-laereplan"-property for typen "kompetansemaalsett" (altså LK-06) (dette er også nytt i det ordinære REST-APIet)
+- [[GREPF-1283|GraphDB-1.4#grepf-1283-mangler-tilhoerer-laereplan-property-for-typen-kompetansemaalsett]]: Mangler "tilhoerer-laereplan"-property for typen "kompetansemaalsett" (altså LK-06) (dette er også nytt i det ordinære REST-APIet)
 -  [[GREPF-1287|GraphDB 1.4#GREPF-1287 Mangler typen Ordforklaring GREPF-1287]]: Mangler typen Ordforklaring
 -  [[GREPF-1294|GraphDB 1.4#- GREPF-1294 Mangler typen semester GREPF-1294]]: Mangler typen semester
 -  [[GREPF-1327|GraphDB 1.4#GREPF-1327 Mangler info om kryssløp på programområder GREPF-1327]]: Mangler info om kryssløp på programområder
