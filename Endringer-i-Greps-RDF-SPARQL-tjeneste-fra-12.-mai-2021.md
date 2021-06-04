@@ -1,6 +1,6 @@
 Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
----
 
+---
 Gjelder fra 12. mai 2021  
 
 Onsdag 12. mai, kl. 08:00, endret vi RDF-SPARQL-tjenesten vår. Her er kortversjonen:
