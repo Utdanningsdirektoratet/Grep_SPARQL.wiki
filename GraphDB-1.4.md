@@ -5,9 +5,9 @@ Repoet er fortsatt 201906, og ingen av sakene krever at datakonsumentene våre t
 
 Her er oversikten:
 - [[GREPF-1283|GraphDB-1.4#grepf-1283-mangler-tilhoerer-laereplan-property-for-typen-kompetansemaalsett]]: Mangler "tilhoerer-laereplan"-property for typen "kompetansemaalsett" (altså LK-06) (dette er også nytt i det ordinære REST-APIet)
--  [[GREPF-1287|GraphDB 1.4#GREPF-1287 Mangler typen Ordforklaring GREPF-1287]]: Mangler typen Ordforklaring
--  [[GREPF-1294|GraphDB 1.4#- GREPF-1294 Mangler typen semester GREPF-1294]]: Mangler typen semester
--  [[GREPF-1327|GraphDB 1.4#GREPF-1327 Mangler info om kryssløp på programområder GREPF-1327]]: Mangler info om kryssløp på programområder
+-  [[GREPF-1287|GraphDB-1.4#grepf-1287-mangler-typen-ordforklaring]]: Mangler typen Ordforklaring
+-  [[GREPF-1294|GraphDB-1.4#grepf-1294-mangler-typen-semester]]: Mangler typen semester
+-  [[GREPF-1327|GGraphDB-1.4#grepf-1327-mangler-info-om-kryssl%C3%B8p-p%C3%A5-programomr%C3%A5der]]: Mangler info om kryssløp på programområder
 
 "GREPF-xxxx", er vår referanse internt i Grep.
 
