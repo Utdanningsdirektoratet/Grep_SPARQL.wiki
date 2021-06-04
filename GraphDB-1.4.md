@@ -1,3 +1,6 @@
+Er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+
+---
 # GraphDB 1.4
 Dette er en oversikt over saker som kommer med i releasen GraphDB 1.4 (dato ikke satt, men "snart"). 
 
