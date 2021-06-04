@@ -5,10 +5,9 @@ Repoet er fortsatt 201906, og ingen av sakene krever at datakonsumentene våre t
 
 Her er oversikten:
 - [[GREPF-1283|GraphDB-1.4#grepf-1283-mangler-tilhoerer-laereplan-property-for-typen-kompetansemaalsett]]: Mangler "tilhoerer-laereplan"-property for typen "kompetansemaalsett" (altså LK-06) (dette er også nytt i det ordinære REST-APIet)
--  [[GREPF-1287|GraphDB-1.4#grepf-1287-mangler-typen-ordforklaring-grepf-1287]]: Mangler typen Ordforklaring
--  [[GREPF-1294|GraphDB-1.4#grepf-1294-mangler-typen-semestergrepf-1294]]: Mangler typen semester
--  [[GREPF-1327|GraphDB-1.4#grepf-1327-mangler-info-om-kryssl%C3%B8p-p%C3%A5-programomr%C3%A5der-grepf-1327
-]]: Mangler info om kryssløp på programområder
+-  [[GREPF-1287|GraphDB-1.4#grepf-1287-mangler-typen-ordforklaring]]: Mangler typen Ordforklaring
+-  [[GREPF-1294|GraphDB-1.4#grepf-1294-mangler-typen-semester]]: Mangler typen semester
+-  [[GREPF-1327|GraphDB-1.4#grepf-1327-mangler-info-om-kryssl%C3%B8p-p%C3%A5-programomr%C3%A5der]]: Mangler info om kryssløp på programområder
 
 "GREPF-xxxx", er vår referanse internt i Grep.
 
@@ -31,7 +30,7 @@ slik jeg i dag gjør for følgende spørring:
 PREFIX d: <http://psi.udir.no/kl06/> SELECT * WHERE {d:KV4 ?p ?o}
 ```
 
-## GREPF-1287: Mangler typen "Ordforklaring" ^GREPF-1287
+## GREPF-1287: Mangler typen "Ordforklaring"
 ### Beskrivelse:
 Etter at ordforklaringer er gjort tilgjengelig i REST, har vi behov for at dette også kommer ut i SPARQL-grensesnittet, etter mønster fra de øvrige objektene.
 ### AK.1 - Spørring etter ordforklaring:
@@ -64,10 +63,10 @@ select * where {
 } 
 ```
 
-## GREPF-1294: Mangler typen "semester"^GREPF-1294
+## GREPF-1294: Mangler typen "semester"
 ### Beskrivelse:
 Relativt selvforklarende oppgave som innebærer innføring av typen "semester" i SPARQL-grensesnitet slik at man kan nå forekomstene av semester på link linje med REST: https://data.udir.no/kl06/v201906/semester
-##### AK.1 - Spørring etter forekomster av grep-typen semester
+### AK.1 - Spørring etter forekomster av grep-typen semester
 Gitt at jeg er i SPARQL-endepunktet (https://data.udir.no/kl06/sparql/)
 Når jeg skriver inn følgende i spørrefeltet: 
 ```sparql
@@ -78,7 +77,7 @@ SELECT * WHERE {
 ```
 og deretter klikker "Kjør spørring",
 Så skal jeg kunne se at jeg i semester-kolonnen alle forekomster av http://psi.udir.no/ontologi/kl06/semester.
-##### AK.2 - Spørring etter en gitt forekomst av grep-typen semester
+### AK.2 - Spørring etter en gitt forekomst av grep-typen semester
 Gitt at jeg er i SPARQL-endepunktet (https://data.udir.no/kl06/sparql/)
 Når jeg skriver inn følgende i spørrefeltet: 
 ```sparql
@@ -113,8 +112,8 @@ Dette skal løses slik for jsonld:
 NB: "Typen" 'loepstype' (som finnes i json) er tatt bort, og vi viser 'loepstype-kryssloep' direkte. Hvis vi ved en senere anledning få flere løpstyper, vil denne/disse bli lagt på samme nivå som 'loepstype-kryssloep' slik: 
 ```json
 "loepstype-kryssloep": [
-    {
-      "uriId": "http://psi.udir.no/kl06/HSHSF1----"
+    {
+      "uriId": "http://psi.udir.no/kl06/HSHSF1----"
     }
 ],
 "loepstype-annet": [
