@@ -2,7 +2,7 @@ Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
 
 ---
 # GraphDB 1.4
-Dette er en oversikt over saker som kommer med i releasen GraphDB 1.4 (dato ikke satt, men "snart"). 
+Dette er en oversikt over saker som kommer med i releasen GraphDB 1.4, morgenen torsdag 10. juni, med etterfølgende import av nye data natt til fredag 11. juni 2021.
 
 Repoet er fortsatt 201906, og ingen av sakene krever at datakonsumentene våre trenger å skrive om spørringene sine. De løser likevel problematikk som er etterspurt. 
 
