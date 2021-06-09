@@ -8,8 +8,8 @@ I prinsippet vil du finne de samme dataene som i det "vanlige" Grep-APIet (REST/
 
 # To grensesnitt for å nå innholdet i Greps SPARQL-tjeneste
 Vi har to grensesnitt for å kunne "SPARQLe" Grep-innhold. Ett for mennesker (GraphDB Workbench), og ett for maskiner (eget SPARQL-endepunkt):
-1. [[GraphDB Workbench (for mennesker)|#graphdb-workbench-for-mennesker]]
-2. [[Endepunkt for maskiner|#endepunkt-for-maskiner]]
+1. [[GraphDB Workbench (for mennesker)|Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker]]
+2. [[Endepunkt for maskiner|Hvordan-bruke-Greps-SPARQL-tjeneste#endepunkt-for-maskiner]]
 
 ## GraphDB Workbench (for mennesker)
 Før du tenker å bruke SPARQL i egen kode/tjeneste, kan det være praktisk å teste ut spørringene dine mer eksplorativt ved å bruke Workbench-grensesnittet til GraphDB. Her kan du sjekke om spørringene dine returnerer et forventet resultat eller ikke, eller du kan dele resultatet med andre som kan lese resultatet i en tabell.
