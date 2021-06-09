@@ -1,5 +1,7 @@
 = Velkommen til Greps SPARQL-wiki!
 
-Todo: Skrive en hyggelig velkomst ;-)
+Her vil vi gi informasjon om [[hvordan du kan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]], og [[informere om endringer i tjenesten underveis|Endringer-i-Greps-RDF-SPARQL-grensesnitt]].
 
-Foreløpig har vi bare laget en https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Samling-av-SPARQL-sp%C3%B8rringer[Samling av SPARQL-spørringer]
+Vi har også noen artikler om bestemte temaer og problemstillinger som du finner i høyremenyen under "Artikler".
+
+Vi har også et lite https://join.slack.com/t/data-udir-no-kl06/shared_invite/zt-6i746mfa-9UZ66SuquKrFYEvWvK~0Eg[Slack-samfunn du kan delta i], slik at du kan kommunisere direkte med oss (og andre brukere), eller følge med på https://data-udir-no-kl06.slack.com/archives/CEK0XT708[#varslinger]. Der har vi også en egen kanal vi har kalt https://data-udir-no-kl06.slack.com/archives/CEGU1PHPU[#sparql_og_ontologi].
