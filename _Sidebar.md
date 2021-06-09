@@ -4,5 +4,5 @@
 - [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]]
 - [[Endringslogg|Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
 ## Artikler
-- [[Forflatning og oppløfting|Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]
 - [[Prefikser]]
+- [[Forflatning og oppløfting|Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]
