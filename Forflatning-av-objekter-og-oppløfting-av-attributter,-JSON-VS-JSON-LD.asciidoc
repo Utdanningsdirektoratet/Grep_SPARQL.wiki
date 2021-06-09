@@ -47,7 +47,7 @@ endres det til dette i .jsonld
 Her løftes altså "fastsatt-dato" opp fra å være et objekt for "fastsettelsesinformasjon", til å være en egen egenskap for (i dette tilfellet) den aktuelle læreplanen.
 
 ### Eksempel på "forflating":
-Hvis en noe ser slik ut i .json
+Hvis noe ser slik ut i .json
 [source,json]
 ----
 "fastsatt-spraak": {
