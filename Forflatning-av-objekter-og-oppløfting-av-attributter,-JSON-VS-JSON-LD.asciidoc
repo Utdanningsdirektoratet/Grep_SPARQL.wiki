@@ -32,7 +32,7 @@ Videre har vi laget en automatisk rutine som "løfter" og "forflater" den hierar
 (_TODO: lenke til artikkel om blanke noder for gyldighet på referanseobjekter i Grep og hvordan man kan bruke dem i SPARQL_)
 
 ### Eksempel på "løfting":
-Hvis en noe ser slik ut i .json
+Hvis noe ser slik ut i .json
 [source,json]
 ----
 "fastsettelsesinformasjon": {
