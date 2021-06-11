@@ -40,7 +40,7 @@ Etter at ordforklaringer er gjort tilgjengelig i REST, har vi behov for at dette
 Gitt at jeg er i SPARQL-endepunktet  (https://sparql-data.udir.no/sparql),
 Når jeg skriver inn følgende i spørrefeltet:
 ```sparql
-PREFIX d: <http://psi.udir.no/kl06/> SELECT \* WHERE {d:OF1 ?p ?o}
+PREFIX d: <http://psi.udir.no/kl06/> SELECT * WHERE {d:OF1 ?p ?o}
 ```
 og deretter klikker "Kjør spørring",
 Så skal jeg kunne se at jeg i hhv p- og o-kolonnen får de samme egenskapene og verdiene som i https://data.udir.no/kl06/v201906/ordforklaringer-lk20/OF1,  (inkl språkversjonert innhold (beskrivelse og tittel), men likevel forflatet, slik at
@@ -52,14 +52,14 @@ Denne typen er relativt ny, og foreløpig bare sporadisk brukt i læreplanene (L
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select * where { 
-	?s a u:ordforklaring .
+	?s a u:ordforklaring_lk20 .
 } 
 ```
-Mer detaljert spørrings som også viser tilhørende læreplan (inkl. tittel):
+Mer detaljert spørring som også viser tilhørende læreplan (inkl. tittel):
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select * where { 
-	?s a u:ordforklaring ;
+	?s a u:ordforklaring_lk20 ;
 	   u:tilhoerer-laereplan ?lp .
 	?lp u:tittel ?lpTittel
 	FILTER (lang(?lpTittel) = "default")
