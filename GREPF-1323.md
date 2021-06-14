@@ -1,3 +1,7 @@
+Denne oppgaven hører til releasen [[GraphDB-1.5]]
+
+***
+
 # Problembeskrivelse
 Mange typer i Grep har referanser til andre objekter i Grep, og noen av dem er i APIet skrevet som JSON-objekter med gyldighetsdatoer for selve koblingen (altså at den gitte koblingen er gyldig fra og/eller til en gitt dato).
 
@@ -18,6 +22,7 @@ Det er 9 typer som har gyldighet på koblinger i dag:
 8. programfag
 9. merknad
 
+# Løsningsbeskrivelse
 Oppgaven består i å lage en ny regel for utformingen av JSON-LD, og den kan kort beskrives slik:
 
 Selve koblingen skal stå for seg selv (på rotnivå i koden), med kun en enkel URI-referanse (Eksempel: "u:bygger-paa-programomraade" | "d:BABAT1----").
