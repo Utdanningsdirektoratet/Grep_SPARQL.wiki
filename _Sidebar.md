@@ -1,7 +1,7 @@
 # Meny
 - [[Forside|https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki]]
 - [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]]
-- [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]]
+- [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]] ([[eng|eng:Samling-av-SPARQL-spørringer]])
 - [[Endringslogg|Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
 ## Artikler
 - [[Prefikser]]
