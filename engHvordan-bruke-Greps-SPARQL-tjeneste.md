@@ -13,7 +13,7 @@ You will also find more information about the "regular" API at https://www.udir.
 # Two interfaces to access the contents of Grep's SPARQL service
 There are two interfaces to "SPARQLing" the Grep content. One for humans (GraphDB Workbench), and one for machines (separate SPARQL endpoint):
 1. [[GraphDB Workbench (for humans)|engHvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-humans]]
-2. [[Endepunkt for maskiner|engHvordan-bruke-Greps-SPARQL-tjeneste#endepunkt-for-maskiner]]
+2. [[End point for machines|engHvordan-bruke-Greps-SPARQL-tjeneste#End point for machines]]
 
 ## GraphDB Workbench (for humans)
 Before you plan to use SPARQL in your own code / service, it may be useful to test your queries more exploratively using the GraphDB's Workbench interface. Here you can check if your queries return an expected result or not, or you can share the result with others who can read the result in a table.
