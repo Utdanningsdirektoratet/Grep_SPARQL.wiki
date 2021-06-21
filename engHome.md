@@ -1,6 +1,6 @@
 # Welcome to Greps SPARQL wiki!
 
-Here we will provide information on [[how to use Greps SPARQL service|engHvordan-bruke-Greps-SPARQL-tjeneste]], and [[inform about changes in the service along the way|Endringer-i-Greps-RDF-SPARQL-grensesnitt]].
+Here we will provide information on [[how to use Greps SPARQL service|engHvordan-bruke-Greps-SPARQL-tjeneste]], and [[inform about changes in the service along the way|Endringer-i-Greps-RDF-SPARQL-grensesnitt]] (Currently in Norwegian only).
 
 We have translated some selected articles into English. You will find them in the right menu with parentheses "(eng)".
 
