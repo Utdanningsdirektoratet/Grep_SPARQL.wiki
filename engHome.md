@@ -1,4 +1,4 @@
-# Welcome to Greps SPARQL wiki!
+# Welcome to Grep's SPARQL wiki!
 
 Here we will provide information on [[how to use Grep's SPARQL service|engHvordan-bruke-Greps-SPARQL-tjeneste]], and [[inform about changes in the service along the way|Endringer-i-Greps-RDF-SPARQL-grensesnitt]] (the last one currently in Norwegian only).
 
