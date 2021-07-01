@@ -70,13 +70,15 @@ Så skal jeg kunne se at der jeg i kolonne "p" finner forekomster av noe med htt
 | http://psi.udir.no/ontologi/kl06/vurderingsordning-vurderingsuttrykk-elev | http://psi.udir.no/kl06/vurderingsuttrykk_tall |
 | http://psi.udir.no/ontologi/kl06/gyldighet-vurderingsordning-vurderingsuttrykk-elev-vurderingsuttrykk_tall | _:genid-32d... (en blank node) |
 
-og hvis jeg gjentar dette for de øvrige av de ni typene (ved å erstatte AAORS01 med kodene nedenfor):
-* ADI2Z01 (opplaeringsfag)
-* ADI2-01 (laereplan)
-* ARB01-03 (laereplan_lk20)
-* KMS354 (kompetansemaalsett)
-* KV107 (kompetansemaalsett_lk20)
-* PF54 (programfag)
-* FAM00 og VMM01 (merknad)
+<strike>og hvis jeg gjentar dette for de øvrige av de ni typene (ved å erstatte AAORS01 med kodene nedenfor):</strike>
+* <strike>ADI2Z01 (opplaeringsfag)</strike>
+* <strike>ADI2-01 (laereplan)</strike>
+* <strike>ARB01-03 (laereplan_lk20)</strike>
+* <strike>KMS354 (kompetansemaalsett)</strike>
+* <strike>KV107 (kompetansemaalsett_lk20)</strike>
+* <strike>PF54 (programfag)</strike>
+* <strike>FAM00 og VMM01 (merknad)</strike>
 
-så skal jeg kunne finne samme mønster som beskrevet over (og i løsningsbeskrivelsen ovenfor).
+<strike>så skal jeg kunne finne samme mønster som beskrevet over (og i løsningsbeskrivelsen ovenfor).</strike>
+
+De overstrekede linjene viser innhold vi ikke tar med i denne oppgaven. Ved en nærmere analyse, viser det seg at vi kun trenger en liten justering, á la denne for opplæringsfag. Se [[GREPF-1412]] som vil høre til til releasen [[GraphDB-1.5.1]] (beskrivelse kommer senere)
