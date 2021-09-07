@@ -693,29 +693,18 @@ FILTER (lang(?nnotittel) = "nno")
 ```
 #### Antall kompetansemål pr. publiserte læreplan
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-# SELECT ?laereplankode ?lptittel ?kmstittel (COUNT (distinct ?km) as ?antall_km) WHERE {
-# SELECT DISTINCT ?laereplankode ?lptittel ?kmstittel (COUNT (?km) as ?antall_km) WHERE {
-SELECT (COUNT(distinct ?km) as ?antall_km) WHERE {
-?uri rdf:type u:laereplan ;
-    u:tittel ?lptittel ;
-    u:kode ?laereplankode ;
-    u:kompetansemaalsett ?kompetansemaalsett ;
-    u:status ?lpstatus ;
-    u:url-data ?lpkode .
-FILTER regex(str(?lpstatus), "publisert","i")
-FILTER (lang(?lptittel) = "default")
- 
-?kompetansemaalsett u:kompetansemaal ?km ;
-u:tittel ?kmstittel .
-FILTER (lang(?kmstittel) = "default")
- 
-}
-# ORDER BY ?laereplankode ?kompetansemaalsett
-# ORDER BY DESC(?antall_km)
- 
-# Trøbbel: GraphDB tillater ikke ?noe mellom "SELECT" og "(COUNT..."
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX st: <https://data.udir.no/kl06/v201906/status/status_>
+SELECT DISTINCT ?lp ?lpTittel (COUNT(?km) AS ?antKm)  where { 
+	?km a u:kompetansemaal_lk20 ;
+     u:tilhoerer-laereplan ?lp .
+    ?lp u:tittel ?lpTittel ;
+        u:status st:publisert .
+    FILTER (lang(?lpTittel) = "default")
+     
+} GROUP BY ?lp ?lpTittel
+ORDER BY DESC(?antKm)
 ```
 ## SPARQL-spørringer som tilsvarer spesialspørringene i REST
 #### Henter ut alle programområder for et fag
