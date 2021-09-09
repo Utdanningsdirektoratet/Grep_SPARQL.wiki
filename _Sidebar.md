@@ -3,6 +3,7 @@
 - [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]] ([[eng|engHvordan-bruke-Greps-SPARQL-tjeneste]])
 - [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]] ([[eng|engSamling-av-SPARQL-spørringer]])
 - [[Endringslogg|Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+- [[Ta kontakt med oss]]
 ## Artikler
 - [[Prefikser]]
 - [[Forflatning og oppløfting|Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]
