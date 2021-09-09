@@ -53,7 +53,7 @@ Da ser du hvordan et json-resultat vil se ut (se avsnittet under om endepunkt fo
 ## Endepunkt for maskiner
 Først noen hovedprinsipper:
 1. URL for maskinelt sparql-endepunkt er https://sparql-data.udir.no/repositories/201906 i produksjonsmiljøet, og https://sparql-beta-data.udir.no/repositories/201906 i beta-miljøet (bruk helst Beta til testing)
-2. URL Request må ha header Accept:application/json (i den forrige løsningen vår kunne vi ha format som parametere direkte i url)
+2. URL Request må ha header Accept:application/json (i den forrige løsningen vår kunne vi legge inn formatet som parameter direkte i url)
 
 ### Testing i Beta - Eksempler:
 
