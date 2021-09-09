@@ -5,7 +5,7 @@ Ta gjerne en titt på artikkelen "[["What is SPARQL?"|https://www.ontotext.com/k
 
 # Hva kan jeg finne i Greps SPAQL-tjeneste?
 I prinsippet vil du finne de samme dataene som i det "vanlige" Grep-APIet (REST/json), men her er de tilpasset RDF-formatet. I artikkelen _[[Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]_ har vi beskrevet dette nærmere (for spesielt interesserte :nerd_face:). 
-Du vil også finne mer informasjon om det "vanlige" APIet på https://www.udir.no/om-udir/data/kl06-grep/.
+Du vil også finne mer informasjon om det "vanlige" APIet på https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki.
 
 # To grensesnitt for å nå innholdet i Greps SPARQL-tjeneste
 Vi har to grensesnitt for å kunne "SPARQLe" Grep-innhold. Ett for mennesker (GraphDB Workbench), og ett for maskiner (eget SPARQL-endepunkt):
