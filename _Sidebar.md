@@ -1,3 +1,4 @@
+![KL06](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/blob/master/wiki-img/kl06_bg_16_9.png)
 # Meny
 - [[Forsiden|https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki]] ([[engHome|engHome]])
 - [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]] ([[eng|engHvordan-bruke-Greps-SPARQL-tjeneste]])
