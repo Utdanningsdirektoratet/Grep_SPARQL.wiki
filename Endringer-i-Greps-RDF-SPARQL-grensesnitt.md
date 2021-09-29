@@ -4,3 +4,8 @@
 - ✔️ [[GraphDB 1.5]] (2021-07-05)
 - ✔️ [[GraphDB 1.5.1]] (2021-08-27)
 - 📅 
+
+### Andre ting vi jobber med:
+- [URI-oppslag](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/URI-oppslag) (påbegynt. Lenken er til REST-wikien vår)
+- [[Ontologi/Terminologi med definisjoner]] (under fundering/planlegging. Fullt mulig vi går for [SKOS](https://data.norge.no/specification/skos-ap-no-begrep/))
+- [[Mapping av kompetansemål mellom gammel og ny laereplan_lk20]] (før første tilfelle av revisjon av LK20-planer)
