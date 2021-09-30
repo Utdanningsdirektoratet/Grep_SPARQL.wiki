@@ -3,7 +3,7 @@
 Her er en oversikt endepunktene til de ulike miljøene for Greps SPARQL-tjeneste:
 
 1. **Sandkassen:**<br>
-Sandkassen fyrer vi opp ved behov - f.eks når vi ønsker å teste konsepter under utvikling. Ferske data importeres også ved behov.
+Sandkassen fyrer vi opp ved behov - f.eks når vi ønsker å teste konsepter under utvikling. Ferske data importeres ved behov.
      1. Workbench: http://sandkasse-data.udir.no:7200/
      1. API: [[http://sandkasse-data.udir.no:7200/repositories/[navn på repo]|http://sandkasse-data.udir.no:7200/repositories/201906]]
 
