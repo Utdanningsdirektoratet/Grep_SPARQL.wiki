@@ -1,4 +1,4 @@
-> Denne siden hører til [[Hvordan bruke Greps SPARQL-tjeneste]]
+> _Denne siden hører til [[Hvordan bruke Greps SPARQL-tjeneste]]_
 
 Her er en oversikt endepunktene til de ulike miljøene for Greps SPARQL-tjeneste:
 
