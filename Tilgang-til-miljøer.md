@@ -1,3 +1,5 @@
+> Denne siden hører til [[Hvordan bruke Greps SPARQL-tjeneste]]
+
 Her er en oversikt endepunktene for de ulike miljøene for Greps SPARQL-tjeneste:
 
 1. **Sandkassen:**<br>
