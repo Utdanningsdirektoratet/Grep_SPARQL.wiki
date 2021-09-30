@@ -7,6 +7,9 @@ Ta gjerne en titt på artikkelen "[["What is SPARQL?"|https://www.ontotext.com/k
 I prinsippet vil du finne de samme dataene som i det "vanlige" Grep-APIet (REST/json), men her er de tilpasset RDF-formatet. I artikkelen _[[Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]_ har vi beskrevet dette nærmere (for spesielt interesserte :nerd_face:). 
 Du vil også finne mer informasjon om det "vanlige" APIet på https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki.
 
+# Hvor finner jeg Greps SPARQL-tjeneste?
+Se artikkelen [[Tilgang til miljøer]]
+
 # To grensesnitt for å nå innholdet i Greps SPARQL-tjeneste
 Vi har to grensesnitt for å kunne "SPARQLe" Grep-innhold. Ett for mennesker (GraphDB Workbench), og ett for maskiner (eget SPARQL-endepunkt):
 1. [[GraphDB Workbench (for mennesker)|Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker]]
@@ -52,7 +55,7 @@ Da ser du hvordan et json-resultat vil se ut (se avsnittet under om endepunkt fo
 
 ## Endepunkt for maskiner
 Først noen hovedprinsipper:
-1. URL for maskinelt sparql-endepunkt er https://sparql-data.udir.no/repositories/201906 i produksjonsmiljøet, og https://sparql-beta-data.udir.no/repositories/201906 i beta-miljøet (bruk helst Beta til testing)
+1. URL for maskinelt sparql-endepunkt er https://sparql-data.udir.no/repositories/201906 i produksjonsmiljøet, og https://sparql-beta-data.udir.no/repositories/201906 i beta-miljøet (bruk helst Beta til testing). Se også artikkelen om [[miljøene|Tilgang til miljøer]] du kan bruke.
 2. URL Request må ha header Accept:application/json (i den forrige løsningen vår kunne vi legge inn formatet som parameter direkte i url)
 
 ### Testing i Beta - Eksempler:
