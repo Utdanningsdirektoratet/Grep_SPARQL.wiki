@@ -1,6 +1,6 @@
 > Denne siden hører til [[Hvordan bruke Greps SPARQL-tjeneste]]
 
-Her er en oversikt endepunktene for de ulike miljøene for Greps SPARQL-tjeneste:
+Her er en oversikt endepunktene til de ulike miljøene for Greps SPARQL-tjeneste:
 
 1. **Sandkassen:**<br>
 Sandkassen fyrer vi opp ved behov - f.eks når vi ønsker å teste konsepter under utvikling. Ferske data importeres også ved behov.
