@@ -15,7 +15,7 @@ Vi har to grensesnitt for å kunne "SPARQLe" Grep-innhold. Ett for mennesker (Gr
 ## GraphDB Workbench (for mennesker)
 Før du tenker å bruke SPARQL i egen kode/tjeneste, kan det være praktisk å teste ut spørringene dine mer eksplorativt ved å bruke Workbench-grensesnittet til GraphDB. Her kan du sjekke om spørringene dine returnerer et forventet resultat eller ikke, eller du kan dele resultatet med andre som kan lese resultatet i en tabell.
 ### Slik gjør du:
-Gå til https://sparql-data.udir.no/sparql hvis du vil bruke produksjonsmiljøet, eller https://sparql-beta-data.udir.no/sparql (bruk helst Beta til testing)
+Gå til https://sparql-data.udir.no/sparql hvis du vil bruke produksjonsmiljøet, eller https://sparql-beta-data.udir.no/sparql (bruk helst Beta til testing). Se også artikkelen om [[miljøene|Tilgang til miljøer]] du kan bruke.
 
 ![Velg repository, klikk deretter på "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png)<br>
 Velg det siste repoet oppe til høyre på siden, og klikk deretter "SPARQL" i venstremenyen  (du trenger ikke logge inn).
