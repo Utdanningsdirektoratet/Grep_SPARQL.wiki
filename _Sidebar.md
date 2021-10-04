@@ -1,4 +1,4 @@
-![KL06](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/kl06_bg_246.png)
+![KL06](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/kl06_bg_246_sparql.png)
 # Meny
 - [[Forsiden|https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki]] ([[engHome|engHome]])
 - [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]] ([[eng|engHvordan-bruke-Greps-SPARQL-tjeneste]])
