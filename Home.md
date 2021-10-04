@@ -5,7 +5,7 @@
 
 > Grep er ikke et eget nettsted, men en database som nettjenester og andre kan hente data fra og presentere videre for sluttbrukere. Eksempler på dette er [direktoratets egne presentasjon av innholdet](https://www.udir.no/laring-og-trivsel/lareplanverket/), og [vilbli.no](https://www.vilbli.no), som er en ekstern tjeneste. På den måten er vi vår egen datakonsument på linje med hvem som helst av våre eksterne brukere.
 
-Her vil vi gi informasjon om [[hvordan du kan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]], og [[informere om endringer i tjenesten underveis|Endringer-i-Greps-RDF-SPARQL-grensesnitt]].
+I denne wikien vil vi gi informasjon om [[hvordan du kan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]], og [[informere om endringer i tjenesten underveis|Endringer-i-Greps-RDF-SPARQL-grensesnitt]].
 
 Vi legger også ut noen artikler om utvalgte temaer og problemstillinger som du finner i høyremenyen under "Artikler". Mange artikler i [REST-wikien](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki) er også aktuelle for de som bruker SPARQL. Dataene er de samme, og stort sett også datamodellen.
 
