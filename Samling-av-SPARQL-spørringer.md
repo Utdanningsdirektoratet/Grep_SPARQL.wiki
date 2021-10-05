@@ -4,7 +4,7 @@ Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot milj�
 * Produksjon: https://sparql-data.udir.no/sparql (bruk denne kun til produksjonsformål) (data oppdateres nattlig)
 
 Om prefikser i spørringene, se [[Prefikser]].<br>
-[Gå direkte til samlingen](#utforskende-sparql-sp%C3%B8rringer)
+[[Gå direkte til samlingen](#utforskende-sparql-sp%C3%B8rringer)]
 
 ### Først noen tips:
 [Prof. Dr. Harald Sack](https://www.fiz-karlsruhe.de/en/forschung/lebenslauf-prof-dr-harald-sack) fra FIZ Karlsruhe – Leibniz Institute for Information Infrastructure, har laget et par foredragsserier på Youtube som kan anbefales for de som ønsker å gå i dybden:
