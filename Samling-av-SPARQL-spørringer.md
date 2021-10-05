@@ -467,13 +467,13 @@ WHERE {
 ```
 
 #### Tekstsøk: Kompetansemål i LK06 med array av likelydende i LK20
-Tips: En variant er å bare spørre innenfor LK06 eller LK20. Da kan du endre  typen nede i spørringen ( f.eks. endre "?lp1 u:grep-type u:laereplan" til "?lp1 u:grep-type u:laereplan_lk20" – det samme for kompetansemål)
+Tips: En variant er å spørre kun innenfor enten LK06 eller LK20. Da kan du endre typen nede i spørringen ( f.eks. endre "?lp1 u:grep-type u:laereplan" til "?lp1 u:grep-type u:laereplan_lk20" – det samme for kompetansemål)
 ```sparql
 # Tekstsøk: Kompetansemål i LK06 med array av likelydende i LK20
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-select DISTINCT ?tittel1 ?km1 (concat(group_concat(distinct ?km2;separator=',')) as ?kompArray) where {
-# Hvis du ønsker "array", bruk heller: (concat('[',group_concat(distinct ?km2;separator=','),']') as ?komp2)
+select DISTINCT ?tittel1 ?km1 (concat(group_concat(distinct ?km2;separator=', ')) as ?kompArray) where {
+# Hvis du ønsker å uttrykke ?komp2 som "array", bruk heller: (concat('[',group_concat(distinct ?km2;separator=','),']') as ?komp2)
     ?k1 a u:kompetansemaal ;
        u:kode ?km1 ;
        u:tittel ?tittel1;
