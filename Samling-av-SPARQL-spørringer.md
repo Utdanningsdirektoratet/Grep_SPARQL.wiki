@@ -226,6 +226,67 @@ SELECT DISTINCT ?kmkode ?kmtekst ?laereplantittel ?laereplan WHERE {
     FILTER (lang(?laereplantittel) = "default")
  } ORDER BY ?laereplan ?kmkode
 ```
+
+#### Tekstsøk: Kompetansemål i LK20 som er likelydende
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+select DISTINCT ?tittel1 (concat(group_concat(distinct ?km2;separator=', ')) as ?kompArray) (COUNT (distinct ?k2 ) as ?antLike) where {
+#  Hvis du vil vise ?komp2 som array    (concat('[',group_concat(distinct ?km2;separator=','),']') as ?komp2)
+    ?k1 a u:kompetansemaal_lk20 ;
+       u:kode ?km1 ;
+       u:tittel ?tittel1;
+       u:tilhoerer-laereplan ?lp1 ;
+       u:tittel ?tittel2 .
+    FILTER (lang(?tittel1) = "default")
+    FILTER (lang(?tittel2) = "default")
+    ?k2 u:tittel ?tittel2 ;
+        u:kode ?km2 ;
+        u:tilhoerer-laereplan ?lp2 .
+    ?lp1 u:grep-type u:laereplan_lk20 ; u:kode ?lpKode1 ;
+         u:tittel ?lpTittel1 . FILTER (lang(?lpTittel1) = "default")
+    ?lp2 u:grep-type u:laereplan_lk20 ; u:kode ?lpKode2 ;
+         u:tittel ?lpTittel2 . FILTER (lang(?lpTittel2) = "default")
+    
+    FILTER (?tittel2 = ?tittel1)
+    FILTER (?k1 != ?k2)
+    
+#    FILTER (?lp1 != ?lp2)
+} 
+GROUP BY ?tittel1 
+ORDER BY DESC(?antLike)
+```
+
+#### Tekstsøk: Kompetansemål i LK06 som er likelydende med kompetansemål i LK20
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+select DISTINCT ?tittel1 (concat(group_concat(distinct ?km1;separator=', ')) as ?kompArray1) (concat(group_concat(distinct ?km2;separator=', ')) as ?kompArray2) (COUNT (distinct ?k1 ) as ?antLike1)  (COUNT (distinct ?k2 ) as ?antLike2) where {
+#  Hvis du vil vise ?komp2 som array    (concat('[',group_concat(distinct ?km2;separator=','),']') as ?komp2)
+    ?k1 a u:kompetansemaal ;
+       u:kode ?km1 ;
+       u:tittel ?tittel1;
+       u:tilhoerer-laereplan ?lp1 ;
+       u:tittel ?tittel2 .
+    FILTER (lang(?tittel1) = "default")
+    FILTER (lang(?tittel2) = "default")
+    ?k2 u:tittel ?tittel2 ;
+        u:kode ?km2 ;
+        u:tilhoerer-laereplan ?lp2 .
+    ?lp1 u:grep-type u:laereplan ; u:kode ?lpKode1 ;
+         u:tittel ?lpTittel1 . FILTER (lang(?lpTittel1) = "default")
+    ?lp2 u:grep-type u:laereplan_lk20 ; u:kode ?lpKode2 ;
+         u:tittel ?lpTittel2 . FILTER (lang(?lpTittel2) = "default")
+    
+    FILTER (?tittel2 = ?tittel1)
+    FILTER (?k1 != ?k2)
+    
+#    FILTER (?lp1 != ?lp2)
+} 
+GROUP BY ?tittel1 
+ORDER BY DESC(?antLike2) DESC(?antLike1)
+```
+
 #### Kompetansemål som er koblet til flere gitte grunnleggende ferdigheter, listet i linje 9 (LK20)
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -464,37 +525,6 @@ WHERE {
 ?kms u:etter-aarstrinn ?trinn .
     ?trinn u:rekkefoelge ?trinnorder
 } ORDER BY ?trinnorder ?kms ?km
-```
-
-#### Tekstsøk: Kompetansemål i LK06 med array av likelydende i LK20
-Tips: En variant er å spørre kun innenfor enten LK06 eller LK20. Da kan du endre typen nede i spørringen ( f.eks. endre "?lp1 u:grep-type u:laereplan" til "?lp1 u:grep-type u:laereplan_lk20" – det samme for kompetansemål)
-```sparql
-# Tekstsøk: Kompetansemål i LK06 med array av likelydende i LK20
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-select DISTINCT ?tittel1 ?km1 (concat(group_concat(distinct ?km2;separator=', ')) as ?kompArray) where {
-# Hvis du ønsker å uttrykke ?komp2 som "array", bruk heller: (concat('[',group_concat(distinct ?km2;separator=','),']') as ?komp2)
-    ?k1 a u:kompetansemaal ;
-       u:kode ?km1 ;
-       u:tittel ?tittel1;
-       u:tilhoerer-laereplan ?lp1 ;
-       u:tittel ?tittel2 .
-    FILTER (lang(?tittel1) = "default")
-    
-    ?k2 u:tittel ?tittel2 ;
-        u:kode ?km2 ;
-        u:tilhoerer-laereplan ?lp2 .
-    ?lp1 u:grep-type u:laereplan ; u:kode ?lpKode1 ;
-         u:tittel ?lpTittel1 . FILTER (lang(?lpTittel1) = "default")
-    ?lp2 u:grep-type u:laereplan_lk20 ; u:kode ?lpKode2 ;
-         u:tittel ?lpTittel2 . FILTER (lang(?lpTittel2) = "default")
-    FILTER (lang(?tittel2) = "default")
-    FILTER (?tittel2 = ?tittel1)
-    FILTER (?k1 != ?k2)
-#    FILTER (?lp1 != ?lp2)
-} 
-GROUP BY ?tittel1 ?km1
-ORDER BY ?tittel1 ?km1 ?km2
 ```
 
 #### Hvilke trinn gjelder læreplanen for?
