@@ -768,6 +768,22 @@ SELECT DISTINCT ?lp ?lpTittel (COUNT(?km) AS ?antKm)  where {
 } GROUP BY ?lp ?lpTittel
 ORDER BY DESC(?antKm)
 ```
+
+#### Øvelse: Ny variabel-tildeling  med strengmanipulering og regulære uttrykk (regex)
+Her ønsker vi å bare få ut årstallet fra strengen "sist-endret" for læreplaner
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select ?lp ?dato (SUBSTR((REPLACE(STR(?dato),"[^0-9]", "")), 1, 4) AS ?år)
+where  { 
+	?lp a u:laereplan ;
+          u:sist-endret ?dato .
+#        FILTER REGEX (?dato, "[0-9]{4}")
+# virker ikke som at forrige linje gir noe fra eller til...
+} ORDER BY DESC(?år)
+LIMIT 10
+```
+
+
 ## SPARQL-spørringer som tilsvarer spesialspørringene i REST
 #### Henter ut alle programområder for et fag
 ```sparql
