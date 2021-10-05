@@ -20,7 +20,7 @@ Merk at han bruker Virtuoso i eksemplene, og ikke GraphDB mot dbpedia. Derfor ka
 SELECT DISTINCT ?s (concat(group_concat(distinct ?x;separator=', ')) as ?y) ...osv 
 ```
 
-Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene er bygd på de samme prinsippene. Nedenfor finner du mange eksempler du kan ta utgangspunkt i, og vi håper de er til hjelp.
+Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene nevnt over er bygd på de samme prinsippene, og kan brukes hos oss. Nedenfor finner du mange eksempler du kan ta utgangspunkt i, og vi håper de er til hjelp.
 
 ## Utforskende SPARQL-spørringer
 #### List opp typer (rdf-måten med prefix)
