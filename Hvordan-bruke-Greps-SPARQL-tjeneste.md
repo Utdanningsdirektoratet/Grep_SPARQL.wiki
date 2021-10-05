@@ -1,7 +1,7 @@
 # Hva er SPARQL?
 Termen SPARQL er et akronym som står for "SPARQL Protocol and RDF Query Language". Med andre ord, et spørrespråk for RDF, eller mer presist et semantisk spørrespråk for databaser for å motta (og manipulere) data som er lagret i formatet Resource Description Framework (RDF). Slike databaser blir ofte kalt "Tripple store" fordi alle data foreligger som "statements"/"påstander" som består av de tre semantiske bestanddelene _subjekt_, _predikat_ og _objekt_ (og i den rekkefølgen).
 
-Ta gjerne en titt på artikkelen "[[What is SPARQL?|https://www.ontotext.com/knowledgehub/fundamentals/what-is-sparql/]]" (ekstern lenke) fra Ontotext, for å lære mer grunnleggende om SPARQL. Ta også en titt på [denne youtube-videoen fra Stardog](https://www.youtube.com/watch?v=bDxclRhDb-o), som gir en fin innføring.
+Ta gjerne en titt på artikkelen "[[What is SPARQL?|https://www.ontotext.com/knowledgehub/fundamentals/what-is-sparql/]]" (ekstern lenke) fra Ontotext, for å lære mer grunnleggende om SPARQL. Ta også en titt på [disse tipsene](/Samling-av-SPARQL-sp%C3%B8rringer#f%C3%B8rst-noen-tips) om du trenger starthjelp og dybdelesning om SPARQL.
 
 # Hva kan jeg finne i Greps SPAQL-tjeneste?
 I prinsippet vil du finne de samme dataene som i det "vanlige" Grep-APIet (REST/json), men her er de tilpasset RDF-formatet. I artikkelen _[[Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]_ har vi beskrevet dette nærmere (for spesielt interesserte :nerd_face:). 
