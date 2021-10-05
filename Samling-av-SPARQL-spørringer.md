@@ -465,6 +465,38 @@ WHERE {
     ?trinn u:rekkefoelge ?trinnorder
 } ORDER BY ?trinnorder ?kms ?km
 ```
+
+#### Tekstsøk: Kompetansemål i LK06 med array av likelydende i LK20
+Tips: En variant er å bare spørre innenfor LK06 eller LK20. Da kan du endre  typen nede i spørringen ( f.eks. endre "?lp1 u:grep-type u:laereplan" til "?lp1 u:grep-type u:laereplan_lk20" – det samme for kompetansemål)
+```sparql
+# Tekstsøk: Kompetansemål i LK06 med array av likelydende i LK20
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+select DISTINCT ?tittel1 ?km1 (concat(group_concat(distinct ?km2;separator=',')) as ?kompArray) where {
+# Hvis du ønsker "array", bruk heller: (concat('[',group_concat(distinct ?km2;separator=','),']') as ?komp2)
+    ?k1 a u:kompetansemaal ;
+       u:kode ?km1 ;
+       u:tittel ?tittel1;
+       u:tilhoerer-laereplan ?lp1 ;
+       u:tittel ?tittel2 .
+    FILTER (lang(?tittel1) = "default")
+    
+    ?k2 u:tittel ?tittel2 ;
+        u:kode ?km2 ;
+        u:tilhoerer-laereplan ?lp2 .
+    ?lp1 u:grep-type u:laereplan ; u:kode ?lpKode1 ;
+         u:tittel ?lpTittel1 . FILTER (lang(?lpTittel1) = "default")
+    ?lp2 u:grep-type u:laereplan_lk20 ; u:kode ?lpKode2 ;
+         u:tittel ?lpTittel2 . FILTER (lang(?lpTittel2) = "default")
+    FILTER (lang(?tittel2) = "default")
+    FILTER (?tittel2 = ?tittel1)
+    FILTER (?k1 != ?k2)
+#    FILTER (?lp1 != ?lp2)
+} 
+GROUP BY ?tittel1 ?km1
+ORDER BY ?tittel1 ?km1 ?km2
+```
+
 #### Hvilke trinn gjelder læreplanen for?
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
