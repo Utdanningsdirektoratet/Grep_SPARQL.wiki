@@ -1,12 +1,26 @@
 # Samling av SPARQL-spørringer
 
-Eksempler på SPARQL-spørringer som kan testes mot
-* Sandkassen: repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql (data oppdateres ved behov)
+Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot miljøene
+* Sandkassen: repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql (fyres opp og oppdateres ved behov)
 * Beta: https://beta-data.udir.no/kl06/sparql (data oppdateres nattlig)
 * Produksjon: https://sparql-data.udir.no/sparql (bruk denne kun til produksjonsformål) (data oppdateres nattlig)
 
-
 Om prefikser i spørringene, se [[Prefikser]].
+
+## Noen råd:
+[Prof. Dr. Harald Sack](https://www.fiz-karlsruhe.de/en/forschung/lebenslauf-prof-dr-harald-sack) fra FIZ Karlsruhe – Leibniz Institute for Information Infrastructure, har laget et par foredragsserier på Youtube som kan anbefales for de som ønsker å gå i dybden:
+- [Linked Data Engenering (Semantic Web) OpenHPI](https://www.youtube.com/playlist?list=PLoOmvuyo5UAfY6jb46jCpMoqb-dbVewxg) (45 videoer fra 2019)
+- [Knowledge Engeneering with Semantic Web Technologies](https://www.youtube.com/playlist?list=PLoOmvuyo5UAcBXlhTti7kzetSsi1PpJGR) (70 videoer fra 2019)
+
+Merk at han bruker Virtuoso i eksemplene, og ikke GraphDB mot dbpedia. Derfor kan det være noen få avvik på hvordan man utformer spørringer. Det er også greit å vite for de som har brukt forrige versjon av Greps SPARQL-tjeneste, som jo var basert på Virtuoso. Vi har f.eks. funnet at
+- i GraphDB, må du i "FILTER(LANG("... eksplisitt definere "default" for å få default-språket for en språkversjonert streng, og ikke en tom streng ("") som vi gjorde i Virtuoso
+- i GraphDB krever REGEX-filteret "str" for å gjøre om til streng hvis du vil filtrere på noe som er url - f.eks i "FILTER REGEX(str(?status), "publisert", "i")" er ?status i dette tilfellet i utgangspunktet returnert som url, om du ikke som i eksempelet over spesifiserer at du vil ha den som en streng. Dette filteret finner du flere eksempler på i samlingen nedenfor.
+- Når du konkatinerer i SELECT-delen av spørringer, må du i GrapDB sette hele konkatineringsuttrykket i en ytre parentes, slik som i snutten nedenfor:<br>
+```sparql
+SELECT DISTINCT ?s (concat(group_concat(distinct ?x;separator=', ')) as ?y) ...osv 
+```
+
+Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene er bygd på de samme prinsippene. Nedenfor finner du mange eksempler du kan ta utgangspunkt i, og vi håper de er til hjelp.
 
 ## Utforskende SPARQL-spørringer
 #### List opp typer (rdf-måten med prefix)
