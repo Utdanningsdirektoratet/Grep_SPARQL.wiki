@@ -778,7 +778,8 @@ where  {
 	?lp a u:laereplan ;
           u:sist-endret ?dato .
 #        FILTER REGEX (?dato, "[0-9]{4}")
-# virker ikke som at forrige linje gir noe fra eller til...
+# linjen over gir ikke mening hos oss, siden vi har kontroll på at de fire første tegnene
+# er tall for alle verdier av "u:sist-endret"
 } ORDER BY DESC(?år)
 LIMIT 10
 ```
