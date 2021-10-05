@@ -1,8 +1,8 @@
 # Collection of SPARQL queries
 
 Examples of SPARQL queries that can be tested from
-* The sand box: the repo "KL06_201906" at http://sandkasse-data.udir.no:7200/sparql (data updated as needed)
-* Beta: https://beta-data.udir.no/kl06/sparql (data is updated nightly)
+* The sand box: the repo "KL06_201906" at http://sandkasse-data.udir.no:7200/sparql (the service and data is available when needed)
+* Beta: https://sparql-beta-data.udir.no/kl06/sparql (data is updated nightly)
 * Production: https://sparql-data.udir.no/sparql (use this only for production purposes) (data is updated nightly)
 
 For prefixes in the queries, see [[eng:Prefikser]].
