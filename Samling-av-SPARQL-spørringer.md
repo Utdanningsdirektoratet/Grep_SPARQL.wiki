@@ -791,7 +791,9 @@ ORDER BY DESC(?antKm)
 Her ønsker vi å bare få ut årstallet fra strengen "sist-endret" for læreplaner
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-select ?lp ?dato (SUBSTR((REPLACE(STR(?dato),"[^0-9]", "")), 1, 4) AS ?år)
+select ?lp ?dato (substr((?dato), 1, 4) AS ?år)
+# (SUBSTR((REPLACE(STR(?dato),"[^0-9]", "")), 1, 4) AS ?år)
+# REPLACE er ikke nødvendig, siden vi vet at de fire siste er tall
 where  { 
 	?lp a u:laereplan ;
           u:sist-endret ?dato .
