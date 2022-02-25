@@ -391,18 +391,19 @@ select  (COUNT ( ?nob ) as ?antallBokmål) (COUNT ( ?nno ) as ?antallNynorsk) (C
 ```
 
 #### Læreplan (LK06 og LK20) og fastsatt språk: Bokmåls- nynorsk og  nordsamisk-andel
-Antall læreplaner fastsatt på enten bokmål, nynorsk eller nordsamisk
+Antall læreplaner fastsatt på enten bokmål, nynorsk eller nordsamisk (filtrert på publiserte)
 ```sparql
-# Fordeling av fastsatt-språk alle læreplaner (inkl utgått)
+# Fordeling av fastsatt-språk alle læreplaner (kun status publisert)
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 select (COUNT(?nob) as ?antallBokmål) (COUNT(?nno) as ?antallNynorsk) (COUNT(?sme) as ?antallNordsamisk) (COUNT(?lp) as ?totBokmålNynorskOgNordsamisk) where { 
-    {?lp a u:laereplan_lk20 } 
+	{?lp a u:laereplan_lk20 ; u:status ?status } 
     UNION 
-    { ?lp a u:laereplan}
+    { ?lp a u:laereplan ; u:status ?status}
     OPTIONAL{?lp u:fastsatt-spraak ?nob FILTER(?nob = d:nob)}
     OPTIONAL{?lp u:fastsatt-spraak ?nno FILTER(?nno = d:nno)}
     OPTIONAL{?lp u:fastsatt-spraak ?sme FILTER(?sme = d:sme)}
+    FILTER REGEX(str(?status), "publisert", "i")
 }
 ```
 
