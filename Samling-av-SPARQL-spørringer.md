@@ -386,7 +386,7 @@ select  (COUNT ( ?nob ) as ?antallBokmål) (COUNT ( ?nno ) as ?antallNynorsk) (C
     ?lp a u:laereplan_lk20 ;
     OPTIONAL{?lp u:fastsatt-spraak ?nob FILTER(?nob = d:nob)}
     OPTIONAL{?lp u:fastsatt-spraak ?nno FILTER(?nno = d:nno)}
-    MINUS{?lp u:fastsatt-spraak ?sme FILTER(?sme = d:sme)}
+    OPTIONAL{?lp u:fastsatt-spraak ?sme FILTER(?sme = d:sme)}
 }
 ```
 
