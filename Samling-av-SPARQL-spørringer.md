@@ -363,6 +363,33 @@ FILTER regex(str(?status), "publisert","i")
 FILTER (lang(?tittel) = "nob")
 }
 ```
+
+#### Læreplan (LK20) og fastsatt språk: Bokmåls- og nynorskandel
+Antall læreplaner fastsatt på enten bokmål eller nynorsk (nordsamisk er trukket fra)
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select  (COUNT(?nob) as ?antallBokmål) (COUNT(?nno) as ?antallNynorsk) (COUNT(*)as ?totBokmålOgNynorsk) where { 
+    ?lp a u:laereplan_lk20 ;
+    OPTIONAL{?lp u:fastsatt-spraak ?nob FILTER(?nob = d:nob)}
+    OPTIONAL{?lp u:fastsatt-spraak ?nno FILTER(?nno = d:nno)}
+    MINUS{?lp u:fastsatt-spraak ?sme FILTER(?sme = d:sme)}
+}
+```
+
+#### Læreplan (LK20) og fastsatt språk: Andel fastsatt på bokmål nynorsk og nordsamisk
+Antall læreplaner fastsatt på enten bokmål, nynorsk  eller nordsamisk
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select  (COUNT ( ?nob ) as ?antallBokmål) (COUNT ( ?nno ) as ?antallNynorsk) (COUNT (*) as ?totBokmålOgNynorsk) where { 
+    ?lp a u:laereplan_lk20 ;
+    OPTIONAL{?lp u:fastsatt-spraak ?nob FILTER(?nob = d:nob)}
+    OPTIONAL{?lp u:fastsatt-spraak ?nno FILTER(?nno = d:nno)}
+    MINUS{?lp u:fastsatt-spraak ?sme FILTER(?sme = d:sme)}
+}
+```
+
 #### Hvilke fag har merkelappen "avviksfag"?
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
