@@ -26,7 +26,6 @@ SELECT DISTINCT ?kode ?tittel where {
         u:tittel ?tittel ;
         u:grep-type ?grepType.
     BIND(SUBSTR(?kode, 1, 3 ) as ?grunnkode )
-        # Lager alle lp-koder til samme format så de kan sorteres etter revisjon innenfor hver læreplan
         BIND(
             IF(
                ?grepType = u:laereplan_lk20, (SUBSTR(?kode, 1, 8)),
