@@ -27,9 +27,53 @@ select * where {
 ```
 Her er både subjektet, predikatet og objektet variabler (variabler starter alltid med "?"), og spørringen vil da returnere med alt som er i databasen. Derfor har jeg lagt til ```limit 500``` for å begrense resultatet til 500.
 
+Oppslag på et element:
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/>
+select * where { 
+	d:NOR01-06 ?p ?o .
+}
+```
+Her kjenner vi koden til et element, ```http://psi.udir.no/kl06/NOR01-06``` som vi ved hjelp av prefixet ```d:``` forkorter til ```d:NOR01-06```.<br>```?p``` og ```?o``` gir oss hhv propertiene/egenskapene (?p), og egenskapenes verdier (?o).
+
+Hvis du ikke kjenner noen læreplankode, kan du søke dem opp ved for eksempel å skrive
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select * where { 
+	?laereplan rdf:type u:laereplan_lk20 .
+}
+```
+Her er variabelen på subjekt-plassen, og vi kjenner verdiene for predikatet og objektet. Denne spørringen gir en liste over alle læreplaner av LK20-typen.
+
+Vi kan også la både subjekt og objekt være variabler, mens vi angir objektet, f.eks slik:
+```sparql
+select * where { 
+	?s ?p "Læreplan i norsk"@nob .
+}
+```
+Da får vi en liste over alle læreplaner som har strengen "Læreplan i Norsk". (```"@nob``` angir språk – i dette tilfellet bokmål). Og i resultatet ser vi at denne strengen på objektplassen er verdien for predikatet ```u:tittel```, mens subjektet lister opp læreplaner som har nøyaktig denne tittelen. 
+
+Objektet kan være alle mulige datatyper, som string, dato, IRI, integer, boolian osv. I det neste eksempelet er objektet en IRI:
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select * where { 
+	d:NOR01-06 u:grep-type ?o .
+}
+```
+"NOR01-06" er altså en læreplan av LK20-typen. ```u:grep-type``` er en egenskap for alle elementer for å angi hvilken typen/klasse de er i Greps datamodell. Hvis du vil liste alle grep-typene, kan du skrive:
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select distinct ?type where { 
+    [] u:grep-type ?type
+}
+```
+Her ser du vi har skrevet ```distinct``` i select-delen av spørringen, og i tillegg ber vi om at bare ``?type`` skal vises i resultatet. Distinct, fordi vi ikke vil ha alle elementer som er av de ulike typene, men kun de ulike typene én gang hver (distinkt).
 
 
-[Todo: skrive litt mer om det mest grunnleggende før litt mer matnyttige tips fra Grep]
+<br><br><br><br>[Todo: skrive litt mer om det mest grunnleggende før litt mer matnyttige tips fra Grep]<br><br><br><br>
 
 
 ## Sorteringskode for lærepelan, uavhengig av revisjon
