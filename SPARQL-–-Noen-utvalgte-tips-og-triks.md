@@ -2,7 +2,7 @@
 
 ### Innhold:
 - [Det mest grunnleggende](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL-%E2%80%93-Noen-utvalgte-tips-og-triks#det-mest-grunnleggende)
-- [Sorteringskode for læreplan-uavhengig-av-revisjon](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL-%E2%80%93-Noen-utvalgte-tips-og-triks#det-mest-grunnleggende)
+- [Sorteringskode for læreplan-uavhengig-av-revisjon](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL-%E2%80%93-Noen-utvalgte-tips-og-triks#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
 
 ## Det mest grunnleggende
 Hvis du kjenner til spørrespråk for vanlige relasjonsdatabaser, for eksempel SQL, vet du at alt handler om tabeller og innholdet i dem. En enkel måte å forklare et SPARQL-endepunkt på, er å se på det som en database med én enste stor tabell med tre kolonner som hver har en semantisk funksjon – henholdsvis subjekt, predikat og objekt. Med disse tre kolonnene kan du i prinsippet huse en hvilken som helst database.
