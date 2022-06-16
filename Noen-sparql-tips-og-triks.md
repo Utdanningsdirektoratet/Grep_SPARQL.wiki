@@ -22,7 +22,7 @@ Men problemet er at LK20-læreplanene har en ekstra posisjon etter bokstavdelen 
 
 Løsningen kan være å kombinere funksjonene ```BIND```, ```BIND(IF``` og konkatinering ```CONCAT```
 
-Spørringen:
+For eksempel slik:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?kode ?tittel where { 
