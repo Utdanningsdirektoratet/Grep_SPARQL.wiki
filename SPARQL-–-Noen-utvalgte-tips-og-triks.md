@@ -1,5 +1,7 @@
 > Denne siden er under utvikling <br>
 
+Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfor i SPARQL-løsningen vår. Gå til https://sparql-beta-data.udir.no/sparql og kjør spørringene der, så ser du resultatene. Da er det også lettere å følge og forstå forklaringene. På siden [Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker) kan du sette deg inn i hvordan du kommer i gang.
+
 ### Innhold:
 - [Det mest grunnleggende](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL-%E2%80%93-Noen-utvalgte-tips-og-triks#det-mest-grunnleggende)
 - [Sorteringskode for læreplan-uavhengig-av-revisjon](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL-%E2%80%93-Noen-utvalgte-tips-og-triks#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
