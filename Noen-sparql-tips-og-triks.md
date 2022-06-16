@@ -15,7 +15,7 @@ La oss si du har en spørring som lister opp alle læreplaner, uansett "reform" 
 
 Men problemet er at LK20-læreplanene har en ekstra posisjon etter bokstavdelen av koden (i dette tilfelle "NOR"), derfor vil den siste i rekken (NOR01-06) være den første i sorteringen.
 
-Løsningen kan være å kombinere funksjonene "BIND", "BIND(IF" og konkatinering (CONCAT)
+Løsningen kan være å kombinere funksjonene ```BIND```, ```BIND(IF``` og konkatinering ```CONCAT```
 
 Spørringen:
 ```sparql
