@@ -1,5 +1,10 @@
 # Noen utvalgte sparql-tips og triks
 
+> Denne siden er under utvikling <br>
+
+### Innhold:
+- [Sorteringskode for læreplan-uavhengig-av-revisjon](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Noen-sparql-tips-og-triks/_edit#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
+
 ## Sorteringskode for lærepelan, uavhengig av revisjon
 > _Her får du to tips i ett:_<br>
 > _Både hvordan du kan binde begge læreplantypene til én variabel, <br>og hvordan du kan sortere lista du da får etter revisjoner av hver plan_<br>
