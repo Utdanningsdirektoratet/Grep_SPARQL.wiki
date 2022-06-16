@@ -28,6 +28,10 @@ select * where {
 Her er både subjektet, predikatet og objektet variabler (variabler starter alltid med "?"), og spørringen vil da returnere med alt som er i databasen. Derfor har jeg lagt til ```limit 500``` for å begrense resultatet til 500.
 
 
+
+[Todo: skrive litt mer om det mest grunnleggende før litt mer matnyttige tips fra Grep]
+
+
 ## Sorteringskode for lærepelan, uavhengig av revisjon
 > _Her får du to tips i ett:_<br>
 > _Både hvordan du kan binde begge læreplantypene til én variabel, <br>og hvordan du kan sortere lista du da får etter revisjoner av hver plan_<br>
