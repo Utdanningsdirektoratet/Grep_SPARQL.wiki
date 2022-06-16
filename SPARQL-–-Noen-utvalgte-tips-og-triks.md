@@ -1,9 +1,32 @@
-# Noen utvalgte sparql-tips og triks
-
 > Denne siden er under utvikling <br>
 
 ### Innhold:
+- [Det mest grunnleggende](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL-%E2%80%93-Noen-utvalgte-tips-og-triks/_edit#det-mest-grunnleggende)
 - [Sorteringskode for læreplan-uavhengig-av-revisjon](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Noen-sparql-tips-og-triks/_edit#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
+
+## Det mest grunnleggende
+Hvis du kjenner til spørrespråk for vanlige relasjonsdatabaser, for eksempel SQL, vet du at alt handler om tabeller og innholdet i dem. En enkel måte å forklare et SPARQL-endepunkt på, er å se på det som en database med én enste stor tabell med tre kolonner som hver har en semantisk funksjon – henholdsvis subjekt, predikat og objekt. Med disse tre kolonnene kan du i prinsippet huse en hvilken som helst database.
+
+Illustrasjon:
+For eksempel kan uttrykket "Jeg (med denne ID-en) heter Are", kan uttrykkes slik:<br>
+| \<https://www.eksempel.no/personnummer/14046512345<nocode>></nocode> | \<http://xmlns.com/foaf/0.1/name<nocode>></nocode> | "Are" |
+
+Det er tungvint å skrive disse URLene hele tiden, derfor vil du se at vi i starten av spørringene bruker prefix. Uttrykket over skrives da slik:
+
+PREFIX pnr:  \<https://www.eksempel.no/personnummer/<nocode>></nocode> <br>
+PREFIX foaf: \<http://xmlns.com/foaf/0.1/<nocode>></nocode> <br>
+| [pnr:14046512345](https://www.eksempel.no/personnummer/14046512345) | [foaf:name](http://xmlns.com/foaf/0.1/name) | "Are |
+
+> SPARQL står for  "Simple Protocol and RDF (Resource Description Framework) Query Language", og akronymet "RDF" i akronymet står for "Resource Description Framework".<br>
+
+Den mest grunnleggende spørringen du kan skrive, er:
+```sparql
+select * where { 
+	?s ?p ?o .
+} limit 500 
+```
+Her er både subjektet, predikatet og objektet variabler (variabler starter alltid med "?"), og spørringen vil da returnere med alt som er i databasen. Derfor har jeg lagt til ```limit 500``` for å begrense resultatet til 500.
+
 
 ## Sorteringskode for lærepelan, uavhengig av revisjon
 > _Her får du to tips i ett:_<br>
