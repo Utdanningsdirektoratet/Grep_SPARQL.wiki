@@ -203,7 +203,8 @@ Husk at vi må spesifisere datatypen vi vil behandle ?tittel med, derfor skriver
 
 
 ## Property paths
-**Om å kaste flyndre med SPARQL**<br>
+**- om å kaste flyndre med SPARQL**<br>
+
 Vi tar utgangspunkt i spørringen over som handler om at en læreplan som erstatter en annen læreplan. 
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
