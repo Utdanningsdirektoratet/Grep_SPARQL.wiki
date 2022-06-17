@@ -224,7 +224,7 @@ PREFIX d: <http://psi.udir.no/kl06/>
 select  * where { 
 	d:NOR01-06 u:tittel ?tittel ;
             u:grep-type ?type ;
-            u:erstatter ?erstatter .
+            u:erstatter* ?erstatter .
     ?erstatter u:tittel ?erstTittel ;
             u:gyldig-fra ?gyldigFra ;
             u:grep-type ?erstType .
