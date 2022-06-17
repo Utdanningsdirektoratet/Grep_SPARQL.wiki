@@ -163,12 +163,19 @@ PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 select  * where { 
 	d:NOR01-06 u:tittel ?tittel ;
+            u:grep-type ?type ;
             u:fastsatt-spraak ?fastsattSpraak ;
             u:erstatter ?erstatter .
-    ?erstatter u:tittel ?erstTittel .
+    ?erstatter u:tittel ?erstTittel ;
+               u:grep-type ?erstType .
     FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
 }
 ```
+Resultat:
+| | tittel | type | fastsattSpraak | erstatter | erstTittel | erstType |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|1|"Læreplan i norsk"@default| u:laereplan_lk20 | d:nob | d:NOR1-05 | "Læreplan i norsk"@default | u:laereplan |
+
 Legg merke til at når vi får fram noe fra en variabel, kan vi spørre videre på denne (som i ` ?erstatter u:tittel ?erstTittel .`), og vi kan borre videre  – for eksempel som her – finne hvilken Grep-type vi har fått fram. Vi har her også lagt til en linje under NOR01-06 for å finne grep-typen for denne for sammenligning. Her ser du at vi har to læreplan-typer: 'laereplan' (for LK06-planene) og 'laereplan_lk20' (for LK20-planene).
 
 Legg også merke til filteret nederst i spørringen. Det samme kan skrives slik:
