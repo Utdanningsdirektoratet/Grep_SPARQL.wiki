@@ -15,7 +15,7 @@ Illustrasjon:
 For eksempel kan uttrykket "Jeg (med denne ID-en) heter Are", kan uttrykkes slik:<br>
 | \<https://www.eksempel.no/personnummer/14046512345<nocode>></nocode> | \<http://xmlns.com/foaf/0.1/name<nocode>></nocode> | "Are" |
 
-Det er tungvint å skrive disse lange URLene hele tiden, derfor vil du se at vi i starten av spørringene bruker prefix. Uttrykket over kan da uttrykkes slik:
+Det er tungvint å skrive disse lange URLene hele tiden, derfor vil du se at vi i starten av spørringene ofte bruker såkalte prefix. Uttrykket over kan da uttrykkes slik:
 
 PREFIX pnr:  \<https://www.eksempel.no/personnummer/<nocode>></nocode> <br>
 PREFIX foaf: \<http://xmlns.com/foaf/0.1/<nocode>></nocode> <br>
