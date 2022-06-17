@@ -6,7 +6,7 @@ Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfo
 - [Det mest grunnleggende](#det-mest-grunnleggende)
 - [Det nest mest grunnnleggende](#det-nest-mest-grunnleggende)
 - [Property Paths - om å kaste flyndre med sparql](#property-paths)
-- [Sorteringskode for læreplan-uavhengig-av-revisjon](#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
+- [Sorteringskode for læreplan, uavhengig av revisjon](#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
 
 ## Det mest grunnleggende
 Hvis du kjenner til spørrespråk for vanlige relasjonsdatabaser, for eksempel SQL, vet du at det der handler om tabeller, innholdet i dem og relasjoner mellom tabellene. RDF og SPARQL fungerer ikke på samme måten, selv om det i høy grad handler om relasjoner. En enkel måte å forklare et SPARQL-endepunkt på, er å se på det som en database med én enste stor tabell med kun tre kolonner som hver av dem har en semantisk funksjon – henholdsvis subjekt, predikat og objekt. Med disse tre kolonnene kan du i prinsippet uttrykke det samme som hvilken som helst database.
