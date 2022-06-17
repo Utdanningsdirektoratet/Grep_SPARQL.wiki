@@ -5,6 +5,7 @@ Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfo
 ### Innhold:
 - [Det mest grunnleggende](#det-mest-grunnleggende)
 - [Det nest mest grunnnleggende](#det-nest-mest-grunnleggende)
+- [Property Paths - om å kaste flyndre med sparql](#property-paths)
 - [Sorteringskode for læreplan-uavhengig-av-revisjon](#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
 
 ## Det mest grunnleggende
