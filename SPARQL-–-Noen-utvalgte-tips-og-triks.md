@@ -197,14 +197,50 @@ ORDER BY ?lp
 ```
 Husk at vi må spesifisere datatypen vi vil behandle ?tittel med, derfor skriver vi `REGEX(str(` - altså "str" for string (tekststreng). "i"-flagget betyr at vi ikke bryr oss om store og små bokstaver. Vi tar ikke opp mer om regex i denne omgang, men det finnes mange ressurser der ute som handler om det. Regex er noe som kan brukes i mange (alle?) programmerings- og spørrespråk.
 
+> Setningen over om å spesifisere datatype for regex, gjelder ikke alle SPAQL-løsninger. I GraphDB som vi bruker for Grep i dag, må vi gjøre det. I Virtuoso som også er en kjent SPARQL-motor er ikke dette nødvendig.
 
 
 
+## Property paths
+**Om å kaste flyndre med SPARQL**<br>
+Vi tar utgangspunkt i spørringen over som handler om at en læreplan som erstatter en annen læreplan. 
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select  * where { 
+	d:NOR01-06 u:tittel ?tittel ;
+            u:grep-type ?type ;
+            u:erstatter ?erstatter .
+    ?erstatter u:tittel ?erstTittel ;
+            u:gyldig-fra ?gyldigFra ;
+            u:grep-type ?erstType .
+    FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
+} ORDER BY ?gyldigFra
+```
+Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og helt fram til dagens revisjon, NOR01-06.
+NOR01-06 erstatter NOR1-05 som erstatter NOR1-04 som erstatter NOR1-03 som erstatter NOR1-02 som til slutt erstatter NOR1-01. For å få fram dette i SPARQL, trenger vi bare å tilføye ett eneste tegn, nemlig `*` etter predikatet `u:erstatter`, slik: `u:erstatter* ?erstatter .`
+```
+PREFIX d: <http://psi.udir.no/kl06/>
+select  * where { 
+	d:NOR01-06 u:tittel ?tittel ;
+            u:grep-type ?type ;
+            u:erstatter ?erstatter .
+    ?erstatter u:tittel ?erstTittel ;
+            u:gyldig-fra ?gyldigFra ;
+            u:grep-type ?erstType .
+    FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
+} ORDER BY ?gyldigFra
+```
+Her har vi tatt med gyldig fra-dato slik at vi kan sortere (`ORDER BY`) kronologisk etter ?gyldigFra. Vi får da hele rekken med erstatter-relasjoner med utgangspunkt i NOR01-06. Vi har kastet flyndre fra NOR01-05...
+Hvis du ikke vil ha med elementet du har tatt utgangspunkt i, erstatter du `*` med `+` i spørringen.
 
+Du kan gjøre samme øvelsen med `u:erstattes-av`. Dette er den samme relasjonen, bare andre veien.
 
-
-
-
+Spørringen over bruker et prinsipp i SPARQL, kalt "Property Path". Vi kan skrive
+```sparql
+d:NOR01-06 u:erstatter/u:erstatter/u:erstatter ?erstatter
+```
+for å "sprette" tre ganger, men utfordringen er at vi ofte ikke vet hvor mange "sprett" vi trenger for å komme til endes i denne erstatter-rekke. Derfor er altså `u:erstatter*` en smart løsning.
 <br><br><br><br>
 
 
