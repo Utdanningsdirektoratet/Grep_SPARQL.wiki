@@ -205,7 +205,7 @@ Husk at vi må spesifisere datatypen vi vil behandle ?tittel med, derfor skriver
 ## Property paths
 **- om å kaste flyndre med SPARQL**<br>
 
-Vi tar utgangspunkt i spørringen over som handler om at en læreplan som erstatter en annen læreplan. 
+Vi tar utgangspunkt i spørringen over som handler om at en læreplan erstatter en annen læreplan. 
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -221,7 +221,7 @@ select  * where {
 ```
 Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og helt fram til dagens revisjon, NOR01-06.
 NOR01-06 erstatter NOR1-05 som erstatter NOR1-04 som erstatter NOR1-03 som erstatter NOR1-02 som til slutt erstatter NOR1-01. For å få fram dette i SPARQL, trenger vi bare å tilføye ett eneste tegn, nemlig `*` etter predikatet `u:erstatter`, slik: `u:erstatter* ?erstatter .`
-```
+```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 select  * where { 
 	d:NOR01-06 u:tittel ?tittel ;
@@ -242,7 +242,7 @@ Spørringen over bruker et prinsipp i SPARQL, kalt "Property Path". Vi kan skriv
 ```sparql
 d:NOR01-06 u:erstatter/u:erstatter/u:erstatter ?erstatter
 ```
-for å "sprette" tre ganger, men utfordringen er at vi ofte ikke vet hvor mange "sprett" vi trenger for å komme til endes i denne erstatter-rekke. Derfor er altså `u:erstatter*` en smart løsning.
+for å "sprette" tre ganger, men utfordringen er at vi ofte ikke vet hvor mange "sprett" vi trenger for å komme til endes i denne erstatter-rekken. Derfor er altså `u:erstatter*` en smart løsning.
 <br><br><br><br>
 
 
@@ -259,7 +259,7 @@ La oss si du har en spørring som lister opp alle læreplaner, uansett "reform" 
 - NOR01-06
 > _Hver av disse kodene representerer hver sin revisjon av læreplanen i Norsk_<br>
 
-Men problemet er at LK20-læreplanene har en ekstra posisjon etter bokstavdelen av koden (i dette tilfelle "NOR"), derfor vil den siste i rekken (NOR01-06) være den første i sorteringen.
+Men problemet er at LK20-læreplanene har en ekstra posisjon etter bokstavdelen av koden (i dette tilfellet "NOR"), derfor vil den siste i rekken (NOR01-06) være den første i sorteringen.
 
 Løsningen kan være å kombinere funksjonene ```BIND```, ```BIND(IF``` og konkatinering ```CONCAT```. Vi konstruerer rett og slett vår egen kode vi kan sortere på.
 
@@ -286,6 +286,6 @@ Forklaring:
 2. De neste tre linjene henter vi ut ```?kode```, ```?tittel``` og ```?grep-type``` (den siste for å kunne skille på LK06 og LK20 nedenfor)
 3. ```BIND(SUBSTR(?kode, 1, 3 ) as ?grunnkode )``` Her henter vi ut de tre første tegnene i læreplankoden og kaller dem ```?grunnkode```.
 4. Den første linja under ```BIND(IF```: Hvis læreplanens 'grep-type' er 'u:laereplan_lk20', henter vi ut ```?kode```, men:
-5. Hvis læreplanen ikke er av LK20-typen i linja over, konkatinerer vi slik av vi får ?grunnkode + "0", etterfulgt av resten av koden (?kode) slik at for eksempel "NOR1-01" blir til "NOR01-01", og dermed får den samme formen som LK-20-planen "NOR01-06".
+5. Hvis læreplanen ikke er av LK20-typen i linja over (underforstått, `u:laereplan`) konkatinerer vi slik av vi får ?grunnkode + "0", etterfulgt av resten av koden (?kode) slik at for eksempel "NOR1-01" blir til "NOR01-01", og dermed får den samme formen som LK-20-planen "NOR01-06".
 6. Resultatet av IF-setningen bindes til ?sorteringskode, og denne kan vi bruke i siste linja i spørringen: ```ORDER BY ?sorteringskode```
 
