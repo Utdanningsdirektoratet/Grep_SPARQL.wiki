@@ -21,16 +21,16 @@ PREFIX foaf: \<http://xmlns.com/foaf/0.1/<nocode>></nocode> <br>
 
 > SPARQL står for  "Simple Protocol and RDF (Resource Description Framework) Query Language", og akronymet "RDF" i akronymet står for "Resource Description Framework".<br>
 
-Den mest grunnleggende spørringen du kan skrive, er:
+Den mest grunnleggende spørringen du kan skrive, er:<a name="#q1"> </a>
 ```sparql
 select * where { 
 	?s ?p ?o .
 } limit 500 
 ```
-<p id="#q1">1</p>
+
 Her er både subjektet, predikatet og objektet variabler (variabler starter alltid med "?"), og spørringen vil da returnere med alt som er i databasen. Derfor har jeg lagt til ```limit 500``` for å begrense resultatet til 500.<br>
 
-<a href="#1">1</a><br>
+<a href="#q1">1</a><br>
 Oppslag på et element:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
