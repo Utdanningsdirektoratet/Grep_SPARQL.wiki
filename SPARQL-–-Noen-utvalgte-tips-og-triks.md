@@ -3,44 +3,47 @@
 Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfor i SPARQL-løsningen vår. Gå til https://sparql-beta-data.udir.no/sparql og kjør spørringene der, så ser du resultatene. Da er det også lettere å følge og forstå forklaringene. På siden [Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker) kan du sette deg inn i hvordan du kommer i gang.
 
 ### Innhold:
-- [Det mest grunnleggende](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL-%E2%80%93-Noen-utvalgte-tips-og-triks#det-mest-grunnleggende)
-- [Sorteringskode for læreplan-uavhengig-av-revisjon](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL-%E2%80%93-Noen-utvalgte-tips-og-triks#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
+- [Det mest grunnleggende](#det-mest-grunnleggende)
+- [Det nest mest grunnnleggende](#det-nest-mest-grunnleggende)
+- [Sorteringskode for læreplan-uavhengig-av-revisjon](#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
 
 ## Det mest grunnleggende
-Hvis du kjenner til spørrespråk for vanlige relasjonsdatabaser, for eksempel SQL, vet du at alt handler om tabeller og innholdet i dem. En enkel måte å forklare et SPARQL-endepunkt på, er å se på det som en database med én enste stor tabell med tre kolonner som hver har en semantisk funksjon – henholdsvis subjekt, predikat og objekt. Med disse tre kolonnene kan du i prinsippet huse en hvilken som helst database.
+Hvis du kjenner til spørrespråk for vanlige relasjonsdatabaser, for eksempel SQL, vet du at det der handler om tabeller, innholdet i dem og relasjoner mellom tabellene. RDF og SPARQL fungerer ikke på samme måten, selv om det i høy grad handler om relasjoner. En enkel måte å forklare et SPARQL-endepunkt på, er å se på det som en database med én enste stor tabell med kun tre kolonner som hver av dem har en semantisk funksjon – henholdsvis subjekt, predikat og objekt. Med disse tre kolonnene kan du i prinsippet uttrykke det samme som hvilken som helst database.
 
 Illustrasjon:
 For eksempel kan uttrykket "Jeg (med denne ID-en) heter Are", kan uttrykkes slik:<br>
 | \<https://www.eksempel.no/personnummer/14046512345<nocode>></nocode> | \<http://xmlns.com/foaf/0.1/name<nocode>></nocode> | "Are" |
 
-Det er tungvint å skrive disse URLene hele tiden, derfor vil du se at vi i starten av spørringene bruker prefix. Uttrykket over skrives da slik:
+Det er tungvint å skrive disse lange URLene hele tiden, derfor vil du se at vi i starten av spørringene bruker prefix. Uttrykket over kan da uttrykkes slik:
 
 PREFIX pnr:  \<https://www.eksempel.no/personnummer/<nocode>></nocode> <br>
 PREFIX foaf: \<http://xmlns.com/foaf/0.1/<nocode>></nocode> <br>
-| [pnr:14046512345](https://www.eksempel.no/personnummer/14046512345) | [foaf:name](http://xmlns.com/foaf/0.1/name) | "Are |
+| Subjekt | Predikat | Objekt |
+|---------|----------|-------:|
+| [pnr:14046512345](https://www.eksempel.no/personnummer/14046512345) | [foaf:name](http://xmlns.com/foaf/0.1/name) | "Are" |
 
+<br>
 > SPARQL står for  "Simple Protocol and RDF (Resource Description Framework) Query Language", og akronymet "RDF" i akronymet står for "Resource Description Framework".<br>
+<br>
 
-Den mest grunnleggende spørringen du kan skrive, er:<a name="#q1"> </a>
+<a name="q1"></a>Den mest grunnleggende spørringen du kan skrive, er:
 ```sparql
 select * where { 
 	?s ?p ?o .
 } limit 500 
 ```
+Her er både subjektet, predikatet og objektet variabler (variabler starter alltid med "?"), og spørringen vil da returnere alt som er i databasen du kjører spørringen i. Derfor har jeg lagt til `limit 500` for å begrense resultatet til 500.<br>
 
-Her er både subjektet, predikatet og objektet variabler (variabler starter alltid med "?"), og spørringen vil da returnere med alt som er i databasen. Derfor har jeg lagt til ```limit 500``` for å begrense resultatet til 500.<br>
-
-<a href="#q1">1</a><br>
-Oppslag på et element:
+<a name="q2"></a>Oppslag på et element:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 select * where { 
 	d:NOR01-06 ?p ?o .
 }
 ```
-Her kjenner vi koden til et element, ```http://psi.udir.no/kl06/NOR01-06``` som vi ved hjelp av prefixet ```d:``` forkorter til ```d:NOR01-06```.<br>```?p``` og ```?o``` gir oss hhv propertiene/egenskapene (?p), og egenskapenes verdier (?o).
+Her kjenner vi koden til et element, `http://psi.udir.no/kl06/NOR01-06` som vi ved hjelp av prefixet `d:` forkorter til `d:NOR01-06`.<br>`?p` og `?o` gir oss hhv propertiene/egenskapene (?p), og egenskapenes verdier (?o).
 
-Hvis du ikke kjenner noen læreplankode, kan du søke dem opp ved for eksempel å skrive
+<a name="q3"></a>Hvis du ikke kjenner noen læreplankode, kan du søke dem opp ved for eksempel å skrive
 ```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -50,15 +53,15 @@ select * where {
 ```
 Her er variabelen på subjekt-plassen, og vi kjenner verdiene for predikatet og objektet. Denne spørringen gir en liste over alle læreplaner av LK20-typen.
 
-Vi kan også la både subjekt og objekt være variabler, mens vi angir objektet, f.eks slik:
+<a name="q4"></a>Vi kan også la både subjekt og objekt være variabler, mens vi angir objektet f.eks. slik:
 ```sparql
 select * where { 
 	?s ?p "Læreplan i norsk"@nob .
 }
 ```
-Da får vi en liste over alle læreplaner som har strengen "Læreplan i Norsk". (```"@nob``` angir språk – i dette tilfellet bokmål). Og i resultatet ser vi at denne strengen på objektplassen er verdien for predikatet ```u:tittel```, mens subjektet lister opp læreplaner som har nøyaktig denne tittelen. 
+Da får vi en liste over alle læreplaner som har strengen "Læreplan i Norsk". (`"@nob` angir språk – i dette tilfellet bokmål). Og i resultatet ser vi at denne strengen på objektplassen er verdien for predikatet `u:tittel`, mens subjektet lister opp læreplaner som har nøyaktig denne tittelen. 
 
-Objektet kan være alle mulige datatyper, som string, dato, IRI, integer, boolian osv. I det neste eksempelet er objektet en IRI:
+<a name="q5"></a>Objektet kan være alle mulige datatyper, som string, dato, IRI, integer, boolian osv. I det neste eksempelet er objektet en IRI:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -66,7 +69,8 @@ select * where {
 	d:NOR01-06 u:grep-type ?o .
 }
 ```
-"NOR01-06" er altså en læreplan av LK20-typen. ```u:grep-type``` er en egenskap for alle elementer for å angi hvilken typen/klasse de er i Greps datamodell. Hvis du vil liste alle grep-typene, kan du skrive:
+"NOR01-06" er altså en læreplan av LK20-typen. `u:grep-type` er en egenskap for alle elementer for å angi hvilken typen/klasse de er i Greps datamodell.
+<a name="q6"></a>Så hvis du i <a href="#q3>spørring 3</a> heller ikke kjenner til typene, kan du liste alle grep-typene slik:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -74,10 +78,127 @@ select distinct ?type where {
     [] u:grep-type ?type
 }
 ```
-Her ser du vi har skrevet ```distinct``` i select-delen av spørringen, og i tillegg ber vi om at bare ``?type`` skal vises i resultatet. Distinct, fordi vi ikke vil ha alle elementer som er av de ulike typene, men kun de ulike typene én gang hver (distinkt).
+Her ser du vi har skrevet `distinct` i select-delen av spørringen, og i tillegg ber vi om at bare `?type` skal vises i resultatet ("type" blir da overskriften for raden i tabellen du får i resultatet). Distinct, fordi vi ikke vil ha med alle elementer som er av de ulike typene (altså innholdet i arrayet), men kun de ulike typene én gang hver (distinkt).
+
+<a name="q7"></a>Den forrige spørringen gir altså alt som er definert som grep-typer i Grep-databasen, men det finnes også to universelle metoder som fungerer for alle RDF/SPARQL-repoer, enten:
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+select distinct ?type where { 
+    [] rdf:type ?type
+```
+
+<a name="q7"></a>eller enda enklere:
+```sparql
+select distinct ?type where { 
+    [] a ?type
+```
+`a` her, er bare en innebygget måte etter SPARQL-standarden å skrive `rdf:` uten å bruke prefix. `a` er alltid predikat i spørringen.
 
 
-<br><br><br><br>[Todo: skrive litt mer om det mest grunnleggende før litt mer matnyttige tips fra Grep]<br><br><br><br>
+
+## Det nest mest grunnleggende
+Nå kan vi utvide spørringene for å finne det du vil ha fram i spørringen, men også traversere og spørre videre i objekter som er relatert til det objektet vi ser på. Vi ser også på hvordan vi håndterer språkversjoner av tekststrenger.
+
+<a name="q8"></a>Vi tar utgangspunkt i <a href="q3>spørring 3, "oppslag på element"</a>. Her bytter vi variabelen `?p` med noe vi fant i resultatet, nemlig `u:tittel`, så kaller vi objekt-variabelen `?tittel`:
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/>
+select * where { 
+	d:NOR01-06 u:tittel ?tittel .
+}
+```
+Da får vi dette resultatet:
+| | tittel |
+|:---:|:---:|
+|1|"Læreplan i norsk"@default|
+|2|"Læreplan i norsk"@nob|
+|3|"Læreplan i norsk"@nno|
+|4|"Curriculum for Norwegian"@eng|
+
+<a name="q8"></a>Men vi kan også velge å hente en tittel på kun ett spesifikt språk:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select  * where { 
+	d:NOR01-06 u:tittel ?tittel .
+    FILTER(lang(?tittel) = "default")
+}
+```
+Da får vi følgende resultat:
+| | tittel |
+|:---:|:---:|
+|1|"Læreplan i norsk"@default|
+
+Vi i Grep har diktet opp et språk vi har kalt @default for å kunne hente tekstverdien på det språket som læreplanen er fastsatt på (forskriftsfestet språk). Læreplaner kan enten være fastsatt på bokmål, nynorsk eller nordsamisk. 
+Hvis du lurer på hvilket språk læreplanen er fastsatt på, kan du legge til dette i spørringen:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select  * where { 
+	d:NOR01-06 u:tittel ?tittel ;
+            u:fastsatt-spraak ?fastsattSpraak .
+    FILTER(lang(?tittel) = "default")
+}
+```
+Resultat:
+| | tittel | fastsattSpraak |
+|:---:|:---:|:---:|
+|1|"Læreplan i norsk"@default| d:nob |
+
+Legg merke til semikolon og punktum i spørringen over. Vi kan spørre videre på `d:NOR01` ved å bruke `;` på slutten av hver linje helt til vi er ferdige. Da avslutter vi med `.`.
+Men følgende spørring er egentlig helt den samme:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select  * where { 
+	d:NOR01-06 u:tittel ?tittel .
+        d:NOR01-06 u:fastsatt-spraak ?fastsattSpraak .
+    FILTER(lang(?tittel) = "default")
+}
+```
+Men da må vi i tilfelle avslutte hver linje med `.`. Ingen tvil om at metoden med `;` er enklere og mer oversiktlig.
+
+Videre – vi kan hente ut hvilken læreplan `NOR01-06` erstatter, og vi tar med tittelen til denne i samme slengen:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select  * where { 
+	d:NOR01-06 u:tittel ?tittel ;
+            u:fastsatt-spraak ?fastsattSpraak ;
+            u:erstatter ?erstatter .
+    ?erstatter u:tittel ?erstTittel .
+    FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
+}
+```
+Legg merke til at når vi får fram noe fra en variabel, kan vi spørre videre på denne (som i ` ?erstatter u:tittel ?erstTittel .`), og vi kan borre videre  – for eksempel som her – finne hvilken Grep-type vi har fått fram. Vi har her også lagt til en linje under NOR01-06 for å finne grep-typen for denne for sammenligning. Her ser du at vi har to læreplan-typer: 'laereplan' (for LK06-planene) og 'laereplan_lk20' (for LK20-planene).
+
+Legg også merke til filteret nederst i spørringen. Det samme kan skrives slik:
+```sparql
+    FILTER(lang(?tittel) = "default")
+    FILTER (lang(?erstTittel) = "default")
+```
+
+Apropos filter – vi kan også bruke regulære uttrykk (regular expressions/regex) i filtre. I spørringen under, spør vi etter alle læreplaner av LK20-typen som inneholder "norsk" i tittelen:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select  * where { 
+	?lp a u:laereplan_lk20 ;
+        u:tittel ?tittel .
+    FILTER (lang(?tittel) = "default" && REGEX(str(?tittel), "norsk", "i" ))
+}
+ORDER BY ?lp
+```
+Husk at vi må spesifisere datatypen vi vil behandle ?tittel med, derfor skriver vi `REGEX(str(` - altså "str" for string (tekststreng). "i"-flagget betyr at vi ikke bryr oss om store og små bokstaver. Vi tar ikke opp mer om regex i denne omgang, men det finnes mange ressurser der ute som handler om det. Regex er noe som kan brukes i mange (alle?) programmerings- og spørrespråk.
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
 
 
 ## Sorteringskode for lærepelan, uavhengig av revisjon
