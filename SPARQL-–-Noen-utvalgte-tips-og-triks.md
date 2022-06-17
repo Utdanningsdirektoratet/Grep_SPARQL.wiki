@@ -27,8 +27,10 @@ select * where {
 	?s ?p ?o .
 } limit 500 
 ```
-Her er både subjektet, predikatet og objektet variabler (variabler starter alltid med "?"), og spørringen vil da returnere med alt som er i databasen. Derfor har jeg lagt til ```limit 500``` for å begrense resultatet til 500.
+<p id="#q1">1</p>
+Her er både subjektet, predikatet og objektet variabler (variabler starter alltid med "?"), og spørringen vil da returnere med alt som er i databasen. Derfor har jeg lagt til ```limit 500``` for å begrense resultatet til 500.<br>
 
+<a href="#1">1</a><br>
 Oppslag på et element:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
