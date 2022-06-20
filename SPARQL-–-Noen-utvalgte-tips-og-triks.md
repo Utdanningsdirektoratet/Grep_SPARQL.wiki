@@ -94,7 +94,7 @@ select distinct ?type where {
 select distinct ?type where { 
     ?s a ?type
 ```
-`a` her, er bare en innebygget måte etter SPARQL-standarden å skrive `rdf:type` uten å bruke prefix. `a` er alltid predikat i spørringen. Det blir som "a"-en i den engelske setningen "?s is a ?type".
+`a` her, er bare en innebygget måte etter SPARQL-standarden å skrive `rdf:type` uten å bruke prefix. `a` er alltid predikat i spørringen. Bokstaven "a" er rett og slett den ubestemte artikkelen på engelsk som i "?s is a ?type".
 
 
 
