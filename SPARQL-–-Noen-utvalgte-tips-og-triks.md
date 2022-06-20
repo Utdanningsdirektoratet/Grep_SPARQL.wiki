@@ -255,7 +255,7 @@ select  * where {
     FILTER(lang(?tittel) = "default" && (lang(?fagkodeTittel) = "default"))
 } ORDER BY ?fagkoder
 ```
-Legg merke til det som er marker med rødt i grafen nedenfor. Dette illustrerer `u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen over.
+Legg merke til det som er marker med rødt i grafen nedenfor. Dette illustrerer `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen over.
 ![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png)
 <br><br><br><br>
 
