@@ -9,7 +9,7 @@ Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfo
 - [Sorteringskode for læreplan, uavhengig av revisjon](#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
 
 ## Det mest grunnleggende
-Hvis du kjenner til spørrespråk for vanlige relasjonsdatabaser, for eksempel SQL, vet du at det der handler om tabeller, innholdet i dem og relasjoner mellom tabellene. RDF og SPARQL fungerer ikke på samme måten, selv om det i høy grad handler om relasjoner. En enkel måte å forklare et SPARQL-endepunkt på, er å se på det som en database med én enste stor tabell med kun tre kolonner som hver av dem har en semantisk funksjon – henholdsvis subjekt, predikat og objekt. Med disse tre kolonnene kan du i prinsippet uttrykke det samme som hvilken som helst database.
+Hvis du kjenner til spørrespråk for vanlige relasjonsdatabaser, for eksempel SQL, vet du at det der handler om tabeller, innholdet i dem og relasjoner mellom tabellene. RDF og SPARQL fungerer ikke på samme måten, selv om det i høy grad handler om relasjoner. En enkel måte å forklare et SPARQL-endepunkt på, er å se på det som en database med én eneste stor tabell med kun tre kolonner som hver av dem har en semantisk funksjon – henholdsvis subjekt, predikat og objekt. Med disse tre kolonnene kan du i prinsippet uttrykke det samme som hvilken som helst database.
 
 Illustrasjon:
 For eksempel kan uttrykket "Jeg (med denne ID-en) heter Are", kan uttrykkes slik:<br>
@@ -24,7 +24,7 @@ PREFIX foaf: \<http://xmlns.com/foaf/0.1/<nocode>></nocode> <br>
 | [pnr:14046512345](https://www.eksempel.no/personnummer/14046512345) | [foaf:name](http://xmlns.com/foaf/0.1/name) | "Are" |
 
 <br>
-> SPARQL står for  "Simple Protocol and RDF (Resource Description Framework) Query Language", og akronymet "RDF" i akronymet står for "Resource Description Framework".<br>
+> SPARQL står for  "Simple Protocol and RDF (Resource Description Framework) Query Language".<br>
 <br>
 
 <a name="q1"></a>Den mest grunnleggende spørringen du kan skrive, er:
@@ -249,14 +249,23 @@ Eksempelet nedenfor er også et matnyttig eksempel på bruk av property path. He
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 select  * where { 
-	d:NOR01-06 u:tittel ?tittel ;
-            u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder .
-    ?fagkoder u:tittel ?fagkodeTittel .
-    FILTER(lang(?tittel) = "default" && (lang(?fagkodeTittel) = "default"))
+	d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder .
 } ORDER BY ?fagkoder
 ```
-Legg merke til det som er marker med rødt i grafen nedenfor. Dette illustrerer `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen over.
+Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av proprties. Derav navnet "Proprty Paths".
 ![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png)
+
+Hvis man skulle spørre om de samme uten å bruke Property Path, ville spørringen se slik ut:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select  * where { 
+	d:NOR01-06 u:kompetansemaalsett ?kms .
+        ?kms u:etter-fag ?opplaeringsfag 
+        ?opplaeringsfag u:fagkode-referanser ?fagkoder .
+} ORDER BY ?fagkoder
+```
+
 <br><br><br><br>
 
 
