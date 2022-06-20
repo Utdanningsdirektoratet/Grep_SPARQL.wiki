@@ -54,7 +54,7 @@ select * where {
 ```
 Her er variabelen på subjekt-plassen, og vi kjenner verdiene for predikatet og objektet. Denne spørringen gir en liste over alle læreplaner av LK20-typen.
 
-<a name="q4"></a>Vi kan også la både subjekt og objekt være variabler, mens vi angir objektet f.eks. slik:
+<a name="q4"></a>Vi kan også la både subjekt og predikatet være variabler, mens vi angir objektet f.eks. slik:
 ```sparql
 select * where { 
 	?s ?p "Læreplan i norsk"@nob .
@@ -71,36 +71,37 @@ select * where {
 }
 ```
 "NOR01-06" er altså en læreplan av LK20-typen. `u:grep-type` er en egenskap for alle elementer for å angi hvilken typen/klasse de er i Greps datamodell.
-<a name="q6"></a>Så hvis du i <a href="#q3>spørring 3</a> heller ikke kjenner til typene, kan du liste alle grep-typene slik:
+<a name="q6"></a>Så hvis du i <a href="#q3">spørring 3</a> heller ikke kjenner til typene, kan du liste alle grep-typene slik:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select distinct ?type where { 
-    [] u:grep-type ?type
+    ?s u:grep-type ?type
 }
 ```
 Her ser du vi har skrevet `distinct` i select-delen av spørringen, og i tillegg ber vi om at bare `?type` skal vises i resultatet ("type" blir da overskriften for raden i tabellen du får i resultatet). Distinct, fordi vi ikke vil ha med alle elementer som er av de ulike typene (altså innholdet i arrayet), men kun de ulike typene én gang hver (distinkt).
+
 
 <a name="q7"></a>Den forrige spørringen gir altså alt som er definert som grep-typer i Grep-databasen, men det finnes også to universelle metoder som fungerer for alle RDF/SPARQL-repoer, enten:
 ```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 select distinct ?type where { 
-    [] rdf:type ?type
+    ?s rdf:type ?type
 ```
 
 <a name="q7"></a>eller enda enklere:
 ```sparql
 select distinct ?type where { 
-    [] a ?type
+    ?s a ?type
 ```
-`a` her, er bare en innebygget måte etter SPARQL-standarden å skrive `rdf:` uten å bruke prefix. `a` er alltid predikat i spørringen.
+`a` her, er bare en innebygget måte etter SPARQL-standarden å skrive `rdf:type` uten å bruke prefix. `a` er alltid predikat i spørringen. Det blir som "a"-en i den engelske setningen "?s is a ?type".
 
 
 
 ## Det nest mest grunnleggende
 Nå kan vi utvide spørringene for å finne det du vil ha fram i spørringen, men også traversere og spørre videre i objekter som er relatert til det objektet vi ser på. Vi ser også på hvordan vi håndterer språkversjoner av tekststrenger.
 
-<a name="q8"></a>Vi tar utgangspunkt i <a href="q3>spørring 3, "oppslag på element"</a>. Her bytter vi variabelen `?p` med noe vi fant i resultatet, nemlig `u:tittel`, så kaller vi objekt-variabelen `?tittel`:
+<a name="q8"></a>Vi tar utgangspunkt i <a href="q3">spørring 3, "oppslag på element"</a>. Her bytter vi variabelen `?p` med noe vi fant i resultatet, nemlig `u:tittel`, så kaller vi objekt-variabelen `?tittel`:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 select * where { 
