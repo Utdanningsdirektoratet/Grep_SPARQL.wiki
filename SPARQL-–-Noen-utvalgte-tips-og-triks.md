@@ -243,6 +243,20 @@ Spørringen over bruker et prinsipp i SPARQL, kalt "Property Path". Vi kan skriv
 d:NOR01-06 u:erstatter/u:erstatter/u:erstatter ?erstatter
 ```
 for å "sprette" tre ganger, men utfordringen er at vi ofte ikke vet hvor mange "sprett" vi trenger for å komme til endes i denne erstatter-rekken. Derfor er altså `u:erstatter*` en smart løsning.
+
+Eksempelet nedenfor er også et matnyttig eksempel på bruk av property path. Her spør vi etter fagkoder for en gitt læreplan:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select  * where { 
+	d:NOR01-06 u:tittel ?tittel ;
+            u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder .
+    ?fagkoder u:tittel ?fagkodeTittel .
+    FILTER(lang(?tittel) = "default" && (lang(?fagkodeTittel) = "default"))
+} ORDER BY ?fagkoder
+```
+Legg merke til det som er marker med rødt i grafen nedenfor. Dette illustrerer `u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen over.
+![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png)
 <br><br><br><br>
 
 
