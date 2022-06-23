@@ -1,6 +1,6 @@
 Se artikkelen https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/om-vurderingsordning-i-REST-og-RDF"[Om vurderingsordning i REST og RDF] i REST-wikiwn vår for å se hvordan dette er løst i hhv. REST og RDF.
 
-Som kjent er .json default-formatet for REST-kall mot Grep. Dette formatet gir en hierarkisk struktur, som du kan traversere gjennom når du bruker dataene til skape noe med f.eks. javascript.
+Som kjent er .json default-formatet for REST-kall mot Grep. Dette formatet gir en hierarkisk struktur som du kan traversere gjennom når du bruker dataene til å skape noe med f.eks. javascript.
 
 Da vi skulle gjenskape disse dataene i et RDF SPARQL-endepunkt (triple store), måtte vi ha i mente at måten å lagre data på i denne sammenhengen i prinsippet er som å lage en tabell med tre kolonner: *subjekt*, *predikat* (eller property) og *objekt* (eller verdi/value) - eller uttrykt med SPARQL: 
 [quote]
@@ -120,7 +120,7 @@ I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. H
 
 
 |kortform.verdi
-|tittel [*]
+|kortform[*]
 |Array av språkversjonert tekst
 
 |grep-type
