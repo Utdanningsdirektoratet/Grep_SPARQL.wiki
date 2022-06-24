@@ -54,7 +54,7 @@ Vi har med andre ord "diktet opp" (egentlig: "fått generert") en egen egenskap 
 > \* = enten type eller forflatet property/egenskap for koblingen
 
 #### Hvordan dette i praksis ser ut i sparql:
-I sparql-spørringen nedenfor, viser vi fram koblingen til opplæringsfag, men også denne sammensatte egenskapen vi nevnte ovenfor. I tillegg spør vi videre på denne blanke noden, og får i retur det som ligger gjemt der:
+I sparql-spørringen nedenfor, viser vi fram koblingen til opplæringsfag, men også den sammensatte egenskapen vi nevnte ovenfor. Dermed kan vi spørre videre på denne blanke noden, og får i retur det som ligger gjemt der:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -71,9 +71,9 @@ Denne spørringen gir følgende resultat:
 
 Legg merke til at verdien for ?bnode i dette resultatet ikke nødvendigvis er det samme som du vil få når du kjører samme spørring. Det er fordi verdien (referansen) til den blanke noden blir generert av sparql-motoren i øyeblikket. Derfor kan vi ikke referere direkte til disse i spørringer. De oppstår fra gang til gang, og viser bare til verdier som ligger bak. Men – og det er selve meningen med blanke noder – vi får tak i informasjonen bak de blanke nodene hvis vi lokker på dem via variabler, som i dette eksempelet "?bnode" som holder på informasjonen vi er ute etter: "u:gyldig-til" som her gir "2021-07-31T00:00:00").
 
-Men i praksis vet vi at fordelen med egenskapene vi bruker i predikat-delen av spørringer, er at de er felles for mange forekomster. Men vi får straks et praktisk problem når vi får en egenskap/property som vi bruker som predikat, som kun gjelder for én, og bare én kobling. u:gyldighet-opplaeringsfag-ADI2Z01 gjelder kun for koblingen mellom fagkoden ADI2001 og ADI2Z01. Dette kan være litt problematisk når vi ikke kun ser på én fagkode, men en liste av fagkoder. Da blir predikatet forskjellig fra fagkode til fagkode.
+Vanligvis vet vi jo at egenskapene vi bruker i predikat-delen av spørringer er felles for mange forekomster. Men med måten vi har gjort det på, ser vi får en unik egenskap som kun gjelder for én, og bare én kobling. u:gyldighet-opplaeringsfag-ADI2Z01 gjelder kun for koblingen mellom fagkoden ADI2001 og ADI2Z01. Dette kan være litt problematisk når vi ikke kun ser på én fagkode, men en liste av fagkoder. Da blir predikatet forskjellig fra fagkode til fagkode. 
 
-Spørringen nedenfor bøter på dette, og legg merke til at vi ikke spør etter én fagkode, men har fagkode som variabel i starten av spørringen (?fagkode):
+Spørringen nedenfor bøter på dette problemet, og legg merke til at vi nå ikke spør etter én fagkode, men har fagkode som variabel i starten av spørringen (?fagkode):
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
