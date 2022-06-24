@@ -25,7 +25,7 @@ Den har også et referanseobjekt til 'opplaseringfag', som vi gjengir som et jso
 ```
 Her kan vi se at koblingen mellom fagkoden ADI2001 og opplæringsfaget [ADI2Z01](https://data.udir.no/kl06/v201906/opplaeringsfag/ADI2Z01) er gyldig til "2021-07-31T00:00:00". Men slår vi opp dette opplæringsfaget, vil vi se at dette objektet ikke har noe gyldighetsinformasjon i seg selv.
 
-Når vi skal gjengi dette i RDF-sammenheng, kommer vi derfor ikke forbi blanke noder i utgangspunktet. Og nok inne på et at det kanskje mest forvirrende og kompliserte hjørnet av SPARQL, men se disse to videoene, laget av Noureddin Sadawi forklarer dette nærmere (ses best i rekkefølge):
+Når vi skal gjengi dette i RDF-sammenheng, kommer vi derfor ikke forbi blanke noder i utgangspunktet. Og nå er vi nok inne på et at de kanskje mest forvirrende og kompliserte hjørnene av SPARQL, men se disse to videoene laget av Noureddin Sadawi som forklarer dette nærmere (ses best i rekkefølge):
 1. [Understanding Blank Nodes](https://www.youtube.com/watch?v=jnL9ZqLHJj0)
 2. [Searching with Blank Nodes](https://www.youtube.com/watch?v=y2jbA2pQL44&t=2s)
 
