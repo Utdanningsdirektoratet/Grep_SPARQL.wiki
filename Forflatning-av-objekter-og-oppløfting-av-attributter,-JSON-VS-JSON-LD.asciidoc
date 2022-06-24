@@ -1,4 +1,4 @@
-Se artikkelen https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/om-vurderingsordning-i-REST-og-RDF"[Om vurderingsordning i REST og RDF] i REST-wikiwn vår for å se hvordan dette er løst i hhv. REST og RDF.
+Se artikkelen https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/om-vurderingsordning-i-REST-og-RDF[Om vurderingsordning i REST og RDF] i REST-wikiwn vår for å se hvordan dette er løst i hhv. REST og RDF.
 
 Som kjent er .json default-formatet for REST-kall mot Grep. Dette formatet gir en hierarkisk struktur som du kan traversere gjennom når du bruker dataene til å skape noe med f.eks. javascript.
 
@@ -29,9 +29,8 @@ d:NOR01-06 rdf:type u:laereplan_lk20 .
 
 For å enklere få overført dataene fra Grep til vår "triple store" måtte vi derfor konvertere dataene til en flatere struktur. Vi har valgt å gjøre det via formatet JSON-LD. JSON-LD er i prinsippet det samme som vanlig JSON, med unntak av starten av innholdet i .jsonld-fila som bringer inn elementet @context - som gjør det til en Linked Data-fil (derfor LD i JSON-LD). Mer om @context på https://w3c.github.io/json-ld-syntax/#the-context.
 
-Videre har vi laget en automatisk rutine som "løfter" og "forflater" den hierarkiske dokumentstrukturen i JSON, slik at outputen til JSON-LD, og videre importen til trippel-databasen, blir så "flat" og "datasentrisk" som mulig. De som er kjent med RDF og SPARQL vil da forstå at dette vil gjøre at vi unngår en masse såkalte "blanke noder" (blanke noder er vanskelig å søke i). Vi beskriver ikke dette nærmere her, men nøyer oss med å si at det finnes en god del dokumentasjon på nettet om både RDF, SPARQL og blanke noder ("blank nodes" på engelsk). Vi har i hvert fall prøvd å unngå dem så godt vi har kunnet, med unntak av "gyldig-fra" og "gyldig-til" på referanse-objekter. Der gir de blanke nodene en verdi.
+Videre har vi laget en automatisk rutine som "løfter" og "forflater" den hierarkiske dokumentstrukturen i JSON, slik at outputen til JSON-LD, og videre importen til trippel-databasen, blir så "flat" og "datasentrisk" som mulig. De som er kjent med RDF og SPARQL vil da forstå at dette vil gjøre at vi unngår en masse såkalte "blanke noder" (blanke noder er vanskelig å søke i). Vi beskriver ikke dette nærmere her, men nøyer oss med å si at det finnes en god del dokumentasjon på nettet om både RDF, SPARQL og blanke noder ("blank nodes" på engelsk). Vi har i hvert fall prøvd å unngå dem så godt vi har kunnet, med unntak av "gyldig-fra" og "gyldig-til" på referanseobjekter. Der gir de blanke nodene en verdi. Vi har en egen artikkel om https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter[Blanke noder for gyldighetsinformasjon i referanseobjekter] der vi går mer i dybden på dette.
 
-(_TODO: lenke til artikkel om blanke noder for gyldighet på referanseobjekter i Grep og hvordan man kan bruke dem i SPARQL_)
 
 ### Eksempel på "løfting":
 Hvis noe ser slik ut i .json
@@ -69,6 +68,8 @@ endres det til dette i .jsonld
   "uriId": "http://psi.udir.no/kl06/nob"
 ----
 Dataene er uansett lagret i objektet "http://psi.udir.no/kl06/nob", og trenger ikke gjentas her i denne (som i eksempelet) læreplanen. Det eneste vi trenger, er referansen til http://psi.udir.no/kl06/nob.
+
+
 
 I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. Her har vi også tatt med en kolonne "Type" som blant annet angir hvilken datatype du kan forvente å finne i verdier for disse egenskapene (klikk for å åpne tabellen).
 
