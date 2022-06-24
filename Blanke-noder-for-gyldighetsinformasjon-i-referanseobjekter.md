@@ -86,7 +86,7 @@ select * where {
 ```
 Her ser vi at vi har en variabel ?gyldighetskobling som vi i regex-filteret binder til kun de vi får i retur som har i seg opplæringsfag-koden. Regex-filteret bruker koden til opplæringsfaget som vi to linjer opp har bundet til variabelen ?ofKode. Verdiene du får under ?ofKde er altså det vi bruker i regexfilteret: Vi vil kun ha u:gyldighet-opplaeringsfag-[ett-eller-annet], der [ett-eller-annet] er opplæringsfag-koden.
 
-> Jeg har nederst satt "LIMIT 100", for dette gir like mange treff som det er koblinger mellom fagkoder og opplæringsfag. Dette er en ganske tung spørring. M.a.o: Ikke kjør denne spørringen i produksjonsmiljøet uten å enten bruke LIMIT, eller kun tar utgangspunkt i et utvalg av fagkoder (f.eks ikke-utgåtte fagkoder, knyttet til en læreplan e.l.)
+> Jeg har nederst satt "LIMIT 100", for dette gir like mange treff (omkring 10 000) som det er koblinger mellom fagkoder og opplæringsfag. Dette er en ganske tung spørring. M.a.o: Ikke kjør denne spørringen i produksjonsmiljøet uten at du enten bruker LIMIT (som i eksempelet over), eller kun tar utgangspunkt i et utvalg av fagkoder (f.eks ikke-utgåtte fagkoder, knyttet til en læreplan e.l.). Her kan spørringen fort bruke minutter, og ikke fraksjoner av et sekund som vi ønsker å holde oss til.
 
 <!---
 ```sparql
