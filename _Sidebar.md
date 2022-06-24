@@ -9,3 +9,4 @@
 ## Artikler
 - [[Prefikser]]
 - [[Forflatning og oppløfting|Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]
+- [[Blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]
