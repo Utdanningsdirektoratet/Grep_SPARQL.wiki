@@ -105,7 +105,7 @@ Vi har også med et filter: `FILTER isBlank(?bnode)` som gjør at vi kan tvinge 
 > Jeg har nederst satt "LIMIT 100", for dette gir like mange treff (i skrivende stund 9 745) som det er koblinger mellom fagkoder og opplæringsfag ganger antall gyldig-fra og/eller -til. Dette er altså en ganske tung spørring, så ikke kjør denne spørringen i produksjonsmiljøet uten at du enten bruker LIMIT (som i eksempelet over), paginerer (kombo av LIMIT og OFFSET) eller kun tar utgangspunkt i et mindre utvalg av fagkoder (f.eks ikke-utgåtte fagkoder, knyttet til en læreplan e.l.). Her kan spørringen fort bruke minutter, og ikke fraksjoner av et sekund som vi liker å holde oss til. Vi har selv ikke testet dette med Curl. Det er mulig man sparer noen sekunder da. Moralen er: Bruk med forsiktighet!
 
 <br><br><br>
-> Hvis noen med skills har ideer på hvordan den nederste spørringen kan effektiviseres, er vi takknemlige for tilbakemelding
+> Hvis noen med skills har ideer på hvordan den nederste spørringen kan effektiviseres, [[Ta kontakt med oss]] :-)
 
 <!---
 ```sparql
