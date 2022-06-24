@@ -3,7 +3,7 @@
 > * Referanseobjekter: json-objekt `{...}` som refererer til et annet objekt. 
 
 
-I artikkelen [Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON VS JSON LD](Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD) sier vi at vi i json-ld, og dermed også RDF/SPARQL, bare kun viser URIen til en referanse. Resten av informasjonen ligger uansett i objektet det refereres til. Men vi har ett unntak, og det er når vi har gyldighetsinformasjon til referanseobjektet er en egenskap for koblingen, og ikke de tilkoblede objektene i seg selv.
+I artikkelen [Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON VS JSON LD](Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD) sier vi at vi i json-ld, og dermed også RDF/SPARQL, bare kun viser URIen til en referanse. Resten av informasjonen ligger uansett i objektet det refereres til. Men vi har ett unntak, og det er når gyldighetsinformasjonen til referanseobjektet er en egenskap for koblingen, og ikke egenskaper for de tilkoblede objektene i seg selv.
 
 ### Eksempel
 Fagkoden [ADI2001](https://data.udir.no/kl06/v201906/fagkoder/ADI2001) er i seg selv 
