@@ -89,17 +89,23 @@ Spørringen nedenfor bøter på dette problemet, og legg merke til at vi nå ikk
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-select * where { 
+select ?ofKode ?p ?o where { 
     ?fagkode a u:fagkode ;
              u:opplaeringsfag/u:kode ?ofKode;
              ?gyldigetskobling ?bnode .
+    FILTER isBlank(?bnode)
     FILTER (regex(str(?gyldigetskobling), ?ofKode))
     ?bnode ?p ?o .
 } LIMIT 100
 ```
 Her ser vi at vi har en variabel ?gyldighetskobling som vi i regex-filteret binder til kun de vi får i retur som har i seg opplæringsfag-koden. Regex-filteret bruker koden til opplæringsfaget som vi to linjer opp har bundet til variabelen ?ofKode. Verdiene du får under ?ofKde er altså det vi bruker i regexfilteret: Vi vil kun ha u:gyldighet-opplaeringsfag-[ett-eller-annet], der [ett-eller-annet] er opplæringsfag-koden.
 
+Vi har også med et filter: `FILTER isBlank(?bnode)` som gjør at vi kan tvinge sparql til kun å evaluere trippelen nederst (der både subjekt, predikat og objekt er variabler) til at ?bnode faktisk er blanke noder (da hopper vi over alle navngitte predikater, og sparer litt tid).
+
 > Jeg har nederst satt "LIMIT 100", for dette gir like mange treff (i skrivende stund 9 745) som det er koblinger mellom fagkoder og opplæringsfag ganger antall gyldig-fra og/eller -til. Dette er altså en ganske tung spørring, så ikke kjør denne spørringen i produksjonsmiljøet uten at du enten bruker LIMIT (som i eksempelet over), paginerer (kombo av LIMIT og OFFSET) eller kun tar utgangspunkt i et mindre utvalg av fagkoder (f.eks ikke-utgåtte fagkoder, knyttet til en læreplan e.l.). Her kan spørringen fort bruke minutter, og ikke fraksjoner av et sekund som vi liker å holde oss til. Vi har selv ikke testet dette med Curl. Det er mulig man sparer noen sekunder da. Moralen er: Bruk med forsiktighet!
+
+<br><br><br>
+> Hvis noen med skills har ideer på hvordan den nederste spørringen kan effektiviseres, er vi takknemlige for tilbakemelding
 
 <!---
 ```sparql
