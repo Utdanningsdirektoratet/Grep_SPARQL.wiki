@@ -49,6 +49,7 @@ Dette har vi løst slik at informasjonen kan uttrykkes slik (med kun tre ledd i 
 - ADI2001, opplaeringsfag, ADI2Z01 
 - ADI2001, gyldighet-opplaeringsfag-ADI2Z01, blankNode01
 - blankNode01, gyldig-til, "2021-07-31T00:00:00"
+
 Vi har med andre ord "diktet opp" (egentlig: "fått generert") en egen egenskap for gyldighetsinformasjonen til ADI2001 sin kobling til det spesifikke opplæringsfaget ADI2Z01, nemlig "gyldighet-opplaeringsfag-ADI2Z01", som i sin tur holder på både "gyldig-fra" og gyldig-fra, som ligger i en blank node (i eksempelet, "blankNode01). Generelt kan vi si at denne egenskapen er satt sammen slik: `"gyldighet-"+[type element som er tilkoblet *]+"-"+[koden til tilkoblet element]`.<br>
 > \* = enten type eller forflatet property/egenskap for koblingen
 
