@@ -5,7 +5,7 @@ Fagkoden [ADI2001](https://data.udir.no/kl06/v201906/fagkoder/ADI2001) er i seg 
 - "gyldig-fra": "2007-08-01T00:00:00"
 - "gyldig-til": "2022-12-31T00:00:00"
 
-Den har er referanseobjekt til 'opplaseringfag', og vi gjengir json-objektet nedenfor:
+Den har også et referanseobjekt til 'opplaseringfag', som vi gjengir som et json-objektet nedenfor:
 ```json
 "opplaeringsfag": [
    {
