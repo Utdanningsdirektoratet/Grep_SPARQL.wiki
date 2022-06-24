@@ -53,42 +53,57 @@ Vi har med andre ord "diktet opp" (egentlig: "fått generert") en egen egenskap 
 > \* = enten type eller forflatet property/egenskap for koblingen
 
 #### Hvordan dette i praksis ser ut i sparql:
-Her lister vi opp (for ADI2001) alle predikater som har "gyldighet-" i seg, og får i retur disse, med objekter (som er blanke noder)
-```sparql
-PREFIX d: <http://psi.udir.no/kl06/>
-select ?p1 ?o where { 
-    d:ADI2001 ?p ?o1 .
-        FILTER (regex(str(?p), "gyldighet-", "i"))
-}
-```
-Som gir:
-|   |p1|o1|
-|:--|:--|:--|
-|1|u:gyldighet-vurderingsordning-eksamensform-paa-vitnemaalet-elev-eksamensform_1|_:genid-c4e5aa6d042846cea6525cdbd749f0b9-b2|
-|2|u:gyldighet-vurderingsordning-vurderingsuttrykk-elev-vurderingsuttrykk_tall|_:genid-c4e5aa6d042846cea6525cdbd749f0b9-b8|
-|3|u:gyldighet-merkelapper-tverrfaglig_eksamen|_:genid-c4e5aa6d042846cea6525cdbd749f0b9-b0|
-|4|u:gyldighet-opplaeringsfag-ADI2Z01|_:genid-c4e5aa6d042846cea6525cdbd749f0b9-b1|
-|5|u:gyldighet-vurderingsordning-eksamensform-paa-vitnemaalet-privatist-eksamensform_2|_:genid-c4e5aa6d042846cea6525cdbd749f0b9-b3|
-|6|u:gyldighet-vurderingsordning-trekkordning-elev-trekkordning_3|_:genid-c4e5aa6d042846cea6525cdbd749f0b9-b4|
-|7|u:gyldighet-vurderingsordning-trekkordning-privatist-trekkordning_3|_:genid-c4e5aa6d042846cea6525cdbd749f0b9-b5|
-|8|u:gyldighet-vurderingsordning-type-eksamensordning-elev-eksamensordning_11|_:genid-c4e5aa6d042846cea6525cdbd749f0b9-b6|
-|9|u:gyldighet-vurderingsordning-type-eksamensordning-privatist-eksamensordning_22|_:genid-c4e5aa6d042846cea6525cdbd749f0b9-b7|
-|10|u:gyldighet-vurderingsordning-vurderingsuttrykk-privatist-vurderingsuttrykk_tall|_:genid-c4e5aa6d042846cea6525cdbd749f0b9-b9|
-
-Nå kan vi utforske hva som ligger under variabelen ?o1 der ?p1 er u:gyldighet-opplaeringsfag-ADI2Z01:
+I sparql-spørringen nedenfor, viser vi fram koblingen til opplæringsfag, men også denne sammensatte egenskapen vi nevnte ovenfor. I tillegg spør vi videre på denne blanke noden, og får i retur det som ligger gjemt der:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select * where { 
-    d:ADI2001 u:gyldighet-opplaeringsfag-ADI2Z01 ?o1 .
-    ?o1 ?p2 ?o2 .
+    d:ADI2001 u:opplaeringsfag ?opplaeringsfag ;
+              u:gyldighet-opplaeringsfag-ADI2Z01 ?bnode .
+    ?bnode ?p ?o .
 }
 ```
-og vi får:
-| |o1|p2|o2|
-|:--|:--|:--|:--|
-|1|_:genid-10f4a3c6b9d84524849533717f532132-b1|u:gyldig-til|"2021-07-31T00:00:00"|
+Denne spørringen gir følgende resultat:
+|   |opplaeringsfag|bnode|p|o|
+|:--|:--|:--|:--|:--|
+|1|d:ADI2Z01|_:genid-10f4a3c6b9d84524849533717f532132-b1|u:gyldig-til|"2021-07-31T00:00:00"|
 
-Legg merke til at verdien for ?o1 i dette resultatet ikke er det samme som ?o1 i det forrige resultatet. Det er fordi verdien (referansen) til den blanke noden blir generert av sparql-motoren fra gang til gang. Derfor kan vi ikke referere direkte til disse i spørringer. De oppstår fra gang til gang, og viser bare til verdier som ligger bak. Den eneste måten å få tak i informasjonen bak de blanke nodene, er via generiske variabler, som i dette eksempelet "?o1" som holder på "u:gyldig-til" som her gir "2021-07-31T00:00:00").
+Legg merke til at verdien for ?bnode i dette resultatet ikke nødvendigvis er det samme som du vil få når du kjører samme spørring. Det er fordi verdien (referansen) til den blanke noden blir generert av sparql-motoren i øyeblikket. Derfor kan vi ikke referere direkte til disse i spørringer. De oppstår fra gang til gang, og viser bare til verdier som ligger bak. Men – og det er selve meningen med blanke noder – vi får tak i informasjonen bak de blanke nodene hvis vi lokker på dem via variabler, som i dette eksempelet "?bnode" som holder på informasjonen vi er ute etter: "u:gyldig-til" som her gir "2021-07-31T00:00:00").
 
+Men i praksis vet vi at fordelen med egenskapene vi bruker i predikat-delen av spørringer, er at de er felles for mange forekomster. Men vi får straks et praktisk problem når vi får en egenskap/property som vi bruker som predikat, som kun gjelder for én, og bare én kobling. u:gyldighet-opplaeringsfag-ADI2Z01 gjelder kun for koblingen mellom fagkoden ADI2001 og ADI2Z01. Dette kan være litt problematisk når vi ikke kun ser på én fagkode, men en liste av fagkoder. Da blir predikatet forskjellig fra fagkode til fagkode.
 
+Spørringen nedenfor bøter på dette, og legg merke til at vi ikke spør etter én fagkode, men har fagkode som variabel i starten av spørringen (?fagkode):
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select * where { 
+    ?fagkode a u:fagkode ;
+             u:opplaeringsfag/u:kode ?ofKode;
+             ?gyldigetskobling ?bnode .
+    FILTER (regex(str(?gyldigetskobling), ?ofKode))
+    ?bnode ?p ?o .
+} LIMIT 100
+```
+Her ser vi at vi har en variabel ?gyldighetskobling som vi i regex-filteret binder til kun de vi får i retur som har i seg opplæringsfag-koden. Regex-filteret bruker koden til opplæringsfaget som vi to linjer opp har bundet til variabelen ?ofKode. Verdiene du får under ?ofKde er altså det vi bruker i regexfilteret: Vi vil kun ha u:gyldighet-opplaeringsfag-[ett-eller-annet], der [ett-eller-annet] er opplæringsfag-koden.
+
+> Jeg har nederst satt "LIMIT 100", for dette gir like mange treff som det er koblinger mellom fagkoder og opplæringsfag. Dette er en ganske tung spørring. M.a.o: Ikke kjør denne spørringen i produksjonsmiljøet uten å enten bruke LIMIT, eller kun tar utgangspunkt i et utvalg av fagkoder (f.eks ikke-utgåtte fagkoder, knyttet til en læreplan e.l.)
+
+<!---
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select (COUNT(?f) AS ?a) where { 
+    ?f a u:fagkode ;
+             u:opplaeringsfag/u:kode ?of ;
+             ?kbl ?bn .
+    FILTER (regex(str(?kbl), ?of))
+    ?bn ?g [] .
+} #LIMIT 10
+```
+-->
+
+<!---
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select(COUNT(?f)AS ?a)where{?f a u:fagkode;u:opplaeringsfag/u:kode ?of;?kbl ?bn.FILTER (regex(str(?kbl),?of))?bn ?g [].}
+-->
