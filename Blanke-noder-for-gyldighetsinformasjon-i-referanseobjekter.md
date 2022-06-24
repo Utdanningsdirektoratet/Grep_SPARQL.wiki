@@ -86,7 +86,7 @@ og vi får:
 |1|_:genid-10f4a3c6b9d84524849533717f532132-b1|u:gyldig-til|"2021-07-31T00:00:00"|
 Legg merke til at verdien for ?o1 i dette resultatet ikke er det samme som ?o1 i det forrige resultatet. Det er fordi verdien (referansen) til den blanke noden blir generert av sparql-motoren fra gang til gang. Derfor kan vi ikke referere direkte til disse i spørringer. De oppstår fra gang til gang, og viser bare til verdier som ligger bak. Den eneste måten å få tak i informasjonen bak de blanke nodene, er via generiske variabler, som i dette eksempelet "?o1" som holder på "u:gyldig-til" som her gir "2021-07-31T00:00:00").
 
-Dette er nok det mest kompliserte hjørnet av SPARQL, men se disse to videoene som forklarer dette nærmere:
-- Noureddin Sadawi: [Simple SPARQL Tutorial 23/29: Understanding Blank Nodes](https://www.youtube.com/watch?v=jnL9ZqLHJj0)
-- Noureddin Sadawi: [Simple SPARQL Tutorial 24/29: Searching with Blank Nodes](https://www.youtube.com/watch?v=y2jbA2pQL44&t=2s)
+Dette er nok det mest kompliserte hjørnet av SPARQL, men se disse to videoene, laget av Noureddin Sadawi som forklarer dette nærmere:
+- [Understanding Blank Nodes](https://www.youtube.com/watch?v=jnL9ZqLHJj0)
+- [Searching with Blank Nodes](https://www.youtube.com/watch?v=y2jbA2pQL44&t=2s)
 
