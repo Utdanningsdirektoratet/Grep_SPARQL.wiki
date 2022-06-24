@@ -23,9 +23,13 @@ Den har også et referanseobjekt til 'opplaseringfag', som vi gjengir som et jso
    }
 ],
 ```
-Her kan vi se at koblingen mellom ADI2001 og opplæringsfaget [ADI2Z01](https://data.udir.no/kl06/v201906/opplaeringsfag/ADI2Z01) er gyldig til "2021-07-31T00:00:00". Men slår vi opp dette opplæringsfaget, vil vi se at dette objektet ikke har noe gyldighetsinformasjon i seg selv (kun i referansen til andre objekter).
+Her kan vi se at koblingen mellom fagkoden ADI2001 og opplæringsfaget [ADI2Z01](https://data.udir.no/kl06/v201906/opplaeringsfag/ADI2Z01) er gyldig til "2021-07-31T00:00:00". Men slår vi opp dette opplæringsfaget, vil vi se at dette objektet ikke har noe gyldighetsinformasjon i seg selv.
 
-Når vi skal gjengi dette i RDF-sammenheng, kommer vi derfor ikke forbi blanke noder i utgangspunktet. Vi vil få flere ledd med blanke noder for å komme til nederst i strukturen og hente verdien "2021-07-31T00:00:00" for "gyldig-til", for denne strukturen er ikke flat:
+Når vi skal gjengi dette i RDF-sammenheng, kommer vi derfor ikke forbi blanke noder i utgangspunktet. Og nok inne på et at det kanskje mest forvirrende og kompliserte hjørnet av SPARQL, men se disse to videoene, laget av Noureddin Sadawi forklarer dette nærmere (ses best i rekkefølge):
+1. [Understanding Blank Nodes](https://www.youtube.com/watch?v=jnL9ZqLHJj0)
+2. [Searching with Blank Nodes](https://www.youtube.com/watch?v=y2jbA2pQL44&t=2s)
+
+I vårt tilfelle får vi flere ledd med blanke noder for å komme til nederst i strukturen når vi skal hente verdien "2021-07-31T00:00:00" for "gyldig-til", for denne strukturen er ikke flat:
 ```json
 "opplaeringsfag": [
    {
@@ -45,7 +49,7 @@ Dette har vi løst slik at informasjonen kan uttrykkes slik (med kun tre ledd i 
 - ADI2001, opplaeringsfag, ADI2Z01 
 - ADI2001, gyldighet-opplaeringsfag-ADI2Z01, blankNode01
 - blankNode01, gyldig-til, "2021-07-31T00:00:00"
-Vi har med andre ord "diktet opp" (egentlig: "fått generert") en egen egenskap for gyldighetsinformasjonen til ADI2001 sin kobling til det spesifikke opplæringsfaget ADI2Z01, nemlig "gyldighet-opplaeringsfag-ADI2Z01", som i sin tur holder på både "gyldig-fra" og gyldig-fra, som ligger i en blank node (i eksempelet, "blankNode01). Generelt kan vi si at denne egenskapen er satt sammen slik: `"gyldighet-"+[type element som er tilkoblet*]+"-"+[koden til tilkoblet element]`.<br>
+Vi har med andre ord "diktet opp" (egentlig: "fått generert") en egen egenskap for gyldighetsinformasjonen til ADI2001 sin kobling til det spesifikke opplæringsfaget ADI2Z01, nemlig "gyldighet-opplaeringsfag-ADI2Z01", som i sin tur holder på både "gyldig-fra" og gyldig-fra, som ligger i en blank node (i eksempelet, "blankNode01). Generelt kan vi si at denne egenskapen er satt sammen slik: `"gyldighet-"+[type element som er tilkoblet *]+"-"+[koden til tilkoblet element]`.<br>
 > \* = enten type eller forflatet property/egenskap for koblingen
 
 #### Hvordan dette i praksis ser ut i sparql:
@@ -87,7 +91,4 @@ og vi får:
 
 Legg merke til at verdien for ?o1 i dette resultatet ikke er det samme som ?o1 i det forrige resultatet. Det er fordi verdien (referansen) til den blanke noden blir generert av sparql-motoren fra gang til gang. Derfor kan vi ikke referere direkte til disse i spørringer. De oppstår fra gang til gang, og viser bare til verdier som ligger bak. Den eneste måten å få tak i informasjonen bak de blanke nodene, er via generiske variabler, som i dette eksempelet "?o1" som holder på "u:gyldig-til" som her gir "2021-07-31T00:00:00").
 
-Dette er nok det mest kompliserte hjørnet av SPARQL, men se disse to videoene, laget av Noureddin Sadawi som forklarer dette nærmere (ses best i rekkefølge):
-1. [Understanding Blank Nodes](https://www.youtube.com/watch?v=jnL9ZqLHJj0)
-2. [Searching with Blank Nodes](https://www.youtube.com/watch?v=y2jbA2pQL44&t=2s)
 
