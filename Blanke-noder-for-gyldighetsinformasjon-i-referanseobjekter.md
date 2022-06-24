@@ -1,6 +1,7 @@
 > **Forklaring på et par begreper som er brukt i denne artikkelen:**
 > * Gyldighetsinformasjon: Egenskapene "gyldig-fra" og "gyldig-til" med sine dato-verdier (som i json ligger under egenskapen "gyldighet")
 > * Referanseobjekter: json-objekt `{...}` som refererer til et annet objekt. 
+> * Blanke noder: "verdier" i sparql-retur som begynner med `_:`. Se nærmere forklaring nedenfor
 
 
 I artikkelen [Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON VS JSON LD](Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD) sier vi at vi i json-ld, og dermed også RDF/SPARQL, bare kun viser URIen til en referanse. Resten av informasjonen ligger uansett i objektet det refereres til. Men vi har ett unntak, og det er når gyldighetsinformasjonen til referanseobjektet er en egenskap for koblingen, og for de tilkoblede objektene i seg selv.
@@ -10,7 +11,7 @@ Fagkoden [ADI2001](https://data.udir.no/kl06/v201906/fagkoder/ADI2001) er i seg 
 - "gyldig-fra": "2007-08-01T00:00:00"
 - "gyldig-til": "2022-12-31T00:00:00"
 
-Den har også et referanseobjekt til 'opplaseringfag', som vi gjengir som et json-objektet nedenfor:
+Den har også et referanseobjekt til 'opplaeringsfag', som vi gjengir som et json-objektet nedenfor:
 ```json
 "opplaeringsfag": [
    {
@@ -28,13 +29,15 @@ Den har også et referanseobjekt til 'opplaseringfag', som vi gjengir som et jso
    }
 ],
 ```
-Her kan vi se at koblingen mellom fagkoden ADI2001 og opplæringsfaget [ADI2Z01](https://data.udir.no/kl06/v201906/opplaeringsfag/ADI2Z01) er gyldig til "2021-07-31T00:00:00". Men slår vi opp dette opplæringsfaget, vil vi se at dette objektet ikke har noe gyldighetsinformasjon i seg selv.
+Her kan vi se at koblingen mellom fagkoden ADI2001 og opplæringsfaget [ADI2Z01](https://data.udir.no/kl06/v201906/opplaeringsfag/ADI2Z01) er gyldig til "2021-07-31T00:00:00". Men slår vi opp dette opplæringsfaget isolert, vil vi se at dette objektet ikke har noe gyldighetsinformasjon i seg selv. Det handler med altså om når koblingen er gyldig, og ikke objektene selv.
 
-Når vi skal gjengi dette i RDF-sammenheng, kommer vi derfor ikke forbi blanke noder i utgangspunktet. Og nå er vi nok inne på et at de kanskje mest forvirrende og kompliserte hjørnene av SPARQL, men se disse to videoene laget av Noureddin Sadawi som forklarer dette nærmere (ses best i rekkefølge):
+Når vi skal gjengi dette json-objektet over i RDF-sammenheng, kommer vi derfor ikke forbi begrepet blanke noder. Og nå er vi nok inne på et at de kanskje mest forvirrende og kompliserte hjørnene av SPARQL, men se disse to videoene laget av Noureddin Sadawi som forklarer dette fenomenet innen RDF nærmere (ses best i rekkefølge):
 1. [Understanding Blank Nodes](https://www.youtube.com/watch?v=jnL9ZqLHJj0)
 2. [Searching with Blank Nodes](https://www.youtube.com/watch?v=y2jbA2pQL44&t=2s)
 
-I vårt tilfelle får vi flere ledd med blanke noder for å komme til nederst i strukturen når vi skal hente verdien "2021-07-31T00:00:00" for "gyldig-til", for denne strukturen er ikke flat:
+I vårt tilfelle får vi flere ledd med blanke noder for å komme nederst i strukturen og hente verdien "2021-07-31T00:00:00" for "gyldig-til".
+
+Utsnitt av json-objektet:
 ```json
 "opplaeringsfag": [
    {
@@ -45,20 +48,24 @@ I vårt tilfelle får vi flere ledd med blanke noder for å komme til nederst i 
    }
 ]
 ```
-I RDF kan vi ikke peke på både uri og gyldighet samtidig, siden RDF baserer seg på tripler, for all informasjon ligger litt forenklet forklart i en tabell med tre kolonner. Vi kan uttrykke det slik:
-- ADI2001, opplaeringsfag, ADI2Z01 .
+I RDF kan vi ikke peke på både uri og gyldighet samtidig, siden RDF har en flat struktur som baserer seg på tripler. All informasjon ligger (litt forenklet) i en tabell med tre kolonner som vi kan illustrere slik:
+- ADI2001, opplaeringsfag, ADI2Z01 ("_ADI2001 har opplæringsfag, ADI2Z01_")
 Men vi kan ikke ha seks ledd, slik:
 - ADI2001, opplaeringsfag, ADI2Z01, gyldighet, gyldig-til, "2021-07-31T00:00:00"
 
-Dette har vi løst slik at informasjonen kan uttrykkes slik (med kun tre ledd i hver linje, slik RDF krever):
+Dette har vi løst slik at informasjonen kan uttrykkes på denne måten (med kun tre ledd i hver linje):
 - ADI2001, opplaeringsfag, ADI2Z01 
 - ADI2001, gyldighet-opplaeringsfag-ADI2Z01, blankNode01
 - blankNode01, gyldig-til, "2021-07-31T00:00:00"
 
-Vi har med andre ord "diktet opp" (egentlig: "fått generert") en egen egenskap for gyldighetsinformasjonen til ADI2001 sin kobling til det spesifikke opplæringsfaget ADI2Z01, nemlig "gyldighet-opplaeringsfag-ADI2Z01", som i sin tur holder på både "gyldig-fra" og gyldig-fra, som ligger i en blank node (i eksempelet, "blankNode01). Generelt kan vi si at denne egenskapen er satt sammen slik: `"gyldighet-"+[type element som er tilkoblet *]+"-"+[koden til tilkoblet element]`.<br>
+Disse "triplene" utgjør nå en graf som vi f.eks. kan gjøre spørringer på.
+
+Løsningen vår er med andre ord at vi har "diktet opp" (egentlig: "fått generert") en egen egenskap for gyldighetsinformasjonen til ADI2001 sin kobling til det spesifikke opplæringsfaget ADI2Z01, nemlig "gyldighet-opplaeringsfag-ADI2Z01", som i sin tur holder på både "gyldig-fra" og gyldig-fra, som ligger i en blank node (i eksempelet, "blankNode01). Generelt kan vi si at denne egenskapen er satt sammen slik: `"gyldighet-"+[type element som er tilkoblet *]+"-"+[koden til tilkoblet element]`.<br>
 > \* = enten type eller forflatet property/egenskap for koblingen
 
-#### Hvordan dette i praksis ser ut i sparql:
+Dette gjør at vi slipper unna med bare ett ledd med blanke noder. Det å håndtere flere lag med blanke noder er svært krevende, og vi har vurdert at selv om vi da får litt "støy" med mange nye unike properties, så oppveier fordelene med det, flere ganger.
+
+#### Hvordan ser dette ut i praksis i sparql?
 I sparql-spørringen nedenfor, viser vi fram koblingen til opplæringsfag, men også den sammensatte egenskapen vi nevnte ovenfor. Dermed kan vi spørre videre på denne blanke noden, og får i retur det som ligger gjemt der:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
