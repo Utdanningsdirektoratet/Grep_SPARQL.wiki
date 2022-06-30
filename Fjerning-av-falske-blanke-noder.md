@@ -154,7 +154,7 @@ select * where {
 ### AK.3
 <u>Gitt</u> at jeg går til SPARQL miljøet jeg skal teste i (som definert i A.K.2)
 
-<u>Når</u> jeg kjører følgende spørring og iterativt erstatter "u:laereplan" med "u:xxx" i de kommenterte linjene så jeg til sammen kjører 7 spørringer (obs - ikke samme liste som i A.K.1):
+<u>Når</u> jeg kjører følgende spørring og iterativt erstatter "u:laereplan" med "u:xxx" i de kommenterte linjene så jeg til sammen kjører 7 spørringer (obs - ikke samme liste som i AK.2):
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
