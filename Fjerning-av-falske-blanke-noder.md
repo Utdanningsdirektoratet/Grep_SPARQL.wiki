@@ -127,6 +127,8 @@ select * where {
 # u:kompetansemaalsett_lk20
 # u:fagkode
 # u:opplaeringsfag
+# u:programfag
+# u:merknad
 # u:programomraade
  ?s a u:laereplan ;
  ?p1 ?o1 .
@@ -143,9 +145,11 @@ select * where {
 > - u:kompetansemaalsett_lk20  1 treff
 > - u:fagkode 40 893 treff
 > - u:opplaeringsfag 4833 treff
+> - u:programfag 123 treff
+> - u:merknad 10 treff
 > - u:programomraade 1489 treff <br>
 
-> Med andre ord, får vi rensket bort til sammen 49 329 falske blanke noder etter at denne oppgaven er gjort.
+> Med andre ord, i skrivende stund får vi rensket bort til sammen 49 462 falske blanke noder etter at denne oppgaven er gjort ([se spørring](https://sparql-beta-data.udir.no/sparql?name=&infer=true&sameAs=true&query=PREFIX%20rdf%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0Aselect%20%20%3Ftype%20(COUNT%20(%20%3Fo1%20)%20as%20%3Fantall)%20where%20%7B%0A%20%3Fs%20%3Fp1%20%3Fo1%20%3B%0A%20%20%20%20rdf%3Atype%20%3Ftype%20.%0A%20FILTER%20isBlank(%3Fo1)%0A%20FILTER%20REGEX(str(%3Fp1)%2C%20%22gyldighet%22%2C%20%22i%22)%0A%20FILTER%20NOT%20EXISTS%20%7B%3Fo1%20%3Fp2%20%3Fo2%20.%7D%0A%7D%20GROUP%20BY%20%3Ftype%20%0AORDER%20BY%20DESC(%3Fantall))).
 
 ### AK.3
 <u>Gitt</u> at jeg går til SPARQL miljøet jeg skal teste i (som definert i A.K.2)
