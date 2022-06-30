@@ -4,7 +4,7 @@ Denne siden er en del av [[Endringslogg|Endringer-i-Greps-RDF-SPARQL-grensesnitt
 
 
 ## Beskrivelse
-Denne saken handler om å fjerne jsonld-objekter i objekter med verdi = null. Siden jsonld er kilden til den nattlige importen til GraphDB, vil dette påvirke vårt sparql-endepunkt direkte.
+Denne saken handler om å fjerne jsonld-objekter i objekter med verdi = null. Dette fører til blanke noder i RDF som ikke leder til noe data - som med andre ord ikke gir noe verdi. Siden jsonld er kilden til den nattlige importen til GraphDB, vil dette påvirke vårt sparql-endepunkt direkte.
 
 > I denne oppgaven er fenomenet blanke noder i RDF nevnt, men også blanke noder for gyldighetsinformasjon. For mer informasjon om dette, se:
 > - [[Forflatning og oppløfting av attributter, json vs jsonld|Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]
