@@ -389,7 +389,6 @@ SELECT (count (?telleobjekt) as ?antall) WHERE {
 #### Antall læreplaner på et oppgitt språk/målform
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 select (count (?telleobjekt) as ?antall) where {
     ?telleobjekt a u:laereplan_lk20;
                  u:tittel ?tittel ;
