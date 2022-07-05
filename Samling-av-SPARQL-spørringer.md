@@ -81,7 +81,7 @@ WHERE {
 #### List opp hva et gitt element har (url-data)
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
-SELECT ?p ?o WHERE {
+SELECT * WHERE {
     d:NOR1-05 ?p ?o
 }
 ```
@@ -134,26 +134,26 @@ SELECT (COUNT(DISTINCT ?o ) AS ?no) { ?s ?p ?o filter(!isLiteral(?o)) }
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?kode ?psi ?tittel ?type WHERE {
-?psi u:id "uuid:01b784dd-aebc-46ec-9dfd-a0ad38fe8225" ;
-u:tittel ?tittel ;
-u:url-data ?kode ;
-rdf:type ?type .
-FILTER (lang(?tittel) = "default")
+    ?psi u:id "uuid:01b784dd-aebc-46ec-9dfd-a0ad38fe8225" ;
+         u:tittel ?tittel ;
+         u:url-data ?kode ;
+         a ?type .
+    FILTER (lang(?tittel) = "default")
 }
 ```
 #### List alle av typen laereplan i default-språket
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
-SELECT  ?kode ?tittel WHERE {
-?uri a u:laereplan_lk20 ;
-u:tittel ?tittel ;
-u:kode ?kode .
-FILTER (lang(?tittel) = "default")
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT ?kode ?tittel WHERE {
+    ?uri a u:laereplan_lk20 ;
+         u:tittel ?tittel ;
+         u:kode ?kode .
+    FILTER (lang(?tittel) = "default")
 } ORDER BY ?kode ?tittel
 ```
 #### Samme som over, men filtrert på status publisert
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?tittel ?kode WHERE {
     ?uri a u:laereplan_lk20 ;
          u:tittel ?tittel ;
@@ -165,7 +165,7 @@ SELECT ?tittel ?kode WHERE {
 ```
 #### Alle publiserte "laereplaner" for grunnskolen i default-språket
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?kode ?tittel WHERE {
     ?laereplan a u:laereplan ;
                u:tittel ?tittel ;
@@ -180,7 +180,7 @@ SELECT ?kode ?tittel WHERE {
 ```
 #### Publiserte "laereplaner" uten erstatter-relasjon ved hjelp av negasjon
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?kode ?tittel WHERE {
     ?laereplan a u:laereplan ;
                u:tittel ?tittel ;
@@ -205,7 +205,6 @@ SELECT *
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
 PREFIX d:<http://psi.udir.no/kl06/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT DISTINCT ?soeketekst ?data ?type ?lptittel WHERE {
     {
         ?kompetansemaal a u:kompetansemaal ;
