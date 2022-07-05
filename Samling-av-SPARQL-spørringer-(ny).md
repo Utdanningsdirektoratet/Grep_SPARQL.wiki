@@ -33,26 +33,29 @@ Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene nevn
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
 SELECT DISTINCT ?type
 WHERE { 
-?s rdf:type ?type 
+[] rdf:type ?type 
 }
 ```
 eller
 ```sparql
 SELECT DISTINCT ?type
 WHERE { 
-?s rdf:type ?type 
+[] rdf:type ?type 
 }
 ```
 eller
 ```sparql
-SELECT DISTINCT ?type { ?s a ?type }
+SELECT DISTINCT ?type WHERE
+{
+    [] a ?type 
+}
 ```
 #### List opp typer på Grep-måten (med grep-typer)
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?type
 WHERE {
-?s u:grep-type ?type
+[] u:grep-type ?type
 }
 ```
 #### List opp alle properties
@@ -60,51 +63,70 @@ WHERE {
 ```sparql
 SELECT DISTINCT ?property
 WHERE {
-  ?s ?property ?o .
+  [] ?property ?o .
 }
 ```
 
 #### Mer matnyttig: Hvilke properties blir brukt av en bestemt type
 ```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?property
 WHERE {
-  ?s a <http://psi.udir.no/ontologi/kl06/laereplan>;
+    [] a u:laereplan_lk20;
      ?property ?o .
 }
 ```
 #### List opp hva et gitt element har (url-data)
 ```sparql
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
 SELECT ?p ?o WHERE {
-?psi u:url-data <https://data.udir.no/kl06/v201906/laereplaner/NOR1-05> ;
-     ?p ?o
+    d:NOR1-05 ?p ?o
 }
 ```
 ## Statistikk
 #### Antall tripler
 ```sparql
-SELECT (COUNT(*) AS ?tripler) { ?s ?p ?o  }
+SELECT (COUNT(*) AS ?tripler) WHERE {
+    ?s ?p ?o
+}
 ```
 #### Antall entiteter
 ```sparql
-SELECT (COUNT(distinct ?s) AS ?entiteter) { ?s a [] }
+SELECT (COUNT(distinct ?s) AS ?entiteter) WHERE{
+    ?s a []
+}
 ```
-#### Antall typer
+#### Antall typer A (RDF-typer)
 ```sparql
-SELECT (COUNT(distinct ?o) AS ?typer) { ?s rdf:type ?o }
+SELECT (COUNT(distinct ?o) AS ?typer) WHERE{
+    [] a ?o
+}
+```
+#### Antall typer B (Grep-typer)
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT (COUNT(distinct ?o) AS ?typer) WHERE{
+    [] u:grep-type ?o
+}
 ```
 #### Antall distinkte predikater
 ```sparql
-SELECT (COUNT(distinct ?p) AS ?predikater) { ?s ?p ?o }
+SELECT (COUNT(distinct ?p) AS ?predikater) WHERE{
+    [] ?p []
+}
 ```
 #### Antall distinkte subjekt-noder
 ```sparql
-SELECT (COUNT(DISTINCT ?s ) AS ?no) { ?s ?p ?o }
+SELECT (COUNT(DISTINCT ?s ) AS ?no) WHERE{
+    ?s ?p []
+}
 ```
 #### Antall distinkte objekt-noder 
+Merk negasjonsfilteret `!isLiteral` som filtrerer bort alle ?o som er tekststrenger
 ```sparql
 SELECT (COUNT(DISTINCT ?o ) AS ?no) { ?s ?p ?o filter(!isLiteral(?o)) }
 ```
+
 ## Spørringer mot innholdet
 #### Hva skjuler seg bak en UUID-referanse?
 ```sparql
@@ -113,144 +135,161 @@ SELECT ?kode ?psi ?tittel ?type WHERE {
 ?psi u:id "uuid:01b784dd-aebc-46ec-9dfd-a0ad38fe8225" ;
 u:tittel ?tittel ;
 u:url-data ?kode ;
-rdf:type ?type ;
-u:id ?uuid
+rdf:type ?type .
 FILTER (lang(?tittel) = "default")
-} ORDER BY str(?kode)
-# endring: putt uuid-referansen inni "", i stedet for <> (behandles som streng og ikke url)
+}
 ```
 #### List alle av typen laereplan i default-språket
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
-SELECT  ?tittel ?kode WHERE {
-?uri rdf:type u:laereplan ;
+SELECT  ?kode ?tittel WHERE {
+?uri a u:laereplan_lk20 ;
 u:tittel ?tittel ;
-u:url-data ?kode .
+u:kode ?kode .
 FILTER (lang(?tittel) = "default")
 } ORDER BY ?kode ?tittel
-# endring: Filteret må eksplisitt definere "default" (tidligere var dette bare skrevet som "")
 ```
 #### Samme som over, men filtrert på status publisert
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
-SELECT  ?tittel ?kode WHERE {
-?uri rdf:type u:laereplan ;
-u:tittel ?tittel ;
-u:status ?status ;
-u:url-data ?kode .
+SELECT ?tittel ?kode WHERE {
+    ?uri a u:laereplan_lk20 ;
+         u:tittel ?tittel ;
+         u:status ?status ;
+         u:kode ?kode .
     FILTER REGEX(str(?status), "publisert", "i")
-FILTER (lang(?tittel) = "default")
-} ORDER BY ?kode ?tittel
-# endring: REGEX-filteret krever "str" for å gjøre om til streng hvis du vil filtrere på noe som er url - og ?status er i dette tilfellet returnert som url
-# endring: Filteret må eksplisitt definere "default" (tidligere var dette bare skrevet som en tom streng: "")
+    FILTER (lang(?tittel) = "default")
+} ORDER BY ?kode
 ```
 #### Alle publiserte "laereplaner" for grunnskolen i default-språket
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
-SELECT ?tittel ?kode WHERE {
-?laereplan rdf:type u:laereplan ;
-u:tittel ?tittel ;
-u:url-data ?kode ;
-u:opplaeringsnivaa ?nivaa ;
-u:status ?status .
-FILTER regex(str(?status), "publisert", "i")
-FILTER regex(str(?nivaa), "grunnskole", "i")
-FILTER (lang(?tittel) = "default")
-} ORDER BY ?tittel ?kode
+SELECT ?kode ?tittel WHERE {
+    ?laereplan a u:laereplan ;
+               u:tittel ?tittel ;
+               u:kode ?kode ;
+               u:opplaeringsnivaa ?nivaa ;
+               u:status ?status .
+    FILTER regex(str(?status), "publisert", "i")
+    FILTER regex(str(?nivaa), "grunnskole", "i")
+    FILTER (lang(?tittel) = "default")
+} ORDER BY ?kode
 # endring: "u:har-opplaeringsnivaa" har byttet navn til "u:opplaeringsnivaa" for å forenkle, eller bedre matche navngivning i JSON-endepunktet
 ```
 #### Publiserte "laereplaner" uten erstatter-relasjon ved hjelp av negasjon
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
-SELECT ?tittel ?kode WHERE {
-?laereplan rdf:type u:laereplan ;
-u:uri ?uri;
-u:tittel ?tittel ;
-u:url-data ?kode ;
-u:status ?status .
-MINUS { ?laereplan u:har-erstatter ?erstatter. }
-FILTER regex(str(?status), "publisert", "i")
-FILTER (lang(?tittel) = "default")
+SELECT ?kode ?tittel WHERE {
+    ?laereplan a u:laereplan ;
+               u:tittel ?tittel ;
+               u:kode ?kode ;
+               u:status ?status .
+    MINUS { ?laereplan u:erstatter ?erstatter. }
+    FILTER regex(str(?status), "publisert", "i")
+    FILTER (lang(?tittel) = "default")
 } ORDER BY ?kode
 ```
 #### Engelsk oversettelse av angitt "tittel"
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT *
- WHERE { ?x u:tittel  "Læreplan i norsk"@nob ;
-            u:tittel  ?tittel .
-         FILTER langMatches(lang(?tittel), "eng" )
+ WHERE { 
+    ?laereplan u:tittel  "Læreplan i norsk"@nob ;
+               u:tittel  ?tittel .
+    FILTER langMatches(lang(?tittel), "eng" )
 }
 ```
-#### Tekstsøk i mutiple tekstfelt (LP-tittel. formålkapittelet, kompetansemål
+#### Tekstsøk i mutiple tekstfelt i LK06-planer (LP-tittel. formålkapittelet, kompetansemål)
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
-PREFIX kode:<http://psi.udir.no/kl06/>
+PREFIX d:<http://psi.udir.no/kl06/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT DISTINCT ?soeketekst ?data ?type ?lptittel WHERE {
-{
-?kompetansemaal rdf:type u:kompetansemaal ;
-u:tittel ?soeketekst ;
-u:kode ?kode ;
-u:url-data ?data ;
-u:grep-type ?type ;
-u:tilhoerer-laereplan ?lp ;
-u:tilhoerer-kompetansemaalsett ?kms .
-?lp u:tittel ?lptittel .
-FILTER (lang(?lptittel) = "default")
-FILTER (lang(?soeketekst) = "default")
-}
-UNION
-{
-?laereplan rdf:type u:laereplan .
-?laereplan u:tittel ?soeketekst ;
-u:tittel ?lptittel ;
-u:kode ?kode ;
-u:url-data ?data ;
-u:status ?status ;
-u:grep-type ?type .
-FILTER regex(str(?status), "publisert", "i")
-FILTER (lang(?lptittel) = "default")
-FILTER (lang(?soeketekst) = "default")
-}
-UNION
-{?laereplan rdf:type u:laereplan .
-?laereplan u:formaal ?soeketekst ;
-u:kode ?kode ;
-u:tittel ?lptittel ;
-u:url-data ?data ;
-u:grep-type ?type ;
-u:status ?status .
-FILTER regex(str(?status), "publisert", "i")
-FILTER (lang(?lptittel) = "default")
-FILTER (lang(?soeketekst) = "default")
-}
-FILTER regex(?soeketekst, "i forhold til", "i")
+    {
+        ?kompetansemaal a u:kompetansemaal ;
+                        u:tittel ?soeketekst ;
+                        u:kode ?kode ;
+                        u:url-data ?data ;
+                        u:grep-type ?type ;
+                        u:tilhoerer-laereplan ?lp ;
+                        u:tilhoerer-kompetansemaalsett ?kms .
+        ?lp u:tittel ?lptittel .
+        FILTER (lang(?lptittel) = "default")
+        FILTER (lang(?soeketekst) = "default")
+    }
+    UNION
+    {
+        ?laereplan a u:laereplan .
+        ?laereplan u:tittel ?soeketekst ;
+                   u:tittel ?lptittel ;
+                   u:kode ?kode ;
+                   u:url-data ?data ;
+                   u:status ?status ;
+                   u:grep-type ?type .
+        FILTER regex(str(?status), "publisert", "i")
+        FILTER (lang(?lptittel) = "default")
+        FILTER (lang(?soeketekst) = "default")
+    }
+    UNION
+    {
+        ?laereplan a u:laereplan .
+        ?laereplan u:formaal ?soeketekst ;
+                   u:kode ?kode ;
+                   u:tittel ?lptittel ;
+                   u:url-data ?data ;
+                   u:grep-type ?type ;
+                   u:status ?status .
+        FILTER regex(str(?status), "publisert", "i")
+        FILTER (lang(?lptittel) = "default")
+        FILTER (lang(?soeketekst) = "default")
+    }
+    FILTER regex(?soeketekst, "i forhold til", "i")
 } ORDER BY ?type ?data
 ```
-#### Tekstsøk i "kompetansemaal" for å finne læreplan
+
+#### Tekstsøk i mutiple tekstfelt, en litt mer generisk versjon
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?s ?tittel ?type ?soeketekst ?tekstFor ?tilhoererLaereplan ?laereplanTittel where { 
+	?s ?tekstFor ?soeketekst ;
+       u:grep-type ?type ;
+       u:tittel ?tittel ;
+       u:status ?status .
+    OPTIONAL {
+        ?s u:tilhoerer-laereplan ?tilhoererLaereplan .
+        ?tilhoererLaereplan u:tittel ?laereplanTittel .
+    FILTER (lang(?laereplanTittel) = "default")
+    }
+    FILTER (isLiteral(?soeketekst) 
+        && (lang(?tittel) = "default") 
+        && (regex(?soeketekst, "digital dømmekraft", "i")
+        && (regex(str(?status), "publisert", "i")
+        )))
+} ORDER BY ?tilhoererLaereplan ?S
+```
+
+#### Tekstsøk i kompetansemål (både LK06 og LK20) for å finne læreplan
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
-SELECT DISTINCT ?kmkode ?kmtekst ?laereplantittel ?laereplan WHERE {
-?kompetansemaal rdf:type u:kompetansemaal ;
-    u:tittel ?kmtekst ;
-    u:kode ?kmkode ;
-#   u:tilhoerende-kompetansemaalsett ?kms .  | erstattes med linjen nedenfor i repo: NavnFiksing i http://sandkasse-data.udir.no:7200/sparql
-    u:tilhoerer-kompetansemaalsett ?kms .
-?kms u:etter-fag ?opplaeringsfag .
-?opplaeringsfag u:laereplan-referanse ?laereplan .
-?laereplan u:tittel ?laereplantittel .
-    FILTER regex(?kmtekst, "i forhold til", "i")
-    FILTER (lang(?kmtekst) = "default")
-    FILTER (lang(?laereplantittel) = "default")
- } ORDER BY ?laereplan ?kmkode
+SELECT DISTINCT ?s ?kmKode ?kmTekst ?laereplanTittel ?laereplan WHERE {
+    [] ^u:tilhoerer-kompetansemaalsett ?kompetansemaal . # triks for å få både LK06 og LK20 versjoner
+    ?kompetansemaal u:tittel ?kmTekst ;
+                    u:kode ?kmKode ;
+                    u:tilhoerer-kompetansemaalsett/u:etter-fag/u:laereplan-referanse ?laereplan .
+    ?laereplan u:tittel ?laereplanTittel ;
+               u:status ?lpStatus .
+    FILTER (regex(?kmTekst, "i forhold til", "i")
+        && (lang(?kmTekst) = "default")
+        && (lang(?laereplanTittel) = "default")
+        && (regex(str(?lpStatus), "publisert", "i")))
+ } ORDER BY ?laereplan ?kmKode
 ```
 
 #### Tekstsøk: Kompetansemål i LK20 som er likelydende
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 select DISTINCT ?tittel1 (concat(group_concat(distinct ?km2;separator=', ')) as ?kompArray) (COUNT (distinct ?k2 ) as ?antLike) where {
-#  Hvis du vil vise ?komp2 som array    (concat('[',group_concat(distinct ?km2;separator=','),']') as ?komp2)
+# (concat('[',group_concat(distinct ?km2;separator=','),']') as ?komp2) # Hvis du vil vise ?komp2 som array    
     ?k1 a u:kompetansemaal_lk20 ;
        u:kode ?km1 ;
        u:tittel ?tittel1;
@@ -268,7 +307,6 @@ select DISTINCT ?tittel1 (concat(group_concat(distinct ?km2;separator=', ')) as 
     
     FILTER (?tittel2 = ?tittel1)
     FILTER (?k1 != ?k2)
-    
 #    FILTER (?lp1 != ?lp2)
 } 
 GROUP BY ?tittel1 
@@ -278,7 +316,6 @@ ORDER BY DESC(?antLike)
 #### Tekstsøk: Kompetansemål i LK06 som er likelydende med kompetansemål i LK20
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 select DISTINCT ?tittel1 (concat(group_concat(distinct ?km1;separator=', ')) as ?kompArray1) (concat(group_concat(distinct ?km2;separator=', ')) as ?kompArray2) (COUNT (distinct ?k1 ) as ?antLike1)  (COUNT (distinct ?k2 ) as ?antLike2) where {
 #  Hvis du vil vise ?komp2 som array    (concat('[',group_concat(distinct ?km2;separator=','),']') as ?komp2)
     ?k1 a u:kompetansemaal ;
@@ -296,16 +333,14 @@ select DISTINCT ?tittel1 (concat(group_concat(distinct ?km1;separator=', ')) as 
     ?lp2 u:grep-type u:laereplan_lk20 ; u:kode ?lpKode2 ;
          u:tittel ?lpTittel2 . FILTER (lang(?lpTittel2) = "default")
     
-    FILTER (?tittel2 = ?tittel1)
-    FILTER (?k1 != ?k2)
-    
+    FILTER ((?tittel2 = ?tittel1) && (?k1 != ?k2))
 #    FILTER (?lp1 != ?lp2)
 } 
 GROUP BY ?tittel1 
 ORDER BY DESC(?antLike2) DESC(?antLike1)
 ```
 
-#### Kompetansemål som er koblet til flere gitte grunnleggende ferdigheter, listet i linje 9 (LK20)
+#### Kompetansemål som er koblet til flere oppgitte grunnleggende ferdigheter, listet i linje 9 (LK20)
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -346,20 +381,20 @@ u:fastsettelsestekst ?fastsatt_av .
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT (count (?telleobjekt) as ?antall) WHERE {
-?telleobjekt rdf:type u:laereplan ;
-u:status ?status .
-FILTER regex(str(?status), "publisert","i")
+    ?telleobjekt a u:laereplan_lk20 ;
+        u:status ?status .
+    FILTER regex(str(?status), "publisert","i")
 }
 ```
 #### Antall læreplaner på et oppgitt språk/målform
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 select (count (?telleobjekt) as ?antall) where {
-?telleobjekt rdf:type
-u:laereplan;
-u:tittel ?tittel ;
-u:status ?status .
-FILTER regex(str(?status), "publisert","i")
+    ?telleobjekt a u:laereplan_lk20;
+                 u:tittel ?tittel ;
+                 u:status ?status .
+    FILTER regex(str(?status), "publisert","i")
 FILTER (lang(?tittel) = "nob")
 }
 ```
