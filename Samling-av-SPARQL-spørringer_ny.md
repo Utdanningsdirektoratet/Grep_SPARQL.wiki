@@ -512,310 +512,237 @@ SELECT ?rekkefoelge ?aarstrinn ?tittel WHERE {
     FILTER (lang(?tittel) = "default")
 } ORDER BY ?rekkefoelge
 ```
-[TODO]
-
 #### Gitt en fagkode, list gjeldende opplaeringsfag
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX kode: <http://psi.udir.no/kl06/>
- 
-SELECT ?fagkode ?fagkodetittel ?zkode ?opplaeringsfag WHERE {
-kode:NOR0214 u:tittel ?fagkodetittel ;
-u:uri ?fagkode ;
-u:tittel ?fagkodetittel .
-    FILTER (lang(?fagkodetittel) = "default")
-     
-?fagkode u:opplaeringsfag ?zkode ;
-u:status ?zstatus ;
-u:tittel ?opplaeringsfag.
-    FILTER (lang(?opplaeringsfag) = "default")
-    FILTER regex(str(?zstatus), "publisert")
+PREFIX d: <http://psi.udir.no/kl06/>
+SELECT ?fagkodetittel ?opplFag ?opplaeringsfag WHERE {
+    d:NOR0214 u:tittel ?fagkodetittel ;
+              u:opplaeringsfag ?opplFag .
+    ?opplFag u:status ?opplFagStatus ;
+             u:tittel ?opplaeringsfag.
+    FILTER (regex(str(?opplFagStatus), "publisert")
+    && (lang(?fagkodetittel) = "default")
+    && (lang(?opplaeringsfag) = "default"))    
 }
 ```
 #### Fra opplæringsfag til trinn via kompetansemålsett v.1
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
 SELECT DISTINCT ?opplaeringsfag ?kmstittel ?ksett ?opplaeringsfagtittel ?trinn WHERE {
-<http://psi.udir.no/kl06/NOR1Z37> ?p ?o ;
-u:tittel ?opplaeringsfagtittel ;
-u:kode ?opplaeringsfag ;
-u:tilhoerende-kompetansemaalsett ?ksett .
-    FILTER (lang(?opplaeringsfagtittel) = 'default')
-?ksett u:etter-aarstrinn ?trinn ;
-u:tittel ?kmstittel .
-FILTER (lang(?kmstittel) = 'default') .
+    d:NOR1Z37 u:tittel ?opplaeringsfagtittel ;
+              u:kode ?opplaeringsfag ;
+              u:tilhoerende-kompetansemaalsett ?ksett .
+    ?ksett u:etter-aarstrinn ?trinn ;
+           u:tittel ?kmstittel .
+    FILTER (
+        (lang(?opplaeringsfagtittel) = 'default')
+        && (lang(?kmstittel) = 'default')
+    )
 }
 ```
 #### Fra opplæringsfag til trinn via kompetansemålsett v.2
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX kode: <http://psi.udir.no/kl06/>
-SELECT DISTINCT ?ksett ?trinn WHERE {
-kode:NOR1Z37 ?p ?o ;
-u:tilhoerende-kompetansemaalsett ?ksett .
-?ksett u:etter-aarstrinn ?trinn .
+PREFIX d: <http://psi.udir.no/kl06/>
+SELECT DISTINCT ?trinn WHERE {
+d:NOR1Z37 u:tilhoerende-kompetansemaalsett/u:etter-aarstrinn ?trinn .
 }
 ```
-#### List kompetansemål for en gitt læreplan (sortert på trinn og kompetansemålsett (LK06)
+#### List kompetansemål for en gitt læreplan (sortert på trinn og kompetansemålsett
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX kode: <http://psi.udir.no/kl06/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-SELECT DISTINCT ?lpkode ?lptittel ?trinn ?kms ?km ?kmtittel
-WHERE {
-# ?km u:laereplan-referanser ?lp ;
-?km u:tilhoerer-laereplan ?lp ;
-    u:tittel ?kmtittel ;
-#   u:tilhoerende-kompetansemaalsett ?kms .
-    u:tilhoerer-kompetansemaalsett ?kms .
+PREFIX d: <http://psi.udir.no/kl06/>
+SELECT DISTINCT ?trinn ?kms ?km ?kmtittel WHERE {
+    ?km u:tilhoerer-laereplan d:NOR01-06 ;
+        u:tittel ?kmtittel ;
+        u:rekkefoelge ?kmOrder ; # denne linjen fjernes hvis LK06-plan
+        u:tilhoerer-kompetansemaalsett ?kms .
+    ?kms u:etter-aarstrinn ?trinn .
+    ?trinn u:rekkefoelge ?trinnOrder .
     FILTER (lang(?kmtittel) = "default")
-    FILTER regex(str(?lp), "NOR1-05", "i")
-?lp u:tittel ?lptittel ;
-    u:kode ?lpkode
-    FILTER (lang(?lptittel) = "default")
-?kms u:etter-aarstrinn ?trinn .
-    ?trinn u:rekkefoelge ?trinnorder
-} ORDER BY ?trinnorder ?kms ?km
+} ORDER BY ?trinnOrder ?kms ?kmOrder # ?kmOrder byttes til ?km hvis LK06-plan
 ```
 
 #### Hvilke trinn gjelder læreplanen for?
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX kode: <http://psi.udir.no/kl06/>
-PREFIX d: <http://data.udir.no/ontologi/kl06>
- 
-SELECT DISTINCT ?lptittel ?trinn
-WHERE {
-kode:SAS1-04 u:uri ?lp ;
-u:tittel ?lptittel ;
-u:kompetansemaalsett ?kompetansemaalsett .
-FILTER (lang(?lptittel) = 'default')
- 
-?kompetansemaalsett u:etter-aarstrinn ?aarstrinn ;
-u:kompetansemaal ?km .
-?aarstrinn u:rekkefoelge ?trinnorder ;
-u:tittel ?trinn .
-FILTER (lang(?trinn) = 'default')
- 
-?km u:tittel ?kmtittel .
-FILTER (lang(?kmtittel) = 'default')
- 
-# ?km u:tilhoerende-kompetansemaalsett ?kms .
-?km u:tilhoerer-kompetansemaalsett ?kms .
- 
-}
-ORDER BY ?trinnorder ?kms ?km
+PREFIX d: <http://psi.udir.no/kl06/>
+SELECT DISTINCT ?trinn WHERE {
+    d:SAS1-04 u:kompetansemaalsett/u:etter-aarstrinn ?aarstrinn .
+    ?aarstrinn u:rekkefoelge ?trinnOrder ;
+               u:tittel ?trinn .
+    FILTER (lang(?trinn) = "default")
+} ORDER BY ?trinnOrder
 ```
 #### Fra kompetansemål til læreplan
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX kode: <http://psi.udir.no/kl06/>
- 
+PREFIX d: <http://psi.udir.no/kl06/>
 SELECT ?kmkode ?kompetansemaal ?kmstittel ?laereplan ?lpkode
 WHERE {
- 
-kode:K15426 u:tittel ?kompetansemaal ;
-u:kode ?kmkode ;
-# u:laereplan-referanser ?lp ;
-u:tilhoerer-laereplan ?lp ;
-# u:tilhoerende-kompetansemaalsett ?kms .
-u:tilhoerer-kompetansemaalsett ?kms .
- 
-?kms u:tittel ?kmstittel .
-FILTER (lang(?kompetansemaal) = 'default')
-FILTER (lang(?kmstittel) = 'default')
- 
-?lp u:tittel ?laereplan ;
-u:kode ?lpkode .
-FILTER (lang(?laereplan) = 'default')
+    d:KM1256 u:tittel ?kompetansemaal ;  # prøv også d:K15426 for et LK06-kompetansemål
+             u:kode ?kmkode ;
+             u:tilhoerer-laereplan ?lp ;
+             u:tilhoerer-kompetansemaalsett ?kms .
+    ?kms u:tittel ?kmstittel .
+    ?lp u:tittel ?laereplan ;
+        u:kode ?lpkode .
+    FILTER (
+        (lang(?kompetansemaal) = "default")
+        && (lang(?kmstittel) = "default")
+        && (lang(?laereplan) = "default")
+    )
 }
 ```
 #### Fra kompetansemål til trinn
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX kode: <http://psi.udir.no/kl06/>
- 
-SELECT ?tittel ?trinn WHERE {
-kode:K1 u:tittel ?tittel ;
-# u:tilhoerende-kompetansemaalsett ?kms .
-u:tilhoerer-kompetansemaalsett ?kms .
-FILTER (lang(?tittel) = 'default')
- 
-?kms u:benyttes-paa-aarstrinn ?tr .
- 
-?tr u:tittel ?trinn .
-FILTER (lang(?trinn) = 'default')
-}
+PREFIX d: <http://psi.udir.no/kl06/>
+SELECT ?tittel ?etterAarstrinn ?benyttesPaaAarstrinn WHERE {
+    d:KM1 u:tittel ?tittel ;
+             u:tilhoerer-kompetansemaalsett/u:etter-aarstrinn ?etterTrinn ;
+             u:tilhoerer-kompetansemaalsett/u:benyttes-paa-aarstrinn ?benyttesPaa .
+    ?etterTrinn u:tittel ?etterAarstrinn .
+    ?benyttesPaa u:tittel ?benyttesPaaAarstrinn ;
+                 u:rekkefoelge ?trinnOrder .
+    FILTER (
+        (lang(?tittel) = 'default')
+        && (lang(?etterAarstrinn) = 'default')
+        && (lang(?benyttesPaaAarstrinn) = 'default')
+    )
+} ORDER BY ?trinnOrder
 ```
 #### Fra fagområde til læreplan
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
- 
-SELECT DISTINCT ?lp ?tittel ?status
-WHERE {
-?of rdf:type u:opplaeringsfag;
-    u:fagomraade-referanser d:FOMR404 ;
-    u:laereplan-referanse ?lp .
-?lp u:tittel ?tittel ;
-    u:grep-type ?type ;
-    u:status ?status
+SELECT DISTINCT ?lp ?type ?tittel ?status WHERE {
+    [] a u:opplaeringsfag;
+        u:fagomraade-referanser d:FOMR404 ;
+        u:laereplan-referanse ?lp .
+    ?lp u:tittel ?tittel ;
+        u:status ?st ;
+        u:grep-type ?type .
+    BIND(STRAFTER(str(?st), "/status/status_") as ?status)
     FILTER (lang(?tittel) = "default")
-
-} ORDER BY ?type ?lp
+} ORDER BY ?type ?lp  ?status 
 ```
-#### I hvilke fag (fagkoder) gis det undervisning første semester 2018?
+#### I hvilke fag (fagkoder) gis det undervisning første semester 2022?
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
- 
-SELECT ?tittel ?kode WHERE {
-?fagkode rdf:type u:fagkode ;
-u:tittel ?tittel ;
-u:url-data ?kode ;
-u:naar-gis-det-undervisning-foerste-semester ?foerstesemester .
-FILTER regex(str(?foerstesemester), "semester_hoest_2018", "i")
-FILTER (lang(?tittel) = "default")
-} ORDER BY ?kode
+SELECT ?fagkode ?tittel WHERE {
+    ?fagkode a u:fagkode ;
+             u:tittel ?tittel ;
+             u:naar-gis-det-undervisning-foerste-semester ?foerstesemester .
+    FILTER regex(str(?foerstesemester), "semester_hoest_2022", "i")
+    FILTER (lang(?tittel) = "default")
+} ORDER BY ?fagkode
 ```
-#### I hvilke programområder gis det undervisning første semester 2017?
+#### I hvilke programområder gis det undervisning første semester 2022?
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
- 
-SELECT ?tittel ?kode WHERE {
-?fagkode rdf:type u:programomraade ;
-u:tittel ?tittel ;
-u:url-data ?kode ;
-u:foerste-semester ?foerstesemester .
-FILTER regex(str(?foerstesemester), "2017", "i")
-FILTER (lang(?tittel) = "default")
-} ORDER BY ?kode
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT ?po ?tittel WHERE {
+    ?po a u:programomraade ;
+             u:tittel ?tittel ;
+             u:url-data ?kode ;
+             u:foerste-semester ?foerstesemester .
+    FILTER (
+        REGEX(str(?foerstesemester), "2022", "i")
+        && (lang(?tittel) = "default")
+        )
+} ORDER BY ?po
 ```
 #### I hvilke utdanningsprogram gis det undervisning første semester 2016?
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
- 
-SELECT ?tittel ?kode WHERE {
-?uri rdf:type u:utdanningsprogram ;
-u:tittel ?tittel ;
-u:url-data ?kode ;
-u:foerste-semester ?foerstesemester .
-FILTER (lang(?tittel) = "default")
-FILTER regex(str(?foerstesemester), "2016", "i")
-} ORDER BY ?kode
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT ?up ?tittel WHERE {
+    ?up a u:utdanningsprogram ;
+         u:tittel ?tittel ;
+         u:foerste-semester ?foersteSemester .
+    FILTER (
+        (lang(?tittel) = "default")
+        && regex(str(?foersteSemester), "2016", "i")
+    )
+} ORDER BY ?up
 ```
 #### Liste utdanningsprogram, fagtype, sluttkompetanse og yrkestittel
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
- 
-SELECT DISTINCT ?up ?po ?po_tittel ?lp ?fagtype ?sluttkompetanse ?y_tittel WHERE {
-?opplaeringsfag rdf:type u:opplaeringsfag ;
-u:status ?ofstatus ;
-u:tittel ?oftittel ;
-u:programomraader-referanse ?po ;
-u:fagtype ?fagtype ;
-u:status ?po_status ;
-u:laereplan-referanse ?lp .
-# r:etter-fag ?kms .
- 
-?po u:tittel ?po_tittel .
- 
-# ?kms r:har-kompetansemaalsett ?lp .
-FILTER regex(str(?fagtype), "program", "i")
- 
-?po u:utdanningsprogram-referanse ?up ;
-u:sluttkompetanse ?sluttkompetanse ;
-u:yrkestittel ?y_tittel ;
-u:status ?upstatus .
- 
-FILTER regex(str(?po_status), "publisert", "i")
-FILTER (lang(?oftittel) = "default")
-FILTER (lang(?po_tittel) = "default")
-FILTER (lang(?y_tittel) = "default")
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?up ?po ?poTittel ?lp ?fagtype ?sluttkompetanse ?yrkesTittel WHERE {
+    ?opplaeringsfag a u:opplaeringsfag ;
+                    u:status ?ofstatus ;
+                    u:programomraader-referanse ?po ;
+                    u:fagtype ?fagtype ;
+                    u:status ?poStatus ;
+                    u:laereplan-referanse ?lp .
+    ?po u:tittel ?poTittel ;
+        u:utdanningsprogram-referanse ?up ;
+        u:sluttkompetanse ?sluttkompetanse ;
+        u:yrkestittel ?yrkesTittel ;
+        u:status ?upStatus .
+    FILTER (
+        regex(str(?fagtype), "program", "i")
+        && regex(str(?poStatus), "publisert", "i")
+        && (lang(?poTittel) = "default")
+        && (lang(?yrkesTittel) = "default")
+    )
 }
-ORDER BY ?up ?po ?lp ?po_status
- 
-# endringer: Henter ?lp fra ?opplaeringsfag (i stedet for ?kms)
+ORDER BY ?up ?po ?lp ?poStatus
 ```
 #### Liste over læreplaner for kun yrkesfag (uten fellesfag)
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
- 
-SELECT DISTINCT ?kode ?tittel ?up ?po WHERE {
-?opplaeringsfag rdf:type u:opplaeringsfag ;
-u:fagtype ?fagtype ;
-u:programomraader-referanse ?po ;
-u:status ?ofagstatus .
-FILTER regex(str(?ofagstatus), "publisert", "i")
-FILTER regex(str(?fagtype), "program", "i")
-?po u:utdanningsprogram-referanse ?up .
-?up u:type-utdanningsprogram ?uptype .
-FILTER regex(str(?uptype), "yrke", "i")
-?opplaeringsfag u:tilhoerende-kompetansemaalsett ?sett ;
-u:laereplan-referanse ?lp .
-#   u:tilhoerer-laereplan ?lp .     | Kandidat til å erstatte linjen over, hvis vi ønsker harmonering av LP-referanser i andre typer (f.eks tilsvarende i KMS)
-# ?sett r:har-kompetansemaalsett ?lp .
-?lp u:kode ?kode ;
-u:status ?status ;
-u:tittel ?tittel .
-FILTER regex(str(?status), "publisert", "i")
-FILTER (lang(?tittel) = "default")
-} ORDER BY ?up ?po ?kode ?tittel
- 
-# endring: henter ?lp fra ?opplaeringsfag i stedet for ?sett
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?up ?po ?lpKode ?tittel WHERE {
+    ?opplaeringsfag a u:opplaeringsfag ;
+                    u:fagtype ?fagtype ;
+                    u:programomraader-referanse ?po ;
+                    u:status ?ofStatus ;
+                    u:tilhoerende-kompetansemaalsett ?sett ;
+                    u:laereplan-referanse ?lp .
+    ?po u:utdanningsprogram-referanse ?up .
+    ?up u:type-utdanningsprogram ?uptype .
+    ?lp u:kode ?lpKode ;
+        u:status ?status ;
+        u:tittel ?tittel .
+    FILTER (
+        regex(str(?ofStatus), "publisert", "i")
+        && regex(str(?fagtype), "program", "i")
+        && regex(str(?uptype), "yrke", "i")
+        && regex(str(?status), "publisert", "i")
+        && (lang(?tittel) = "default")
+    )
+} ORDER BY ?up ?po ?lpKode ?lpTittel
 ```
-#### Liste over læreplaner som foreligger både på bokmål og nynorsk med UNION (LK06 og LK20)
+#### Liste over læreplaner som foreligger både på bokmål og nynorsk (LK06 og LK20)
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
- 
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-SELECT  ?kode ?nobtittel ?nnotittel ?fastsatt_sprak WHERE {
-{?uri rdf:type u:laereplan_lk20 ;
-u:tittel ?nobtittel ;
-u:tittel ?nnotittel ;
-u:fastsatt-spraak ?fastsatt_sprak ;
-u:url-data ?kode .
-FILTER (lang(?nobtittel) = "nob")
-FILTER (lang(?nnotittel) = "nno")
-}
-    UNION
-{?uri rdf:type u:laereplan ;
-u:tittel ?nobtittel ;
-u:tittel ?nnotittel ;
-u:fastsatt-spraak ?fastsatt_sprak ;
-u:url-data ?kode .
-FILTER (lang(?nobtittel) = "nob")
-FILTER (lang(?nnotittel) = "nno")
-}
-}ORDER BY ?fastsatt_sprak ?kode
+SELECT DISTINCT ?lp ?nobTittel ?nnoTittel ?fastsattSpraak WHERE {
+    [] a u:opplaeringsfag ; u:laereplan-referanse ?lp .
+    ?lp u:tittel ?nobTittel ;
+        u:tittel ?nnoTittel ;
+        u:fastsatt-spraak ?fastsattSpraak .
+    FILTER (
+        (lang(?nobTittel) = "nob")
+        && (lang(?nnoTittel) = "nno")
+    )
+} ORDER BY ?lp ?fastsattSpraak 
 ```
-#### Liste over læreplaner som foreligger både på bokmål og nynorsk uten UNION (LK06 og LK20)
+#### Antall kompetansemål pr. publiserte læreplan (LK20)
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-
-SELECT DISTINCT ?kode ?nobtittel ?nnotittel ?fastsatt_sprak ?type WHERE {
-    ?of rdf:type u:opplaeringsfag;
-        u:laereplan-referanse ?lp .
-    ?lp u:tittel ?nobtittel ;
-        u:tittel ?nnotittel ;
-	u:fastsatt-spraak ?fastsatt_sprak ;
-	u:url-data ?kode ;
-    	u:grep-type ?type .
-FILTER (lang(?nobtittel) = "nob")
-FILTER (lang(?nnotittel) = "nno")
-} ORDER BY ?fastsatt_sprak ?kode
-```
-#### Antall kompetansemål pr. publiserte læreplan
-```sparql
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX d: <http://psi.udir.no/kl06/>
-PREFIX st: <https://data.udir.no/kl06/v201906/status/status_>
 SELECT DISTINCT ?lp ?lpTittel (COUNT(?km) AS ?antKm)  where { 
 	?km a u:kompetansemaal_lk20 ;
      u:tilhoerer-laereplan ?lp .
     ?lp u:tittel ?lpTittel ;
-        u:status st:publisert .
-    FILTER (lang(?lpTittel) = "default")
-     
+        u:status ?status .
+    FILTER (
+        (lang(?lpTittel) = "default")
+        && regex(str(?status), "publisert", "i")
+    )     
 } GROUP BY ?lp ?lpTittel
 ORDER BY DESC(?antKm)
 ```
@@ -824,117 +751,96 @@ ORDER BY DESC(?antKm)
 Her ønsker vi å bare få ut årstallet fra strengen "sist-endret" for læreplaner
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-select ?lp ?dato (substr((?dato), 1, 4) AS ?år)
-# (SUBSTR((REPLACE(STR(?dato),"[^0-9]", "")), 1, 4) AS ?år)
-# REPLACE er ikke nødvendig, siden vi vet at de fire siste er tall
-where  { 
-	?lp a u:laereplan ;
+select ?lp ?dato (substr((?dato), 1, 4) AS ?år) where  {
+    ?lp a u:laereplan_lk20 ;
           u:sist-endret ?dato .
-#        FILTER REGEX (?dato, "[0-9]{4}")
-# linjen over gir ikke mening hos oss, siden vi har kontroll på at de fire første tegnene
-# er tall for alle verdier av "u:sist-endret"
 } ORDER BY DESC(?år)
-LIMIT 10
 ```
 
 
 ## SPARQL-spørringer som tilsvarer spesialspørringene i REST
-#### Henter ut alle programområder for et fag
+#### Henter ut alle programområder for en fagkode
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
-PREFIX kode:<http://psi.udir.no/kl06/>
- 
-SELECT ?status ?kode ?uri ?url_data ?tittel WHERE {
- 
-?fagkode rdf:type u:fagkode ;
-u:opplaeringsfag ?via_opplaeringsfag .
-FILTER regex(str(?fagkode), "AMB2002", "i")
- 
-?via_opplaeringsfag u:programomraader-referanse ?uri .
-?uri u:tittel ?tittel ;
-u:status ?status ;
-u:kode ?kode ;
-u:url-data ?url_data .
-FILTER (lang(?tittel) = "default")
-}
+PREFIX d:<http://psi.udir.no/kl06/>
+SELECT  ?po ?poStatus ?poTittel WHERE {
+    d:AMB2002 u:opplaeringsfag/u:programomraader-referanse ?po .
+    ?po u:tittel ?poTittel ;
+        u:status ?st ;
+        u:kode ?kode ;
+        u:url-data ?url_data .
+    BIND(STRAFTER(str(?st), "/status/status_") as ?poStatus)
+    FILTER (lang(?poTittel) = "default")
+} ORDER BY ?poStatus ?po
 ```
 #### Henter ut alle programområder for et opplæringsfag
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
-PREFIX kode:<http://psi.udir.no/kl06/>
-SELECT ?opplaeringsfag ?opplaeringsfagtittel ?programomraader ?programomraadetittel WHERE {
-?opplaeringsfag ?p kode:AMB2Z02 .
-?opplaeringsfag u:tittel ?opplaeringsfagtittel ;
-u:programomraader-referanse ?programomraader ;
-u:tittel ?programomraadetittel .
-FILTER (lang(?opplaeringsfagtittel) = "default")
-FILTER (lang(?programomraadetittel) = "default")
+PREFIX d: <http://psi.udir.no/kl06/>
+SELECT ?opplaeringsfagTittel ?programomraader ?programomraadeTittel WHERE {
+    d:AMB2Z02 u:tittel ?opplaeringsfagTittel ;
+              u:programomraader-referanse ?programomraader .
+    ?programomraader u:tittel ?programomraadeTittel .
+    FILTER (
+        (lang(?opplaeringsfagTittel) = "default")
+        && (lang(?programomraadeTittel) = "default")
+    )
 }
 ```
 #### Henter ut alle læreplaner for et programområde
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
- 
-SELECT DISTINCT ?laereplan ?tittel WHERE {
-?laereplan rdf:type u:laereplan ;
-u:tittel ?tittel ;
-u:kode ?lpkode ;
-u:kompetansemaalsett ?kompetansemaalsett.
-?kompetansemaalsett u:etter-fag ?opplaeringsfag .
-?opplaeringsfag u:programomraader-referanse ?programomraade .
-?programomraade u:kode ?programomraade_kode ;
-u:tittel ?opplfag_tittel .
-FILTER regex(?programomraade_kode, "DHTRB3----")
-FILTER (lang(?tittel) = "default")
+PREFIX d: <http://psi.udir.no/kl06/>
+SELECT ?laereplan ?lpTittel WHERE {
+    ?laereplan a u:laereplan ;
+               u:tittel ?lpTittel ;
+               u:kompetansemaalsett/u:etter-fag/u:programomraader-referanse ?programomraade .
+    ?programomraade u:uri d:DHTRB3---- .
+    FILTER (lang(?lpTittel) = "default")
 } ORDER BY  ?laereplan
 ```
 #### Hent alle opplæringsfag for prograomområde med presisering av fagtype
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
-PREFIX kode:<http://psi.udir.no/kl06/>
-SELECT DISTINCT ?of ?tittel WHERE {
- ?of  ?o kode:DHTRB3---- .
- ?of u:grep-type u:opplaeringsfag ;
-     u:tittel ?tittel ;
-     ?b ?fagtype .
-    FILTER (lang(?tittel) = "default")
-    FILTER REGEX(str(?fagtype), "felles_programfag")
-?fagtype u:tittel ?fagtypetittel
-    FILTER (lang(?fagtypetittel) = "default")
+PREFIX d: <http://psi.udir.no/kl06/>
+SELECT DISTINCT ?of ?ofTittel ?fagtypeTittel  WHERE {
+    ?of a u:opplaeringsfag ;
+        u:programomraader-referanse d:DHTRB3---- ;
+        u:tittel ?ofTittel ;
+        u:fagtype ?fagtype .
+    ?fagtype u:tittel ?fagtypeTittel .
+    FILTER (
+        (lang(?ofTittel) = "default")
+        && REGEX(str(?fagtype), "felles_programfag")
+        && (lang(?fagtypeTittel) = "default")
+    ) 
 }
-# endring: Starter heller med elementer som har PO-koden som objekt (linje 4) (som blant annet fanger opp opplaeringsfag),
-# og deretter fanger opp opplaeringsfag (linje 5)
-# fordi vi mangler referanse fra programfagt til opplaeringsfag
 ```
-#### Hent alle opplaeringsfag for fag med presisering av fagtype
+#### Hent alle opplaeringsfag for fagkode med presisering av fagtype
 ```sparql
-PREFIX u:<http://psi.udir.no/ontologi/kl06/>
-PREFIX kode:<http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
 SELECT DISTINCT ?opplaeringsfag ?tittel WHERE {
-?fagkode u:uri kode:AMB2002 ;
-u:opplaeringsfag ?opplaeringsfag ;
-u:fagtype ?fagtype .
-?opplaeringsfag u:tittel ?tittel .
-FILTER regex(str(?fagtype), "fagtype_felles_programfag")
-FILTER (lang(?tittel) = "default")
+    ?fagkode u:uri d:AMB2002 ;
+             u:opplaeringsfag ?opplaeringsfag ;
+             u:fagtype ?fagtype .
+    ?opplaeringsfag u:tittel ?tittel .
+    FILTER (
+        regex(str(?fagtype), "fagtype_felles_programfag")
+        && (lang(?tittel) = "default")
+    )
 }
-# endring: I linje 4, erstattet ?p-variabel med u:uri for å eliminere treff med "benyttes-sammen-med"
 ```
 #### Hent alle fagkoder for programområde med presisering av fagtype
 ```sparql
-PREFIX u:<http://psi.udir.no/ontologi/kl06/>
-PREFIX kode:<http://psi.udir.no/kl06/>
- 
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
 SELECT DISTINCT ?fagkode ?tittel WHERE {
-?fagkode rdf:type u:fagkode ;
-u:tittel ?tittel  ;
-u:fagtype kode:fagtype_fellesfag ;
-u:opplaeringsfag ?opplaeringsfag.
-FILTER (lang(?tittel) = "default")
-?opplaeringsfag u:programomraader-referanse ?programomraade .
- 
-?programomraade u:kode ?programomraadekode .
-FILTER regex(str(?programomraadekode), "BABAT1----")
+    ?fagkode a u:fagkode ;
+             u:tittel ?tittel  ;
+             u:fagtype d:fagtype_fellesfag ;
+             u:opplaeringsfag/u:programomraader-referanse d:BABAT1---- .
+    FILTER (lang(?tittel) = "default")
 }
 ORDER BY ?fagkode
 ```
@@ -942,116 +848,102 @@ ORDER BY ?fagkode
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 prefix d: <http://psi.udir.no/kl06/>
- 
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT DISTINCT ?lptittel ?lpA ?lpB ?kode ?kmtekst ?kompetansemaalsett WHERE {
- 
-{
-  ?kompetansemaal rdf:type u:kompetansemaal ;
-  u:tittel ?kmtekst ;
-  u:kode ?kode ; u:url-data ?data ;
-  u:grep-type ?type ;
-  u:laereplan-referanser ?lpA ;
-  u:tilhoerende-kompetansemaalsett ?kms .
- 
-  ?kms u:tittel ?kompetansemaalsett .
-  FILTER (lang(?kompetansemaalsett) = "default")
- 
-#  ?kms r:kompetansemaalsett ?lpA .
-  ?lpA u:uri d:NOR1-04 ;
-  u:tittel ?lptittel .
-  FILTER (lang(?lptittel) = "default")
-  FILTER (lang(?kmtekst) = "default")
-}
-UNION
-{
-  ?kompetansemaal rdf:type u:kompetansemaal ;
-  u:tittel ?kmtekst ;
-  u:kode ?kode ; u:url-data ?data ;
-  u:grep-type ?type ;
-#  u:laereplan-referanser ?lpB ;
-  u:tilhoerer-laereplan ?lpB ;
-#  u:tilhoerende-kompetansemaalsett ?kms .
-  u:tilhoerende-kompetansemaalsett ?kms .
- 
-  ?kms u:tittel ?kompetansemaalsett .
-  FILTER (lang(?kompetansemaalsett) = "default")
- 
-  ?kms r:kompetansemaalsett ?lpB .
-  ?lpB u:uri d:NOR1-05 ;
-  u:tittel ?lptittel .
-  FILTER (lang(?lptittel) = "default")
-  FILTER (lang(?kmtekst) = "default")
-}
+    {
+        ?kompetansemaal a u:kompetansemaal ;
+                        u:tittel ?kmtekst ;
+                        u:kode ?kode ;
+                        u:url-data ?data ;
+                        u:grep-type ?type ;
+                        u:tilhoerer-laereplan ?lpA ;
+                        u:tilhoerer-kompetansemaalsett ?kms .
+        ?kms u:tittel ?kompetansemaalsett .
+        ?lpA u:uri d:NOR1-04 ;
+             u:tittel ?lptittel .
+        FILTER (
+            (lang(?kompetansemaalsett) = "default")
+            && (lang(?lptittel) = "default")
+            && (lang(?kmtekst) = "default")
+        )
+        }
+    UNION
+    {
+        ?kompetansemaal a u:kompetansemaal ;
+                        u:tittel ?kmtekst ;
+                        u:kode ?kode ; 
+                        u:url-data ?data ;
+                        u:grep-type ?type ;
+                        u:tilhoerer-laereplan ?lpB ;
+                        u:tilhoerer-kompetansemaalsett ?kms .
+        ?kms u:tittel ?kompetansemaalsett ;
+             u:tilhoerer-laereplan ?lpB .
+        ?lpB u:uri d:NOR1-05 ;
+             u:tittel ?lptittel .
+        FILTER (
+            (lang(?kompetansemaalsett) = "default")
+            && (lang(?lptittel) = "default")
+            && (lang(?kmtekst) = "default")
+        )
+    }
 }
 ORDER BY ?kmtekst ?kompetansemaalsett ?lpA ?lpB
-
-# endringer: fjernet linje 17, erst med linje 11
-# og fjernet linje 36, ertattet med linje 30
-# fordi vi ikke har KMS -> LP-referanse
-# Edit 2021-05-20: NB: LP-referanse for KMS er på vei
 ```
 #### Som over, men sammenligner en LK06-plan med en LK20-plan
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 prefix d: <http://psi.udir.no/kl06/>
-  
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT DISTINCT ?lptittel ?lpA ?lpB ?kode ?kmtekst ?kompetansemaalsett WHERE {
-  
-{
-  ?kompetansemaal rdf:type u:kompetansemaal ;
-  u:tittel ?kmtekst ;
-  u:kode ?kode ; u:url-data ?data ;
-  u:grep-type ?type ;
-  u:tilhoerer-laereplan ?lpA ;
-  u:tilhoerer-kompetansemaalsett ?kms .
-  
-  ?kms u:tittel ?kompetansemaalsett .
-  FILTER (lang(?kompetansemaalsett) = "default")
-  
-  ?lpA u:uri d:NOR1-05 ;
-  u:tittel ?lptittel .
-  FILTER (lang(?lptittel) = "default")
-  FILTER (lang(?kmtekst) = "default")
-}
-UNION
-{
-  ?kompetansemaal rdf:type u:kompetansemaal_lk20 ;
-  u:tittel ?kmtekst ;
-  u:kode ?kode ; u:url-data ?data ;
-  u:grep-type ?type ;
-  u:tilhoerer-laereplan ?lpB ;
-  u:tilhoerer-kompetansemaalsett ?kms .
-  
-  ?kms u:tittel ?kompetansemaalsett .
-  FILTER (lang(?kompetansemaalsett) = "default")
-  
-#  ?kms r:kompetansemaalsett ?lpB .
-  ?lpB u:uri d:NOR01-06 ;
-  u:tittel ?lptittel .
-  FILTER (lang(?lptittel) = "default")
-  FILTER (lang(?kmtekst) = "default")
-}
+    {
+        ?kompetansemaal rdf:type u:kompetansemaal ;
+                        u:tittel ?kmtekst ;
+                        u:kode ?kode ; 
+                        u:url-data ?data ;
+                        u:grep-type ?type ;
+                        u:tilhoerer-laereplan ?lpA ;
+                        u:tilhoerer-kompetansemaalsett ?kms .
+        ?kms u:tittel ?kompetansemaalsett .
+        ?lpA u:uri d:NOR1-05 ;
+             u:tittel ?lptittel .
+        FILTER (
+            (lang(?kompetansemaalsett) = "default")
+            && (lang(?lptittel) = "default")
+            && (lang(?kmtekst) = "default")
+        )
+    }
+    UNION
+    {
+        ?kompetansemaal a u:kompetansemaal_lk20 ;
+                        u:tittel ?kmtekst ;
+                        u:kode ?kode ; 
+                        u:url-data ?data ;
+                        u:grep-type ?type ;
+                        u:tilhoerer-laereplan ?lpB ;
+                        u:tilhoerer-kompetansemaalsett ?kms .
+        ?kms u:tittel ?kompetansemaalsett .
+        ?lpB u:uri d:NOR01-06 ;
+             u:tittel ?lptittel .
+        FILTER (
+            (lang(?kompetansemaalsett) = "default")
+            && (lang(?lptittel) = "default")
+            && (lang(?kmtekst) = "default")
+        )
+    }
 }
 ORDER BY ?kmtekst ?kompetansemaalsett ?lpA ?lpB
 ```
 #### Liste over siste publiserte endringer
 
 ```sparql
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
-PREFIX kode: <http://psi.udir.no/kl06/>
- 
-SELECT DISTINCT *
-WHERE {
- 
-?uri u:kode ?kode ;
-     u:sist-endret ?uri_sist_endret ;
-     u:url-data ?data .
-}
- ORDER BY DESC(?uri_sist_endret)
-# ORDER BY ?data_sist_endret
- 
+PREFIX d: <http://psi.udir.no/kl06/> 
+SELECT DISTINCT ?uri ?kode ?type ?tittel ?sistEndret WHERE {
+    ?uri u:kode ?kode ;
+         u:tittel ?tittel ;
+         u:grep-type ?type ;
+         u:sist-endret ?sistEndret ;
+         u:url-data ?restUrl .
+    FILTER (lang(?tittel) = "default")
+} 
+ORDER BY DESC(?sistEndret) 
 LIMIT 100
 ```
