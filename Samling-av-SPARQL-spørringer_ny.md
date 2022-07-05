@@ -444,122 +444,76 @@ select (COUNT(?nob) as ?antallBokmål) (COUNT(?nno) as ?antallNynorsk) (COUNT(?s
 
 #### Hvilke fag har merkelappen "avviksfag"?
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
-prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-SELECT ?tittel ?kode WHERE {
-?fagkode rdf:type u:fagkode ;
-u:tittel ?tittel ;
-u:url-data ?kode ;
-u:merkelapper ?merkelapp .
-FILTER regex(str(?merkelapp), "avvik", "i")
-FILTER (lang(?tittel) = "default")
-} ORDER BY ?kode
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT ?fagkode ?tittel WHERE {
+    ?fagkode a u:fagkode ;
+             u:tittel ?tittel ;
+             u:merkelapper ?merkelapp .
+    FILTER regex(str(?merkelapp), "avvik", "i")
+    FILTER (lang(?tittel) = "default")
+} ORDER BY ?fagkode
 ```
 #### Hvilke læreplaner (LK06) har merkelappen "valgfag"?
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
-prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-SELECT ?tittel ?kode ?laereplan WHERE {
-?laereplan rdf:type u:laereplan ;
-u:tittel ?tittel ;
-u:kode ?kode ;
-u:merkelapper ?merkelapp .
-FILTER regex(str(?merkelapp), "valg", "i")
-FILTER (lang(?tittel) = "default")
-} ORDER BY ?tittel ?kode
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT ?laereplan ?tittel WHERE {
+    ?laereplan a u:laereplan ;
+               u:tittel ?tittel ;
+               u:merkelapper ?merkelapp .
+    FILTER regex(str(?merkelapp), "valg", "i")
+    FILTER (lang(?tittel) = "default")
+} ORDER BY  ?laereplan
 ```
 #### Liste over fagkoder som har merkelapp
 ```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
-prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT * WHERE {
-?fagkode rdf:type u:fagkode ;
-u:tittel ?tittel ;
-u:url-data ?kode ;
-u:merkelapper ?merkelapp .
-FILTER (lang(?tittel) = "default")
-} ORDER BY ?merkelapp ?kode
+    ?fagkode a u:fagkode ;
+             u:tittel ?fagkodeTittel ;
+             u:merkelapper ?merkelapp .
+    FILTER (lang(?fagkodeTittel) = "default")
+} ORDER BY ?fagkode ?merkelapp 
 ```
 #### Liste over publiserte læreplaner (LK06) som har merkelapp
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
-prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-SELECT ?tittel ?kode ?mtittel WHERE {
-?laereplan rdf:type u:laereplan ;
-u:tittel ?tittel ;
-u:url-data ?kode ;
-u:status ?status ;
-u:merkelapper ?merkelapp .
-FILTER regex(str(?status), "publisert")
-FILTER (lang(?tittel) = "default")
-?merkelapp u:tittel ?mtittel .
-FILTER (lang(?mtittel) = "default")
-} ORDER BY ?laereplan ?merkelapp ?kode
+SELECT ?laereplan ?tittel ?merkelappTittel WHERE {
+    ?laereplan a u:laereplan ;
+               u:tittel ?tittel ;
+               u:status ?status ;
+               u:merkelapper ?merkelapp .    
+    ?merkelapp u:tittel ?merkelappTittel .
+    FILTER (regex(str(?status), "publisert")
+        && (lang(?tittel) = "default")
+        && (lang(?merkelappTittel) = "default"))
+} ORDER BY ?laereplan ?merkelapp
 ```
 #### Gitt en fagkode, gi meg gjeldende læreplan (LK06)
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-SELECT ?fagkodetittel ?zkode ?ztittel ?lp ?lptittel  WHERE {
-d:NOR0214 u:tittel ?fagkodetittel ;
-u:opplaeringsfag ?zkode
-FILTER (lang(?fagkodetittel) = 'default') .
- 
-?kms u:etter-fag ?zkode ;
-    u:tittel ?ztittel ;
-    u:status ?zstatus .
-    FILTER (lang(?ztittel) = "default")
-    FILTER regex(str(?zstatus), "publisert")
- 
-?zkode u:laereplan-referanse ?lp ;
-    u:tittel ?lptittel ;
-    u:url-data ?lplink ;
-    u:status ?lpstatus .
-    FILTER (lang(?lptittel) = "default")
-    FILTER regex(str(?lpstatus), "publisert")
-}
-```
-#### Gitt en fagkode, gi meg gjeldende læreplan (både LK06 og LK20)
-```sparql
-PREFIX d: <http://psi.udir.no/kl06/>
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-SELECT ?fagkodetittel ?zkode ?ztittel ?lp ?lplink ?lptype WHERE {
-
-d:NOR1231 u:tittel ?fagkodetittel ;
-    u:opplaeringsfag ?zkode .
-FILTER (lang(?fagkodetittel) = 'default')
-
-?zkode u:laereplan-referanse ?lp ;
-    u:tittel ?ztittel ;
-    u:status ?lpstatus .
-    FILTER (lang(?ztittel) = 'default')
-    FILTER regex(str(?lpstatus), "publisert")
-
-?lp u:url-data ?lplink ;
-#    a ?lptype . (bare en variant av linjen under (samme som rdf:type))
-    u:grep-type ?lptype .
-#    a u:laereplan_lk20 . (hvis du vil filtrere på LK20-planer, evt "a u:laereplan" hvis kun LK06)
-}
-```
-#### List aarstrinn
-```sparql
-prefix u: <http://psi.udir.no/ontologi/kl06/>
-SELECT ?url ?tittel WHERE {
-?url rdf:type u:aarstrinn;
-u:tittel ?tittel
-FILTER (lang(?tittel) = "default")
-}
+SELECT DISTINCT ?fagkodetittel ?lp ?lptittel  WHERE {
+    d:NOR0214 u:opplaeringsfag/u:laereplan-referanse ?lp ;
+              u:tittel ?fagkodetittel .
+    ?lp u:tittel ?lptittel ;
+        u:status ?lpStatus .
+    FILTER (regex(str(?lpStatus), "publisert") 
+        &&(lang(?lptittel) = "default") 
+        && (lang(?fagkodetittel) = "default"))
+} ORDER BY ?lp
 ```
 #### List aarstrinn, sortert etter rekkefoelge-statementet
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
-SELECT ?url ?tittel WHERE {
-?url rdf:type u:aarstrinn;
-u:rekkefoelge ?rekkefoelge;
-u:tittel ?tittel
-FILTER (lang(?tittel) = "default")
+SELECT ?rekkefoelge ?aarstrinn ?tittel WHERE {
+    ?aarstrinn a u:aarstrinn;
+         u:rekkefoelge ?rekkefoelge;
+         u:tittel ?tittel .
+    FILTER (lang(?tittel) = "default")
 } ORDER BY ?rekkefoelge
 ```
+[TODO]
+
 #### Gitt en fagkode, list gjeldende opplaeringsfag
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
