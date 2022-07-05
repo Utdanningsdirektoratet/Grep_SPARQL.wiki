@@ -1,3 +1,5 @@
+> Dette er en ny revisjon etter en gjennomgang av alle spørringene på denne siden. Den forrige versjonen kan nås på [[Samling av SPARQL spørringer_gml]]
+
 Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot miljøene
 * Sandkassen: repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql (fyres opp og oppdateres ved behov)
 * Beta: https://beta-data.udir.no/kl06/sparql (bruk denne til testing) (data oppdateres nattlig)
