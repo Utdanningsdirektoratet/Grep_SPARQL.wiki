@@ -7,6 +7,7 @@ Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfo
 - [Det nest mest grunnnleggende](#det-nest-mest-grunnleggende)
 - [Property Paths - om å kaste flyndre med sparql](#property-paths)
 - [Sorteringskode for læreplan, uavhengig av revisjon](#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
+- [Behandle datoer (gjøre om dato til årstall)](#behandle-datoer-gjøre-om-dato-til-årstall)
 
 En slags YouTube-versjon av noe av det du finner på denne siden: https://www.youtube.com/watch?v=4U1qRC4AUAE
 
