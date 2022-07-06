@@ -38,7 +38,7 @@ select * where {
 	?s ?p ?o .
 } limit 500 
 ```
-<sup>Spørring 1</sup><br>
+<a href="#q1"><sup>Spørring 1</sup></a><br>
 Her er både subjektet, predikatet og objektet variabler (variabler starter alltid med "?"), og spørringen vil da returnere alt som er i databasen du kjører spørringen i. Derfor har jeg lagt til `limit 500` for å begrense resultatet til 500.<br>
 
 <a name="q2"></a>Oppslag på et element:
@@ -48,7 +48,7 @@ select * where {
 	d:NOR01-06 ?p ?o .
 }
 ```
-<sup>Spørring 2</sup><br>
+<a href="#q2"><sup>Spørring 2</sup><br></a>
 Her kjenner vi koden til et element, `http://psi.udir.no/kl06/NOR01-06` som vi ved hjelp av prefixet `d:` forkorter til `d:NOR01-06`.<br>`?p` og `?o` gir oss hhv propertiene/egenskapene (?p), og egenskapenes verdier (?o).
 
 <a name="q3"></a>Hvis du ikke kjenner noen læreplankode, kan du søke dem opp ved for eksempel å skrive
@@ -59,7 +59,7 @@ select * where {
 	?laereplan rdf:type u:laereplan_lk20 .
 }
 ```
-<sup>Spørring 3</sup><br>
+<a href="#q3"><sup>Spørring 3</sup><br></a>
 Her er variabelen på subjekt-plassen, og vi kjenner verdiene for predikatet og objektet. Denne spørringen gir en liste over alle læreplaner av LK20-typen.
 
 <a name="q4"></a>Vi kan også la både subjekt og predikatet være variabler, mens vi angir objektet f.eks. slik:
@@ -68,7 +68,7 @@ select * where {
 	?s ?p "Læreplan i norsk"@nob .
 }
 ```
-<sup>Spørring 4</sup><br>
+<a href="#q4"><sup>Spørring 4</sup><br></a>
 Da får vi en liste over alle læreplaner som har strengen "Læreplan i Norsk". (`"@nob` angir språk – i dette tilfellet bokmål). Og i resultatet ser vi at denne strengen på objektplassen er verdien for predikatet `u:tittel`, mens subjektet lister opp læreplaner som har nøyaktig denne tittelen. 
 
 
@@ -80,7 +80,7 @@ select * where {
 	d:NOR01-06 u:grep-type ?o .
 }
 ```
-<sup>Spørring 5</sup><br>"NOR01-06" er altså en læreplan av LK20-typen. `u:grep-type` er en egenskap for alle elementer for å angi hvilken typen/klasse de er i Greps datamodell.
+<a href="#q5"><sup>Spørring 5</sup></a><br>"NOR01-06" er altså en læreplan av LK20-typen. `u:grep-type` er en egenskap for alle elementer for å angi hvilken typen/klasse de er i Greps datamodell.
 <a name="q6"></a>Så hvis du i <a href="#q3">spørring 3</a> heller ikke kjenner til typene, kan du liste alle grep-typene slik:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -89,7 +89,7 @@ select distinct ?type where {
     ?s u:grep-type ?type
 }
 ```
-<sup>Spørring 6</sup><br>Her ser du vi har skrevet `distinct` i select-delen av spørringen, og i tillegg ber vi om at bare `?type` skal vises i resultatet ("type" blir da overskriften for raden i tabellen du får i resultatet). Distinct, fordi vi ikke vil ha med alle elementer som er av de ulike typene (altså innholdet i arrayet), men kun de ulike typene én gang hver (distinkt).
+<a href="#q6"><sup>Spørring 6</sup></a><br>Her ser du vi har skrevet `distinct` i select-delen av spørringen, og i tillegg ber vi om at bare `?type` skal vises i resultatet ("type" blir da overskriften for raden i tabellen du får i resultatet). Distinct, fordi vi ikke vil ha med alle elementer som er av de ulike typene (altså innholdet i arrayet), men kun de ulike typene én gang hver (distinkt).
 
 <a name="q7">Apropos array – den neste spørringen kan også skrives slik:
 ```sparql
@@ -99,7 +99,7 @@ select distinct ?type where {
     [] u:grep-type ?type
 }
 ```
-<sup>Spørring 7</sup><br>Vi bruker symbolet for array (`[]`) når vi ikke bryr oss om hvilke elementer som er i arrayet, og i denne konkrete spørringen spør vi jo uansett bare etter det vi har kalt ?type. I denne sammenhengen er ikke dette et tomt array, men et symbol for array som representerer en mengde gitt av de andre delene av grafmønsteret vi beskriver i spørringen.
+<a href="#q7"><sup>Spørring 7</sup></a><br>Vi bruker symbolet for array (`[]`) når vi ikke bryr oss om hvilke elementer som er i arrayet, og i denne konkrete spørringen spør vi jo uansett bare etter det vi har kalt ?type. I denne sammenhengen er ikke dette et tomt array, men et symbol for array som representerer en mengde gitt av de andre delene av grafmønsteret vi beskriver i spørringen.
 
 
 <a name="q8"></a>Den forrige spørringen gir altså alt som er definert som grep-typer i Grep-databasen, men det finnes også to universelle metoder som fungerer for alle RDF/SPARQL-repoer, enten:
@@ -108,13 +108,13 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 select distinct ?type where { 
     ?s rdf:type ?type
 ```
-<sup>Spørring 8</sup><br>
+<a href="#q8"><sup>Spørring 8</sup></a><br>
 <a name="q9"></a>eller enda enklere:
 ```sparql
 select distinct ?type where { 
     ?s a ?type
 ```
-<sup>Spørring 9</sup><br>`a` her, er bare en innebygget måte etter SPARQL-standarden å skrive `rdf:type` uten å bruke prefixet rdf:. `a` er alltid predikat i spørringen. Bokstaven "a" er rett og slett den ubestemte artikkelen på engelsk, som i "?s is a ?type".
+<a href="#q9"><sup>Spørring 9</sup></a><br>`a` her, er bare en innebygget måte etter SPARQL-standarden å skrive `rdf:type` uten å bruke prefixet rdf:. `a` er alltid predikat i spørringen. Bokstaven "a" er rett og slett den ubestemte artikkelen på engelsk, som i "?s is a ?type".
 
 
 
@@ -128,7 +128,7 @@ select * where {
 	d:NOR01-06 u:tittel ?tittel .
 }
 ```
-<sup>Spørring 10</sup><br>Da får vi dette resultatet:
+<a href="#q10"><sup>Spørring 10</sup></a><br>Da får vi dette resultatet:
 | | tittel |
 |:---:|:---:|
 |1|"Læreplan i norsk"@default|
@@ -145,7 +145,7 @@ select  * where {
     FILTER(lang(?tittel) = "default")
 }
 ```
-<sup>Spørring 11</sup><br>Da får vi følgende resultat:
+<a href="#q11"><sup>Spørring 11</sup></a><br>Da får vi følgende resultat:
 | | tittel |
 |:---:|:---:|
 |1|"Læreplan i norsk"@default|
@@ -161,7 +161,7 @@ select  * where {
     FILTER(lang(?tittel) = "default")
 }
 ```
-<sup>Spørring 12</sup><br>Resultat:
+<a href="#q12"><sup>Spørring 12</sup></a><br>Resultat:
 | | tittel | fastsattSpraak |
 |:---:|:---:|:---:|
 |1|"Læreplan i norsk"@default| d:nob |
@@ -177,7 +177,7 @@ select  * where {
     FILTER(lang(?tittel) = "default")
 }
 ```
-<sup>Spørring 13</sup><br>Men da må vi i tilfelle avslutte hver linje med `.`. Ingen tvil om at metoden med `;` er enklere og mer oversiktlig.
+<a href="#q13"><sup>Spørring 13</sup></a><br>Men da må vi i tilfelle avslutte hver linje med `.`. Ingen tvil om at metoden med `;` er enklere og mer oversiktlig.
 
 <a name="q14">Videre – vi kan hente ut hvilken læreplan `NOR01-06` erstatter, og vi tar med tittelen til denne i samme slengen:
 ```sparql
@@ -193,7 +193,7 @@ select  * where {
     FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
 }
 ```
-<sup>Spørring 14</sup><br>Resultat:
+<a href="#q14"><sup>Spørring 14</sup></a><br>Resultat:
 | | tittel | type | fastsattSpraak | erstatter | erstTittel | erstType |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |1|"Læreplan i norsk"@default| u:laereplan_lk20 | d:nob | d:NOR1-05 | "Læreplan i norsk"@default | u:laereplan |
@@ -205,7 +205,7 @@ Legg merke til at når vi får fram noe fra en variabel, kan vi spørre videre p
     FILTER(lang(?tittel) = "default")
     FILTER (lang(?erstTittel) = "default")
 ```
-<sup>Spørring 15</sup><br>
+<a href="#q15"><sup>Spørring 15</sup></a><br>
 <a name="q16">Apropos filter – vi kan også bruke regulære uttrykk (regular expressions/regex) i filtre. I spørringen under, spør vi etter alle læreplaner av LK20-typen som inneholder "norsk" i tittelen:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -217,7 +217,7 @@ select  * where {
 }
 ORDER BY ?lp
 ```
-<sup>Spørring 16</sup><br>Husk at vi må spesifisere datatypen vi vil behandle ?tittel med, derfor skriver vi `REGEX(str(` - altså "str" for string (tekststreng). "i"-flagget betyr at vi ikke bryr oss om store og små bokstaver. Vi tar ikke opp mer om regex i denne omgang, men det finnes mange ressurser der ute som handler om det. Regex er noe som kan brukes i mange (alle?) programmerings- og spørrespråk.
+<a href="#q16"><sup>Spørring 16</sup></a><br>Husk at vi må spesifisere datatypen vi vil behandle ?tittel med, derfor skriver vi `REGEX(str(` - altså "str" for string (tekststreng). "i"-flagget betyr at vi ikke bryr oss om store og små bokstaver. Vi tar ikke opp mer om regex i denne omgang, men det finnes mange ressurser der ute som handler om det. Regex er noe som kan brukes i mange (alle?) programmerings- og spørrespråk.
 
 > Setningen over om å spesifisere datatype for regex, gjelder ikke alle SPAQL-løsninger. I GraphDB som vi bruker for Grep i dag, må vi gjøre det. I Virtuoso som også er en kjent SPARQL-motor er ikke dette nødvendig.
 
@@ -240,7 +240,7 @@ select  * where {
     FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
 } ORDER BY ?gyldigFra
 ```
-<sup>Spørring 17</sup><br>Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og helt fram til dagens revisjon, NOR01-06.
+<a href="#q17"><sup>Spørring 17</sup></a><br>Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og helt fram til dagens revisjon, NOR01-06.
 <a name="q18">NOR01-06 erstatter NOR1-05 som erstatter NOR1-04 som erstatter NOR1-03 som erstatter NOR1-02 som til slutt erstatter NOR1-01. For å få fram dette i SPARQL, trenger vi bare å tilføye ett eneste tegn, nemlig `*` etter predikatet `u:erstatter`, slik: `u:erstatter* ?erstatter .`
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -254,7 +254,7 @@ select  * where {
     FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
 } ORDER BY ?gyldigFra
 ```
-<sup>Spørring 18</sup><br>Her har vi tatt med gyldig fra-dato slik at vi kan sortere (`ORDER BY`) kronologisk etter ?gyldigFra. Vi får da hele rekken med erstatter-relasjoner med utgangspunkt i NOR01-06. Vi har kastet flyndre fra NOR01-05...
+<a href="#q18"><sup>Spørring 18</sup></a><br>Her har vi tatt med gyldig fra-dato slik at vi kan sortere (`ORDER BY`) kronologisk etter ?gyldigFra. Vi får da hele rekken med erstatter-relasjoner med utgangspunkt i NOR01-06. Vi har kastet flyndre fra NOR01-05...
 Hvis du ikke vil ha med elementet du har tatt utgangspunkt i, erstatter du `*` med `+` i spørringen.
 
 Du kan gjøre samme øvelsen med `u:erstattes-av`. Dette er den samme relasjonen, bare andre veien.
@@ -263,7 +263,7 @@ Du kan gjøre samme øvelsen med `u:erstattes-av`. Dette er den samme relasjonen
 ```sparql
 d:NOR01-06 u:erstatter/u:erstatter/u:erstatter ?erstatter
 ```
-<sup>Spørring 19</sup><br>for å "sprette" tre ganger, men utfordringen er at vi ofte ikke vet hvor mange "sprett" vi trenger for å komme til endes i denne erstatter-rekken. Derfor er altså `u:erstatter*` en smart løsning.
+<a href="#q19"><sup>Spørring 19</sup></a><br>for å "sprette" tre ganger, men utfordringen er at vi ofte ikke vet hvor mange "sprett" vi trenger for å komme til endes i denne erstatter-rekken. Derfor er altså `u:erstatter*` en smart løsning.
 
 <a name="q20">Eksempelet nedenfor er også et matnyttig eksempel på bruk av property path. Her spør vi etter fagkoder for en gitt læreplan:
 ```sparql
@@ -273,7 +273,7 @@ select  * where {
 	d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder .
 } ORDER BY ?fagkoder
 ```
-<sup>Spørring 20</sup><br>Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av proprties. Derav navnet "Proprty Paths".
+<a href="#q20"><sup>Spørring 20</sup></a><br>Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av proprties. Derav navnet "Proprty Paths".
 ![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png)
 
 <a name="q21">Hvis man skulle spørre om de samme uten å bruke Property Path, ville spørringen se slik ut:
@@ -286,7 +286,7 @@ select  * where {
         ?opplaeringsfag u:fagkode-referanser ?fagkoder .
 } ORDER BY ?fagkoder
 ```
-<sup>Spørring 21</sup><br>
+<a href="#q21"><sup>Spørring 21</sup></a><br>
 <br><br><br><br>
 
 
@@ -325,7 +325,7 @@ SELECT DISTINCT ?kode ?tittel where {
     FILTER (lang(?tittel) = "default")
 } ORDER BY ?sorteringskode
 ```
-<sup>Spørring 22</sup><br>Forklaring:
+<a href="#q22"><sup>Spørring 22</sup></a><br>Forklaring:
 1. I den første linja etter SELECT-linja spør vi etter verdien for egenskapen 'u:laereplan-referanse' i arrayet (```[]```) av 'opplaeringsfag'. Disse verdiene blir da bundet til variabelen ?lp.<br>Siden 'opplaeringsfag' kan finne på å referere til både LK06- og LK20-planer, er dette en bra metode for å hente ut alle læreplaner, uavhengig av om de er av LK06- eller LK20-typen.
 2. De neste tre linjene henter vi ut ```?kode```, ```?tittel``` og ```?grep-type``` (den siste for å kunne skille på LK06 og LK20 nedenfor)
 3. ```BIND(SUBSTR(?kode, 1, 3 ) as ?grunnkode )``` Her henter vi ut de tre første tegnene i læreplankoden og kaller dem ```?grunnkode```.
