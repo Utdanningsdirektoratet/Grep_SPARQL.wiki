@@ -413,5 +413,5 @@ Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:d
 > _Prefikset `PREFIX d: <http://data.udir.no/kl06/v201906/>` gjør at man da kunne tenke seg å skrive `d:status/status_`, men siden SPARQL ikke tillater skråstrek i prefikset, har vi derfor valgt å lage oss en egen prefiks for status:_
 > - _`PREFIX st: <http://data.udir.no/kl06/v201906/status/status_>`_
 >
-> _Da kan vi kalle på de to statusene ved enten å skrive `st:publisert` eller `st:utgaatt`._
+> _Da kan vi kalle på de to statusene ved enten å skrive `st:publisert` eller `st:utgaatt`._ <br>
 > <sup>(<a href="#*1">Se "*1" i teksten</a>)</sup>
