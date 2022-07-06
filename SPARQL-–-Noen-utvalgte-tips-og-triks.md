@@ -222,14 +222,42 @@ ORDER BY ?lp
 ```
 <a href="#q16"><sup>Spørring 16</sup></a><br>Husk at vi må spesifisere datatypen vi vil behandle ?tittel med, derfor skriver vi `REGEX(str(` - altså "str" for string (tekststreng). "i"-flagget betyr at vi ikke bryr oss om store og små bokstaver. Vi tar ikke opp mer om regex i denne omgang, men det finnes mange ressurser der ute som handler om det. Regex er noe som kan brukes i mange (alle?) programmerings- og spørrespråk.
 
-> Setningen over om å spesifisere datatype for regex, gjelder ikke alle SPAQL-løsninger. I GraphDB som vi bruker for Grep i dag, må vi gjøre det. I Virtuoso som også er en kjent SPARQL-motor er ikke dette nødvendig.
+> Setningen over om å spesifisere datatype for regex, gjelder ikke alle SPARQL-løsninger. I GraphDB som vi bruker for Grep i dag, må vi gjøre det. I Virtuoso som også er en kjent SPARQL-motor er ikke dette nødvendig.
 
+En annen ting vi i Grep ofte bruker regex-filter til, er å filtrere på status – om vi skal returnere enten utgåtte eller publiserte elementer. Ting som er utgått, slettes ikke. Vi bare setter et utgått-stempel på dem.
 
+I eksempelet nedenfor bruker vi to regex-filtre. Det første for å finne alle revisjonene av "Læreplan i norsk", uavhengig av om de er av LK06- eller LK20-typen, og det andre for å kun vise læreplaner som er publisert.
+<a name="q17a"></a>
+```sparql
+PREFIX u:<http://psi.udir.no/ontologi/kl06/>
+PREFIX d:<http://psi.udir.no/kl06/>
+SELECT DISTINCT * WHERE {
+    [] a u:opplaeringsfag ; u:laereplan-referanse ?lp . # lure sparql til å hente både LK06- og LK20-planer ;-)
+    ?lp u:status ?status ;
+        u:tittel ?lpTittel .
+    FILTER (
+        (REGEX(str(?lp), "NOR1-", "i") || REGEX(str(?lp), "NOR01-", "i" ))
+        && REGEX(str(?status), "publisert", "i")
+        && (lang(?lpTittel) = "default")
+    )
+}
+```
+<a href="#q17a"><sup>Spørring 17a</sup></a><br>
+
+> **Husk:** En læreplan kan ha 'status' "publisert", men ikke gyldig (ennå). Bruk derfor egenskapen 'gyldig-fra' og evt. 'gyldig-til' for å avgjøre om læreplanen er i bruk. Læreplanene bruker å bli publisert i god tid før de skal gjelde, slik at skolen kan forberede seg.
+
+Legg også merke til `||` (OR) i det første regex-filteret. Her sier vi at vi kun er ute etter `?lp` som inneholder "NOR1-" ELLER "NOR01-". 
+
+> Kodene til LK06-læreplaner består av tre bokstaver, etterfulgt av ett tall + bindesstrek + to tall (f.eks. NOR1-01), mens LK20-planer har dette mønsteret: Tre bokstaver, etterfulgt av to tall + bindestrek + to tall (f.eks. NOR01-06). Læreplan i norsk har disse revisjonene: NOR1-01, NOR1-02, NOR1-03, NOR1-04, NOR1-05 og så kom fagfornyelsen (LK20) og vi fikk NOR01-06.<br><br>De to siste tallene er altså løpenummer for revisjoner/versjoner av en og samme læreplan.<br><br>_Vi har bare måttet legge til en posisjon etter det vi kaller "grunnkoden" ("NOR") fordi vi for noen læreplaner er oppe i 9  ulike varianter av et fag, f.eks. MAT09-01, "Læreplan i matematikk fellesfag vg1 teoretisk (matematikk T)". Hadde vi ikke hatt to tall etter grunnkoden, ville vi fått problemer hvis det skulle dukke opp en tiende variant.<br><br>Dette er selvsagt en av ulempene med å putte menneskelig semantikk i koder. Fordelen er på den andre siden at lærere i hele landet kan kodene på sine fag, og da er det greit at det er et mennskelesbart mønster._
+
+Tilbake til regex-filteret etter `?status` i spørringen over. Vi kan selvsagt skrive URLen til status-verdien direkte på objektplassen i spørringen, f.eks `?lp u:status st:publisert` der vi på forhånd har prefikset `PREFIX st:<https://<https://beta-grep4-rest.azurewebsites.net/kl06/v201906/status/status_>`, men det gjør spørringen miljøspesifikk, og som her – "https:\/\/beta-grep4-rest.azurewebsites.net/kl06/v201906/status/status_" som er verdien i Beta-miljøet er i Prod-miljøet "https:\/\/data.udir.no/kl06/v201906/status/status_". Men når du har testet spørringen din, og vil bruke Prod-miljøet i ditt produksjonssystem, kan du fint filtrere på publiserte elementer ved å skrive `?lp u:status st:publisert`, forutsatt at du tar med prefixen `PREFIX st: <https://data.udir.no/kl06/v201906/status/status_` i spørringen
+
+> **NB:** Vi har en bug i Beta-miljøet som gjør at 'url-data'-verdier bruker navnerommet https:\/\/beta-grep4-rest.azurewebsites.net. Dette skal endres til https:\/\/beta-data.udir.no med det første. Vi endrer denne artikkelen til de riktige verdiene når dette er gjort.
 
 ## Property paths
 **- om å kaste flyndre med SPARQL**<br>
 
-<a name="q17"></a>Vi tar utgangspunkt i spørringen over som handler om at en læreplan erstatter en annen læreplan. 
+<a name="q18"></a>Vi tar utgangspunkt i spørringen over som handler om at en læreplan erstatter en annen læreplan. 
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -243,8 +271,8 @@ select  * where {
     FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
 } ORDER BY ?gyldigFra
 ```
-<a href="#q17"><sup>Spørring 17</sup></a><br>Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og helt fram til dagens revisjon, NOR01-06.
-<a name="q18"></a>NOR01-06 erstatter NOR1-05 som erstatter NOR1-04 som erstatter NOR1-03 som erstatter NOR1-02 som til slutt erstatter NOR1-01. For å få fram dette i SPARQL, trenger vi bare å tilføye ett eneste tegn, nemlig `*` etter predikatet `u:erstatter`, slik: `u:erstatter* ?erstatter .`
+<a href="#q18"><sup>Spørring 18</sup></a><br>Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og helt fram til dagens revisjon, NOR01-06.
+<a name="q19"></a>NOR01-06 erstatter NOR1-05 som erstatter NOR1-04 som erstatter NOR1-03 som erstatter NOR1-02 som til slutt erstatter NOR1-01. For å få fram dette i SPARQL, trenger vi bare å tilføye ett eneste tegn, nemlig `*` etter predikatet `u:erstatter`, slik: `u:erstatter* ?erstatter .`
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 select  * where { 
@@ -257,18 +285,18 @@ select  * where {
     FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
 } ORDER BY ?gyldigFra
 ```
-<a href="#q18"><sup>Spørring 18</sup></a><br>Her har vi tatt med gyldig fra-dato slik at vi kan sortere (`ORDER BY`) kronologisk etter ?gyldigFra. Vi får da hele rekken med erstatter-relasjoner med utgangspunkt i NOR01-06. Vi har kastet flyndre fra NOR01-05...
+<a href="#q19"><sup>Spørring 19</sup></a><br>Her har vi tatt med gyldig fra-dato slik at vi kan sortere (`ORDER BY`) kronologisk etter ?gyldigFra. Vi får da hele rekken med erstatter-relasjoner med utgangspunkt i NOR01-06. Vi har kastet flyndre fra NOR01-05...
 Hvis du ikke vil ha med elementet du har tatt utgangspunkt i, erstatter du `*` med `+` i spørringen.
 
 Du kan gjøre samme øvelsen med `u:erstattes-av`. Dette er den samme relasjonen, bare andre veien.
 
-<a name="q19"></a>Spørringen over bruker et prinsipp i SPARQL, kalt "Property Path". Vi kan skrive
+<a name="q20"></a>Spørringen over bruker et prinsipp i SPARQL, kalt "Property Path". Vi kan skrive
 ```sparql
 d:NOR01-06 u:erstatter/u:erstatter/u:erstatter ?erstatter
 ```
-<a href="#q19"><sup>Spørring 19</sup></a><br>for å "sprette" tre ganger, men utfordringen er at vi ofte ikke vet hvor mange "sprett" vi trenger for å komme til endes i denne erstatter-rekken. Derfor er altså `u:erstatter*` en smart løsning.
+<a href="#q20"><sup>Spørring 20</sup></a><br>for å "sprette" tre ganger, men utfordringen er at vi ofte ikke vet hvor mange "sprett" vi trenger for å komme til endes i denne erstatter-rekken. Derfor er altså `u:erstatter*` en smart løsning.
 
-<a name="q20"></a>Eksempelet nedenfor er også et matnyttig eksempel på bruk av property path. Her spør vi etter fagkoder for en gitt læreplan:
+<a name="q21"></a>Eksempelet nedenfor er også et matnyttig eksempel på bruk av property path. Her spør vi etter fagkoder for en gitt læreplan:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -276,10 +304,10 @@ select  * where {
 	d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder .
 } ORDER BY ?fagkoder
 ```
-<a href="#q20"><sup>Spørring 20</sup></a><br>Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av proprties. Derav navnet "Proprty Paths".
+<a href="#q21"><sup>Spørring 21</sup></a><br>Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av proprties. Derav navnet "Proprty Paths".
 ![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png)
 
-<a name="q21"></a>Hvis man skulle spørre om de samme uten å bruke Property Path, ville spørringen se slik ut:
+<a name="q22"></a>Hvis man skulle spørre om de samme uten å bruke Property Path, ville spørringen se slik ut:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -289,7 +317,7 @@ select  * where {
         ?opplaeringsfag u:fagkode-referanser ?fagkoder .
 } ORDER BY ?fagkoder
 ```
-<a href="#q21"><sup>Spørring 21</sup></a><br>
+<a href="#q22"><sup>Spørring 22</sup></a><br>
 <br><br><br><br>
 
 
@@ -310,7 +338,7 @@ Men problemet er at LK20-læreplanene har en ekstra posisjon etter bokstavdelen 
 
 Løsningen kan være å kombinere funksjonene ```BIND```, ```BIND(IF``` og konkatinering ```CONCAT```. Vi konstruerer rett og slett vår egen kode vi kan sortere på.
 
-<a name="q22"></a>For eksempel slik:
+<a name="q23"></a>For eksempel slik:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?kode ?tittel where { 
@@ -328,7 +356,7 @@ SELECT DISTINCT ?kode ?tittel where {
     FILTER (lang(?tittel) = "default")
 } ORDER BY ?sorteringskode
 ```
-<a href="#q22"><sup>Spørring 22</sup></a><br>Forklaring:
+<a href="#q23"><sup>Spørring 23</sup></a><br>Forklaring:
 1. I den første linja etter SELECT-linja spør vi etter verdien for egenskapen 'u:laereplan-referanse' i arrayet (```[]```) av 'opplaeringsfag'. Disse verdiene blir da bundet til variabelen ?lp.<br>Siden 'opplaeringsfag' kan finne på å referere til både LK06- og LK20-planer, er dette en bra metode for å hente ut alle læreplaner, uavhengig av om de er av LK06- eller LK20-typen.
 2. De neste tre linjene henter vi ut ```?kode```, ```?tittel``` og ```?grep-type``` (den siste for å kunne skille på LK06 og LK20 nedenfor)
 3. ```BIND(SUBSTR(?kode, 1, 3 ) as ?grunnkode )``` Her henter vi ut de tre første tegnene i læreplankoden og kaller dem ```?grunnkode```.
