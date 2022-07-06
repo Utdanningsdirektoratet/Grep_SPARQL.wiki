@@ -748,43 +748,7 @@ SELECT DISTINCT ?lp ?lpTittel (COUNT(?km) AS ?antKm)  where {
 ORDER BY DESC(?antKm)
 ```
 
-#### Øvelse:
-Variabel-tildeling  med strengmanipulering og regulære uttrykk (regex)
-Her ønsker vi å få ut årstallet fra strengen "sist-endret" for læreplaner
-```sparql
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-select ?lp ?dato (substr((?dato), 1, 4) AS ?aarstall) where  {
-    ?lp a u:laereplan_lk20 ;
-          u:sist-endret ?dato .
-} ORDER BY DESC(?aarstall)
-LIMIT 100
-```
-Vi kan også putte variabeltildelingen inne i selve spørringen:
-```sparql
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-select ?lp ?dato ?aarstall where  {
-    ?lp a u:laereplan_lk20 ;
-          u:sist-endret ?dato .
-    BIND (substr((?dato), 1, 4) AS ?aarstall)
-} ORDER BY DESC(?aarstall)
-LIMIT 100
-```
 
-Her er en annen variant av denne spørringen som gir det samme:
-```sparql
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-select ?lp ?dato ?aarstall
-where {
-    ?lp a u:laereplan_lk20 ;
-        u:sist-endret ?dato
-    BIND (xsd:dateTime(?dato) AS ?sistEndretDato) 
-    BIND (YEAR(?sistEndretDato) as ?aarstall)    
-} 
-ORDER BY DESC(?aarstall)
-limit 100 
-```
-Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat. Dermed kan vi i neste linje gjøre det vi får av `?aarstall` om til årstall (med `BIND(YEAR`-funksjonen).
 
 ---
 ## SPARQL-spørringer som tilsvarer spesialspørringene i REST
@@ -817,6 +781,7 @@ SELECT ?opplaeringsfagTittel ?programomraader ?programomraadeTittel WHERE {
     )
 }
 ```
+
 #### Henter ut alle læreplaner for et programområde
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
