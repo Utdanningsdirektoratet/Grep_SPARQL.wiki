@@ -748,14 +748,26 @@ SELECT DISTINCT ?lp ?lpTittel (COUNT(?km) AS ?antKm)  where {
 ORDER BY DESC(?antKm)
 ```
 
-#### Øvelse: Ny variabel-tildeling  med strengmanipulering og regulære uttrykk (regex)
-Her ønsker vi å bare få ut årstallet fra strengen "sist-endret" for læreplaner
+#### Øvelse:
+Variabel-tildeling  med strengmanipulering og regulære uttrykk (regex)
+Her ønsker vi å få ut årstallet fra strengen "sist-endret" for læreplaner
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select ?lp ?dato (substr((?dato), 1, 4) AS ?aarstall) where  {
     ?lp a u:laereplan_lk20 ;
           u:sist-endret ?dato .
 } ORDER BY DESC(?aarstall)
+LIMIT 100
+```
+Vi kan også putte variabeltildelingen inne i selve spørringen:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select ?lp ?dato ?aarstall where  {
+    ?lp a u:laereplan_lk20 ;
+          u:sist-endret ?dato .
+    BIND (substr((?dato), 1, 4) AS ?aarstall)
+} ORDER BY DESC(?aarstall)
+LIMIT 100
 ```
 
 Men en mer presis løsning når vi likevel skal behandle datoer, er å bruke skjemaer og funksjoner for behandling av dato. Se denne spørringen som gir det samme:
@@ -772,8 +784,9 @@ where {
 ORDER BY DESC(?aarstall)
 limit 100 
 ```
+Da kan vi også behandle `?aarstrinn` som tall og ikke en tekststreng om vi skulle trenge å regne på ting. SPARQL er ganske "tilgivende" på den måten at du kan regne på tekststrenger som består av tall, men om du skulle eksportere spørringen, er det like greit definere årstall og datoer til nettopp årstall og datoer. 
 
-
+---
 ## SPARQL-spørringer som tilsvarer spesialspørringene i REST
 #### Henter ut alle programområder for en fagkode
 ```sparql
