@@ -369,4 +369,4 @@ SELECT DISTINCT ?kode ?tittel where {
 > - http\:\/\/data.udir.no/kl06/v201906/status/status_publisert eller 
 > - http\:\/\/data.udir.no/kl06/v201906/status/status_utgaatt. 
 >
-> Prefikset `PREFIX d: <http://data.udir.no/kl06/v201906/> gjør at man da kunne tenke seg å skrive `d:status/status_`, men siden SPARQL ikke tillater skråstrek i prefikset, har vi derfor valgt å lage oss en egen prefiks for status: `PREFIX st: <http://data.udir.no/kl06/v201906/status/status_>`. Da kan vi kalle på de to statusene enten ved å skrive `st:publisert` eller `st:utgaatt`._
+> Prefikset `PREFIX d: <http://data.udir.no/kl06/v201906/>` gjør at man da kunne tenke seg å skrive `d:status/status_`, men siden SPARQL ikke tillater skråstrek i prefikset, har vi derfor valgt å lage oss en egen prefiks for status: `PREFIX st: <http://data.udir.no/kl06/v201906/status/status_>`. Da kan vi kalle på de to statusene enten ved å skrive `st:publisert` eller `st:utgaatt`._
