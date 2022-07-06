@@ -365,6 +365,44 @@ SELECT DISTINCT ?kode ?tittel where {
 5. Hvis læreplanen ikke er av LK20-typen i linja over (underforstått, `u:laereplan`) konkatinerer vi slik av vi får ?grunnkode + "0", etterfulgt av resten av koden (?kode) slik at for eksempel "NOR1-01" blir til "NOR01-01", og dermed får den samme formen som LK-20-planen "NOR01-06".
 6. Resultatet av IF-setningen bindes til ?sorteringskode, og denne kan vi bruke i siste linja i spørringen: ```ORDER BY ?sorteringskode```
 
+
+## Behandle datoer (gjøre om dato til årstall)
+Først ser vi på en metode ved hjelp av variabel-tildeling  med strengmanipulering og regulære uttrykk (regex). Det vi ønsker, er å gjøre om en dato som f.eks "2020-06-15T14:53:36.0809377" til "2020". I spørringen nedenfor vil det si at vi ønsker å få ut årstallet fra strengen vi får fra egenskapen "sist-endret" for læreplaner:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select ?lp ?dato (substr((?dato), 1, 4) AS ?aarstall) where  {
+    ?lp a u:laereplan_lk20 ;
+          u:sist-endret ?dato .
+} ORDER BY DESC(?aarstall)
+LIMIT 100
+```
+Vi kan også putte variabeltildelingen inne i selve spørringen:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select ?lp ?dato ?aarstall where  {
+    ?lp a u:laereplan_lk20 ;
+          u:sist-endret ?dato .
+    BIND (substr((?dato), 1, 4) AS ?aarstall)
+} ORDER BY DESC(?aarstall)
+LIMIT 100
+```
+
+Her er en annen variant av denne spørringen som ikke består av variabeltildeling på den samme måten som i de to forrige spørringene, men som likevel gir det samme resultatet. Vi bruker funksjoner, knyttet til dato som dataformat (her fra skjemaet xsd:dateTime kombinert med YEAR-funksjonen):
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+select ?lp ?dato ?aarstall
+where {
+    ?lp a u:laereplan_lk20 ;
+        u:sist-endret ?dato
+    BIND (xsd:dateTime(?dato) AS ?sistEndretDato) 
+    BIND (YEAR(?sistEndretDato) as ?aarstall)    
+} 
+ORDER BY DESC(?aarstall)
+limit 100 
+```
+Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:dateTime). Dermed kan vi behandle '?SitEndretDato' i neste linje som en faktisk dato, og videre gjøre det vi får av `?aarstall` om til nettopp årstall (med `BIND(YEAR`-funksjonen).
+
 <br><br><br>
 ----
 > <a name="f1">Fotnote 1:</a><br> _Merk at status-verdiene ligger i samme navnerom som når vi spør etter 'url-data' for alle elementer i Grep, altså slik, enten_
