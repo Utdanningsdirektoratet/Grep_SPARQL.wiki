@@ -190,7 +190,10 @@ select  * where {
             u:erstatter ?erstatter .
     ?erstatter u:tittel ?erstTittel ;
                u:grep-type ?erstType .
-    FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
+    FILTER (
+               lang(?tittel) = "default" 
+               && (lang(?erstTittel) = "default")
+    )
 }
 ```
 <a href="#q14"><sup>Spørring 14</sup></a><br>Resultat:
