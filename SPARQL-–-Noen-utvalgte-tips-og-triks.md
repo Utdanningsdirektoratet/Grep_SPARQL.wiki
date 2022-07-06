@@ -242,7 +242,7 @@ SELECT DISTINCT * WHERE {
     )
 }
 ```
-<a href="#q17a"><sup>Spørring 17a</sup></a><br>
+<a href="#q17"><sup>Spørring 17</sup></a><br>
 
 > **Husk:** En læreplan kan ha 'status' "publisert", men ikke gyldig (ennå/lenger). Bruk derfor egenskapen 'gyldig-fra' og evt. 'gyldig-til' for å avgjøre om læreplanen er i bruk. Læreplanene bruker å bli publisert i god tid før de skal gjelde, slik at skolen kan forberede seg.
 
@@ -250,9 +250,9 @@ Legg også merke til `||` (OR) i det første regex-filteret. Her sier vi at vi k
 
 > Kodene til LK06-læreplaner består av tre bokstaver, etterfulgt av ett tall + bindesstrek + to tall (f.eks. NOR1-01), mens LK20-planer har dette mønsteret: Tre bokstaver, etterfulgt av to tall + bindestrek + to tall (f.eks. NOR01-06). Læreplan i norsk har disse revisjonene: NOR1-01, NOR1-02, NOR1-03, NOR1-04, NOR1-05 og så kom fagfornyelsen (LK20) og vi fikk NOR01-06.<br><br>De to siste tallene er altså løpenummer for revisjoner/versjoner av en og samme læreplan.<br><br>_Vi har bare måttet legge til en posisjon etter det vi kaller "grunnkoden" ("NOR") fordi vi for noen læreplaner er oppe i 9  ulike varianter av et fag, f.eks. MAT09-01, "Læreplan i matematikk fellesfag vg1 teoretisk (matematikk T)". Hadde vi ikke hatt to tall etter grunnkoden, ville vi fått problemer hvis det skulle dukke opp en tiende variant.<br><br>Dette er selvsagt en av ulempene med å putte menneskelig semantikk i koder. Fordelen er på den andre siden at lærere i hele landet kan kodene på sine fag, og da er det greit at det er et mennskelesbart mønster._
 
-Tilbake til regex-filteret på `?status` i spørringen over. Vi kan selvsagt skrive URLen til status-verdien direkte på objektplassen i spørringen, f.eks `?lp u:status st:publisert` der vi på forhånd har prefikset `PREFIX st:<https://<https://beta-grep4-rest.azurewebsites.net/kl06/v201906/status/status_>`, men det gjør spørringen miljøspesifikk, og som her – "https:\/\/beta-grep4-rest.azurewebsites.net/kl06/v201906/status/status_" som er verdien i Beta-miljøet er i Prod-miljøet "https:\/\/data.udir.no/kl06/v201906/status/status_". Men når du har testet spørringen din, og vil bruke Prod-miljøet i ditt produksjonssystem, kan du fint filtrere på publiserte elementer ved å skrive `?lp u:status st:publisert`, forutsatt at du tar med prefixen `PREFIX st: <https://data.udir.no/kl06/v201906/status/status_` i spørringen
+Tilbake til regex-filteret på `?status` i spørringen over. Vi kan selvsagt skrive URLen til status-verdien direkte på objektplassen i spørringen, f.eks `?lp u:status st:publisert` der vi på forhånd har prefikset `PREFIX st: <https://beta-data.udir.no/kl06/v201906/status/status_>`, men det gjør spørringen miljøspesifikk, og som i Beta-miljøet er "https:\/\/beta-data.udir.no/kl06/v201906/status/status_", er i Prod-miljøet "https:\/\/data.udir.no/kl06/v201906/status/status_". Med andre ord – status-verdien er ikke en del av ontologien (som kan nås via `u:`), men en 'url-data'-verdi. Men når du har testet spørringen din, og vil bruke Prod-miljøet i ditt produksjonssystem, kan du fint filtrere på publiserte elementer ved å skrive `?lp u:status st:publisert`, forutsatt at du tar med prefixen `PREFIX st: <https://data.udir.no/kl06/v201906/status/status_` i spørringen.
 
-> **NB:** Vi har en bug i Beta-miljøet som gjør at 'url-data'-verdier bruker navnerommet https:\/\/beta-grep4-rest.azurewebsites.net. Dette skal endres til https:\/\/beta-data.udir.no med det første. Vi endrer denne artikkelen til de riktige verdiene når dette er gjort.
+<br><br><br>
 
 ## Property paths
 **- om å kaste flyndre med SPARQL**<br>
