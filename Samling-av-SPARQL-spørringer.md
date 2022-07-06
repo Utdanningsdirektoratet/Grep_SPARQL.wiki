@@ -770,7 +770,7 @@ select ?lp ?dato ?aarstall where  {
 LIMIT 100
 ```
 
-Men en mer presis løsning når vi likevel skal behandle datoer, er å bruke skjemaer og funksjoner for behandling av dato. Se denne spørringen som gir det samme:
+Her er en annen variant av denne spørringen som gir det samme:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -784,7 +784,7 @@ where {
 ORDER BY DESC(?aarstall)
 limit 100 
 ```
-Da kan vi også behandle `?aarstrinn` som tall og ikke en tekststreng om vi skulle trenge å regne på ting. SPARQL er ganske "tilgivende" på den måten at du kan regne på tekststrenger som består av tall, men om du skulle eksportere spørringen, er det like greit definere årstall og datoer til nettopp årstall og datoer. 
+Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat. Dermed kan vi i neste linje gjøre det vi får av `?aarstall` om til årstall (med `BIND(YEAR`-funksjonen).
 
 ---
 ## SPARQL-spørringer som tilsvarer spesialspørringene i REST
@@ -802,6 +802,7 @@ SELECT  ?po ?poStatus ?poTittel WHERE {
     FILTER (lang(?poTittel) = "default")
 } ORDER BY ?poStatus ?po
 ```
+
 #### Henter ut alle programområder for et opplæringsfag
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
