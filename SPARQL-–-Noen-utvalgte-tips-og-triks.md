@@ -377,7 +377,7 @@ select ?lp ?dato (substr((?dato), 1, 4) AS ?aarstall) where  {
 } ORDER BY DESC(?aarstall)
 LIMIT 100
 ```
-I spørringen over, skjer alt dette i select-delen av spørringen. Da trenger vi ikke å skrive "BIND(" osv, – bindingen skjer implisitt. Men vi kan også putte variabeltildelingen inne i selve spørringen. Da er vi at vi må sette "BIND(" foran uttrykket:
+I spørringen over, skjer alt dette i select-delen av spørringen. Da trenger vi ikke å skrive "BIND(" osv, – bindingen skjer implisitt. Men vi kan også putte variabeltildelingen inne i selve spørringen. Da må vi sette "BIND(" foran uttrykket slik:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select ?lp ?dato ?aarstall where  {
