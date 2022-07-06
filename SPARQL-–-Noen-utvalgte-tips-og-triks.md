@@ -252,7 +252,7 @@ Legg også merke til `||` (OR) i det første regex-filteret. Her sier vi at vi k
 
 <a name="q17_om_status"></a>
 ### Litt om "status":
-Tilbake til regex-filteret på `?status` i spørringen over. Vi kan selvsagt skrive URLen til status-verdien direkte på objektplassen i spørringen, f.eks `?lp u:status st:publisert` der vi på forhånd har prefikset `PREFIX st: <https://beta-data.udir.no/kl06/v201906/status/status_>`, men det gjør spørringen miljøspesifikk. I Beta-miljøet er prefikset `st:` "https:\/\/beta-data.udir.no/kl06/v201906/status/status_", mens det samme prefikset er i Prod-miljøet  "https:\/\/data.udir.no/kl06/v201906/status/status_". Med andre ord – status-verdien er ikke en del av ontologien (som kan nås via `u:`), men en 'url-data'-verdi <a href="#f1"><sup>*1</sup></a>. Men når du har testet spørringen din, og vil bruke Prod-miljøet i ditt produksjonssystem, kan du fint filtrere på publiserte elementer ved å skrive `?lp u:status st:publisert`, forutsatt at du tar med prefixen `PREFIX st: <https://data.udir.no/kl06/v201906/status/status_` i spørringen.
+Tilbake til regex-filteret på `?status` i spørringen over. Vi kan selvsagt skrive URLen til status-verdien direkte på objektplassen i spørringen, f.eks `?lp u:status st:publisert` der vi på forhånd har prefikset `PREFIX st: <https://beta-data.udir.no/kl06/v201906/status/status_>`, men det gjør spørringen miljøspesifikk. I Beta-miljøet er prefikset `st:` "https:\/\/beta-data.udir.no/kl06/v201906/status/status_", mens det samme prefikset er i Prod-miljøet  "https:\/\/data.udir.no/kl06/v201906/status/status_". <a href="*1"></a>Med andre ord – status-verdien er ikke en del av ontologien (som kan nås via `u:`), men en 'url-data'-verdi <a href="#f1"><sup>*1</sup></a>. Men når du har testet spørringen din, og vil bruke Prod-miljøet i ditt produksjonssystem, kan du fint filtrere på publiserte elementer ved å skrive `?lp u:status st:publisert`, forutsatt at du tar med prefixen `PREFIX st: <https://data.udir.no/kl06/v201906/status/status_` i spørringen.
 
 <br><br><br>
 
@@ -406,7 +406,7 @@ Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:d
 
 <br><br><br>
 ----
-> <a name="f1">Fotnote 1:</a><br> _Merk at status-verdiene ligger i samme navnerom som når vi spør etter 'url-data' for alle elementer i Grep, altså slik, enten_
+> <a name="f1">Fotnote 1:</a><sup><a href="#*1">Se "*1" i teksten</a></sup><br> _Merk at status-verdiene ligger i samme navnerom som når vi spør etter 'url-data' for alle elementer i Grep, altså slik, enten_
 > - _http\:\/\/data.udir.no/kl06/v201906/status/status_publisert eller_
 > - _http\:\/\/data.udir.no/kl06/v201906/status/status_utgaatt._
 >
