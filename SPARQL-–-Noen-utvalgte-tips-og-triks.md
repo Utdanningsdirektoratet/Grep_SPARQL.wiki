@@ -25,8 +25,10 @@ PREFIX foaf: \<http://xmlns.com/foaf/0.1/<nocode>></nocode> <br>
 |---------|----------|-------:|
 | [pnr:14046512345](https://www.eksempel.no/personnummer/14046512345) | [foaf:name](http://xmlns.com/foaf/0.1/name) | "Are" |
 
-<br>
+
+
 > SPARQL står for  "Simple Protocol and RDF (Resource Description Framework) Query Language".<br>
+
 <br>
 
 <a name="q1"></a>Den mest grunnleggende spørringen du kan skrive, er:
@@ -92,7 +94,7 @@ select distinct ?type where {
     [] u:grep-type ?type
 }
 ```
-Vi bruker symbolet for array (`[]`) når vi ikke bryr oss om hvilke elementer som er i arrayet, og i denne konkrete spørringen spør vi jo uansett bare etter det vi har kalt ?type.
+Vi bruker symbolet for array (`[]`) når vi ikke bryr oss om hvilke elementer som er i arrayet, og i denne konkrete spørringen spør vi jo uansett bare etter det vi har kalt ?type. I denne sammenhengen er ikke dette et tomt array, men et symbol for array som representerer en mengde gitt av de andre delene av grafmønsteret vi beskriver i spørringen.
 
 
 <a name="q7"></a>Den forrige spørringen gir altså alt som er definert som grep-typer i Grep-databasen, men det finnes også to universelle metoder som fungerer for alle RDF/SPARQL-repoer, enten:
