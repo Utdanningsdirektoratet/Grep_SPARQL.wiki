@@ -91,7 +91,7 @@ select distinct ?type where {
 ```
 <a href="#q6"><sup>Spørring 6</sup></a><br>Her ser du vi har skrevet `distinct` i select-delen av spørringen, og i tillegg ber vi om at bare `?type` skal vises i resultatet ("type" blir da overskriften for raden i tabellen du får i resultatet). Distinct, fordi vi ikke vil ha med alle elementer som er av de ulike typene (altså innholdet i arrayet), men kun de ulike typene én gang hver (distinkt).
 
-<a name="q7">Apropos array – den neste spørringen kan også skrives slik:
+<a name="q7"></a>Apropos array – den neste spørringen kan også skrives slik:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -151,7 +151,7 @@ select  * where {
 |1|"Læreplan i norsk"@default|
 
 Vi i Grep har diktet opp et språk vi har kalt @default for å kunne hente tekstverdien på det språket som læreplanen er fastsatt på (forskriftsfestet språk). Læreplaner kan enten være fastsatt på bokmål, nynorsk eller nordsamisk. 
-<a name="q12">Hvis du lurer på hvilket språk læreplanen er fastsatt på, kan du legge til dette i spørringen:
+<a name="q12"></a>Hvis du lurer på hvilket språk læreplanen er fastsatt på, kan du legge til dette i spørringen:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -167,7 +167,7 @@ select  * where {
 |1|"Læreplan i norsk"@default| d:nob |
 
 Legg merke til semikolon og punktum i spørringen over. Vi kan spørre videre på `d:NOR01` ved å bruke `;` på slutten av hver linje helt til vi er ferdige. Da avslutter vi med `.`.
-<a name="q13">Men følgende spørring er egentlig helt den samme:
+<a name="q13"></a>Men følgende spørring er egentlig helt den samme:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -179,7 +179,7 @@ select  * where {
 ```
 <a href="#q13"><sup>Spørring 13</sup></a><br>Men da må vi i tilfelle avslutte hver linje med `.`. Ingen tvil om at metoden med `;` er enklere og mer oversiktlig.
 
-<a name="q14">Videre – vi kan hente ut hvilken læreplan `NOR01-06` erstatter, og vi tar med tittelen til denne i samme slengen:
+<a name="q14"></a>Videre – vi kan hente ut hvilken læreplan `NOR01-06` erstatter, og vi tar med tittelen til denne i samme slengen:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -200,13 +200,13 @@ select  * where {
 
 Legg merke til at når vi får fram noe fra en variabel, kan vi spørre videre på denne (som i ` ?erstatter u:tittel ?erstTittel .`), og vi kan borre videre  – for eksempel som her – finne hvilken Grep-type vi har fått fram. Vi har her også lagt til en linje under NOR01-06 for å finne grep-typen for denne for sammenligning. Her ser du at vi har to læreplan-typer: 'laereplan' (for LK06-planene) og 'laereplan_lk20' (for LK20-planene).
 
-<a name="q15">Legg også merke til filteret nederst i spørringen. Det samme kan skrives slik:
+<a name="q15"></a>Legg også merke til filteret nederst i spørringen. Det samme kan skrives slik:
 ```sparql
     FILTER(lang(?tittel) = "default")
     FILTER (lang(?erstTittel) = "default")
 ```
 <a href="#q15"><sup>Spørring 15</sup></a><br>
-<a name="q16">Apropos filter – vi kan også bruke regulære uttrykk (regular expressions/regex) i filtre. I spørringen under, spør vi etter alle læreplaner av LK20-typen som inneholder "norsk" i tittelen:
+<a name="q16"></a>Apropos filter – vi kan også bruke regulære uttrykk (regular expressions/regex) i filtre. I spørringen under, spør vi etter alle læreplaner av LK20-typen som inneholder "norsk" i tittelen:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -226,7 +226,7 @@ ORDER BY ?lp
 ## Property paths
 **- om å kaste flyndre med SPARQL**<br>
 
-<a name="q17">Vi tar utgangspunkt i spørringen over som handler om at en læreplan erstatter en annen læreplan. 
+<a name="q17"></a>Vi tar utgangspunkt i spørringen over som handler om at en læreplan erstatter en annen læreplan. 
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -241,7 +241,7 @@ select  * where {
 } ORDER BY ?gyldigFra
 ```
 <a href="#q17"><sup>Spørring 17</sup></a><br>Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og helt fram til dagens revisjon, NOR01-06.
-<a name="q18">NOR01-06 erstatter NOR1-05 som erstatter NOR1-04 som erstatter NOR1-03 som erstatter NOR1-02 som til slutt erstatter NOR1-01. For å få fram dette i SPARQL, trenger vi bare å tilføye ett eneste tegn, nemlig `*` etter predikatet `u:erstatter`, slik: `u:erstatter* ?erstatter .`
+<a name="q18"></a>NOR01-06 erstatter NOR1-05 som erstatter NOR1-04 som erstatter NOR1-03 som erstatter NOR1-02 som til slutt erstatter NOR1-01. For å få fram dette i SPARQL, trenger vi bare å tilføye ett eneste tegn, nemlig `*` etter predikatet `u:erstatter`, slik: `u:erstatter* ?erstatter .`
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 select  * where { 
@@ -259,13 +259,13 @@ Hvis du ikke vil ha med elementet du har tatt utgangspunkt i, erstatter du `*` m
 
 Du kan gjøre samme øvelsen med `u:erstattes-av`. Dette er den samme relasjonen, bare andre veien.
 
-<a name="q19">Spørringen over bruker et prinsipp i SPARQL, kalt "Property Path". Vi kan skrive
+<a name="q19"></a>Spørringen over bruker et prinsipp i SPARQL, kalt "Property Path". Vi kan skrive
 ```sparql
 d:NOR01-06 u:erstatter/u:erstatter/u:erstatter ?erstatter
 ```
 <a href="#q19"><sup>Spørring 19</sup></a><br>for å "sprette" tre ganger, men utfordringen er at vi ofte ikke vet hvor mange "sprett" vi trenger for å komme til endes i denne erstatter-rekken. Derfor er altså `u:erstatter*` en smart løsning.
 
-<a name="q20">Eksempelet nedenfor er også et matnyttig eksempel på bruk av property path. Her spør vi etter fagkoder for en gitt læreplan:
+<a name="q20"></a>Eksempelet nedenfor er også et matnyttig eksempel på bruk av property path. Her spør vi etter fagkoder for en gitt læreplan:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -276,7 +276,7 @@ select  * where {
 <a href="#q20"><sup>Spørring 20</sup></a><br>Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av proprties. Derav navnet "Proprty Paths".
 ![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png)
 
-<a name="q21">Hvis man skulle spørre om de samme uten å bruke Property Path, ville spørringen se slik ut:
+<a name="q21"></a>Hvis man skulle spørre om de samme uten å bruke Property Path, ville spørringen se slik ut:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -307,7 +307,7 @@ Men problemet er at LK20-læreplanene har en ekstra posisjon etter bokstavdelen 
 
 Løsningen kan være å kombinere funksjonene ```BIND```, ```BIND(IF``` og konkatinering ```CONCAT```. Vi konstruerer rett og slett vår egen kode vi kan sortere på.
 
-<a name="q22">For eksempel slik:
+<a name="q22"></a>For eksempel slik:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?kode ?tittel where { 
