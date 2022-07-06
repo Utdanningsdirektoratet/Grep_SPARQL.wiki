@@ -752,10 +752,25 @@ ORDER BY DESC(?antKm)
 Her ønsker vi å bare få ut årstallet fra strengen "sist-endret" for læreplaner
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-select ?lp ?dato (substr((?dato), 1, 4) AS ?år) where  {
+select ?lp ?dato (substr((?dato), 1, 4) AS ?aarstall) where  {
     ?lp a u:laereplan_lk20 ;
           u:sist-endret ?dato .
-} ORDER BY DESC(?år)
+} ORDER BY DESC(?aarstall)
+```
+
+Men en mer presis løsning når vi likevel skal behandle datoer, er å bruke skjemaer og funksjoner for behandling av dato. Se denne spørringen som gir det samme:
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+select ?lp ?dato ?aarstall
+where {
+    ?lp a u:laereplan_lk20 ;
+        u:sist-endret ?dato
+    BIND (xsd:dateTime(?dato) AS ?sistEndretDato) 
+    BIND (YEAR(?sistEndretDato) as ?aarstall)    
+} 
+ORDER BY DESC(?aarstall)
+limit 100 
 ```
 
 
