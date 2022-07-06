@@ -406,7 +406,7 @@ Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:d
 
 <br><br><br>
 ----
-> <a name="f1">Fotnote 1:</a><sup><a href="#*1">Se "*1" i teksten</a></sup><br> _Merk at status-verdiene ligger i samme navnerom som når vi spør etter 'url-data' for alle elementer i Grep, altså slik, enten_
+> <a name="f1">Fotnote 1:</a><br> _Merk at status-verdiene ligger i samme navnerom som når vi spør etter 'url-data' for alle elementer i Grep, altså slik, enten_
 > - _http\:\/\/data.udir.no/kl06/v201906/status/status_publisert eller_
 > - _http\:\/\/data.udir.no/kl06/v201906/status/status_utgaatt._
 >
@@ -414,3 +414,4 @@ Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:d
 > - _`PREFIX st: <http://data.udir.no/kl06/v201906/status/status_>`_
 >
 > _Da kan vi kalle på de to statusene ved enten å skrive `st:publisert` eller `st:utgaatt`._
+> <sup>(<a href="#*1">Se "*1" i teksten</a>)</sup>
