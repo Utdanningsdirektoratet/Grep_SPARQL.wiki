@@ -121,7 +121,7 @@ select distinct ?type where {
 ## Det nest mest grunnleggende
 Nå kan vi utvide spørringene for å finne det du vil ha fram i spørringen, men også traversere og spørre videre i objekter som er relatert til det objektet vi ser på. Vi ser også på hvordan vi håndterer språkversjoner av tekststrenger.
 
-<a name="q10"></a>Vi tar utgangspunkt i <a href="q3">spørring 3, "oppslag på element"</a>. Her bytter vi variabelen `?p` med noe vi fant i resultatet, nemlig `u:tittel`, så kaller vi objekt-variabelen `?tittel`:
+<a name="q10"></a>Vi tar utgangspunkt i <a href="#q3">spørring 3, "oppslag på element"</a>. Her bytter vi variabelen `?p` med noe vi fant i resultatet, nemlig `u:tittel`, så kaller vi objekt-variabelen `?tittel`:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 select * where { 
