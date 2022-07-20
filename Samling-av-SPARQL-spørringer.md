@@ -79,7 +79,7 @@ WHERE {
 }
 ```
 
-I praksis en bedre løsning siden mange av predikatene (?property) fører til [[blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]. Disse kan elimineres med MINUS-funksjonen slik:
+Spørringen nedenfor er i praksis en bedre løsning siden mange av predikatene (?property) fører til [[blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]. Disse kan elimineres med MINUS-funksjonen slik:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?property WHERE  { 
@@ -93,11 +93,11 @@ SELECT DISTINCT ?property WHERE  {
 ```
 
 
-#### List opp hva et gitt element har (url-data)
+#### List opp hva et gitt element har
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 SELECT * WHERE {
-    d:NOR1-05 ?p ?o
+    d:NOR01-06 ?p ?o
 }
 ```
 ## Statistikk
