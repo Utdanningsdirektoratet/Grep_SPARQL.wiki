@@ -1,6 +1,6 @@
 Denne siden er en del av [[Endringslogg|Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
 > <strong>Vår referanse:</strong> GREPF-1711<br>
-> <strong>Status:</strong> Lagt i TODO<br>
+> <strong>Status:</strong> Ferdig – er til akseptansetesting<br>
 
 
 ## Beskrivelse
