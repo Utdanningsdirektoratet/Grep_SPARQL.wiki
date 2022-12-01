@@ -2,7 +2,7 @@ Denne oppgaven hører til releasen [[GraphDB-1.7.0]]
 
 ***
 
-# Språknivå inn i GraphDB
+# GREPF-1622 – Språknivå inn i GraphDB
 
 ## Løsningsbeskrivelse
 Det opprettes egen greptype for språknivå som refereres til fra språk-fagkoder. Dette må inn i GraphDB.
