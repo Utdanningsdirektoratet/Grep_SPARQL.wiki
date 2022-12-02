@@ -18,5 +18,11 @@ SELECT * WHERE {
     FILTER (regex(str(?p), "bygger", "i"))
 }
 ```
-Spørringen vil resultere i én forekomst av hver programområde-kode der ?p = "bygger-paa-programomraade", men duplikater av ?p = "gyldighet-bygger-paa-programomraade" hvor ?o er ulike blanke noder.<br>
+Spørringen vil resultere i én forekomst av hver programområde-kode der ?p = "bygger-paa-programomraade", men der det forekommer duplikater av ?p = noe med "gyldighet-bygger-paa-programomraade..." for en kode, få verdier som "gyldighet-bygger-paa-programomraade..." for den første, og "gyldighet-2-bygger-paa-programomraade..." for den andre for å skille dem. Her vil ?o være ulike blanke noder hvor du finner gyldighetsinformasjonen.<br>
 ELAUT3---- byttes ut i spørringen med faktiske forekomster når dette foreligger. 
+
+| | p | o |
+|:--: | :---:   | :---: |
+|1| http://psi.udir.no/ontologi/kl06/bygger-paa-programomraade | http://psi.udir.no/kl06/ELAUT2---- |
+|2| http://psi.udir.no/ontologi/kl06/gyldighet-bygger-paa-programomraade-ELAUT2---- | _:genid-84e3efe30eda44f6aab5f95d3f57048f-b1 |
+|3| http://psi.udir.no/ontologi/kl06/gyldighet-2-bygger-paa-programomraade-ELAUT2---- | _:genid-84e3efe30eda44f6aab5f95d3f57048f-b0 |
