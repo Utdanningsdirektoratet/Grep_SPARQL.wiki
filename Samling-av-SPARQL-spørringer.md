@@ -709,6 +709,10 @@ SELECT DISTINCT ?up ?po ?poTittel ?lp ?fagtype ?sluttkompetanse ?yrkesTittel WHE
 }
 ORDER BY ?up ?po ?lp ?poStatus
 ```
+
+#### Gyldige kryssløp det kan søkes på i et gitt tidspunkt (et-litt-vrient-SPARQL-case)
+Se artikkelen [[Gyldige-kryssløp-det-kan-søkes-på-i-et-gitt-tidspunkt-(et-litt-vrient-SPARQL-case)]]
+
 #### Liste over læreplaner for kun yrkesfag (uten fellesfag)
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
