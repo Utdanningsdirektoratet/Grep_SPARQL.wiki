@@ -8,7 +8,7 @@ Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfo
 - [Property Paths - om å kaste flyndre med sparql](#property-paths)
 - [Sorteringskode for læreplan, uavhengig av revisjon](#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
 - [Behandle datoer (gjøre om dato til årstall)](#behandle-datoer-gjøre-om-dato-til-årstall)
-- [Gyldige kryssløp det kan søkes på i et gitt tidspunkt (et litt vrient SPARQL case)](#gyldige-kryssl%C3%B8p-det-kan-s%C3%B8kes-p%C3%A5-i-et-gitt-tidspunkt-et-litt-vrient-sparql-case))
+- [Gyldige kryssløp det kan søkes på i et gitt tidspunkt (et litt vrient SPARQL case)](#gyldige-kryssl%C3%B8p-det-kan-s%C3%B8kes-p%C3%A5-i-et-gitt-tidspunkt-et-litt-vrient-sparql-case)
 
 En slags YouTube-versjon av noe av det du finner på denne siden: https://www.youtube.com/watch?v=4U1qRC4AUAE
 
