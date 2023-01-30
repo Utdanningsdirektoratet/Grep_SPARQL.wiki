@@ -380,7 +380,7 @@ select distinct ?lp ?lpTittel ?kmsKode ?kmsTittel ?km ?tittel  where {
 } ORDER BY ?lp ?kms ?km
 ```
 
-#### List alle kompetansemål (LK20), vis default-språk, men tving nordsamisk til å vise bokmål
+#### List kompetansemål (LK20), vis default-språk, men tving nordsamisk til å vise bokmål
 Legg spesielt merke til avsnittet der vi binder nordsamisk (@sme) til bokmål (@nob). I denne spørringen har vi i tillegg listet opp tilgjengelige språk som tilhørende læreplan har (kolonnen helt til høyre i resultatet). Av kapasitetshensyn har vi også satt en LIMIT på 1000, men denne kan fjernes ved ved faktisk bruk.
 ```sparql
 # Alle kompetansemål (LK20) sortert etter læreplan, kompetansemålsett og rekkefølgen til kompetansemålet innenfor hvert  kompetansemålsett
