@@ -5,6 +5,7 @@
 - [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]] ([[eng|engSamling-av-SPARQL-spørringer]])
   - [[Noen sparql-tips og triks|SPARQL-–-Noen-utvalgte-tips-og-triks]]
 - [[Endringslogg|Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+- [[Eksperimentering med tillegg til Grep]]
 - [[Ta kontakt med oss]]
 ## Artikler
 - [[Prefikser]]
