@@ -1,5 +1,5 @@
-Denne siden er en del av [[Eksperimentering med tillegg til Grep]]
----
+>Denne siden er en del av [[Eksperimentering med tillegg til Grep]]
+
 Som et ledd i å eksperimentere med hvordan vi kan berike Grep – eller omvendt – finne datasett som kan bli rikere ved å kobles mot Grep, har vi her tatt for oss [Rammeverk for grunnleggende ferdigheter](https://www.udir.no/laring-og-trivsel/rammeverk/rammeverk-for-grunnleggende-ferdigheter/) (lenke til teksten på udir.no). Dette er riktig nok en tekst der målgruppen var læreplangruppene som skrev læreplanen, men dette kan likevel ses på som et innblikk i forarbeidet til utviklingen av de grunnleggende ferdighetene i læreplanen.<br>
 
 ## Dette har vi gjort
