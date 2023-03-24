@@ -1,6 +1,4 @@
-# Ontologi for Grep
-
-## Eksperiment
+# Eksperiment
 Vi har laget et utkast til ontologi for Grep og lagt denne i et eget SPARQL-repo i Beta. Gå til https://sparql-beta-data.udir.no/sparql og velg repositoriet "Ontologi".
 
 Du kan også se ontologien som fil, og da i Turtle-serialisering: [owl-eksperiment_kl06_20230324.ttl](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/ontologi-draft/owl-eksperiment_kl06_20230324.ttl).
