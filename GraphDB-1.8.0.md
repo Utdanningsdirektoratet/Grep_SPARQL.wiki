@@ -37,7 +37,6 @@ Dette gjelder:
 Det betyr at du nå f.eks. kan be om:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select * where { 
    d:eksamensform_6 ?p ?o 
 } 
@@ -46,7 +45,6 @@ Akkurat dette var litt etterlengtet, for vi har fått flere spørsmål om å få
 
 Disse er også gjort til typer, slik at du kan be om forekomster av disse, f.eks.:
 ```sparql
-PREFIX d: <http://psi.udir.no/kl06/> 
 PREFIX u: <http://psi.udir.no/ontologi/kl06/> 
 select * where { 
     ?s a u:eksamensform 
