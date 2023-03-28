@@ -5,7 +5,7 @@ Releasen GraphDB 1.8.0 (28. mars 2023), inneholder følgende saker:<br>
 * tilgjengeliggjøre "sist-endret" på enkelte objekter
 * detaljvisning (titler m.m.) på flere som manglet dette
 
-### sist-endret
+## sist-endret
 Dette gjelder følgende typer:
 * aarstrinn
 * eksamensform
@@ -25,7 +25,7 @@ Det er selvsagt ikke alle av disse hvor det gir noen praktisk mening å vite "si
 
 Det som derimot gir mer verdi, vil vi tro, er neste sak:
 
-### Detaljvisning (titler m.m.) på flere som manglet dette
+## Detaljvisning (titler m.m.) på flere som manglet dette
 Dette gjelder:
 * eksamensform
 * eksamensordning
