@@ -1,0 +1,52 @@
+> Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+
+---
+Releasen GraphDB 1.8.0 (28. mars 2023), inneholder følgende saker:<br>
+* tilgjengeliggjøre "sist-endret" på enkelte objekter
+* detaljvisning (titler m.m.) på flere som manglet dette
+
+### Sist endret
+Dette gjelder følgende typer:
+* aarstrinn
+* eksamensform
+* eksamensordning
+* fagtype
+* karakter
+* merkelapp
+* opplæringsnivaa
+* semester
+* spraak
+* spraaknivaa
+* status
+* trekkordning
+* vurderingsuttrykk
+
+Det er selvsagt ikke alle av disse hvor det gir noen praktisk mening å vite "sist-endret"-dato, men for vår del var det et poeng å behandle all data likt i eksporten fra json til jsonld og dermed RDF/SPARQL.
+
+Det som derimot gir mer verdi, vil vi tro, er neste sak:
+
+### Detaljvisning (titler m.m.) på flere som manglet dette
+Dette gjelder:
+* eksamensform
+* eksamensordning
+* trekkordning
+* vurderingsuttrykk
+
+Det betyr at du nå f.eks. kan be om:
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select * where { 
+   d:eksamensform_6 ?p ?o 
+} 
+```
+Akkurat dette var litt etterlengtet, for vi har fått flere spørsmål om å få tilgjengeliggjort (særlig) titler.
+
+Disse er også gjort til typer, slik at du kan be om forekomster av disse, f.eks.:
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/> 
+PREFIX u: <http://psi.udir.no/ontologi/kl06/> 
+select * where { 
+    ?s a u:eksamensform 
+}
+```
