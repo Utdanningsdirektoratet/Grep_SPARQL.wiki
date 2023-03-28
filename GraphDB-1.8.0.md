@@ -21,7 +21,7 @@ Dette gjelder følgende typer:
 * trekkordning
 * vurderingsuttrykk
 
-Det er selvsagt ikke alle av disse hvor det gir noen praktisk mening å vite "sist-endret"-dato, men for vår del var det et poeng å behandle all data likt i eksporten fra json til jsonld og dermed RDF/SPARQL.
+Det er selvsagt ikke alle av disse hvor det gir noen praktisk mening å vite "sist-endret"-dato. For eksempel er 'status' en gammel ringrev som har vært med fra tidenes morgen, og vi har heller ingen planer om å gjøre noen endringer på disse ("publisert" og "utgått"), men for vår del var det et poeng i seg selv å behandle all data likt i eksporten fra json til jsonld og dermed RDF/SPARQL.
 
 Det som derimot gir mer verdi, vil vi tro, er neste sak:
 
