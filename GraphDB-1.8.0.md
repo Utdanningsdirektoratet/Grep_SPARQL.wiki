@@ -1,7 +1,7 @@
 > Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
 
 ---
-Releasen GraphDB 1.8.0 (28. mars 2023), inneholder følgende saker:<br>
+Releasen GraphDB 1.8.0 (28. mars 2023 mellom 16:00 og 18:00), inneholder følgende saker:<br>
 * tilgjengeliggjøre "sist-endret" på enkelte objekter
 * detaljvisning (titler m.m.) på flere som manglet dette
 
