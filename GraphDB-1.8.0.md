@@ -5,7 +5,7 @@ Releasen GraphDB 1.8.0 (28. mars 2023), inneholder følgende saker:<br>
 * tilgjengeliggjøre "sist-endret" på enkelte objekter
 * detaljvisning (titler m.m.) på flere som manglet dette
 
-## sist-endret
+## tilgjengeliggjøre 'sist-endret' på flere objekter
 Dette gjelder følgende typer:
 * aarstrinn
 * eksamensform
