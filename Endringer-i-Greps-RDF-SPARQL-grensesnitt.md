@@ -12,7 +12,8 @@
 - ✔️ [[GraphDB 1.5.1]] (2021-08-27) | Gyldighet på koblinger mot opplæringsfag
 - ✔️ [[GraphDB 1.5.2]] (2021-10-06) | json/jsonld-dump
 - ✔️ [[GraphDB 1.5.3]] (2022-04-06) | Tidligere navn
-- 📅 [[GraphDB 1.7.0]] (dato ikke satt, men er neste release) | Fjerning av falske blanke noder, språknivå og håndtere samme kode i bygger-paa-programomraade for programområder
+- ✔️ [[GraphDB 1.7.0]] (2022-12-06) | Fjerning av falske blanke noder, språknivå og håndtere samme kode i bygger-paa-programomraade for programområder
+- 📅 [[GraphDB 1.8.0]] (2023-03-28) | Tilgjengeliggjøre "sist-endret" på enkelte objekter, samt detaljvisning (titler m.m.) på flere som manglet dette
 - 📅 
 
 ### Andre ting vi jobber med:
