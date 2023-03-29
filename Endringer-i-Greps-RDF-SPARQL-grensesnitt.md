@@ -14,6 +14,7 @@
 - ✔️ [[GraphDB 1.5.3]] (2022-04-06) | Tidligere navn
 - ✔️ [[GraphDB 1.7.0]] (2022-12-06) | Fjerning av falske blanke noder, språknivå og håndtere samme kode i bygger-paa-programomraade for programområder
 - ✔️ [[GraphDB 1.8.0]] (2023-03-28) | Tilgjengeliggjøre "sist-endret" på enkelte objekter, samt detaljvisning (titler m.m.) på flere som manglet dette
+- 📅 [[GraphDB 1.9.0]] (dato ikke satt) | Typing" av en rekke objekter som ikke er typer i dag
 - 📅 
 
 ### Andre ting vi jobber med:
