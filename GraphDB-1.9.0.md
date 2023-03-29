@@ -1,4 +1,6 @@
 > Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+> 
+> [Se den samme saken, men tilpasset REST-API (json)](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Typing-av-en-rekke-objekter-som-ikke-er-typer-i-dag)
 
 ---
 Releasen GraphDB 1.9.0 (dato ikke satt), inneholder følgende saker:<br>
@@ -6,7 +8,32 @@ Releasen GraphDB 1.9.0 (dato ikke satt), inneholder følgende saker:<br>
 
 
 # "Typing" av en rekke objekter som ikke er typer i dag
-Dette gjelder (lista fungerer som innholdsfortegnelse):
+
+Internt i Grep – eller under panseret om du vil – har vi en del objekter som ikke er definert som typer i databasen, men som inneholder det vi kaller "hjelpedata" som kan brukes av typer rundt omkring i Grep. Forekomster av disse kan ikke listes opp for seg selv, men forekommer bare i f.eks. json-objekter for ulike typer. Ta for eksempel programområdet [NAAGR3----](https://data.udir.no/kl06/v201906/programomraader/NAAGR3----) og dens egenskap "sluttkompetanse". Det ser slik ut i dag:
+```json
+"sluttkompetanse": [
+    {
+      "beskrivelse": [
+        {
+          "spraak": "default",
+          "verdi": "Fagbrev"
+        },
+        {
+          "spraak": "nob",
+          "verdi": "Fagbrev"
+        }
+      ],
+      "uri": "http://psi.udir.no/kl06/sluttkompetanse_fagbrev",
+      "grep-type": "http://psi.udir.no/ontologi/kl06/sluttkompetanse"
+    }
+  ],
+```
+Her ser vi at det "proklameres" at sluttkompetanse er av ```"grep-type": "http://psi.udir.no/ontologi/kl06/sluttkompetanse"```, men vi finner ingen egenskap ```"url-data"``` som gjør at vi kan slå opp ```"https://data.udir.no/kl06/v201906/sluttkompetanse/sluttkompetanse_fagbrev"``` som vi kunne forventet av grep-typer. Og her i SPARQL kan vi heller ikke slå opp ```"uri": "http://psi.udir.no/kl06/sluttkompetanse_fagbrev"``` for å få fram 
+```"tittel"``` eller de andre egenskapene vi ser i json-objektet ovenfor.
+
+Derfor har vi nå gjort disse elementene til typer som vi kan slå opp på samme måten som andre grep-typer vi finner i Grep.
+
+Dette gjelder (og lista fungerer som innholdsfortegnelse):
 * [dokumenttype](#dokumenttype)
 * [loepstype](#loepstype)
 * [merknadstype](#merknadstype)
