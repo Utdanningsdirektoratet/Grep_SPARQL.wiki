@@ -20,6 +20,7 @@
 ### Andre ting vi jobber med:
 - [[Fjerning av falske blanke noder]]
 - [URI-oppslag](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/URI-oppslag) (påbegynt. Lenken er til REST-wikien vår)
-- [[Ontologi for Grep]] (under fundering/planlegging/eksperimentering). Fullt mulig vi går for [SKOS](https://data.norge.no/specification/skos-ap-no-begrep/))
+<!-- - [[Ontologi for Grep]] (under fundering/planlegging/eksperimentering). Fullt mulig vi går for [SKOS](https://data.norge.no/specification/skos-ap-no-begrep/)) -->
+- [[Ontologi for Grep]] (under utprøving. Det er også mulig vi også går for [SKOS](https://data.norge.no/specification/skos-ap-no-begrep/))
 - [[Eksperimentering med tillegg til Grep]]
 - [[Mapping av kompetansemål mellom gammel og ny laereplan_lk20]] (før første tilfelle av revisjon av LK20-planer)
