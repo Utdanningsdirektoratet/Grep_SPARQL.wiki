@@ -1,4 +1,4 @@
-> Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+> Denne siden er en del av [[Videreutvikling]]
 
 ---
 Releasen GraphDB 1.8.0 (28. mars 2023), inneholder følgende saker:<br>
