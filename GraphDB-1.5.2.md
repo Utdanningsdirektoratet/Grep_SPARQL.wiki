@@ -1,4 +1,4 @@
-> Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+> Denne siden er en del av [[Videreutvikling]]
 
 ---
 Denne saken er beskrevet i REST-APIet vårt. Se:
