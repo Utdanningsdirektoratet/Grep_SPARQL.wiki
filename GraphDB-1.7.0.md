@@ -1,4 +1,4 @@
-> Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+> Denne siden er en del av [[Videreutvikling]]
 
 ---
 Releasen GraphDB 1.7.0 (6. desember 2022), inneholder følgende saker:
