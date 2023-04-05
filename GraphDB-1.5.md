@@ -1,4 +1,4 @@
-Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+Denne siden er en del av [[Videreutvikling]]
 
 ---
 Releasen GraphDB 1.5 (2021-07-05), inneholder kun én sak, og omfatter en rettelse av noe som kommer ut feil i dag. Endringen vil kunne merkes først påfølgende natt, ca. kl. 00:15. Se beskrivelse av saken nedenfor.
