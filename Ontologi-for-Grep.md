@@ -106,7 +106,6 @@ where {
     #BIND(REPLACE(STR(?rg), ".*/", "") AS ?rng)
     # eller: 
     BIND(REPLACE(STR(?rg), ".*[/#]", "") AS ?rng)
-
 }
 GROUP BY ?property ?tittel ?definisjon ?label ?definition 
 ORDER BY ?property
