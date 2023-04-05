@@ -5,7 +5,7 @@ Vi har laget et utkast til ontologi for Grep og lagt denne i et eget SPARQL-repo
 
 Du kan også se ontologien som fil, og da i [Turtle](https://www.w3.org/TR/turtle/)-serialisering: [owl-eksperiment_kl06_20230324.ttl](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/ontologi-draft/owl-eksperiment_kl06_20230324.ttl).
 
-### Ontologien inneholder
+## Ontologien inneholder
 * Klasser
   * alle grep-typer er definert som owl:Class (i tillegg til rdf:type)
 * Objekt-egenskaper (owl:ObjectProperty)
@@ -80,4 +80,38 @@ select ?lp where {
 ```
 Denne spørringen tok 34s. da vi sjekket sist, mens den forrige tok bare 0.1s. Årsaken er at vi i denne spørringen i prinsippet har en s-p-o-spørring (`?s ?p ?o`), altså at vi tar utgangspunkt i tre variabler, som i praksis betyr alle tripler i hele databasen. Spørringen løper da igjennom alle tripler, og sjekker mot det vi har skrevet under `repository:Ontologi` for hver trippel. Det er tungt.
 
+## Spørring som gir full oversikt over alle owl:ObjectProperty eller owl:DatatypeProperty
+Gå til https://sparql-beta-data.udir.no/sparql og velg repoet "Ontologi", klikk på SPARQL i venstremenyen og kjør følgende spørring:
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+select ?property ?tittel ?definisjon ?label ?definition 
+(concat(group_concat(distinct ?dom;separator=', ')) as ?domain)
+(concat(group_concat(distinct ?rng;separator=', ')) as ?range)
+where {
+	?property a owl:DatatypeProperty ; # evt owl:ObjectProperty
+       rdfs:label ?label ;
+       rdfs:label ?tittel ;
+       rdfs:comment ?definisjon ;
+       rdfs:comment ?definition ;
+       rdfs:domain ?dm ;
+       rdfs:range ?rg .
+    FILTER(lang(?tittel)="nb")
+    FILTER(lang(?definisjon)="nb")
+    FILTER(lang(?label)="en")
+    FILTER(lang(?definition)="en")
+    BIND(REPLACE(STR(?dm), ".*/", "") AS ?dom)
+    # enten
+    #BIND(REPLACE(STR(?rg), ".*/", "") AS ?rng)
+    # eller: 
+    BIND(REPLACE(STR(?rg), ".*[/#]", "") AS ?rng)
+
+}
+GROUP BY ?property ?tittel ?definisjon ?label ?definition 
+ORDER BY ?property
+```
+Endre fra owl:DatatypeProperty til owl:ObjectProperty for å bytte til å vise alle owl:ObjectProperty
+
+<br><br><br>
 [[Ta kontakt med oss]] om du har synspunkter om dette, har ideer eller forslag til endringer.
