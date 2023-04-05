@@ -1,6 +1,6 @@
-Denne siden er en del av [[Endringslogg|Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+Denne siden er en del av [[Videreutvikling]]
 > <strong>Vår referanse:</strong> GREPF-1711<br>
-> <strong>Status:</strong> Ferdig utviklet – er til akseptansetesting<br>
+> <strong>Status:</strong> Satt i produksjon 06.12.2022<br>
 
 
 ## Beskrivelse
