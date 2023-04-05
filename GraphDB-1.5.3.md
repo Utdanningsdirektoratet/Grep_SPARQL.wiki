@@ -1,4 +1,4 @@
-> Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+> Denne siden er en del av [[Videreutvikling]]
 
 ---
 Releasen GraphDB 1.5.3 (2022-04-06), inneholder kun én sak, og handler om å forflate og løfte opp gyldighetsinformasjon for koblinger fra historiske navn og tilkoblet element, noe som er et nytt innhold i Grep.
