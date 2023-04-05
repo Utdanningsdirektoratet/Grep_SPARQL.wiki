@@ -16,8 +16,7 @@
 - ✔️ [[GraphDB 1.5.1]] (2021-08-27) | Gyldighet på koblinger mot opplæringsfag
 - ✔️ [[GraphDB 1.5]] (2021-07-05)   | Fiks for gyldighet på koblinger programområder bygger på
 - ✔️ [[GraphDB 1.4]] (2021-06-10)   | Storage queue, tilhører læreplan, semester, kryssløp, ordforklaringer + lagring av loggfiler ved deploy
-- ✔️ [[GraphDB 1.3]] (2021-05-12) | Bruke workbench direkte
-- ✔️ [[GraphDB 1.3|Endringer-i-Greps-RDF-SPARQL-tjeneste-fra-12.-mai-2021]]  
+- ✔️ [[GraphDB 1.3]] (2021-05-12) | [[Endringer-i-Greps-RDF-SPARQL-tjeneste-fra-12.-mai-2021]]  
 ### Den første fasen
 - ✔️ [[GraphDB 1.2]] (2021-05-12) | Logging, lese fra fil
 - ✔️ [[GraphDB 1.1.1]] (2021-01-25) | Fiks lange spørringer
