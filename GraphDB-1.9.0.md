@@ -1,4 +1,4 @@
-> Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+> Denne siden er en del av [[videreutvikling]]
 > 
 > [Se den samme saken, men tilpasset REST-API (json)](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Typing-av-en-rekke-objekter-som-ikke-er-typer-i-dag)
 
