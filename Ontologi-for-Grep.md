@@ -86,10 +86,11 @@ Siden "[Liste over alle properties/egenskaper](https://github.com/Utdanningsdire
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-select ?property ?tittel ?definisjon ?label ?definition 
+SELECT 
+?property ?tittel ?definisjon ?label ?definition 
 (concat(group_concat(distinct ?dom;separator=', ')) as ?domain)
 (concat(group_concat(distinct ?rng;separator=', ')) as ?range)
-where {
+WHERE {
     ?property a owl:ObjectProperty ; # evt owl:DatatypeProperty
               rdfs:label ?label ;
               rdfs:label ?tittel ;
