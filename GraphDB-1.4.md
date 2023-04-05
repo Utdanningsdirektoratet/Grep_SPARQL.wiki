@@ -1,4 +1,4 @@
-Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+Denne siden er en del av [[Videreutvikling]]
 
 ---
 # GraphDB 1.4
