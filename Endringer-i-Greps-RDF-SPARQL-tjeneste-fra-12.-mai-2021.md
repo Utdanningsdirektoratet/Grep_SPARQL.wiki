@@ -1,4 +1,4 @@
-Denne siden er en del av [[Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+Denne siden er en del av [[Videreutvikling]]
 
 ---
 Gjelder fra 12. mai 2021  
