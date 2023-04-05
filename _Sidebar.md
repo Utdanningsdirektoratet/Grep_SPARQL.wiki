@@ -4,7 +4,7 @@
 - [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]] <!-- ([[eng|engHvordan-bruke-Greps-SPARQL-tjeneste]]) -->
 - [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]] <!-- ([[eng|engSamling-av-SPARQL-spørringer]]) -->
   - [[Noen sparql-tips og triks|SPARQL-–-Noen-utvalgte-tips-og-triks]]
-- [[Endringslogg|Endringer-i-Greps-RDF-SPARQL-grensesnitt]]
+- [[Videreutvikling|]]
 - [[Ta kontakt med oss]]
 ## Artikler
 - [[Prefikser]]
