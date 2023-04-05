@@ -111,7 +111,7 @@ where {
 GROUP BY ?property ?tittel ?definisjon ?label ?definition 
 ORDER BY ?property
 ```
-Endre fra owl:DatatypeProperty til owl:ObjectProperty for å bytte til å vise alle owl:ObjectProperty
+Endre fra owl:DatatypeProperty til owl:ObjectProperty i den første linjen etter WHERE-klausulen for å bytte til å vise alle owl:ObjectProperty
 
 <br><br><br>
 [[Ta kontakt med oss]] om du har synspunkter om dette, har ideer eller forslag til endringer.
