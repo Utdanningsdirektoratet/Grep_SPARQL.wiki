@@ -259,7 +259,7 @@ SELECT DISTINCT ?soeketekst ?data ?type ?lptittel WHERE {
         FILTER (lang(?lptittel) = "default")
         FILTER (lang(?soeketekst) = "default")
     }
-    FILTER regex(?soeketekst, "i forhold til", "i")
+    FILTER regex(str(?soeketekst), "i forhold til", "i")
 } ORDER BY ?type ?data
 ```
 
@@ -435,7 +435,7 @@ SELECT * WHERE {
 u:tittel ?tittel ;
 u:kode ?kode ;
 u:fastsettelsestekst ?fastsatt_av .
-    FILTER regex(?fastsatt_av, "av K", "i")
+    FILTER regex(str(?fastsatt_av), "av K", "i")
     FILTER (lang(?tittel) = "default")
     FILTER (lang(?fastsatt_av) = "default")
 }
