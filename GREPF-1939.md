@@ -30,7 +30,7 @@ select * where {
 } 
 ```
 
-### AK.2 - Få med gydlighetsinformasjon for koblingen
+### AK.2 - Få med gydlighetsinformasjon for koblingene der disse finnes
 Siden gyldighetsinformasjonen ligger skjult bak blanke noder, må vi trikse litt, bl.a. med regex:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
