@@ -21,7 +21,7 @@ Koblingene vil ha mulighet for å ha med gyldighet.
 Endringen skal kun gjøres i v201906. (201604 og 201802 skal ikke få denne endringen).
 
 ## Akseptansekrav KL06
-For å teste dette med SPARQL-spørringene neddenfor, gå til repoet "GREPF-1939" i https://sparql-beta-data.udir.no/sparql
+For å teste dette med SPARQL-spørringene neddenfor, gå til repoet "GREPF-1939" i https://sparql-beta-data.udir.no/sparql (vi sletter repoet så snart vi har slike data i produksjonsmiljøet)
 ### AK.1 - Finne forekomster av "tilleggseksamen-ikke-normalt-loep"
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
