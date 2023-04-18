@@ -29,7 +29,7 @@ Den har også et referanseobjekt til 'opplaeringsfag', som vi gjengir som et jso
    }
 ],
 ```
-Her kan vi se at koblingen mellom fagkoden ADI2001 og opplæringsfaget [ADI2Z01](https://data.udir.no/kl06/v201906/opplaeringsfag/ADI2Z01) er gyldig til "2021-07-31T00:00:00". Men slår vi opp dette opplæringsfaget isolert, vil vi se at dette objektet ikke har noe gyldighetsinformasjon i seg selv. Det handler med altså om når koblingen er gyldig, og ikke objektene selv.
+Her kan vi se at koblingen mellom fagkoden ADI2001 og opplæringsfaget [ADI2Z01](https://data.udir.no/kl06/v201906/opplaeringsfag/ADI2Z01) er gyldig til "2021-07-31T00:00:00". Men slår vi opp dette opplæringsfaget isolert, vil vi se at dette objektet ikke har noe gyldighetsinformasjon i seg selv. Det handler altså om når koblingen er gyldig, og ikke objektene selv.
 
 Når vi skal gjengi dette json-objektet over i RDF-sammenheng, kommer vi derfor ikke forbi begrepet blanke noder. Og nå er vi nok inne på et at de kanskje mest forvirrende og kompliserte hjørnene av SPARQL, men se disse to videoene laget av Noureddin Sadawi som forklarer dette fenomenet innen RDF nærmere (ses best i rekkefølge):
 1. [Understanding Blank Nodes](https://www.youtube.com/watch?v=jnL9ZqLHJj0)
@@ -48,7 +48,7 @@ Utsnitt av json-objektet:
    }
 ]
 ```
-I RDF kan vi ikke peke på både uri og gyldighet samtidig, siden RDF har en flat struktur som baserer seg på tripler. All informasjon ligger (litt forenklet) i en tabell med tre kolonner som vi kan illustrere slik:
+I RDF kan vi ikke peke på både `uri` og `gyldighet` samtidig, siden RDF har en flat struktur som baserer seg på tripler. All informasjon ligger (litt forenklet) i en tabell med tre kolonner som vi kan illustrere slik:
 - ADI2001, opplaeringsfag, ADI2Z01 ("_ADI2001 har opplæringsfag, ADI2Z01_")
 Men vi kan ikke ha seks ledd, slik:
 - ADI2001, opplaeringsfag, ADI2Z01, gyldighet, gyldig-til, "2021-07-31T00:00:00"
@@ -81,7 +81,7 @@ Denne spørringen gir følgende resultat:
 |:--|:--|:--|:--|:--|
 |1|d:ADI2Z01|_:genid-10f4a3c6b9d84524849533717f532132-b1|u:gyldig-til|"2021-07-31T00:00:00"|
 
-Legg merke til at verdien for ?bnode i dette resultatet ikke nødvendigvis er det samme som du vil få når du kjører samme spørring. Det er fordi verdien (referansen) til den blanke noden blir generert av sparql-motoren i øyeblikket. Derfor kan vi ikke referere direkte til disse i spørringer. De oppstår fra gang til gang, og viser bare til verdier som ligger bak. Men – og det er selve meningen med blanke noder – vi får tak i informasjonen bak de blanke nodene hvis vi lokker på dem via variabler, som i dette eksempelet "?bnode" som holder på informasjonen vi er ute etter: "u:gyldig-til" som her gir "2021-07-31T00:00:00").
+Legg merke til at verdien for ?bnode i dette resultatet ikke nødvendigvis er det samme som du vil få når du kjører samme spørring. Det er fordi verdien (referansen) til den blanke noden blir generert av sparql-motoren (er altså ikke noe vi selv vedlikeholder). Derfor kan vi ikke referere direkte til disse i spørringer. De oppstår fra gang til gang, og viser bare til verdier som ligger bak. Men – og det er selve meningen med blanke noder – vi får tak i informasjonen bak de blanke nodene hvis vi lokker på dem via variabler, som i dette eksempelet "?bnode" som holder på informasjonen vi er ute etter: "u:gyldig-til" som her gir "2021-07-31T00:00:00").
 
 Vanligvis vet vi jo at egenskapene vi bruker i predikat-delen av spørringer er felles for mange forekomster. Men med måten vi har gjort det på, ser vi får en unik egenskap som kun gjelder for én, og bare én kobling. u:gyldighet-opplaeringsfag-ADI2Z01 gjelder kun for koblingen mellom fagkoden ADI2001 og ADI2Z01. Dette kan være litt problematisk når vi ikke kun ser på én fagkode, men en liste av fagkoder. Da blir predikatet forskjellig fra fagkode til fagkode. 
 
