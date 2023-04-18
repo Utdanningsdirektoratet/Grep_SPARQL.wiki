@@ -51,6 +51,8 @@ OPTIONAL{
 ```
 Legg merke til `BIND(REPLACE(str(?p), "http://psi.udir.no/ontologi/kl06/gyldighet-tilleggseksamen-ikke-normalt-loep-", "") AS ?string)`. Her binder vi fagkoden som kommer etter strengen til variabelen `?string`, så i linjen med `FILTER (?string = ?fk)` sørger vi for at gyldighetsinformasjonen er på linje med fagkoden som er gitt i variabelen `?fk`.
 > BIND(REPLACE-strengen kan sikkert skrives mer elegant, men her er det i hvert fall tydelig hva vi trekker ut av `?p` :wink:<br>
-> For eksempel kan linjen erstattes med `BIND(SUBSTR(str(?p), (STRLEN(str(?p))-6)) AS ?string)` som trekker ut de 7 siste tengene (fagkoder består alltid av 7 tegn)
+> For eksempel kan linjen erstattes med <br>
+> * `BIND(SUBSTR(str(?p), (STRLEN(str(?p))-6)) AS ?string)` som trekker ut de 7 siste tengene (fagkoder består alltid av 7 tegn), eller<br>
+> * `BIND(STRAFTER(STRAFTER(STR(?p),"loep-") ,"") as ?string)` som returnerer alt etter "-loep" fra strengen, i vårt tilfelle den aktuelle fagkoden.   
 
 Vi har også inkludert de resultatene som har gyldighetsinformasjon i en OPTIONAL-klausul, og de uten, utenfor OPTIONAL.
