@@ -41,7 +41,7 @@ OPTIONAL{
     ?fagkode u:tilleggseksamen-ikke-normalt-loep ?o ;
               ?p ?bl .
     ?o u:kode ?fk .
-    BIND(REPLACE(str(?p), "http://psi.udir.no/ontologi/kl06/gyldighet-tilleggseksamen-ikke-normalt-loep-", "") AS ?string) .
+    BIND(REPLACE(str(?p), "http://psi.udir.no/ontologi/kl06/gyldighet-tilleggseksamen-ikke-normalt-loep-", "") AS ?string)
     FILTER isblank(?bl) 
     FILTER (regex(str(?p), ?fk, "i"))
     FILTER (?string = ?fk)
