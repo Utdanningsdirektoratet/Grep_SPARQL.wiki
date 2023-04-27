@@ -1,7 +1,7 @@
 # Videreutvikling av Greps SPARQL-grensesnitt
 Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke direkte synlig for datakonsumentene, og handler om drift og effektivisering, samt bakenforliggende systemer for læreplanutvikling og administrasjon av øvrig kodeverk. Det skriver vi ikke så mye om her. Nedenfor lister vi opp det som kommer mer direkte til nytte for datakonsumentene våre.
 
-> Se også Videreutvikling av [REST-grensesninttet](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Videreutvikling)
+> Se også videreutvikling av [REST-grensesninttet](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Videreutvikling)
 
 ## Større "epics" og ymse:
 <!-- - [[Ontologi for Grep]] (under fundering/planlegging/eksperimentering). Fullt mulig vi går for [SKOS](https://data.norge.no/specification/skos-ap-no-begrep/)) -->
