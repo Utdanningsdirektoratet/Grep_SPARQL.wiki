@@ -3,7 +3,7 @@
 > [Se den samme saken, men tilpasset REST-API (json)](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Typing-av-en-rekke-objekter-som-ikke-er-typer-i-dag)
 
 ---
-Releasen GraphDB 1.9.0 (dato ikke satt), inneholder følgende saker:<br>
+Releasen GraphDB 1.9.0 (2023-05-03), inneholder følgende saker:<br>
 * "Typing" av en rekke objekter som ikke er typer i dag
 
 
