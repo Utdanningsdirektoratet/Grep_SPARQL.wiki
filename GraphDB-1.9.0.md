@@ -199,7 +199,8 @@ Så skal spørringen returnere liste over begge forekomster av typen
 ## sensur
 <!-- GREPF-1966 -->
 Når jeg kjører følgende spørring;
-```sparqlPREFIX d: <http://psi.udir.no/kl06/> 
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/> 
 PREFIX u: <http://psi.udir.no/ontologi/kl06/> 
 select * where { 
     d:sensur_lokal ?p ?o
