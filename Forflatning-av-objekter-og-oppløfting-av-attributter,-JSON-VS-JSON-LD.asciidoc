@@ -1,4 +1,5 @@
-Se artikkelen https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/om-vurderingsordning-i-REST-og-RDF[Om vurderingsordning i REST og RDF] i REST-wikiwn vår for å se hvordan dette er løst i hhv. REST og RDF.
+> Se artikkelen https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/om-vurderingsordning-i-REST-og-RDF[Om vurderingsordning i REST og RDF] i REST-wikiwn vår for å se hvordan dette er løst i hhv. REST og RDF for fagkoder.<br>
+> Vi har også skrevet litt om fravær av forflatning og oppløfting av attributter for "vurderingsordningser-kapittelet" i læreplanen (LK20). Se: ["vurderingsordninger-kapittel"](vurderingsordninger-kapittel) som handler om hvordan vi kan takle flere lag av blanke noder når objekter ikke er forflatet og løftet opp slik det er beskrevet nedenfor.
 
 Som kjent er .json default-formatet for REST-kall mot Grep. Dette formatet gir en hierarkisk struktur som du kan traversere gjennom når du bruker dataene til å skape noe med f.eks. javascript.
 
