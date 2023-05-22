@@ -219,7 +219,7 @@ Denne spørringen illustrerer dette:
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 select * where { 
-	d:AKT02-04 u:vurderingsordninger-kapittel ?o1 .
+    d:AKT02-04 u:vurderingsordninger-kapittel ?o1 .
     ?o1 ?p2 ?o2 .
     ?o2 ?p3 ?o3 .
     ?o3 ?p4 ?o4
@@ -235,7 +235,7 @@ Men ved hjelp av en av property path-funksjonene (vist med skråstrekene i Predi
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 select ?vurderingsordning ?tekst where { 
-	d:AKT02-04 u:vurderingsordninger-kapittel/u:vurderingsordninger ?vurdOrdning .
+    d:AKT02-04 u:vurderingsordninger-kapittel/u:vurderingsordninger ?vurdOrdning .
     ?vurdOrdning u:overskrift/u:tekst ?vurderingsordning ;
                  u:beskrivelse/u:tekst ?tekst .
     FILTER (LANG(?vurderingsordning) = "default" && LANG(?tekst) = "default")
