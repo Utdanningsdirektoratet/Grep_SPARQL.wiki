@@ -48,7 +48,7 @@ select * where {
 
 
 ## Spesielt for RDF-brukere
-Siden vi anser dagens "vurderingsordninger-kapittel" som en relativt kortlivet sak i påvente av noe varig, har vi ikke [forflatet](artikkel-om-forflatning) denne delen av lærpelanen. Det fører til flere lag av blanke noder i graf-sammenheng for å få tak i tekstene under dette kapittelet.
+Siden vi anser dagens "vurderingsordninger-kapittel" som en relativt kortlivet sak i påvente av noe varig, har vi ikke "[forflatet](Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD)" denne delen av læreplanen. Det fører til flere lag av blanke noder i graf-sammenheng for å få tak i tekstene under dette kapittelet.
 
 Det er jsonld-versjonen av filene som danner grunnlaget for RDF-SPARQL-søk, og her gjengir vi et utsnitt av jsonld-versjonen av læreplanen vg2 Aktivitør, AKT02-04:
 <details>
@@ -211,7 +211,7 @@ Klikk her for å se json-ld-koden
 ```
 </details>
 Her har vi i tillegg til de innledende linjene, kun tatt med det som denne artikkelen handler om.
-Det dette viser, er at denne delen av læreplanen er løst likt som vanlig json – den er ikke forflatet. 
+Det dette viser, er at denne delen av læreplanen er løst likt som vanlig json – den er ikke "[forflatet](Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD)". 
 
 I RDF-sammenheng ville det mest naturlige være å forflate dette slik at vi for eksempel får en egenskap `"vurderingsordning-eksamen-for-elever"` som direkte gir verdien  `"<p>Administrasjon, kommunikasjon og samhandling og yrkesliv i aktivitørfaget: Eleven skal opp til ein tverrfagleg praktisk eksamen der dei felles programfaga inngår. Eksamen blir utarbeidd og sensurert lokalt. Eksamen skal ha førebuingsdel. </p>"`. I stedet må vi grave helt ned i det fjerde laget med blanke noder for å få fram denne teksten.
 
