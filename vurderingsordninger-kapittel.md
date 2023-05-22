@@ -1,6 +1,8 @@
 # Vurderingsordninger-kapittel i laereplan_lk20
 ---
-> Kortversjon:<br>- Ikke bruk "vurderingsordning", bruk heller "vurderingsordninger-kapittel" i denne versjonen av Grep<br>- "vurderingsordning" forsvinner ved neste versjon av Grep<br>- Ved neste versjon av Grep kan det hende vi restrukturerer hele dette kapittelet
+> Oppsummering:<br>- Ikke bruk "vurderingsordning", bruk heller "vurderingsordninger-kapittel" i denne versjonen av Grep<br>- "vurderingsordning" forsvinner ved neste versjon av Grep<br>- Ved neste versjon av Grep kan det hende vi restrukturerer hele dette kapittelet<br>- Artikkelen handler også om hvordan vi kan takle flere lag av blanke noder for json-ld-dokumenter som ikke er "[forflatet](Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD)"
+
+> Se også tilsvarende artikkel i [REST-wikien](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/vurderingsordninger-kapittel)
 
 
 Dette dokumentet beskriver hvordan kapittelet "Vurderingsordning" i lærpelanen er løst i Grep, og for å gå rett på sak – det er to egenskaper for grep-typen laereplan_lk20 som handler om dette:
