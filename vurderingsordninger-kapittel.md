@@ -258,7 +258,7 @@ _skriftfargen i spørring 1 korresponderer med skriftfargen i spørring 2 for å
 
 Trinn for trinn kan spørring 2 i illustrasjonen over forklares slik:
 
-```sparql
+```SPARQL
 d:AKT02-04 u:vurderingsordninger-kapittel/u:vurderingsordninger ?vurdOrdning .
 ```
 AKT02-04 sitt vurderingsordninger-kapittel sine vurderingsordninger binder vi til variabelen ?vurdOrdning
