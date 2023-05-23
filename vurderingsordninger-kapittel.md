@@ -54,9 +54,9 @@ select * where {
 Siden vi anser dagens "vurderingsordninger-kapittel" som en relativt kortlivet sak i påvente av noe varig, har vi ikke "[forflatet](Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD)" denne delen av læreplanen. Det fører til flere lag av blanke noder i graf-sammenheng for å få tak i tekstene under dette kapittelet.
 
 Det er jsonld-versjonen av filene som danner grunnlaget for RDF-SPARQL-søk, og her gjengir vi et utsnitt av jsonld-versjonen av læreplanen vg2 Aktivitør, AKT02-04:
-<details>
+<details open>
   <summary>
-Klikk her for å se json-ld-koden
+Klikk her for å lukke/åpne json-ld-koden
 </summary>
 
 ```json-ld
@@ -251,6 +251,10 @@ Som gir<br>
 
 Vi kan se på de to spørringene opp mot hverandre slik:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/3264700d-d68a-4b8d-8064-f3bc42e3478c)<br>
+
+Dette kan eventuelt også illustreres slik<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/a6dea131-ce65-4a4f-a31c-df6d7c985f89)<br>
+_skriftfargen i spørring 1 korresponderer med skriftfargen i spørring 2 for å angi hva som er hva i de ulike spørringene_
 
 Trinn for trinn kan spørring 2 i illustrasjonen over forklares slik:
 
