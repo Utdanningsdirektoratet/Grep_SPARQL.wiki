@@ -36,44 +36,23 @@ Gir følgende resultat:
 
 (husk at dette er fiktivt innhold med tanke på testing, og ikke reelle data)
 
-Ved oppslag på en gitt læreplan som har kobling(er) til 'opprinnelige-planer', kan vi "risikere" å finne gyldighetsinformasjon for koblingen som gir blanke noder (se "\_:gen-id-..." i o-kolonnen i tabellen under (linje 44 og 45)), slik som dette:
+Vi kan også gjøre oppslag på en gitt læreplan som har kobling(er) til 'opprinnelige-planer', slik:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 select  * where { 
-	d:BET05-01 ?p ?o .
+	d:BET05-01 u:opprinnelige-planer ?o .
 }
 ```
-Som gir:
+Som da vil gi:
 
-| |p|o|
-|---|---|---|
-|42|http://psi.udir.no/ontologi/kl06/opprinnelige-planer|http://psi.udir.no/kl06/BMO02-01|
-|43|http://psi.udir.no/ontologi/kl06/opprinnelige-planer|http://psi.udir.no/kl06/BET03-02|
-|44|http://psi.udir.no/ontologi/kl06/gyldighet-opprinnelige-planer-BET03-02]|_:genid-b665023b2a234ac69c653f46884fa70a4060106-b0|
-|45|http://psi.udir.no/ontologi/kl06/gyldighet-opprinnelige-planer-BMO02-01|_:genid-b665023b2a234ac69c653f46884fa70a4060106-b1|
+| |o|
+|---|---|
+|42|http://psi.udir.no/kl06/BMO02-01|
+|43|http://psi.udir.no/kl06/BET03-02|
 
-
-Denne gyldighetsinformasjonen kan lirkes fram slik:
-```sparql
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX d: <http://psi.udir.no/kl06/>
-select  * where { 
-	d:BET05-01 u:gyldighet-opprinnelige-planer-BET03-02 ?o .
-    ?o ?p ?o2
-}
-```
-Som gir:
-  
-| |o|p|o2|
-|---|---|---|---|
-|1|_:genid-b665023b2a234ac69c653f46884fa70a4060106-b0|http://psi.udir.no/ontologi/kl06/gyldig-fra|"2022-08-01T00:00:00"|
-
-Men i praksis vil det trolig ikke gi mening å bruke eventuell gyldighetsinformasjon på disse koblingene. Her vil det være læreplanens gyldighet som gjelder, evt tilkoblede opplæringsfag (altså gyldigheten i relasjonen mellom tilhørende kompetansemålsett og opplæringsfag).
-
-> Se også: [[Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]
-
-
+(husk at dette er fiktivt innhold med tanke på testing, og ikke reelle data)
+<br><br><br>
 ### Kodeeksempel, json:
 Til sammenligning ser dette slik ut i json (med andre eksempelkoder):
 ```json
