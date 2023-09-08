@@ -48,8 +48,8 @@ Som da vil gi:
 
 | |o|
 |---|---|
-|42|http://psi.udir.no/kl06/BMO02-01|
-|43|http://psi.udir.no/kl06/BET03-02|
+|1|http://psi.udir.no/kl06/BMO02-01|
+|2|http://psi.udir.no/kl06/BET03-02|
 
 (husk at dette er fiktivt innhold med tanke på testing, og ikke reelle data)
 <br><br><br>
