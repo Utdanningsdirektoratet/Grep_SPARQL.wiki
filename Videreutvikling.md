@@ -11,6 +11,7 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 ## Endringslogg
 > fallende sortering
 <!--- 📅 -->
+- 📅 [[GREPF-2074]] (dato ikke satt) Kobling, vurderingsuttrykk mot karakter, kalt "tillatte-uttrykk"
 - 📅 [[GREPF-2142]] (dato ikke satt) "laereplanstruktur" i KL06 (nytt attributt for læreplaner for å angi om en læreplan er [modulstrukturert](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien)) eller ikke
 - 📅 [[GREPF‐2158]] (dato ikke satt) "opprinnelige-planer" i KL06 (ny referanse mellom læreplaner for [modulstrukturerte læreplaner](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien))
 - ✔️ [[GREPF‐2041sparql]] (2023-05-30) "hentet-fra" i KL06 (ny referanse mellom kompetansemål for [modulstrukturerte læreplaner](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien))
