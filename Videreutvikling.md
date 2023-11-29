@@ -14,7 +14,7 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 - 📅 [[GREPF-2074]] (dato ikke satt) Kobling, vurderingsuttrykk mot karakter, kalt "tillatte-uttrykk"
 - ✔️ [[GREPF-2142]] (2023.11.15) "laereplanstruktur" i KL06 (nytt attributt for læreplaner for å angi om en læreplan er [modulstrukturert](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien)) eller ikke
 - ✔️ [[GREPF‐2158]] (2023.09.28) "opprinnelige-planer" i KL06 (ny referanse mellom læreplaner for [modulstrukturerte læreplaner](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien))
-- ✔️ [[GREPF‐2041sparql]] (2023-05-30) "hentet-fra" i KL06 (ny referanse mellom kompetansemål for [modulstrukturerte læreplaner](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien))
+- ✔️ [[GREPF‐2041sparql]] (2023.05.30) "hentet-fra" i KL06 (ny referanse mellom kompetansemål for [modulstrukturerte læreplaner](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien))
 - ✔️ [[GraphDB 1.9.0]] (2023.05.03) | Typing" av en rekke objekter som ikke er typer i dag
 - ✔️ [[GREPF-1939]] (2023.04.18) Ny kobling mellom fagkoder: tilleggseksamen-ikke-normalt-loep 
 - ✔️ [[GraphDB 1.8.0]] (2023.03.28) | Tilgjengeliggjøre "sist-endret" på enkelte objekter, samt detaljvisning (titler m.m.) på flere som manglet dette
