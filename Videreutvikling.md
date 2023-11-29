@@ -15,19 +15,19 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 - ✔️ [[GREPF-2142]] (2023.11.15) "laereplanstruktur" i KL06 (nytt attributt for læreplaner for å angi om en læreplan er [modulstrukturert](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien)) eller ikke
 - ✔️ [[GREPF‐2158]] (2023.09.28) "opprinnelige-planer" i KL06 (ny referanse mellom læreplaner for [modulstrukturerte læreplaner](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien))
 - ✔️ [[GREPF‐2041sparql]] (2023-05-30) "hentet-fra" i KL06 (ny referanse mellom kompetansemål for [modulstrukturerte læreplaner](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien))
-- ✔️ [[GraphDB 1.9.0]] (2023-05-03) | Typing" av en rekke objekter som ikke er typer i dag
-- ✔️ [[GREPF-1939]] (2023-04-18) Ny kobling mellom fagkoder: tilleggseksamen-ikke-normalt-loep 
-- ✔️ [[GraphDB 1.8.0]] (2023-03-28) | Tilgjengeliggjøre "sist-endret" på enkelte objekter, samt detaljvisning (titler m.m.) på flere som manglet dette
-- ✔️ [[GraphDB 1.7.0]] (2022-12-06) | [[Fjerning av falske blanke noder]], språknivå og håndtere samme kode i bygger-paa-programomraade for programområder
+- ✔️ [[GraphDB 1.9.0]] (2023.05.03) | Typing" av en rekke objekter som ikke er typer i dag
+- ✔️ [[GREPF-1939]] (2023.04.18) Ny kobling mellom fagkoder: tilleggseksamen-ikke-normalt-loep 
+- ✔️ [[GraphDB 1.8.0]] (2023.03.28) | Tilgjengeliggjøre "sist-endret" på enkelte objekter, samt detaljvisning (titler m.m.) på flere som manglet dette
+- ✔️ [[GraphDB 1.7.0]] (2022.12.06) | [[Fjerning av falske blanke noder]], språknivå og håndtere samme kode i bygger-paa-programomraade for programområder
 - ✔️ [GREPF-1649](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/GREPF-1649) (2022-10-04) (lenken er til REST-wikien) Mapping av kompetansemål mellom gammel og ny laereplan_lk20
-- ✔️ [[GraphDB 1.5.3]] (2022-04-06) | Tidligere navn
-- ✔️ [[GraphDB 1.5.2]] (2021-10-06) | json/jsonld-dump
-- ✔️ [[GraphDB 1.5.1]] (2021-08-27) | Gyldighet på koblinger mot opplæringsfag
-- ✔️ [[GraphDB 1.5]] (2021-07-05)   | Fiks for gyldighet på koblinger programområder bygger på
-- ✔️ [[GraphDB 1.4]] (2021-06-10)   | Storage queue, tilhører læreplan, semester, kryssløp, ordforklaringer + lagring av loggfiler ved deploy
-- ✔️ [[GraphDB 1.3]] (2021-05-12) | [[Endringer-i-Greps-RDF-SPARQL-tjeneste-fra-12.-mai-2021]]  
+- ✔️ [[GraphDB 1.5.3]] (2022.04.06) | Tidligere navn
+- ✔️ [[GraphDB 1.5.2]] (2021.10.06) | json/jsonld-dump
+- ✔️ [[GraphDB 1.5.1]] (2021.08.27) | Gyldighet på koblinger mot opplæringsfag
+- ✔️ [[GraphDB 1.5]] (2021.07.05)   | Fiks for gyldighet på koblinger programområder bygger på
+- ✔️ [[GraphDB 1.4]] (2021.06.10)   | Storage queue, tilhører læreplan, semester, kryssløp, ordforklaringer + lagring av loggfiler ved deploy
+- ✔️ [[GraphDB 1.3]] (2021.05.12) | [[Endringer-i-Greps-RDF-SPARQL-tjeneste-fra-12.-mai-2021]]  
 ### Den første fasen
-- ✔️ [[GraphDB 1.2]] (2021-05-12) | Logging, lese fra fil
-- ✔️ [[GraphDB 1.1.1]] (2021-01-25) | Fiks lange spørringer
-- ✔️ [[GraphDB 1.1.0]] (2021-01-11)  | Separasjon. Egen VM. Egen webapp. Egen kodebase.
-- ✔️ [[GraphDB 1.0]] (2020-12-01) | Prodsetting nytt grafsøk. GraphDB erstatter Virtuoso
+- ✔️ [[GraphDB 1.2]] (2021.05.12) | Logging, lese fra fil
+- ✔️ [[GraphDB 1.1.1]] (2021.01.25) | Fiks lange spørringer
+- ✔️ [[GraphDB 1.1.0]] (2021.01.11)  | Separasjon. Egen VM. Egen webapp. Egen kodebase.
+- ✔️ [[GraphDB 1.0]] (2020.12.01) | Prodsetting nytt grafsøk. GraphDB erstatter Virtuoso
