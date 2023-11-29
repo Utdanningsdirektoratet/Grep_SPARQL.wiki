@@ -19,7 +19,7 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 - ✔️ [[GREPF-1939]] (2023.04.18) Ny kobling mellom fagkoder: tilleggseksamen-ikke-normalt-loep 
 - ✔️ [[GraphDB 1.8.0]] (2023.03.28) | Tilgjengeliggjøre "sist-endret" på enkelte objekter, samt detaljvisning (titler m.m.) på flere som manglet dette
 - ✔️ [[GraphDB 1.7.0]] (2022.12.06) | [[Fjerning av falske blanke noder]], språknivå og håndtere samme kode i bygger-paa-programomraade for programområder
-- ✔️ [GREPF-1649](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/GREPF-1649) (2022-10-04) (lenken er til REST-wikien) Mapping av kompetansemål mellom gammel og ny laereplan_lk20
+- ✔️ [GREPF-1649](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/GREPF-1649) (2022.10.04) (lenken er til REST-wikien) Mapping av kompetansemål mellom gammel og ny laereplan_lk20
 - ✔️ [[GraphDB 1.5.3]] (2022.04.06) | Tidligere navn
 - ✔️ [[GraphDB 1.5.2]] (2021.10.06) | json/jsonld-dump
 - ✔️ [[GraphDB 1.5.1]] (2021.08.27) | Gyldighet på koblinger mot opplæringsfag
