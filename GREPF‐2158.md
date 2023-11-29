@@ -3,7 +3,7 @@
 > Merk av vi ikke vil få data (verdier) ut i Prod før etter at de første modustrukturerte læreplanene er fastsatt og publisert
 
 ---
-Vår referanse: GREPF‐2158, release: (dato ikke satt)
+Vår referanse: GREPF‐2158, release: (2023.09.28)
 
 # "Opprinnelige-planer" i KL06
 
