@@ -80,6 +80,33 @@ select ?lp where {
 ```
 Denne spørringen tok 34s. da vi sjekket sist, mens den forrige tok bare 0.1s. Årsaken er at vi i denne spørringen i prinsippet har en s-p-o-spørring (`?s ?p ?o`), altså at vi tar utgangspunkt i tre variabler, som i praksis betyr alle tripler i hele databasen. Spørringen løper da igjennom alle tripler, og sjekker mot det vi har skrevet under `repository:Ontologi` for hver trippel. Det er tungt.
 
+# To spørringer for å få full oversikt over typer og egenskaper:
+
+## Spørring som gir full oversikt over alle owl:Class
+```sparql
+# Query that returns all classes in Grep with labels and definitions
+# Go to https://sparql-beta-data.udir.no/sparql
+# Select the "Ontologi" repo at the top right of the page
+# Paste the query below into the query window and click "Run
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX udir: <http://psi.udir.no/ontologi/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX : <http://psi.udir.no/ontologi/kl06/>
+select * where { 
+	?type rdf:type owl:Class ;
+       rdfs:label ?labelEN ;
+       rdfs:label ?labelNB ;
+       rdfs:comment ?commentEN ;
+       rdfs:comment ?commentNB .
+    OPTIONAL {?type rdf:type owl:Class ; rdfs:subClassOf ?subClassOf}
+    FILTER (lang(?commentEN)="en" && (lang(?commentNB)="nb" && (lang(?labelEN)="en" && (lang(?labelNB)="nb"))))
+} ORDER BY ?type
+
+```
+
+
 ## Spørring som gir full oversikt over alle owl:ObjectProperty eller owl:DatatypeProperty
 Siden "[Liste over alle properties/egenskaper](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/liste_properties)" i REST-wikien vår er bygget på ontologien som er beskrevet over. Den samme oversikten er mulig å nå via spørringen nedenfor. Gå til https://sparql-beta-data.udir.no/sparql og velg repoet "Ontologi" oppe i høyre hjørne, klikk deretter på "SPARQL" i venstremenyen og kjør følgende spørring:
 ```sparql
