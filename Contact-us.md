@@ -1,0 +1,7 @@
+## Email the Grep team
+- [teknisk.grep@udir.no](mailto:teknisk.grep@udir.no)
+## Slack
+In autumn 2018, we invited our users (data consumers) to a meeting where we informed them about the changes to our API in connection with the professional renewal. We announced this via our Twitter channel, as we do not keep any record of our users. In this meeting (which was held on 30/11/2018) we agreed that we should create a Slack channel where we could keep in touch along the way. The purpose here is that we inform and answer questions from our users, and that questions and answers can be of mutual benefit. The channel also has its own section with [#varslinger](https://data-udir-no-kl06.slack.com/archives/CEK0XT708) where we notify about changes and events.
+
+Here we also have an [#uptime log](https://data-udir-no-kl06.slack.com/archives/C02852EPSUA) which are automatic notifications from the uptime monitor service. Details can be found at https://stats.uptimerobot.com/z4vzJuRljR. This is also equipped with an [RSS feed](https://rss.uptimerobot.com/u1371728-8282044d949b2ac417c1f8517e5ca3df) which is linked from the title ("Grep") on the monitor page.
+- [Slack](https://join.slack.com/t/data-udir-no-kl06/shared_invite/zt-6i746mfa-9UZ66SuquKrFYEvWvK~0Eg) (invite link)
