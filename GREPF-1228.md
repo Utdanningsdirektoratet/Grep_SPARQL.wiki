@@ -13,7 +13,7 @@ Oppgaven består i å forflate disse objektene, slik at spørringen i akseptanse
 
 ## Akseptansetest
 <u>Gitt</u> at jeg er i SPARQL-endepunktet (https://sparql-data.udir.no/sparql)<br>
-<u>Når<</u> jeg skriver følgende i spørrefeltet:
+<u>Når</u> jeg skriver følgende i spørrefeltet:
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
