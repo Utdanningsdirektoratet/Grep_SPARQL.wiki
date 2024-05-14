@@ -8,7 +8,9 @@ Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfo
 - [Property Paths - om å kaste flyndre med sparql](#property-paths)
 - [Sorteringskode for læreplan, uavhengig av revisjon](#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
 - [Behandle datoer (gjøre om dato til årstall)](#behandle-datoer-gjøre-om-dato-til-årstall)
+- [Fra liste over typer, hente data fra en tilfeldig forekomst av hver av typene ved hjelp av SAMPLE-funksjonen](#fra-liste-over-typer-hente-data-fra-en-tilfeldig-forekomst-av-hver-av-typene-ved-hjelp-av-sample-funksjonen)
 - [Gyldige kryssløp det kan søkes på i et gitt tidspunkt (et litt vrient SPARQL case)](#gyldige-kryssl%C3%B8p-det-kan-s%C3%B8kes-p%C3%A5-i-et-gitt-tidspunkt-et-litt-vrient-sparql-case)
+
 
 En slags YouTube-versjon av noe av det du finner på denne siden: https://www.youtube.com/watch?v=4U1qRC4AUAE
 
@@ -458,7 +460,7 @@ limit 100
 ```
 Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:dateTime). Dermed kan vi behandle '?SitEndretDato' i neste linje som en faktisk dato, og videre gjøre det vi får av `?aarstall` om til nettopp årstall (med `BIND(YEAR`-funksjonen).
 
-## Fra liste over typer, hente data fra en tilfeldig forekomst av hver av typene ved hjelp av SAMPLE
+## Fra liste over typer, hente data fra en tilfeldig forekomst av hver av typene ved hjelp av SAMPLE-funksjonen
 La oss si at ønsker å se hvordan 'url-data'-verdier er utformet for hver av grep-typene. Først må vi lage en spørring som distinkt (se 'DISTINCT' i spørringen nedenfor) lister opp alle typene i grep. Vi har i Grep en egen property som heter 'grep-type', så vi kan bruke den som predikat i stedet for 'a' eller 'rdf:type':
 
 ```SPARQL
