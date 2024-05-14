@@ -458,6 +458,55 @@ limit 100
 ```
 Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:dateTime). Dermed kan vi behandle '?SitEndretDato' i neste linje som en faktisk dato, og videre gjøre det vi får av `?aarstall` om til nettopp årstall (med `BIND(YEAR`-funksjonen).
 
+## Fra liste over typer, hente data fra en tilfeldig forekomst av hver av typene ved hjelp av SAMPLE
+La oss si at ønsker å se hvordan 'url-data'-verdier er utformet for hver av grep-typene. Først må vi lage en spørring som distinkt (se 'DISTINCT' i spørringen nedenfor) lister opp alle typene i grep. Vi har i Grep en egen property som heter 'grep-type', så vi kan bruke den som predikat i stedet for 'a' eller 'rdf:type':
+
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?type WHERE { 
+    ?s u:grep-type ?type .
+}
+```
+Denne spørringen gir i skrivende stund 44 typer. Det er dels fordi vi i SELECT-delen kun spør etter '?type', og dels fordi vi har skrevet 'DISTINCT' foran (altså, vi ber distinkt om type). Uten ```DISTINCT``` vil hver ?type gjentas like mange ganger som det er forekomster av typen. Legger vi til ?s i SELECT-delen i tillegg til ?type (fortsatt uten DISTINCT), får vi se alle forekomstene, og det er i denne spørringen hele databasen, og det ønsker vi ikke.
+
+> Subjektet ?s i denne spørringen representerer forekomstene av det vi har angitt som ?type
+
+Vi ønsker å bygge ut denne spørringen videre for å hente ut 'url-data'-verdier fra hver type. Vi kan ikke skrive slik:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?type WHERE { 
+    ?s u:grep-type ?type ;
+       u:url-data ?urlData .
+}
+ORDER BY ?type
+```
+Da får vi samme problem som om vi skrev ?s i SELECT-delen. Vi får listet opp 'url-data'verdien for hver og en av forekomstene av ?s. Derfor må vi ty til en annen angrepsvinkel, nemlig SAMPLE-funksjonen:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?type (SAMPLE(?urlData) AS ?sampleData) WHERE { 
+    ?s u:grep-type ?type ;
+       u:url-data ?urlData .
+}
+GROUP BY ?type
+ORDER BY ?type
+```
+Da får vi akkurat det vi er ute etter, nemlig et vilkårlig eksempel av ?urlData for hver av ?type i spørringen.<br>
+Viktige stikkord her er
+- DISTINCT (sikrer at vi kun får én av hver ?type)
+- ORDER BY (se forklaringen nedenfor)
+
+### Forklaring av SAMPLE-funksjonen i SPARQL
+SAMPLE-funksjonen returnerer en vilkårlig verdi fra det angitte settet med verdier.
+
+**SAMPLE-syntaks:**<br>
+Bruk følgende syntaks når du inkorporerer SAMPLE-funksjonen i spørringer:
+```SPARQL
+SAMPLE(expression/uttrykk)
+```
+Merk: En **GROUP BY**-setning er nødvendig for spørringer som inneholder SAMPLE-funksjoner hvis resultatleddet viser ikke-aggregerte variabler. Inkluder alle ikke-aggregerte variabler i GROUP BY-setningen.
+
+
+
 ## Gyldige kryssløp det kan søkes på i et gitt tidspunkt (et litt vrient SPARQL case)
 I forkant av hver vår får vi spørsmål om hvilke gyldige kryssløp elever, lærlinger og praksiskandidater kan søke på, enten fra et vg1- eller vg2-programområde til vg3. Like ofte som spørsmålet kommer, skaper dette litt utfordringer for oss som skal hjelpe til. [Se den egne artikkelen som beskriver dette i detalj](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Gyldige-kryssløp-det-kan-søkes-på-i-et-gitt-tidspunkt-(et-litt-vrient-SPARQL-case)), og som er ment som en "note to self" og en dokumentasjon vi kan falle tilbake til neste gang spørsmålet kommer.
 
