@@ -7,6 +7,8 @@ Vår referanse: GREPF-2268, release-dato: Ikke satt
 # Feil i blanke noder i vurderingsuttrykk og deres kobling til tillatte karakterer uten gyldighet
 
 ## Beskrivelse
+> OBS: Denne saken har vi valgt å gjengi slik den fremstår internt i Udir.
+
 Vurderingsuttrykk som har koblinger til tillatte karakterer der det ikke er gyldighet på koblingen, kommer ut i GraphDB-importen.
 
 Lignende sak er beskrevet mer i detalj i [[GREPF-2196]] (så den kan brukes som mal/erfaring) men i dette tilfellet kan det variere om det finnes gyldighetsinformasjon eller ikke for koblingen.
