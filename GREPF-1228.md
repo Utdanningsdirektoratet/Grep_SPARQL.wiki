@@ -1,7 +1,7 @@
 > - Denne siden er en del av [[videreutvikling]]<br>
 
 ---
-Vår referanse: GREPF-1228, release-dato: Ikke satt
+Vår referanse: GREPF-1228, release-dato: 2024.05.27
 
 # Forflate vurderingsordninger-kapittel i læreplanen
 
