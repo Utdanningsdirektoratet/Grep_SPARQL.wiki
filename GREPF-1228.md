@@ -9,7 +9,7 @@ Om begrepet forflatning, se artikkelen [Forflatning av objekter og oppløfting a
 
 Etter omstruktureringen av vurderingsordningskapittelet i læreplanen har json-objektet "vurderingsordninger-kapittel" i transformasjonen til jsonld ikke blitt forflatet. Det medfører at all informasjon (underobjekter) er skjult bak blanke noder, og er vanskelig tilgjengelig via SPARQL-spørringer.
 
-Oppgaven består i å forflate disse objektene, slik at spørringen i akseptansetesten nedenfor gir fornuftige svar.
+Oppgaven består i å forflate disse objektene, slik at spørringen i akseptansetesten nedenfor gir fornuftige svar. I tillegg skal vi med dette også støtte de nye vurderingsordning-objektene som handler om [modulstrukturerte læreplaner](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-l%C3%A6replaner-for-voksne), 'vurderingsordning-eksamen-deltaker' og 'vurderingsordning-modulvurdering'.
 
 ## Akseptansetest
 <u>Gitt</u> at jeg er i SPARQL-endepunktet (https://sparql-data.udir.no/sparql)<br>
