@@ -27,7 +27,9 @@ og deretter klikker "Run"<br>
 Testen kan gjentas ved å alternere u:* (under select-delen av spørringen) med
 - vurderingsordning-standpunkt
 - vurderingsordning-eksamen-elev
+- vurderingsordning-eksamen-deltaker (ny ifm. modulbaserte lærpelaner)
 - vurderingsordning-eksamen-privatist
+- vurderingsordning-modulvurdering (ny ifm. modulbaserte lærpelaner)
 - vurderingsordning-sluttvurdering
 
 
