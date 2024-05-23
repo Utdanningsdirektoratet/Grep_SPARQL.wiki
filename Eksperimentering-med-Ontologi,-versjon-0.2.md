@@ -78,7 +78,7 @@ Evt på norsk:<br>
 - http://owl.udir.no/ontologi/kl06/typer/ og
 - http://owl.udir.no/ontologi/kl06/egenskaper/
 
-Da kunne vi fortsatt brukt
+Da kunne vi fortsatt brukt   ...under arbeid...
 
 
 
