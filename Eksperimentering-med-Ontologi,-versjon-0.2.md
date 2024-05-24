@@ -21,7 +21,7 @@ select distinct * where {
 ```
 Utsnitt av retur:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/8f13a7f0-b6f8-4ee5-8695-fde5d7ac389f)<br>
-Da får vi noen ekstra oppføringer som den som er rammet inn i rødt. Årsaken er at hvis du legger inn mange grafer/tripler der u:kompetansemaalsett er subjekt, så vil alle kombinasjoner av property-objekt-par også være sanne for subjektet u:kompetansemaalsett. Vi kan vise dette eksplisitt ved følgende spørring:
+Da får vi noen ekstra oppføringer som den som er rammet inn i rødt. Den trippelen er ikke skrevet inn i ontologi-fila, men SPARQL tolker/utleder at det finnes en slik trippel. Årsaken er at hvis du legger inn mange grafer/tripler der u:kompetansemaalsett er subjekt, så vil alle kombinasjoner av property-objekt-par også være sanne for subjektet u:kompetansemaalsett. Vi kan vise dette eksplisitt ved følgende spørring:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select * where { 
@@ -30,12 +30,16 @@ select * where {
 ```
 Som gir:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/be09a8c7-b946-4613-851a-0006e1773ca1)<br>
-Det første vi ser, er at u:kompetansemaalsett er både av typen owl:Class og owl:ObjectProperty. Så om vi enten ber om u:kompetansemaalsett som klasse eller property, så er alt annet under i tabellen sant. Det er u:kompetansemaalsett som er subjekt i spørringen, og alt i tabellen handler om dette ene subjektet.
+Det første vi ser, er at u:kompetansemaalsett er både av typen owl:Class og owl:ObjectProperty. Så om vi enten ber om u:kompetansemaalsett som klasse eller property, så er alt annet under i tabellen også sant, både der subjektet er owl:Class og der subjektet er owl:ObjectProperty. Det er u:kompetansemaalsett som er subjekt i spørringen, og alt i tabellen handler om dette ene subjektet.
 
 
 Vi skriver mer om en mulig løsning nedenfor, men først litt om URIer. 
 
 ## Litt om URIer og navnerom
+Den første versjonen av Grep som kom i 2005/2006 var basert på [Emnekart](https://no.wikipedia.org/wiki/Emnekart)/[TopicMap](https://en.wikipedia.org/wiki/Topic_map). I den norske Wiki-artikkelen (se lenken) er Grep nevnt som ett av de emnekart-baserte systemene i Norge. Emnekart finnes i sekken semantisk teknologi, sammen med RDF/SPARQL. En annen sekk hvor begge disse teknologiene forekommer, er "Linked Data" eller "Linked Open Data" med Tim Berners-Lee i spissen. Hovedprinsippet er: "Uniform Resource Identifiers (URIs) should be used to name and identify individual things", blant annet.
+
+Rundt 2015(?) gikk vi bort fra Emnekart, og gikk over til et REST-basert API, men tilbyr RDF/SPARQL i tillegg. Men ser du nærmere på REST-APIet vårt, er det lett å se at URIene lever i beste velgående der.
+
 Vår løsning har menneskelesbare URIer, og har levd godt med det til nå. Vi skriver http://psi.udir.no/ontologi/kl06/kompetansemaalsett og ikke f.eks http://psi.udir.no/ontologi/kl06/3c1d0b79-bbf7-49c6-bd15-18eeac7ddd52. Så har det med tiden blitt slik at vi har fått en rekke properties som heter det samme som typen. Etter vår policy til nå, og uten en ontologi, så har ikke dette vært noe praktisk problem. I daglig bruk er det ikke typen/klassen som er subjektet eller objektet i spørringen, men forekomstene av typen. To eksempler på URI for forekomst av kompetansemålsett:
 - http://psi.udir.no/kl06/KMS354 (type: u:kompetansemaalsett)
 - http://psi.udir.no/kl06/KV370 (type: u:kompetansemaalsett_lk20)
