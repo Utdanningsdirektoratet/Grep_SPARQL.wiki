@@ -153,5 +153,13 @@ Da kan u:Opplaeringsfag være rdf:type owl:Class.
 
 Etter vår versjons-policy, fører dette til at vi da i tilfelle må vente på en neste totalomskriving av Grep.
 
+## Test av ontologi med uppercase for owl:Class
+I Beta-miljøet har vi lagt inn to repositorier som begge inneholder owl-ontologi der verdier for owl:Class har stor forbokstav. Den ene med kun ontologien, og den andre med ontologi sammen med datene (v201906):<br>
+- "OntologiUppercase"
+- "OntologiUpperMedV201906"
+
 ## Ontologi eller ikke ontologi – hva med SKOS?
+
+
+<br><br><br><br><br><br><br><br>
 ... denne artikkelen er ikke ferdig ... her kommer det mer...
