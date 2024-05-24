@@ -1,12 +1,12 @@
 
 
 ## Ny tilnærming: Typer (owl:Class) med stor forbokstav
-Vår policy i dette eksperimentet har så langt vært at URI for owl:Class, owl:DatatypeProperty og owl:ObjectProperty har levd i samme navnerom. Det viser seg å skape en del trøbbel i graf-sammenheng, særlig når vi får typer/klasser som deler navn (og dermed også URI) med properties.<br>
+Vår policy i dette ontologi-eksperimentet har så langt vært at URI for owl:Class, owl:DatatypeProperty og owl:ObjectProperty har levd i samme navnerom. Det viser seg å skape en del trøbbel i graf-sammenheng, særlig når vi får typer/klasser som deler navn (og dermed også URI) med properties (homonymi i URI-sammenheng).<br>
 **Eksempel:**<br>
 - **Typen (owl:Class) "Kompetansemålsett":** http://psi.udir.no/ontologi/kl06/kompetansemaalsett
 - **Egenskapen (i dette tilfellet owl:ObjectProperty) "kompetansemålsett": http://psi.udir.no/ontologi/kl06/kompetansemaalsett
 
-Disse har altså samme URI. Det går fint å bare søke opp distinkt alle ```?s a owl:Class```. Da får vi de 44 typene som vi p.t. har. Men – hvis vi også vil ta med rdfs:label og rdfs:comment, så drar vi også med oss ?s som er ```?s a owl:ObjectProperty``` der ?s også deler URI med ```?s a owl:Class```. I skrivende stund får vi nå 56 treff.
+Disse har altså samme URI. Det går fint å bare søke opp distinkt alle ```?s a owl:Class```. Da får vi de 44 typene som vi p.t. har. Men – hvis vi også vil ta med rdfs:label og rdfs:comment, så drar vi også med oss ?s som er ```?s a owl:ObjectProperty``` der ?s også deler URI med ```?s a owl:Class```. I skrivende stund får vi nå 56 treff der vi forventet 44.
 
 **Spørringen:**<br>
 ```SPARQL
@@ -67,8 +67,23 @@ Vi er ikke redd for at vi får like URIer mellom de to property-typene, men som 
 
 Det er ingen typer som sammenfaller med owl:DataTypeProperty.
 
+Hvis vi ser på disse som egenskaper (owl:ObjectProperty), så er 'rdfs:domain' for disse, forekomster av typen av samme navn. For eksempel har en gitt fagkode egenskapen 'opplaeringsfag', som da er referanse til et array av forekomster av typen 'opplaeringsfag'.<br>
+> Fagkode som bruker egenskapen opplæringsfag:<br>
+> d:ADI2001 u:opplaeringsfag d:ADI2Z01
+
+> Elementet ADI2Z01 er av typen opplæringsfag:<br>
+> d:ADI2Z01 rdf:type u:opplaeringsfag
+
+> Opplæringsfag som type i en ontologi:<br>
+> u:opplaeringsfag rdf:type owl:Class
+
+> Opplæringsfag som egenskap i en ontologi:<br>
+> u:opplaeringsfag rdf:type owl:ObjectProperty
+
+Som vi har vist tidligere, er de to siste på kollisjonskurs.
+
 ## Noen mulige veier videre mot en løsning
-Som vi har sett, er det ved navnerommene og utformingen av URIer som skoen trykker.
+Som vi har sett, er det ved navnerommene og utformingen av URIer hvor skoen trykker.
 
 Siden vi offisielt p.t. ikke har noen ontologi (vi er tross alt i tenke- og utprøvingsboksen), kunne vi flyttet hele ontologien til et annet navnerom, f.eks.<br>
 - http://owl.udir.no/ontologi/kl06/classes/ og
@@ -78,10 +93,59 @@ Evt på norsk:<br>
 - http://owl.udir.no/ontologi/kl06/typer/ og
 - http://owl.udir.no/ontologi/kl06/egenskaper/
 
-Da kunne vi fortsatt brukt   ...under arbeid...
+Denne løsningen sørger for det første at ontologien som helhet løsrives fra data (ontologien ligger i owl.udir.no-domenet), og for det andre at typer og egenskaper ligger adskilt (kl06/classes vs kl06/properties).
+
+Typer og egenskaper kan også skilles på en annen måte, f.eks. slik:<br>
+- http://owl.udir.no/ontologi/kl06/Opplaeringsfag (opplæringsfag som type)
+- http://owl.udir.no/ontologi/kl06/opplaeringsfag (opplæringsfag som egenskap)
+
+På den måten trenger vi ikke å forholde oss til egne "mapper" for typer og egenskaper; vi skiller ved hjelp av stor og liten forbokstav.
+
+I ontologi-prosjektet har vi allerede stor forbokstav i rdfs:label for typer, og liten forbokstav for egenskaper. Ved å gjøre dette også for selve URIen, vil u:Oppplaeringsfag og u:opplaeringsfag være globalt unike i og med at URIer brukt i RDF/SPARQL er case sensitive.
+
+Hvis vi går for en løsning med stor forbokstav for typer, kan vi leke med tanken om at dette fortsatt kan ligge i domenet psi.udir.no som i dag. Vi har tross alt skilt mellom typer og egenskaper. Da får vi:<br>
+- http://psi.udir.no/ontologi/kl06/Opplaeringsfag
+- http://psi.udir.no/ontologi/kl06/opplaeringsfag
+
+Da vil følgende tripler gi god mening:<br>
+- d:ADI2Z01 rdf:type u:opplaeringsfag
+- d:ADI2Z01 owl:Class u:Opplaeringsfag
+- d:ADI2001 u:opplaeringsfag d:ADI2Z01
+
+Men vi kan ikke si:<br>
+- u:opplaeringsfag owl:Class u:Opplaeringsfag
+
+Et gitt et prefix o: <http://owl.udir.no/ontologi/kl06/>, gir det ikke bedre mening å si:<br>
+- u:opplaeringsfag owl:Class o:Opplaeringsfag
+
+Vi er like langt, for følgende vil etter samme mønster også være sant:<br>
+- u:opplaeringsfag owl:ObjectProperty o:opplaeringsfag
+
+En tredje vei, vil være å døpe om de egenskapene som er homonyme med typer, f.eks slik:<br>
+- er-dokumenttype
+- er-fagkategori
+- er-fagtype
+- har-kompetansemaalsett
+- har-oppgave
+- har-opplaeringsfag
+- er-opplaeringsnivaa
+- har-programfag
+- har-sensur
+- gir-sluttkompetanse
+- er-spraaknivaa
+- har-status
+
+Men det bryter med kontrakten fullstendig. Alle må skrive om sine løsninger.
 
 
+Grunnen til at vi kan ha homonyme egenskaper og typer, er at egenskapene alltid er i predikat-posisjonen i en trippel, mens typene er i objekt-posisjonen (i en spørring med ?s ?p ?o (subjekt, predikat, objekt)). Men i en ontologi, vil de ulike typene og egenskapene også forekomme i subjekt-posisjon, der predikat kan være f.eks rdfs:label der label-teksten/strengen ligger i objekt-posisjonen. Med andre ord – typene og egenskapene er subjekter du kan slå opp.
 
+## Konklusjon
+Hvis vi skal ha en ontologi som lever side ved side med dataene, må vi skrive om ganske mye i selve dataene.<br>
+d:ADI2Z01 kan ikke være rdf:type u:opplaeringsfag, men f.eks u:Opplaeringsfag<br>
+Da kan u:Opplaeringsfag være rdf:type owl:Class.
 
+Etter vår versjons-policy, fører dette til at vi da i tilfelle må vente på en neste totalomskriving av Grep.
 
-
+## Ontologi eller ikke ontologi – hva med SKOS?
+... denne artikkelen er ikke ferdig ... her kommer det mer...
