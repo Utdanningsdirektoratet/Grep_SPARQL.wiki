@@ -1,6 +1,8 @@
-
-
 ## Ny tilnærming: Typer (owl:Class) med stor forbokstav
+Den første delen av denne artikkelen, bygger på en ontologi der siste leddet i URIen til typer/Classes er med liten forbokstav. [Fila kan lastes ned](https://raw.githubusercontent.com/Utdanningsdirektoratet/Grep_SPARQL/main/ontologi-draft/ontologi_kl06_20240522.ttl) og implementeres i en egen løsning, men er også tilgjengelig i en periode i https://sparql-beta-data.udir.no/sparql (velg repoet "OntologiLowercase").
+
+
+## Bakgrunn
 Vår policy i dette ontologi-eksperimentet har så langt vært at URI for owl:Class, owl:DatatypeProperty og owl:ObjectProperty har levd i samme navnerom. Det viser seg å skape en del trøbbel i graf-sammenheng, særlig når vi får typer/klasser som deler navn (og dermed også URI) med properties (homonymi i URI-sammenheng).<br>
 **Eksempel:**<br>
 - **Typen (owl:Class) "Kompetansemålsett":** http://psi.udir.no/ontologi/kl06/kompetansemaalsett
@@ -142,11 +144,11 @@ En tredje vei, vil være å døpe om de egenskapene som er homonyme med typer, f
 Men det bryter med kontrakten fullstendig. Alle må skrive om sine løsninger.
 
 
-Grunnen til at vi kan ha homonyme egenskaper og typer, er at egenskapene alltid er i predikat-posisjonen i en trippel, mens typene er i objekt-posisjonen (i en spørring med ?s ?p ?o (subjekt, predikat, objekt)). Men i en ontologi, vil de ulike typene og egenskapene også forekomme i subjekt-posisjon, der predikat kan være f.eks rdfs:label der label-teksten/strengen ligger i objekt-posisjonen. Med andre ord – typene og egenskapene er subjekter du kan slå opp.
+Grunnen til at vi i dagens løsning kan ha homonyme egenskaper og typer, er at egenskapene alltid er i predikat-posisjonen i en trippel, mens typene er i objekt-posisjonen (i en spørring med ?s ?p ?o (?subjekt, ?predikat, ?objekt)). Men i en ontologi, vil de ulike typene og egenskapene også forekomme i subjekt-posisjon, der predikat kan være f.eks rdfs:label der label-teksten/strengen ligger i objekt-posisjonen. Med andre ord – typene og egenskapene er subjekter du kan slå opp.
 
 ## Konklusjon
 Hvis vi skal ha en ontologi som lever side ved side med dataene, må vi skrive om ganske mye i selve dataene.<br>
-d:ADI2Z01 kan ikke være rdf:type u:opplaeringsfag, men f.eks u:Opplaeringsfag<br>
+For det første må vi skrive om, slik at type-URI-ene har stor forbokstav. d:ADI2Z01 kan ikke være rdf:type u:opplaeringsfag, men f.eks u:Opplaeringsfag<br>
 Da kan u:Opplaeringsfag være rdf:type owl:Class.
 
 Etter vår versjons-policy, fører dette til at vi da i tilfelle må vente på en neste totalomskriving av Grep.
