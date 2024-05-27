@@ -31,7 +31,7 @@ select * where {
 }
 ```
 Som gir:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/be09a8c7-b946-4613-851a-0006e1773ca1)<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/23116fd9-2aa6-49a4-887c-4619af620113)<br>
 Det første vi ser, er at u:kompetansemaalsett er både av typen owl:Class og owl:ObjectProperty. Så om vi enten ber om u:kompetansemaalsett som klasse eller property, så er alt annet under i tabellen også sant, både der subjektet er owl:Class og der subjektet er owl:ObjectProperty. Det er u:kompetansemaalsett som er subjekt i spørringen, og alt i tabellen handler om dette ene subjektet.
 
 
