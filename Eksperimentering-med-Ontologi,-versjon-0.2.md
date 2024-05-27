@@ -8,7 +8,7 @@ Vår policy i dette ontologi-eksperimentet har så langt vært at URI for owl:Cl
 - **Typen (owl:Class) "Kompetansemålsett":** http://psi.udir.no/ontologi/kl06/kompetansemaalsett
 - **Egenskapen (i dette tilfellet owl:ObjectProperty) "kompetansemålsett": http://psi.udir.no/ontologi/kl06/kompetansemaalsett
 
-Disse har altså samme URI. Det går fint å bare søke opp distinkt alle ```?s a owl:Class```. Da får vi de 44 typene som vi p.t. har. Men – hvis vi også vil ta med rdfs:label og rdfs:comment, så drar vi også med oss ?s som er ```?s a owl:ObjectProperty``` der ?s også deler URI med ```?s a owl:Class```. I skrivende stund får vi nå 56 treff der vi forventet 44.
+Disse har altså samme URI. Det går fint å bare søke opp distinkt alle ```?s a owl:Class```. Da får vi de 44 typene som vi p.t. har. Men – hvis vi også vil ta med rdfs:label og rdfs:comment, så drar vi også med oss ?s som er ```?s a owl:ObjectProperty``` der ?s også deler URI med ```?s a owl:Class```. I skrivende stund får vi nå 68 treff der vi forventet 44.
 
 **Spørringen:**<br>
 ```SPARQL
