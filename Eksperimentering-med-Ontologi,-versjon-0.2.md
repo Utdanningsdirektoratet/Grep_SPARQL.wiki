@@ -158,6 +158,66 @@ I Beta-miljøet har vi lagt inn to repositorier som begge inneholder owl-ontolog
 - "OntologiUppercase"
 - "OntologiUpperMedV201906"
 
+### OntologiUppercase
+I et repo i GrpahDB der innholdet kun er en OWL-ontologi, og alle owl-Class har stor forbokstav som i URIen http://psi.udir.no/ontologi/kl06/Opplaeringsfag, slipper vi forvirringen med typer og klasser som har like URIer. Med dette som en regel, vil brukeren også venne seg til at en URI i ontologi-navnerommet med stor forbokstav alltid er en owl:Class.
+
+I repoet OntologiUppercase i [Beta-miljøet](https://sparql-beta-data.udir.no/sparql/) har vi gjort dette, og vi har mulighet til å teste hvordan dette vil fungere i praksis. Husk at dette repoet ikke har forekomster av typer (det vi kan kalle data). Det betyr at f.eks. ```d:NOR01-06``` fortsatt har predikatet ```u:grep-type``` (eller ```rdf:type``` eller ```a```), med objektet ```u:laereplan_lk20``` og ikke ```u:Laereplan_lk20```.
+
+Følgende spørring viser at vi kan kan hente fram hhv. ```u:opplaeringsfag``` og ```u:Opplaeringsfag``` uten at de er blandet i hver spørring:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT * where { 
+u:opplaeringsfag ?p ?o
+}
+```
+Her ser vi at ```u:opplaeringsfag``` er ```rdf:type``` ```owl:ObjectProperty```. Og tilsvarende for ```u:Opplaeringsfag```:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT * where { 
+u:Opplaeringsfag ?p ?o
+}
+```
+Her ser vi at ```u:Opplaeringsfag``` er ```rdf:type``` ```owl:Class```.
+
+
+### OntologiUpperMedV201906
+I repoet OntologiUpperMedV201906 ligger både ontologien (der owl:Class er skrevet med stor forbokstav) og dataene. Skulle et slukt repo være "fullkommet, burde også trippelen som definerer opplæringsfaget 'ADI2Z01' vært skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```, men det blir som vi har vært inne på, å bryte med kontrakten (v201906). Derfor har vi bare importert dataene slik de er i Produksjonsmiljøet. Her er 'ADI2Z01' skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```
+
+I spørringen nedenfor "trikser" vi litt for å omgå dette. Vi skriver om ```u:opplaeringsfag" til ```u:Opplaeringsfag``` ved hjelp av ```BIND```:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?s ?tittel ?grepType ?owlClass ?rdfsLabel ?rdfsComment WHERE {
+  ?s a u:opplaeringsfag;
+     u:tittel ?tittel ;
+     u:grep-type ?grepType .
+
+  # Binder slik at vi henter u:en_gitt_kode og transformerer den til u:En_gitt_kode med uppercase. 
+  # Fra ?grepType til ?owlClass
+  # Krav: Den transformerte verdien skal fortsatt være en IRI
+  BIND(
+    IRI(CONCAT(
+      "http://psi.udir.no/ontologi/kl06/",
+      UCASE(SUBSTR(STRAFTER(STR(?grepType), "http://psi.udir.no/ontologi/kl06/"), 1, 1)),
+      SUBSTR(STRAFTER(STR(?grepType), "http://psi.udir.no/ontologi/kl06/"), 2)
+    )) AS ?owlClass
+  )
+
+  # Vi kan fortsatt bruke (hente ting fra) ?owlClass - i dette tilfellet ?rdfsLabel og rdfs:comment
+  ?owlClass rdfs:label ?rdfsLabel ;
+            rdfs:comment ?rdfsComment .
+  FILTER (
+    (LANG(?rdfsLabel) = "nb")
+    && (LANG(?rdfsComment) = "nb")
+    && (LANG(?tittel) = "nob")
+  )
+}
+ORDER BY ?tittel
+LIMIT 10
+```
+Klipp fra returen:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/ba819a27-7380-4a3a-9d07-1ac6c5d4bd54)
+
 ## Ontologi eller ikke ontologi – hva med SKOS?
 
 
