@@ -216,10 +216,7 @@ ORDER BY ?tittel
 LIMIT 10
 ```
 Klipp fra returen:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/ba819a27-7380-4a3a-9d07-1ac6c5d4bd54)
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/e557f1ea-2ae8-463f-8517-06f6ac7666b0)
 
-## Ontologi eller ikke ontologi – hva med SKOS?
-
-
-<br><br><br><br><br><br><br><br>
-... denne artikkelen er ikke ferdig ... her kommer det mer...
+## Konklusjon
+Så lenge vi er i v201906, nøyer vi oss med å holde ontologien i et Beta-miljø for testøyemed. I et produksjonmiljø bør det etter vår mening være samsvar mellom rdf:type (i data) og owl:Class (i ontologi).
