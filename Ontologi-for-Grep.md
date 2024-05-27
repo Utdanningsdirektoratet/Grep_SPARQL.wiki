@@ -2,7 +2,7 @@
 
 
 # Eksperiment
-> Dette er en eldre versjon av eksperimentet. Se [[Eksperimentering med Ontologi, versjon 0.2]]
+> :warning: Dette er en eldre versjon av eksperimentet. Se [[Eksperimentering med Ontologi, versjon 0.2]] :warning:
 
 Vi har laget et utkast til ontologi for Grep og lagt denne i et eget SPARQL-repo i Beta. Gå til https://sparql-beta-data.udir.no/sparql og velg repositoriet "Ontologi".
 
