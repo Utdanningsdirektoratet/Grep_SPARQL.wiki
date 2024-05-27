@@ -330,3 +330,7 @@ Denne typen løsninger krever at man må være tydelig i dokumentasjonen som gj�
 Fordelen med en numerisk tilnærming, er at endringer av termer ikke trenger å påvirke identifikasjon. <b>
 > Utdanningsprogrammet ```u:HS``` hette i starten "Helse- og sosialfag", men endret navn til "Helse- og oppvekstsfag". Koden "HS" består. Med en numerisk kode, hadde vi trolig ikke trengt å opprette egenskapen "tidligere-navn".<br>
 
+Hvis vi ikke går for en OWL-type av en ontologi, men heller går for SKOS (Simple Knowledge Organization System), må/bør vi følge den norske applikasjonsprofilen til Begrepskatalogen [SKOS-AP-NO](https://data.norge.no/specification/skos-ap-no-begrep). Der er det utstrakt bruk av UUID. Dette er stort sett likt som det du finne av data fra EU.
+
+
+> Denne artikkelen er et notat gjort etter testing av OWL som ontologi. Vi bruker ikke 
