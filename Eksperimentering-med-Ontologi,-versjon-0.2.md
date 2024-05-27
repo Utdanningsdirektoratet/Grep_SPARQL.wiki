@@ -333,5 +333,5 @@ Fordelen med en numerisk tilnærming, er at endringer av termer ikke trenger å 
 Hvis vi ikke går for en OWL-type av en ontologi, men heller går for SKOS (Simple Knowledge Organization System), må/bør vi følge den norske applikasjonsprofilen til Begrepskatalogen [SKOS-AP-NO](https://data.norge.no/specification/skos-ap-no-begrep). Der er det utstrakt bruk av UUID. Dette er stort sett likt som det du finne av data fra EU.
 
 
-> Denne artikkelen er et notat gjort etter testing av OWL som ontologi. I denne testen har vi ikke brukt alt hva OWL kan gi etter standarden – kun det med labler for typer og egenskaper, samt hvordan ting henger sammen ved hjelp av ```rdf:domain``` og ```rdf:range```<br>
+> Denne artikkelen er et notat gjort etter testing av OWL som ontologi. I denne testen har vi ikke brukt alt hva OWL kan gi etter standarden – kun det med labler for typer og egenskaper, samt hvordan ting henger sammen ved hjelp av ```rdf:domain``` og ```rdf:range```.<br>
 > I en løsning med SKOS, får vi dette med labler, men vi må bygge opp en hierarkisk struktur ved hjelp av referanse-egenskapene ```SKOS:broader``` og ```SKOS:narrower``` (ikke det samme som domain/range i RDF).
