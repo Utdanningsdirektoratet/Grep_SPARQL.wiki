@@ -170,7 +170,9 @@ SELECT DISTINCT * where {
 u:opplaeringsfag ?p ?o
 }
 ```
-Her ser vi at ```u:opplaeringsfag``` er ```rdf:type``` ```owl:ObjectProperty```. Og tilsvarende for ```u:Opplaeringsfag```:
+Her ser vi at ```u:opplaeringsfag``` er ```rdf:type``` ```owl:ObjectProperty```. 
+
+Tilsvarende for ```u:Opplaeringsfag```:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT * where { 
