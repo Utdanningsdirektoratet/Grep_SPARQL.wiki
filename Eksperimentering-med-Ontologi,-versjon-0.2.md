@@ -158,6 +158,8 @@ I Beta-miljøet har vi lagt inn to repositorier som begge inneholder owl-ontolog
 - "OntologiUppercase"
 - "OntologiUpperMedV201906"
 
+> Last ned [ontologi-test_Uppercase.ttl](https://raw.githubusercontent.com/Utdanningsdirektoratet/Grep_SPARQL/main/ontologi-draft/ontologi-test_Uppercase.ttl) og importer til din egen løsning, eller gå til https://sparql-beta-data.udir.no/sparql og velg ett av de to repoene med "uppercase" som beskrevet nedenfor
+
 ### OntologiUppercase
 I et repo i GrpahDB der innholdet kun er en OWL-ontologi, og alle owl-Class har stor forbokstav som i URIen http://psi.udir.no/ontologi/kl06/Opplaeringsfag, slipper vi forvirringen med typer og klasser som har like URIer. Med dette som en regel, vil brukeren også venne seg til at en URI i ontologi-navnerommet med stor forbokstav alltid er en owl:Class.
 
