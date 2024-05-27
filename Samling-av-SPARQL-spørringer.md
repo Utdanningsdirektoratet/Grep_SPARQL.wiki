@@ -66,6 +66,7 @@ WHERE {
 SELECT DISTINCT ?property
 WHERE {
   [] ?property ?o .
+FILTER (!CONTAINS(STR(?property), "gyldighet-"))
 }
 ```
 
@@ -76,21 +77,10 @@ SELECT DISTINCT ?property
 WHERE {
     [] a u:laereplan_lk20;
      ?property ?o .
+FILTER (!CONTAINS(STR(?egenskaper), "gyldighet-"))
 }
 ```
-
-Spørringen nedenfor er i praksis en bedre løsning siden mange av predikatene (?property) fører til [[blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]. Disse kan elimineres med MINUS-funksjonen slik:
-```sparql
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-SELECT DISTINCT ?property WHERE  { 
-    MINUS {
-    [] a u:laereplan_lk20 ; ?property [] .
-    FILTER (regex(str(?property), "gyldighet", "i"))
-    }
-    [] a u:laereplan_lk20 ; 
-       ?property [] .    
-} ORDER BY ?property
-```
+Legg merke til filteret i de to forrige spørringene. Mange av predikatene (?property) fører til [[blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]. Disse kan elimineres med negasjonen "!CONTAINS".
 
 
 #### List opp hva et gitt element har
