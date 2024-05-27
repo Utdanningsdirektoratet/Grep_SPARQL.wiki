@@ -146,6 +146,7 @@ Men det bryter med kontrakten fullstendig. Alle må skrive om sine løsninger.
 
 Grunnen til at vi i dagens løsning kan ha homonyme egenskaper og typer, er at egenskapene alltid er i predikat-posisjonen i en trippel, mens typene er i objekt-posisjonen (i en spørring med ?s ?p ?o (?subjekt, ?predikat, ?objekt)). Men i en ontologi, vil de ulike typene og egenskapene også forekomme i subjekt-posisjon, der predikat kan være f.eks rdfs:label der label-teksten/strengen ligger i objekt-posisjonen. Med andre ord – typene og egenskapene er subjekter du kan slå opp.
 
+<br><br><br>
 ## Konklusjon så langt
 Hvis vi skal ha en ontologi som lever side ved side med dataene, må vi skrive om ganske mye i selve dataene.<br>
 For det første må vi skrive om, slik at type-URI-ene har stor forbokstav. d:ADI2Z01 kan ikke være rdf:type u:opplaeringsfag, men f.eks u:Opplaeringsfag<br>
@@ -153,6 +154,7 @@ Da kan u:Opplaeringsfag være rdf:type owl:Class.
 
 Etter vår versjons-policy, fører dette til at vi da i tilfelle må vente på en neste totalomskriving av Grep.
 
+<br><br><br>
 ## Test av ontologi med uppercase for owl:Class
 I Beta-miljøet har vi lagt inn to repositorier som begge inneholder owl-ontologi der verdier for owl:Class har stor forbokstav. Den ene med kun ontologien, og den andre med ontologi sammen med datene (v201906):<br>
 - "OntologiUppercase"
@@ -160,6 +162,11 @@ I Beta-miljøet har vi lagt inn to repositorier som begge inneholder owl-ontolog
 
 > Last ned [ontologi-test_Uppercase.ttl](https://raw.githubusercontent.com/Utdanningsdirektoratet/Grep_SPARQL/main/ontologi-draft/ontologi-test_Uppercase.ttl) og importer til din egen løsning, eller gå til https://sparql-beta-data.udir.no/sparql og velg ett av de to repoene med "uppercase" eller "upper" i navnet, som beskrevet nedenfor.
 
+
+
+
+
+<br><br><br>
 ### OntologiUppercase
 I et repo i GrpahDB der innholdet kun er en OWL-ontologi, og alle owl-Class har stor forbokstav som i URIen http://psi.udir.no/ontologi/kl06/Opplaeringsfag, slipper vi forvirringen med typer og klasser som har like URIer. Med dette som en regel, vil brukeren også venne seg til at en URI i ontologi-navnerommet med stor forbokstav alltid er en owl:Class.
 
@@ -183,7 +190,7 @@ u:Opplaeringsfag ?p ?o
 ```
 Her ser vi at ```u:Opplaeringsfag``` er ```rdf:type``` ```owl:Class```.
 
-
+<br><br><br>
 ### OntologiUpperMedV201906
 I repoet OntologiUpperMedV201906 ligger både ontologien (der owl:Class er skrevet med stor forbokstav) og dataene. Skulle et slukt repo være "fullkommet, burde også trippelen som definerer opplæringsfaget 'ADI2Z01' vært skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```, men det blir som vi har vært inne på, å bryte med kontrakten (v201906). Derfor har vi bare importert dataene slik de er i Produksjonsmiljøet. Her er 'ADI2Z01' skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```
 
@@ -222,6 +229,7 @@ LIMIT 10
 Klipp fra returen:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/e557f1ea-2ae8-463f-8517-06f6ac7666b0)
 
+<br><br><br>
 ## Konklusjon
 Så lenge vi er i v201906, nøyer vi oss med å holde ontologien i et Beta-miljø for testøyemed. I et produksjonmiljø bør det etter vår mening være samsvar mellom rdf:type (i data) og owl:Class (i ontologi).
 
@@ -266,6 +274,8 @@ Retur:<br>
 Den eneste forskjellen på disse to spørringene, er ```u:Opplaeringsfag``` i den første, og ```u:opplaeringsfag``` i den andre. Videre ser vi at vi får to treff for den andre spørringen. Det er fordi vi spør om ```u:opplaeringsfag a ?type```, og vi ser at vi har ```rdf:Property``` og ```owl:ObjectProperty``` under ```?type``` i tabellen. owl:objectProperty er en sub-class av rdf:Property.
 
 
+
+<br><br><br>
 #### 2: Hvilke mulige egenskaper finnes for en gitt type
 For å finne ut av dette i repoet 'v201906' (kun data, uten ontologi), vil dette være en svært tung spørring. Vi må da løpe igjennom alle forekomster av en gitt type, for deretter hente ut alle forekomster av egenskaper. Hvis vi vil finne ut av hvilke egenskaper som finnes for typen opplæringsfag, kunne vi selvsagt slått opp et tilfeldig opplæringsfag, men da vil vi kunne gå glipp av noen av egenskapene. For eksempel har ikke alle opplæringsfag egenskapen "merkelapper".
 
@@ -293,3 +303,30 @@ Denne spørringen tok 0.3s.
 Legg merke til filteret med negasjonen "!CONTAINS". Mange av predikatene i (?egenskaper) fører til [[blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]] (egen artikkel som forklarer fenomenet). Disse elimineres med dette filteret.
 
 > _Den første av de to siste spørringene gir 23 treff, og den siste gir 24. Det er fordi den andre spørringen løper igjennom forekomstene, og de har en egenskap som forteller hvilken type de er (rdf:type). I den første løper vi ikke igjennom forekomster av en type, kun egenskaper og om de har ```rdfsdomain u:opplaeringsfag```_
+
+
+<br><br><br>
+## Oppsummering
+Denne gjennomganger viser av vi med dagens kontrakt (v201906) ikke kan ha en OWL-ontologi uten å ta hensyn til at vi har noen homonyme ```rdf:type``` med det som i en ontologi vil være ```owl:ObjectProperty```.
+
+Det vi må vurdere for fremtiden, er om vi skal gå for URIer som ikke er semantisk lesbare.
+
+I EU sine løsninger ser det ut til at det er løpenummer e.l. som gjelder. Her ser vi f.eks at URIen ```http://eurovoc.europa.eu/2467```, "education policy", er av - - ```rdf:type <http://www.w3.org/2004/02/skos/core#Concept>```
+- ```rdf:type <http://eurovoc.europa.eu/schema#ThesaurusConcept>``` og
+- ```rdf:type <http://www.w3.org/1999/02/22-rdf-syntax-ns#about>```<br>
+Vi må slå opp ```http://eurovoc.europa.eu/2467 skos:prefLabel``` for å finne ut at det handler om "education policy"@en ( i dette tilfellet på engelsk)
+
+Gå til https://data.europa.eu/sparql og kjør følgende spørring:
+```SPARQL
+select distinct * where {
+<http://eurovoc.europa.eu/2467> ?p ?o
+}
+```
+
+Det samme prinsippet gjelder for [Wikidata](https://query.wikidata.org) (SPARQL-endepunkt for Wikipedia). Her er både egenskaper og forekomster numeriske (med en bokstavprefiks). For eksempel har egenskapen wdt:P31, labelen "forekomst av" (```prefix wdt: <http://www.wikidata.org/prop/direct/>```), og wd:Q515, "by" (```prefix wd: <http://www.wikidata.org/entity/>``` og wd:Q585, "Oslo".
+
+Denne typen løsninger krever at man må være tydelig i dokumentasjonen som gjør det enkelt å få oversikt (hva er toppkonsepter og hvordan enkelt finne hva toppkonseptene består av osv.). Dette gjør også at vi under oppbygging av spørringer må ta med labler for å kunne følge med som menneske underveis. Erfaringsmessig, er dette en tyngre måte å jobbe på, men når sørringene er klare, har det selvsagt ingen betydning.
+
+Fordelen med en numerisk tilnærming, er at endringer av termer ikke trenger å påvirke identifikasjon. <b>
+> Utdanningsprogrammet ```u:HS``` hette i starten "Helse- og sosialfag", men endret navn til "Helse- og oppvekstsfag". Koden "HS" består. Med en numerisk kode, hadde vi trolig ikke trengt å opprette egenskapen "tidligere-navn".<br>
+
