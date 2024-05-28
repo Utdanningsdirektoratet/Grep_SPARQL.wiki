@@ -1,3 +1,6 @@
+> Denne siden er en del av [[Ontologi for Grep]]
+
+
 ## Ny tilnærming: Typer (owl:Class) med stor forbokstav
 Den første delen av denne artikkelen, bygger på en ontologi der siste leddet i URIen til typer/Classes er med liten forbokstav. [Fila kan lastes ned](https://raw.githubusercontent.com/Utdanningsdirektoratet/Grep_SPARQL/main/ontologi-draft/ontologi_kl06_20240522.ttl) og implementeres i en egen løsning, men er også tilgjengelig i en periode i https://sparql-beta-data.udir.no/sparql (velg repoet "OntologiLowercase").
 
