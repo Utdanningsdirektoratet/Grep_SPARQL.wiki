@@ -53,13 +53,14 @@ Resultatet blir f.eks. at samme URI gir to sett med `rdfs:label` og `rdfs:commen
 
 ## Mulige løsninger
 En løsning må føre til at URIer for typer og egenskaper skiller lag på en eller annen måte. Nedenfor lister vi opp tre mulige løsninger (listen er ikke uttømmende, og forslag mottas med takk).
-### Separat Navnerom (med sti for hhv typer og egenskaper):
-- Type: http://owl.udir.no/ontologi/kl06/classes/opplaeringsfag
-- Egenskap: http://owl.udir.no/ontologi/kl06/properties/opplaeringsfag
 
 ### Stor forbokstav for Typer:
 - Type: http://psi.udir.no/ontologi/kl06/Opplaeringsfag
 - Egenskap: http://psi.udir.no/ontologi/kl06/opplaeringsfag
+
+### Separat Navnerom (med sti for hhv typer og egenskaper):
+- Type: http://owl.udir.no/ontologi/kl06/classes/opplaeringsfag
+- Egenskap: http://owl.udir.no/ontologi/kl06/properties/opplaeringsfag
 
 ### Omnavning av egenskaper:
 - Egenskap:  
@@ -67,7 +68,7 @@ En løsning må føre til at URIer for typer og egenskaper skiller lag på en el
   - http://psi.udir.no/ontologi/kl06/er-dokumenttype
 
 ## Test av ontologi med stor forbokstav
-Vi har testet to repositorier i Beta-miljøet:
+Vi har testet to repositorier i Beta-miljøet (det første alternativet over (det med stor forbokstav for typer)):
 - OntologiUppercase: Inneholder kun OWL-ontologi med stor forbokstav.
 - OntologiUpperMedV201906: Inneholder OWL-ontologien sammen med dataene (v201906, pr. 2024.05.27).<br>
 Begge disse er å finne i [Beta-miljøet](https://sparql-beta-data.udir.no/). 
