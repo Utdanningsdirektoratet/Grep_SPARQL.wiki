@@ -3,7 +3,7 @@
 > - [[Eksperimentering med Ontologi, versjon 0.1]]
 
 # Eksperimentering med ontologi for Grep
-Her samler vi artikler som handler om eksperimentering med å utvikle ontologi for Grep. 
+Her samler vi artikler som handler om eksperimentering med å utvikle ontologi for Grep (se artikkeloversikten øverst på siden). 
 
 
 <br><br><br><br><br><br>
