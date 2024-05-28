@@ -32,7 +32,7 @@ Utsnitt av retur:<br>
 Denne spørringen gir flere treff enn forventet på grunn av URI-konflikter (teknisk sett får vi tripler som ikke er skrevet noe sted).
 
 ## URIer og Navnerom
-Første versjon av Grep (2005/2006) var basert på [Emnekart](https://no.wikipedia.org/wiki/Emnekart). I 2015 gikk vi over til et REST-basert API, men tilbyr RDF/SPARQL i tillegg (Emnekart og RDF ligger begge i skuffen "Semantisk teknologi"). En vanlig praksis helt fra starten i denne typen teknologi var å bruke menneskelesbare URIer, f.eks. http://psi.udir.no/ontologi/kl06/kompetansemaalsett, og ikke kryptiske strenger. Dette har med tiden endret seg. Vi i Grep bærer med oss denne arven på godt og vondt.
+> _Første versjon av Grep (2005/2006) var basert på [Emnekart](https://no.wikipedia.org/wiki/Emnekart). I 2015 gikk vi over til et REST-basert API, men tilbyr RDF/SPARQL i tillegg (Emnekart og RDF ligger begge i skuffen "Semantisk teknologi"). En vanlig praksis helt fra starten i denne typen teknologi var å bruke menneskelesbare URIer, f.eks. http://psi.udir.no/ontologi/kl06/kompetansemaalsett, og ikke kryptiske strenger. Dette har med tiden endret seg. Vi i Grep bærer med oss denne arven på godt og vondt._
 
 ### Problemet med homonymi
 I en OWL-ontologi kan ikke egenskaper og typer ha samme URI. I Grep har vi flere sammenfall mellom ```owl:Class``` og ```owl:ObjectProperty``` (subclass av ```rdf:Property``` sammen med ```owl:DatatypeProperty```.
