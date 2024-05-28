@@ -1,3 +1,5 @@
+> Denne siden er en del av [[Ontologi for Grep]]
+
 > Les gjerne "[Hvordan bruke Greps SPARQL-tjeneste#workbench-for-mennesker](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker)" for å gå i dybden på hvordan du bruker SPARQL.
 
 
