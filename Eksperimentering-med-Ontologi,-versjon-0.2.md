@@ -176,3 +176,77 @@ Klipp fra returen:<br>
 Her ser vi at både AKT2Z05 og AKT2Z02 (hentet fra dataene) er forekomster av typen Opplæringsfag (hentet fra ontologien)
 
 
+
+### Flere spørringer
+
+#### Oppslag av typer og egenskaper for å lese definisjoner
+**Eksempel 1: Oppslag på type:**
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?type ?rdfsLabel ?rdfsComment WHERE {
+  u:Opplaeringsfag rdfs:label ?rdfsLabel ;
+     rdfs:comment ?rdfsComment ;
+     a ?type .
+  
+  FILTER (
+    (LANG(?rdfsLabel) = "nb")
+    && (LANG(?rdfsComment) = "nb")
+  )
+}
+```
+Retur:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/a315260d-ce22-40ee-82f7-a674bfd97552)<br>
+
+
+**Eksempel 2: Oppslag på egenskap:**
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+select * where { 
+	u:opplaeringsfag rdfs:label ?rdfsLabel ;
+                  rdfs:comment ?rdfsComment.
+    
+    FILTER (
+        (LANG(?rdfsLabel)="nb")
+        && (LANG(?rdfsLabel)="nb")
+            )
+}
+```
+Retur:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/967b1486-bfcd-4b1c-a0d7-940702276cf3)<br>
+Den eneste forskjellen på disse to spørringene, er ```u:Opplaeringsfag``` i den første, og ```u:opplaeringsfag``` i den andre. Videre ser vi at vi får to treff for den andre spørringen. Det er fordi vi spør om ```u:opplaeringsfag a ?type```, og vi ser at vi har ```rdf:Property``` og ```owl:ObjectProperty``` under ```?type``` i tabellen. owl:objectProperty er en sub-class av rdf:Property.
+
+
+
+<br><br><br>
+#### Hvilke mulige egenskaper finnes for en gitt type
+For å finne ut av dette i repoet 'v201906' (kun data, uten ontologi), vil dette være en svært tung spørring. Vi må da løpe igjennom alle forekomster av en gitt type, for deretter hente ut alle forekomster av egenskaper. Hvis vi vil finne ut av hvilke egenskaper som finnes for typen opplæringsfag, kunne vi selvsagt slått opp et tilfeldig opplæringsfag, men da vil vi kunne gå glipp av noen av egenskapene. For eksempel har ikke alle opplæringsfag egenskapen "merkelapper".
+
+I en ontologi, er dette definert, og spørringen er svært enkel (spørringen nedenfor tok 0.1s):
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT * WHERE {
+  ?egenskaper rdfs:domain u:Opplaeringsfag
+}
+```
+
+Samme som over, men uten ontologi (vi går til repoet 'v201906'):
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?egenskaper
+WHERE {
+    [] a u:opplaeringsfag; # her løper vi igjennom alle opplæringsfag
+       ?egenskaper ?o .
+    FILTER (!CONTAINS(STR(?egenskaper), "gyldighet-"))
+}
+```
+Denne spørringen tok 0.3s.
+
+Legg merke til filteret med negasjonen "!CONTAINS". Mange av predikatene i (?egenskaper) fører til [[blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]] (egen artikkel som forklarer fenomenet). Disse elimineres med dette filteret.
+
+> _Den første av de to siste spørringene gir 23 treff, og den siste gir 24. Det er fordi den andre spørringen løper igjennom forekomstene, og de har en egenskap som forteller hvilken type de er (rdf:type). I den første løper vi ikke igjennom forekomster av en type, kun egenskaper og om de har ```rdfsdomain u:opplaeringsfag```_
+
+
