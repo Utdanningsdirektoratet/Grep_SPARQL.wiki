@@ -2,7 +2,7 @@
 
 
 # Eksperiment
-> :warning: Dette er en eldre versjon av eksperimentet. Se [[Eksperimentering med Ontologi, versjon 0.2]] :warning:
+> :warning: Dette er en eldre versjon av eksperimentet. Se [[Eksperimentering med Ontologi, versjon 0.2]] for en ny versjon :warning:
 <br><br><br>
 
 
