@@ -4,7 +4,8 @@
 
 
 # Eksperiment
-> :warning: Dette er en eldre versjon av eksperimentet. Se [[Eksperimentering med Ontologi, versjon 0.2]] for en ny versjon :warning:
+> :warning: Dette er en eldre versjon av eksperimentet. Se [[Eksperimentering med Ontologi, versjon 0.2]] for en ny versjon :warning:<br>
+> Spørringene i denne artikkelen vil ikke fungere – GraphDB-repoene som omfattes av dette eksperimentet er fjernet. Viser til den nyeste versjonen for repo du kan kjøre spørringer i.
 <br><br><br>
 
 
