@@ -137,7 +137,7 @@ Her ser vi at ```u:Opplaeringsfag``` er ```rdf:type``` ```owl:Class```.
 
 <br><br><br>
 ### OntologiUpperMedV201906
-I repoet OntologiUpperMedV201906 ligger både ontologien (der owl:Class er skrevet med stor forbokstav) og dataene. Skulle et slukt repo være "fullkommet, burde også trippelen som definerer opplæringsfaget 'ADI2Z01' vært skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```, men det blir som vi har vært inne på, å bryte med kontrakten (v201906). Derfor har vi bare importert dataene slik de er i Produksjonsmiljøet. Her er 'ADI2Z01' skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```
+I repoet OntologiUpperMedV201906 ligger både ontologien (der owl:Class er skrevet med stor forbokstav) og dataene. Skulle et slukt repo være "fullkommet, burde også trippelen som definerer opplæringsfaget 'ADI2Z01' vært skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```, men det blir som vi har vært inne på, å bryte med kontrakten (v201906). Derfor har vi bare importert dataene slik de er i Produksjonsmiljøet. Her er 'ADI2Z01' skrevet slik: ```ADI2Z01 rdf:type u:opplaeringsfag```
 
 I spørringen nedenfor "trikser" vi litt for å omgå dette. Vi skriver om ```u:opplaeringsfag" til ```u:Opplaeringsfag``` ved hjelp av ```BIND```:
 ```SPARQL
