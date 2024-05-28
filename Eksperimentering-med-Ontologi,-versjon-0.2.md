@@ -1,3 +1,6 @@
+> Denne siden er en del av [[Ontologi for Grep]]
+
+
 # Ny tilnærming: Typer (owl) med stor forbokstav
 Den første delen av artikkelen bygger på en ontologi der URI-endelser for typer/Classes er med liten forbokstav. Fila kan lastes ned og implementeres i en egen løsning, og er midlertidig tilgjengelig [her](https://sparql-beta-data.udir.no/sparql) (velg repoet "OntologiLowercase").
 
