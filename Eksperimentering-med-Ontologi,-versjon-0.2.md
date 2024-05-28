@@ -68,7 +68,7 @@ En løsning må føre til at URIer for typer og egenskaper skiller lag på en el
   - http://psi.udir.no/ontologi/kl06/er-dokumenttype
 
 ## Test av ontologi med stor forbokstav
-Vi har testet to repositorier i Beta-miljøet (det første alternativet over (det med stor forbokstav for typer)):
+Vi har testet to repositorier i Beta-miljøet, og har valgt det første alternativet over – det med stor forbokstav for typer:
 - OntologiUppercase: Inneholder kun OWL-ontologi med stor forbokstav.
 - OntologiUpperMedV201906: Inneholder OWL-ontologien sammen med dataene (v201906, pr. 2024.05.27).<br>
 Begge disse er å finne i [Beta-miljøet](https://sparql-beta-data.udir.no/). 
