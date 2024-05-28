@@ -172,6 +172,7 @@ ORDER BY ?tittel
 LIMIT 10
 ```
 Klipp fra returen:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/e557f1ea-2ae8-463f-8517-06f6ac7666b0)
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/e557f1ea-2ae8-463f-8517-06f6ac7666b0)<br>
+Her ser vi at både AKT2Z05 og AKT2Z02 (hentet fra dataene) er forekomster av typen Opplæringsfag (hentet fra ontologien)
 
 
