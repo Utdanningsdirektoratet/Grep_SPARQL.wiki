@@ -88,6 +88,9 @@ Som en del av konklusjonen, drister vi oss til å liste opp noen punkter som han
 
 
 <br><br><br><br>
+Har du forslag til og tips rundt dette, ikke nøl med å [ta kontakt](Ta-kontakt-med-oss).
+
+
 -----
 <br><br><br><br>
 
