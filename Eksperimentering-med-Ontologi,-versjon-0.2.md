@@ -30,7 +30,9 @@ SELECT DISTINCT * WHERE {
 Utsnitt av retur:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/8f13a7f0-b6f8-4ee5-8695-fde5d7ac389f)<br>
 
-Denne spørringen gir flere treff enn forventet på grunn av URI-konflikter (teknisk sett får vi tripler som ikke er skrevet noe sted).
+Denne spørringen gir flere treff enn forventet på grunn av URI-konflikter (teknisk sett får vi tripler som ikke er skrevet noe sted). 
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/7ff00a57-3bc9-42b9-8b14-6a12d5b6a87e)<br>
+Den eneste oppføringen med label: "kompetansemålsett (LK06)" er typen (owl:Class) kompetansemaalsett, men det som står som rdfs:comment i det som er rammet inn i rødt i forrige bilde, stammer egentlig fra det som i koden er oppført som owl:ObjectProperty.
 
 ## URIer og Navnerom
 > _Første versjon av Grep (2005/2006) var basert på [Emnekart](https://no.wikipedia.org/wiki/Emnekart). I 2015 gikk vi over til et REST-basert API, men tilbyr RDF/SPARQL i tillegg (Emnekart og RDF ligger begge i skuffen "Semantisk teknologi"). En vanlig praksis helt fra starten i denne typen teknologi var å bruke menneskelesbare URIer, f.eks. http://psi.udir.no/ontologi/kl06/kompetansemaalsett, og ikke kryptiske strenger. Dette har med tiden endret seg. Vi i Grep bærer med oss denne arven på godt og vondt._
