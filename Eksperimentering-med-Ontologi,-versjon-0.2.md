@@ -30,7 +30,7 @@ SELECT DISTINCT * WHERE {
 Utsnitt av retur:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/8f13a7f0-b6f8-4ee5-8695-fde5d7ac389f)<br>
 
-Denne spørringen gir flere treff enn forventet på grunn av URI-konflikter (teknisk sett får vi tripler som ikke er skrevet noe sted). 
+Denne spørringen gir flere treff enn forventet på grunn av URI-konflikter (teknisk sett får vi tripler som ikke er skrevet noe sted).<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/7ff00a57-3bc9-42b9-8b14-6a12d5b6a87e)<br>
 Den eneste oppføringen med label: "kompetansemålsett (LK06)" er typen (owl:Class) kompetansemaalsett, men det som står som rdfs:comment i det som er rammet inn i rødt i forrige bilde, stammer egentlig fra det som i koden er oppført som owl:ObjectProperty.
 
