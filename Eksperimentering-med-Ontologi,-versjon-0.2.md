@@ -1,4 +1,5 @@
-> Denne siden er en del av [[Ontologi for Grep]]
+> Denne siden er en del av [[Ontologi for Grep]]<br>
+> Skrevet: 28.05.2024
 
 
 # Ny tilnærming: Typer (owl) med stor forbokstav
