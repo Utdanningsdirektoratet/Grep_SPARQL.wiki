@@ -115,8 +115,7 @@ Følgende egenskaper er homonyme med typer i Grep:<br>
 ### OntologiUppercase
 I et repo i GrpahDB der innholdet kun er en OWL-ontologi, og alle owl-Class har stor forbokstav som i URIen http://psi.udir.no/ontologi/kl06/Opplaeringsfag, slipper vi forvirringen med typer og klasser som har like URIer. Med dette som en regel, vil brukeren også venne seg til at en URI i ontologi-navnerommet med stor forbokstav alltid er en owl:Class.
 
-I repoet OntologiUppercase i [Beta-miljøet](https://sparql-beta-data.udir.no/sparql/) har vi gjort dette, og vi har mulighet til å teste hvordan dette vil fungere i praksis. Husk at dette repoet ikke har forekomster av typer (det vi kan kalle data). Det betyr at f.eks. ```d:NOR01-06``` fortsatt har predikatet ```u:grep-type``` (eller ```rdf:type``` eller ```a```), med objektet ```u:laereplan_lk20``` og ikke ```u:Laereplan_lk20```.
-Følgende spørring viser at vi kan kan hente fram hhv. ```u:opplaeringsfag``` og ```u:Opplaeringsfag``` uten at de er blandet i hver spørring:
+I repoet OntologiUppercase i [Beta-miljøet](https://sparql-beta-data.udir.no/sparql/) har vi gjort dette, og vi har mulighet til å teste hvordan dette vil fungere i praksis. Følgende spørring viser at vi kan kan hente fram hhv. ```u:opplaeringsfag``` og ```u:Opplaeringsfag``` uten at de er blandet i hver spørring:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT * where { 
@@ -138,7 +137,7 @@ Her ser vi at ```u:Opplaeringsfag``` er ```rdf:type``` ```owl:Class```.
 
 <br><br><br>
 ### OntologiUpperMedV201906
-I repoet OntologiUpperMedV201906 ligger både ontologien (der owl:Class er skrevet med stor forbokstav) og dataene. Skulle et slukt repo være "fullkommet, burde også trippelen som definerer opplæringsfaget 'ADI2Z01' vært skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```, men det blir som vi har vært inne på, å bryte med kontrakten (v201906). Derfor har vi bare importert dataene slik de er i Produksjonsmiljøet. Her er 'ADI2Z01' skrevet slik: ```ADI2Z01 rdf:type u:opplaeringsfag```
+I repoet OntologiUpperMedV201906 ligger både ontologien (der owl:Class er skrevet med stor forbokstav) og dataene. Skulle et slukt repo være "fullkommet, burde også trippelen som definerer opplæringsfaget 'ADI2Z01' vært skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```, men det blir som vi har vært inne på, å bryte med kontrakten (v201906). Derfor har vi bare importert dataene slik de er i produksjonsmiljøet. Her er 'ADI2Z01' skrevet slik: ```ADI2Z01 rdf:type u:opplaeringsfag```
 
 I spørringen nedenfor "trikser" vi litt for å omgå dette. Vi skriver om ```u:opplaeringsfag" til ```u:Opplaeringsfag``` ved hjelp av ```BIND```:
 ```SPARQL
@@ -223,9 +222,9 @@ Den eneste forskjellen på disse to spørringene, er ```u:Opplaeringsfag``` i de
 
 <br><br><br>
 #### Hvilke mulige egenskaper finnes for en gitt type
-For å finne ut av dette i repoet 'v201906' (kun data, uten ontologi), vil dette være en svært tung spørring. Vi må da løpe igjennom alle forekomster av en gitt type, for deretter hente ut alle forekomster av egenskaper. Hvis vi vil finne ut av hvilke egenskaper som finnes for typen opplæringsfag, kunne vi selvsagt slått opp et tilfeldig opplæringsfag, men da vil vi kunne gå glipp av noen av egenskapene. For eksempel har ikke alle opplæringsfag egenskapen "merkelapper".
+For å finne ut av dette i repoet 'v201906' (kun data, uten ontologi), vil dette være en svært tung spørring. Vi må da løpe igjennom alle forekomster av en gitt type, for deretter hente ut alle forekomster av egenskaper. Hvis vi vil finne ut av hvilke egenskaper som finnes for typen opplæringsfag, kunne vi selvsagt slått opp et tilfeldig opplæringsfag, men da vil vi kunne gå glipp av noen av egenskapene. For eksempel har ikke alle opplæringsfag egenskapen "merkelapper" (i jsonld, som er kilden til SAPRQL-endepunktet, sletter vi tomme egenskaper).
 
-I en ontologi, er dette definert, og spørringen er svært enkel (spørringen nedenfor tok 0.1s):
+I en ontologi, er forholdet mellom type og egenskap definert, og spørringen er svært enkel (spørringen nedenfor tok 0,1 sek. da vi testet):
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -244,9 +243,9 @@ WHERE {
     FILTER (!CONTAINS(STR(?egenskaper), "gyldighet-"))
 }
 ```
-Denne spørringen tok 0.3s.
+Denne spørringen tok 0,3 sek. da vi testet. Hvis vi heller søker etter u:kompetansemaal (den med flest forekomster), tar det 0,8 sek.
 
-Legg merke til filteret med negasjonen "!CONTAINS". Mange av predikatene i (?egenskaper) fører til [[blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]] (egen artikkel som forklarer fenomenet). Disse elimineres med dette filteret.
+Legg merke til filteret med negasjonen "!CONTAINS". Mange av predikatene i (?egenskaper) fører til ?o med [[blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]] (lenke til egen artikkel som forklarer fenomenet). Disse elimineres med dette filteret.
 
 > _Den første av de to siste spørringene gir 23 treff, og den siste gir 24. Det er fordi den andre spørringen løper igjennom forekomstene, og de har en egenskap som forteller hvilken type de er (rdf:type). I den første løper vi ikke igjennom forekomster av en type, kun egenskaper og om de har ```rdfsdomain u:opplaeringsfag```_
 
