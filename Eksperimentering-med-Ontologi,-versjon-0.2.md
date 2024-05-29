@@ -138,7 +138,7 @@ Her ser vi at ```u:Opplaeringsfag``` er ```rdf:type``` ```owl:Class```.
 
 <br><br><br>
 ### OntologiUpperMedV201906
-I repoet OntologiUpperMedV201906 ligger både ontologien (der owl:Class er skrevet med stor forbokstav) og dataene. Skulle et slukt repo være "fullkommet, burde også trippelen som definerer opplæringsfaget 'ADI2Z01' vært skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```, men det blir som vi har vært inne på, å bryte med kontrakten (v201906). Derfor har vi bare importert dataene slik de er i produksjonsmiljøet. Her er 'ADI2Z01' skrevet slik: ```ADI2Z01 rdf:type u:opplaeringsfag```
+I repoet OntologiUpperMedV201906 ligger både ontologien (der owl:Class er skrevet med stor forbokstav) og dataene. Skulle et slikt repo være "fullkommet, burde også trippelen som definerer opplæringsfaget 'ADI2Z01' vært skrevet slik: ```ADI2Z01 rdf:type u:Opplaeringsfag```, men det blir som vi har vært inne på, å bryte med kontrakten (v201906). Derfor har vi bare importert dataene slik de er i produksjonsmiljøet. Her er 'ADI2Z01' skrevet slik: ```ADI2Z01 rdf:type u:opplaeringsfag```
 
 I spørringen nedenfor "trikser" vi litt for å omgå dette. Vi skriver om ```u:opplaeringsfag" til ```u:Opplaeringsfag``` ved hjelp av ```BIND```:
 ```SPARQL
@@ -176,6 +176,9 @@ Klipp fra returen:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/e557f1ea-2ae8-463f-8517-06f6ac7666b0)<br>
 Her ser vi at både AKT2Z05 og AKT2Z02 (hentet fra dataene) er forekomster av typen Opplæringsfag (hentet fra ontologien)
 
+
+> Anekdote:<br>
+> Vi kunne også laget en test der vi gjør om slik at forekomster av typene blir definert som type med stor forbokstav (som i ontologien).  Det kan f.eks. gjøres ved hjelp av en spørring som løper igjennom alle tripler med `?s u:grep-type ?o`, og skriver en ny trippel med `?o` (binde ?o med regex stor forbokstav AS ?o2) med stor forbokstav, og deretter sletter de med liten forbokstav, men vi har ikke funnet det nødvendig siden vi allerede har fått de svarene vi er ute etter i testen så langt.
 
 
 ### Flere spørringer
