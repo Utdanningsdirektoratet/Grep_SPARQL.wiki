@@ -77,7 +77,7 @@ Vi har testet to repositorier i Beta-miljøet, og har valgt det første alternat
 - OntologiUpperMedV201906: Inneholder OWL-ontologien sammen med dataene (v201906, pr. 2024.05.27).<br>
 Begge disse er å finne i [Beta-miljøet](https://sparql-beta-data.udir.no/).
 
-> Kildefil (jsonld) kan lastes ned [her](https://raw.githubusercontent.com/Utdanningsdirektoratet/Grep_SPARQL/main/ontologi-draft/ontologi-test_Uppercase.ttl), og tilsvarende for data (hele Grep) kan lastes ned som [dump](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Dump). Hvis du vil gjenskape repoet OntologiUpperMedV201906 må du både importere "ontologi-test_Uppercase.ttl" og dump-fila.
+> Kildefil (jsonld) kan lastes ned [her](https://raw.githubusercontent.com/Utdanningsdirektoratet/Grep_SPARQL/main/ontologi-draft/ontologi-test_Uppercase.ttl), og tilsvarende for data (hele Grep) kan lastes ned som [dump](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Dump). Hvis du vil gjenskape repoet "OntologiUpperMedV201906" må du både importere "ontologi-test_Uppercase.ttl" og dump-fila.
 
 I disse ontologiene, har vi beholdt navnerommet http://psi.udir.no/ontologi/kl06/, men `owl:Class` har stor forbokstav.
 
