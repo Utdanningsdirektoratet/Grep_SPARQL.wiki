@@ -89,6 +89,7 @@ Som en del av konklusjonen, drister vi oss til å liste opp noen punkter som han
 
 
 
+
 <br><br><br><br>
 Har du forslag til og tips rundt dette, ikke nøl med å [ta kontakt](Ta-kontakt-med-oss).
 
@@ -111,6 +112,50 @@ Følgende egenskaper er homonyme med typer i Grep:<br>
 - spraaknivaa
 - status
 
+## De to mest åpenbare spørringene med en ontologi
+Vi starter med de to mest åpenbare spørringene for å se hele ontologien (kan kjøres i alle de tre nevnte repositoriene):<br>
+**List alle typer (med labler og definisjoner)**:
+```SPARQL
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+select * where { 
+	?typer a owl:Class ;
+       rdfs:label ?label ;
+       rdfs:comment ?comment .
+    FILTER(
+        (LANG(?label)="nb")
+        && (LANG(?comment)="nb")
+    )
+}
+ORDER BY ?typer
+```
+
+<br><br>
+**List alle egenskaper (med labler og definisjoner), sortert etter ObjectProperty og DatatypeProperty:**
+```SPARQL
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+select ?s ?label ?comment ?type where { 
+    {
+	?s a owl:ObjectProperty ;
+       rdf:type ?type
+    FILTER (?type = owl:ObjectProperty)
+    }
+    UNION {
+        ?s a owl:DatatypeProperty ;
+       rdf:type ?type
+    FILTER (?type = owl:DatatypeProperty)
+       
+    }
+    ?s rdfs:label ?label ;
+       rdfs:comment ?comment .
+    FILTER(
+        (LANG(?label)="nb")
+        && (LANG(?comment)="nb")
+    )
+} ORDER BY DESC(?type) ?s
+```
 
 ## Spørringer i ontologi med stor forbokstav
 ### OntologiUppercase
