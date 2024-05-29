@@ -229,7 +229,7 @@ Her ser vi at både AKT2Z05 og AKT2Z02 (hentet fra dataene) er forekomster av ty
 ### Flere spørringer
 
 #### Oppslag av typer og egenskaper for å lese definisjoner
-**Eksempel 1: Oppslag på type:**
+**Eksempel 1: Oppslag på en gitt type:**
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -249,7 +249,7 @@ Retur:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/a315260d-ce22-40ee-82f7-a674bfd97552)<br>
 
 
-**Eksempel 2: Oppslag på egenskap:**
+**Eksempel 2: Oppslag på en gitt egenskap:**
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
