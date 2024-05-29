@@ -3,7 +3,7 @@
 
 
 # Ny tilnærming: Typer (owl) med stor forbokstav
-Den første delen av artikkelen bygger på en ontologi der URI-endelser for typer/Classes er med liten forbokstav. Fila kan lastes ned og implementeres i en egen løsning, og er midlertidig tilgjengelig [her](https://sparql-beta-data.udir.no/sparql) (velg repoet "OntologiLowercase").
+Den første delen av artikkelen bygger på en ontologi der URI-endelser for typer/Classes er med liten forbokstav. Fila kan lastes ned [her](https://raw.githubusercontent.com/Utdanningsdirektoratet/Grep_SPARQL/main/ontologi-draft/ontologi-test_lowercase.ttl) og implementeres i en egen løsning, og er midlertidig tilgjengelig for SPARQL-søk [her](https://sparql-beta-data.udir.no/sparql) (velg repoet "OntologiLowercase").
 
 ## Bakgrunn
 Tidligere har URI for klasser (det som i en ontologi ville vært ```owl:Class```) og egenskaper (det som i en ontologi ville vært ```owl:ObjectProperty```) eksistert i samme navnerom. Dette har skapt problemer, spesielt når typer/klasser deler navn med properties, som fører til homonymi i URIene.
@@ -32,6 +32,7 @@ Utsnitt av retur:<br>
 
 Denne spørringen gir flere treff enn forventet på grunn av URI-konflikter (teknisk sett får vi tripler som ikke er skrevet noe sted).<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/7ff00a57-3bc9-42b9-8b14-6a12d5b6a87e)<br>
+_Klipp fra kildekoden_<br>
 Den eneste oppføringen med label: "kompetansemålsett (LK06)" er typen (owl:Class) kompetansemaalsett, men det som står som rdfs:comment i det som er rammet inn i rødt i forrige bilde, stammer egentlig fra det som i jsonld-fila (kildekoden) er oppført som owl:ObjectProperty.
 
 ## URIer og Navnerom
