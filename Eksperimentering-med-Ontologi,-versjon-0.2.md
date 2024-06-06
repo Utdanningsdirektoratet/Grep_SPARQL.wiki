@@ -32,7 +32,7 @@ Utsnitt av retur:<br>
 
 Denne spørringen gir flere treff enn forventet på grunn av URI-konflikter (teknisk sett får vi tripler som ikke er skrevet noe sted).<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/7ff00a57-3bc9-42b9-8b14-6a12d5b6a87e)<br>
-_Klipp fra kildekoden_<br>
+_Klipp fra kildekoden_ <sup>markering av "å" er ikke vår markering, men noe Visual Studio Code gjør</sup><br>
 Den eneste oppføringen med label: "kompetansemålsett (LK06)" er typen (owl:Class) kompetansemaalsett, men det som står som rdfs:comment i det som er rammet inn i rødt i forrige bilde, stammer egentlig fra det som i jsonld-fila (kildekoden) er oppført som owl:ObjectProperty.
 
 ## URIer og Navnerom
