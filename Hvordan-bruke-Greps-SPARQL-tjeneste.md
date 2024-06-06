@@ -15,7 +15,7 @@ Vi har to grensesnitt for å kunne "SPARQLe" Grep-innhold. Ett for mennesker (Gr
 1. [[GraphDB Workbench (for mennesker)|Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker]]
 2. [[Endepunkt for maskiner|Hvordan-bruke-Greps-SPARQL-tjeneste#endepunkt-for-maskiner]]
 
-I tillegg får vi nå også et endepunkt der du kan hente ned [full dump av jsonld-filer samlet i en dagfersk zip-fil](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Dump-av-json-og-json-ld) (lenke til REST-wikien) som du f.eks kan importere til ditt eget SPARQL-endepunkt.
+I tillegg har vi også et endepunkt der du kan hente ned [full dump av jsonld-filer samlet i en dagfersk zip-fil](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Dump-av-json-og-json-ld) (lenke til REST-wikien) som du f.eks kan importere til ditt eget SPARQL-endepunkt.
 
 ## GraphDB Workbench (for mennesker)
 Før du tenker å bruke SPARQL i egen kode/tjeneste, kan det være praktisk å teste ut spørringene dine mer eksplorativt ved å bruke Workbench-grensesnittet til GraphDB. Her kan du sjekke om spørringene dine returnerer et forventet resultat eller ikke, eller du kan dele resultatet med andre som kan lese resultatet i en tabell.
