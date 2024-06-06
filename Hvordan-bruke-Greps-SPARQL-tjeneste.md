@@ -23,7 +23,7 @@ Før du tenker å bruke SPARQL i egen kode/tjeneste, kan det være praktisk å t
 Gå til https://sparql-data.udir.no/sparql hvis du vil bruke produksjonsmiljøet, eller https://sparql-beta-data.udir.no/sparql (bruk helst Beta til testing). Se også artikkelen om [[miljøene|Tilgang til miljøer]] du kan bruke.
 
 ![Velg repository, klikk deretter på "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png)<br>
-Velg det siste repoet oppe til høyre på siden, og klikk deretter "SPARQL" i venstremenyen  (du trenger ikke logge inn).
+Velg repoet "201906" oppe til høyre på siden, og klikk deretter "SPARQL" i venstremenyen  (du trenger ikke logge inn).
 
 Da får du dette bildet:
 ![Side med default-spørring ("gi meg alt du har, men bare 100 forekomster")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png)<br>
