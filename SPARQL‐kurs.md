@@ -31,6 +31,11 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
 ### Innledning
 #### En SPARQL-spørrings anatomi
 En SPARQL-spørring består av flere deler som hver har en spesifikk funksjon. Her er de viktigste delene av en SPARQL-spørring:<br>
+- [PREFIX](#PREFIX)
+- [SELECT](#SELECT)
+- [WHERE](#WHERE)
+- [Modifikatorer](#Modifikatorer)
+
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/6bdfb742-6e32-4aa4-8b65-195bd8386ed3)<br>
 ##### PREFIX:
 Denne delen brukes til å definere forkortelser (prefikser) for URIer som brukes i spørringen, noe som gjør det enklere å lese og skrive spørringen. For eksempel:<br>
@@ -45,6 +50,14 @@ Denne delen spesifiserer hvilke variabler som skal returneres i resultatsettet. 
 ```SPARQL
 SELECT ?p ?o
 ```
+Når du klikker "Run" for å kjøre en spørring som har `SELECT ?p ?o` i SELECT-delen, blir kolonne-overskriftene "p" og "o", som i <br>
+
+|    |   p     |    o     |
+|----|---------|----------|
+|  1 | celle 2 | celle 3  |
+| 2  | celle 5 | celle 6  |
+| 3  | celle 8 | celle 9  |
+
 
 Hvis du vil vise alle i variablene i spørringen, skriver du:
 ```SPARQL
