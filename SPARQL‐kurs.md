@@ -103,7 +103,7 @@ d:MAT01-05 u:tittel ?o .
 }
 ```
 
-> Her kan vi legge inn ei økt der vi ser på språk (språk som ressurs i løsningen)
+> Her kan vi legge inn ei økt der vi ser nærmere på språk som ressurs i løsningen
 
 > *En liten anekdote om prefiksene `d:` og `u:`*
 > Vi kunne like gjerne skrevet `a:` og `b:`, men vær obs på at vi har bygget inn i repoet "v201906" at det skal være `d:` og `u:`, slik at når du starter å skrive d: eller u:, så vil du i GrpahDB se at disse automatisk kommer opp i PREFIX-delen i starten av spørringen.*
