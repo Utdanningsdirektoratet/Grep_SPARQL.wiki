@@ -16,6 +16,8 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
     - [SELECT](#SELECT)
     - [WHERE](#WHERE)
     - [Modifikatorer](#Modifikatorer)
+- [Vi går rett på sak med noen spørringer mot Grep](Vi-går-rett-på-sak-med-noen-spørringer-mot-Grep)
+  - [Vi slår opp et kjent subjekt](#Vi-slår-opp-et-kjent-subjekt)
 - [Noen eksplorative spørringer mot Grep](#noen-eksplorative-spørringer-mot-grep)
 - [Spørring: Hente kompetansemål knyttet til et kjerneelement i en gitt læreplan](#hente-kompetansemål-knyttet-til-et-kjerneelement-i-en-gitt-læreplan)
 - [Spørring: Blant alle LK-20-planene, hvilke av dem er gyldige fra et gitt år?](#blant-alle-lk-20-planene-hvilke-av-dem-er-gyldige-fra-et-gitt-år)
@@ -183,9 +185,9 @@ Modifikatorer: `ORDER BY ?person` sorterer resultatene etter personen, og `LIMIT
 
 
 
+##Vi går rett på sak med noen spørringer mot Grep
 
-
-##### Vi slår opp et kjent subjekt
+### Vi slår opp et kjent subjekt
 Subjektet trenger ikke å være en variabel. Den kan også være en konstant (noe vi kjenner og adresserer). La oss si at vi ønsker å se alt hva en gitt lærelan består av. Alle matte-lærere med respekt for seg selv vet at koden for læreplanen i matematikk er "MAT01-06". Vi skriver:
 
 ```SPARQL
