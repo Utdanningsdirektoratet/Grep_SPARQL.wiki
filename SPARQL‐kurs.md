@@ -1,3 +1,5 @@
+> _Denne artikkelen er skrevet som en dreiebok for et kurs for Udir-ansatte som ønsker å bli mer selvhjulpne i det å bruke SPARQL for å finne ut ting rundt fag og læreplaner. "Kurset" har helt klart en del pedagogiske og didaktiske utfordringer. Noen kjente svakheter: Vi går for fort fram, og dokumentet er alt for kompakt, så i en kurs-setting ville vi gått grundigere inn i hver del. Vi kunne hatt flere oppgaver/øvelser. Se på det som en førsteutgave av del 1 av et kurs._
+
 # Søk i Grep ved hjelp av SPARQL
 Denne, siden er tenkt som en innføring i SPARQL, nok til å kunne være noenlunde selvhjulpen til å kunne søke i Grep-data ved hjelp av Greps SPARQL-grensesnitt.
 
@@ -274,7 +276,7 @@ select * where {
 	 d:MAT01-05 ?p ?kms .
 }
 ```
-Vi skriver variabelen ?kms på objekt-plassen, for det er kompetansemålsett vi ønsker å finne vien til.
+Vi skriver variabelen `?kms` på objekt-plassen, for det er kompetansemålsett vi ønsker å finne vien til.
 Når du har kjørt denne spørringen, vil du se at vi nedover listen har noe som heter `u:kompetansemaalsett` på predikat-delen av triplene nedover. Vi skriver videre:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -293,7 +295,7 @@ Når du så Ctrl+klikker på ett av kompetansemålene, så gjør vi det samme i 
 - u:tittel
 - u:tilhoerer-kompetansemaalsett
 - u:tilknyttede-kjerneelementer og
-- u:rekkefoelge
+- u:rekkefoelge<br>
 for kompetansemål og kan skrive:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -313,9 +315,9 @@ Denne metoden, kombinert med å ha den grafiske modellen foran seg, gjør at du 
 Lag en spørring som lister opp alle kompetansemålene som har "forklaring" i læreplanen `d:MAR01-05`
 
 > *Tips:*
-*Kompetansemål har en egenskap som heter `u:tilhoerer-laereplan`, så har kan det være greit å starte bakfra. Kompetansemål som har forklaring, har en egenskap som heter `u:forklaring`*
+*Kompetansemål har en egenskap som heter `u:tilhoerer-laereplan`, så her kan det være greit å starte bakfra. Kompetansemål som har forklaring, har en egenskap som heter `u:forklaring`*
 
-Se "fasit" nederst i artkkelen
+Se "fasit" nederst i artikkelen
 
 
 ### Ny spørring: Blant alle LK20-planene, hvilke av dem er gyldige fra et gitt år?
@@ -354,12 +356,12 @@ Nå får vi tre treff:
 
 Her bruker vi "regex", eller "[Regular expressions](https://en.wikipedia.org/wiki/Regular_expression)" <sup>(Lenke til Wikipedia-artikkel)</sup>, som er et eget felt innen programmering generelt. Men vi kan forklare filteret, trinn for trinn:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/b66e49f7-7ac5-4d79-8fc6-7850d0f23ff5)<br>
-Det grønne paranteset, viser at alt innenfor er etter reglene i regex.<br>
+Den grønne parentesen, viser at alt innenfor er etter reglene i regex.<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/30537da3-169a-4c99-9086-509c633cd8d7)<br>
-Så går vi innover i parentes-strukturen; alt innenfor det grønne parentesen skal tvinges til å være "string" (datatype string, vi skal ikke se på strengen som datatypen dato eller årstall, men bare en streng). Denne parentesen består av tre ting; (?gyldigFra), strengen "2024" og flagget "i").`"i"` betyr at vi ikke bryr oss om store eller små bokstaver i strengen `"2004"`. Ved å fjerne `, "i"`, så bryr vi oss om det.  I vår spørring er forresten strengen bare tall, så `"i"` har her ingen praktisk betydning.
+Så går vi innover i parentes-strukturen; alt innenfor den grønne parentesen skal tvinges til å være "string" (datatype string, vi skal ikke se på strengen som datatypen dato eller årstall, men bare en streng). Denne parentesen består av tre ting; (?gyldigFra), strengen "2024" og flagget "i"). `"i"` betyr at vi ikke bryr oss om store eller små bokstaver i strengen `"2004"`. Ved å fjerne `, "i"`, så bryr vi oss om det.  I vår spørring er forresten strengen bare tall, så `"i"` har her ingen praktisk betydning.
 
 
-En tredje metode er å bruke "Større eller lik" i filteret slik:
+En tredje metode er å bruke "større eller lik" (`>=`) i filteret slik:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select ?s where {
@@ -368,9 +370,9 @@ select ?s where {
     FILTER (?gyldigFra >= "2024")   
 }
 ```
-I skrivende stund (31.05.24) er dette før vi får inn alle de modustrukturerte læreplanene, så vi får de samme tre treffene som over.
+I skrivende stund (31.05.24) er dette før vi får inn alle de modulstrukturerte læreplanene, så vi får de samme tre treffene som over.
 
-For å filtrere bort de modulstruktrurerte læreplanene, kan vi tvinge spørringen til kun å hente de "vanlige" læreplanene:
+For å filtrere bort de modulstrukturerte læreplanene, kan vi tvinge spørringen til kun å hente de "vanlige" læreplanene:
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -383,7 +385,7 @@ select ?s where {
 ```
 De modulstrukturerte lærpelanene har `u:laereplanstruktur d:laereplanstruktur_2`, de "vanlige" har `d:laereplanstruktur_1`.
 
-Som jeg har nevnt tidligere, er verdien vi får fra `?gyldigFra` i databasen lagret som strenger. I vårt tilfelle, stilfredsstiller disse strengene formatet for datatypen `dateTime`, og da lan vi leke litt videre:
+Som jeg har nevnt tidligere, er verdien vi får fra `?gyldigFra` i databasen lagret som strenger. I vårt tilfelle, tilfredsstiller disse strengene formatet for datatypen `dateTime`, og da lan vi leke litt videre:
 
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -404,7 +406,7 @@ Og her kan vi se hvilken datatype vi får ut i resultatet med <sup>^xsd:dateTime
 
 Linjen `BIND (YEAR(xsd:dateTime(?gyldigFra)) AS ?year)` betyr at vi ved hjelp av `xsd:dateTime`, omformer strengen til å bli av datatypen `dateTime`, og videre `YEAR`, at vi kun vil ha ut årstallet fra denne datoen. Det å kun få ut årstallet kunne vi ikke gjort uten å først gjøre om hele strengen til datatypen `dateTime`.
 
-Hvis vi ikke vil gjøre om til dato, kan vi maipulere strengen ved å hente ut kun årstallet slik (og da jobber vi med datoen som en "streng"):
+Hvis vi ikke vil gjøre om til dato, kan vi manipulere strengen ved å hente ut kun årstallet slik (og da jobber vi med datoen som en "streng"):
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -428,9 +430,9 @@ select * where {
        u:laereplanstruktur d:laereplanstruktur_1 .
      BIND(SUBSTR(STR(?gyldigFra), 6, 5) AS ?year)
 #    FILTER (?year >= "2024")   
-} LIMIT 2
+} LIMIT 1
 ```
-Vi kommenterer bort filteret (ved å starte linjen med `#`), ellers får vi 0 treff, og legger i tillegg på en limit for å gjøre spørringen kjapp (vi trenger bare bevis på at det vi gjør er riktig).
+Vi kommenterer bort filteret (ved å starte linjen med `#`), ellers får vi 0 treff, og legger i tillegg på en limit for å gjøre spørringen kjapp (vi trenger bare ett treff for å få et bevis på at det vi gjør er riktig).
 Resultat: Vi får "08-01" fra den hele strengen "2021-08-01T00:00:00"
 
 
@@ -441,13 +443,13 @@ Vi tar utgangspunkt i et gitt programområde, og ønsker å få listet opp lære
 Målet er å gjenskape lista over læreplaner udir.no viser for [Anleggsgartner vg2](https://www.udir.no/kl06/BAANG2----). Koden for programområdet er "BAANG2----". URI: `d:BAANG2----`.
 
 > Forkortelser:
-> LP = Læreplan
-> OF = Opplæringsfag
-> PO = Programområde
+>- LP = Læreplan
+>- OF = Opplæringsfag
+>- PO = Programområde
 
 Hvis vi ser på modellen, kan det virke som at vi kan illustrere sammenhengene slik, og legg spesielt merke til pilenes retning:
 `LP <-- OF --> PO`
-Vi ser at opplæringsfag er i midten, og har piler hver vei mor hhv lærpelan og programområde.
+Vi ser at opplæringsfag er i midten, og har piler hver vei mor hhv læreplan og programområde.
 
 La oss undersøke litt først, og her ser vi ytterligere et eksempel på det vi kan kalle en eksplorativ spørring:
 ```SPARQL
@@ -470,8 +472,8 @@ Så den øverste delen:
 - `?laereplanreferanse ?lp`: Vi lager en variabel `?laereplanreferanse`, for for vi ønsker å finne ut av hvordan det predikatet ser ut som fører oss til `?lp`, som vi allerede har definert som læreplaner.
 - Vi gjør det samme, bare for programområder.
 
-Resultat:
-![[Pasted image 20240601163044.png]]
+Resultat:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/086d6196-aba0-4b13-a447-d9c7c454026d)<br>
 Da har vi predikatene vi trenger for å binde opplæringsfag med læreplan og programområde.
 
 Så tilbake til oppgaven; vi vil ha læreplaner for et gitt programområde. Vi gjentar modellen her, og vi ser nøyere på pilenes retning:
@@ -499,9 +501,10 @@ WHERE {
     d:BAANG2---- ^u:programomraader-referanse ?of
 }
 ```
+Dette er altså en reversert spørring. Det vi egentlig sier er at vi har et subjekt på venstre side som er et gitt programområde, men så har vi en variabel på høyre side, `?of` (opplæringsfag). Det vi er på jakt etter er opplæringsfag som har `d:BAANG2----` som programområde-referanse. Den riktige veien å spørre, ville vanligvis vært `?of u:programomraader-referanse d:BAANG2----`.
 
 Disse to spørringene er i prinsippet helt like. Jeg foretrekker å bruke den første, siden vi vet at vi vil ha mer info fra opplæringsfaget enn programområdet.
-Vi henter videre de tilknyttede lærpelanene:
+Vi henter videre de tilknyttede læreplanene:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -535,7 +538,7 @@ WHERE {
 ```
 Her henter vi altså kun de læreplanene som er publisert, og har redusert antall treff så vi nå har 22. Lista på udir.no er på 16, så vi har fortsatt ting å ta hensyn til.
 
-Siden vi har sortert på først opplæringsfag, så læreplan, er det lett å se i resultatsettet at vi har flere tilfeller av læreplaner som har flere opplæringsfag-koblinger. Øverst i resultatet ser vi at læreplanen ANG02-01 har koblinger til både ANG2Z01 og ANG2Z02. Det er fordi lærpelanens kobling til opplæringsfag egentlig skjer via kompetansemålsett. I dette tilfellet har vi følgende kompetansemålsett for denne læreplanen:
+Siden vi har sortert på først opplæringsfag, så læreplan, er det lett å se i resultatsettet at vi har flere tilfeller av læreplaner som har flere opplæringsfag-koblinger. Øverst i resultatet ser vi at læreplanen ANG02-01 har koblinger til både ANG2Z01 og ANG2Z02. Det er fordi læreplanens kobling til opplæringsfag egentlig skjer via kompetansemålsett. I dette tilfellet har vi følgende kompetansemålsett for denne læreplanen:
 - rammebetingelser for anleggsgartnerarbeid
 - anleggsgartnerarbeid
 
@@ -558,7 +561,7 @@ WHERE {
     )
 } ORDER BY ?of ?lp
 ```
-Men vi får fortsatt 22 treff, og vi ser at læreplanen ANG02-01 fortsatt gjentas to ganger. Det er her vi ser betydningen av `SELECT DISTINCT`. SPARQL vet ikke at vi ikke skal vise alle tripler som tilfredsstiller det vi har definert i spørringen. Ved å legge til DISTINCT, vil SPARQL kun returnere treff én av hver av det vi har skrevet etter SELECT DISTINCT:
+Men vi får fortsatt 22 treff, og vi ser at læreplanen ANG02-01 fortsatt gjentas to ganger. Det er her vi ser betydningen av `SELECT DISTINCT`. SPARQL vet ikke at vi ikke skal vise alle tripler som tilfredsstiller det vi har definert i spørringen. Men ved å legge til `DISTINCT` etter `SELECT`, vil SPARQL kun returnere treff én av hver av det vi har skrevet etter `SELECT DISTINCT`:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -580,7 +583,7 @@ WHERE {
 Vi får nå 16 treff, likt den lista vi har fra udir.no.
 
 **OBS:**
-Med en gang vi jobber med programområder (og utdanningsprogram), må vi ofte ta hensyn til når tilbudet er gyldig. Da holder det ikke å bare bruke gyldig-fra/gyldig-til i diverse elementer, men vi må se på egenskapen "første-semester" og "siste semester" i utdanningsprogrammet og programområdet. Noen ganger må vi også se på gyldighetsinformasjon på koblinger mellom enkelte elementer. I de neste spørringene er dette viktige bestanddeler (og med det, "upper vi gamet" noen hakk i flere av tilfellene).
+Med en gang vi jobber med programområder (og utdanningsprogram), må vi ofte ta hensyn til når tilbudet er gyldig. Da holder det ikke å bare bruke gyldig-fra/gyldig-til i diverse elementer, men vi må se på egenskapen "første-semester" og "siste semester" i utdanningsprogrammet og programområdet. Noen ganger må vi også se på gyldighetsinformasjon på koblinger mellom enkelte elementer.<!-- I de neste spørringene er dette viktige bestanddeler (og med det, "upper vi gamet" noen hakk i flere av tilfellene).-->
 
 
 ## Fasit for øvelser
