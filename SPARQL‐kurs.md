@@ -37,6 +37,9 @@ Denne delen brukes til å definere forkortelser (prefikser) for URIer som brukes
 Når jeg skriver `u:` i en spørring, er det det samme som å skrive `http://psi.udir.no/ontologi/kl06/`<br>
 `u:laereplan_lk20` er altså det samme som `http://psi.udir.no/ontologi/kl06/laereplan_lk20`
 
+Med andre ord: `u:laereplan_lk20` blir `http://psi.udir.no/ontologi/kl06/laereplan_lk20` fordi vi har definert dette øverst i `PREFIX u: <http://psi.udir.no/ontologi/kl06/>` som i bildet over, så vi kan skrive `u:laereplan_lk20` i selve spørringen.
+
+
 ##### SELECT:
 Denne delen spesifiserer hvilke variabler som skal returneres i resultatsettet. For eksempel:
 ```SPARQL
@@ -52,8 +55,6 @@ SELECT *
 Denne delen inneholder mønstre (triple patterns) som dataene i resultatet må matche. Dette er kjernen i spørringen der du definerer hvilke data du er interessert i. 
 
 ```SPARQL
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT * WHERE { 
 	?subjekt ?predikat ?objekt
 }
@@ -93,7 +94,6 @@ I eksempelet over:<br>
 Dette kan se slik ut i en SAPRQL-spørring:
 ```SPARQL
 PREFIX ex: <http://eksempel.org/>
-
 SELECT ?navn WHERE {
   ex:katt123 ex:harNavn ?navn .
 }
