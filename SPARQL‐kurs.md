@@ -93,15 +93,17 @@ d:MAT01-05 ?p ?o
 
 Her er subjektet en gitt læreplan (`d:MAT01-05`) og vi lister alle predikater med tilhørende objekter. Dette er faktisk alt innholdet i denne læreplanen.
 
-Legg merke til predikatet `u:tittel`; her listes tittelen på alle språk som denne læreplanen har tilgjengelig. Hva om vi bare vil ha tittel (vi gjør om predikatatet fra å være en variabel, til å være en konstant (`u:tittel`)), og vi ønsker kun bokmålstittelen (@nob) – da må vi bruke filter:
+Legg merke til predikatet `u:tittel`. Her listes tittelen på alle språk som denne læreplanen har tilgjengelig. Men hva om vi bare vil ha tittel? Vi gjør om predikatatet fra å være en variabel, til å være en konstant, `u:tittel`. Videre ønsker vi kun bokmålstittelen (@nob). For å få til det, må vi bruke filter:
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT * WHERE { 
 d:MAT01-05 u:tittel ?o .
-    FILTER(LANG(?o)="nob")
+    FILTER(LANG(?o)="nob")  # Her er filteret som tvinger `?o` til kun å vise bokmål
 }
 ```
+
+> Her kan vi legge inn ei økt der vi ser på språk (språk som ressurs i løsningen)
 
 > *En liten anekdote om prefiksene `d:` og `u:`*
 > Vi kunne like gjerne skrevet `a:` og `b:`, men vær obs på at vi har bygget inn i repoet "v201906" at det skal være `d:` og `u:`, slik at når du starter å skrive d: eller u:, så vil du i GrpahDB se at disse automatisk kommer opp i PREFIX-delen i starten av spørringen.*
