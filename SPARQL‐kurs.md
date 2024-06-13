@@ -13,11 +13,11 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
 - [Innledning](#innledning)
   - [En SPARQL-spørrings anatomi](#en-sparql-spørrings-anatomi)
 - [Noen eksplorative spørringer mot Grep](#noen-eksplorative-spørringer-mot-grep)
-- [Hente kompetansemål knyttet til et kjerneelement i en gitt læreplan](#hente-kompetansemål-knyttet-til-et-kjerneelement-i-en-gitt-læreplan)
-- [Blant alle LK-20-planene, hvilke av dem er gyldige fra et gitt år?](#blant-alle-lk-20-planene-hvilke-av-dem-er-gyldige-fra-et-gitt-år)
-- [Læreplaner for et gitt programområde](#læreplaner-for-et-gitt-programområde)
+- [Spørring: Hente kompetansemål knyttet til et kjerneelement i en gitt læreplan](#hente-kompetansemål-knyttet-til-et-kjerneelement-i-en-gitt-læreplan)
+- [Spørring: Blant alle LK-20-planene, hvilke av dem er gyldige fra et gitt år?](#blant-alle-lk-20-planene-hvilke-av-dem-er-gyldige-fra-et-gitt-år)
+- [Spørring: Læreplaner for et gitt programområde](#læreplaner-for-et-gitt-programområde)
 - [Øvelser](#øvelser)
-  - [Forklaringer i MAT01-05](#forklaringer-i-mat01-05)
+  - [Forklaringer i MAT01-05](#forklaringer-i-MAT01-05)
 - [Fasit for øvelser](#fasit-for-øvelser)
 
 ### Innledning
