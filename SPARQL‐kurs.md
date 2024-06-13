@@ -657,6 +657,7 @@ WHERE {
 ```
 Som gir:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/60237bc8-b9ef-4a73-afc0-3c7d521972d7)<br>
+<sup>_høyreklikk på bildet, og velg "Åpne bildet i ny fane" for å se en større versjon av bildet_</sup><br>
 Her ser vi at vi ikke får treff på `?forklaring_nob`, fallback-språket "default" i `forklaring_default` får vi selvsagt treff på, og på grunn av `BIND(COALELSE(...` får vi treff på `forklaring`, og her ser vi <sup>@default</sup> etter strengen. Hadde forklaringen vært oversatt på bokmål, hadde vi sett <sup>@nob</sup>.
 Prøv å bytt filteret til å vise engelsk forklaring slik: `FILTER (LANG(?forklaring_nob) = "eng")`, så ser vi at `forklaring` i resultatet har <sup>@eng</sup>.
 
