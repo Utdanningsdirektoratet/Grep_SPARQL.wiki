@@ -25,8 +25,8 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
 En SPARQL-spørring består av flere deler som hver har en spesifikk funksjon. Her er de viktigste delene av en SPARQL-spørring:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/6bdfb742-6e32-4aa4-8b65-195bd8386ed3)<br>
 PREFIX:
-Denne delen brukes til å definere forkortelser (prefikser) for URIer som brukes i spørringen, noe som gjør det enklere å lese og skrive spørringen. For eksempel:
-Når jeg skriver `u:` i en spørring, er det det samme som å skrive `http://psi.udir.no/ontologi/kl06/`
+Denne delen brukes til å definere forkortelser (prefikser) for URIer som brukes i spørringen, noe som gjør det enklere å lese og skrive spørringen. For eksempel:<b>
+Når jeg skriver `u:` i en spørring, er det det samme som å skrive `http://psi.udir.no/ontologi/kl06/`<br>
 `u:laereplan_lk20` er altså det samme som `http://psi.udir.no/ontologi/kl06/laereplan_lk20`
 
 SELECT:
