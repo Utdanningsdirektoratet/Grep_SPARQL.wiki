@@ -16,7 +16,7 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
     - [SELECT](#SELECT)
     - [WHERE](#WHERE)
     - [Modifikatorer](#Modifikatorer)
-- [Vi går rett på sak med noen spørringer mot Grep](Vi-går-rett-på-sak-med-noen-spørringer-mot-Grep)
+- [Vi går rett på sak med noen spørringer mot Grep](#Vi-går-rett-på-sak-med-noen-spørringer-mot-Grep)
   - [Vi slår opp et kjent subjekt](#Vi-slår-opp-et-kjent-subjekt)
 - [Noen eksplorative spørringer mot Grep](#noen-eksplorative-spørringer-mot-grep)
 - [Spørring: Hente kompetansemål knyttet til et kjerneelement i en gitt læreplan](#hente-kompetansemål-knyttet-til-et-kjerneelement-i-en-gitt-læreplan)
