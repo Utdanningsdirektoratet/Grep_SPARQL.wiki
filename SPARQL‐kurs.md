@@ -94,7 +94,7 @@ For eksempel, hvis vi har en datauttalelse <sup>eller hva skal vi kalle det? Vi 
 Her er:
 - **Subjekt:** `<http://eksempel.org/katt123>` (identifikatoren til en spesifikk katt)
 - **Predikat:** `<http://eksempel.org/harNavn>` (som å si: "navnet til katten:")
-- **Objekt:** "Mons" (selve navnet på katten)
+- **Objekt:** `"Mons"` (selve navnet på katten)
 
 **Sammenhengen mellom verb og predikat**<br>
 For å knytte dette til SVO-strukturen i norsk, kan vi tenke på "predikat" som en type "verb" i setningen. I både naturlig språk og RDF, er predikatet/verb det som beskriver hva som skjer eller relasjonen mellom subjektet og objektet.
