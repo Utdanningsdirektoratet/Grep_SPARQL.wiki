@@ -82,7 +82,7 @@ I eksempelet over:<br>
 - I RDF/SPARQL: `<http://eksempel.org/katt123> <http://eksempel.org/harNavn> "Mons"`.
 
 **Eksempel i SPARQL:**<br>
-Da kan det slik ut i en SAPRQL-spørring:
+Dette kan se slik ut i en SAPRQL-spørring:
 ```SPARQL
 PREFIX ex: <http://eksempel.org/>
 
