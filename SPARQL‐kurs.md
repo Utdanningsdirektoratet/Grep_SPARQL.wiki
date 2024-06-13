@@ -96,7 +96,7 @@ Her sier vi:
 - hvor subjektet `ex:katt123`
 - har predikatet `ex:harNavn`.
 
-Inne i WHERE-klausulen kan vi bygge dette ut, for å påstå (statements) og finne ut mer og mer av dataene som ligger i databasen (eller "triplestore" som det heter på fagspråket. Vi kan legge til flere og flere setninger – og vi vender oss tilbake til data fra Grep.
+Inne i WHERE-klausulen kan vi bygge dette ut, for å påstå (statements) og finne ut mer og mer av dataene som ligger i databasen (eller "triplestore" som det heter på fagspråket). Vi kan legge til flere og flere setninger – og vi vender oss tilbake til data fra Grep.
 
 For eksempel:
 ```SPARQL
@@ -114,6 +114,30 @@ WHERE {
 
 }
 ```
+Det er det som er mellom klammeparentesene som kalles en spørring. Vi kan også lage en spørring inni en spørring, kalt delspørring. Vi sier ikke så mye mer om det nå, annet enn å vise kjapt hvordan det kan se ut:
+```SPARQL
+PREFIX ex: <http://example.org/>
+
+SELECT ?person ?bokTittel
+WHERE {
+  # Delspørring for å finne personer som har skrevet minst én bok
+  {
+    SELECT DISTINCT ?person
+    WHERE {
+      ?person ex:harSkrevet ?bok .
+    }
+  }
+  # Hovedspørring som bruker resultatene fra delspørringen
+  ?person ex:harSkrevet ?bok .
+  ?bok ex:tittel ?bokTittel .
+}
+``` 
+
+Tilbake til eksempelet over der vi skrev:
+```SPARQL
+    ?s rdf:type u:laereplan_lk20 .
+    ?s u:tittel ?tittel .
+```
 
 Så lenge variabelen `?s` er på subjekt-plassen, og du vil fortsette med `?s` i neste linje som i spørringen over, kan vi gjøre følgende for å effektivisere:
 ```SPARQL
@@ -126,7 +150,7 @@ SELECT * WHERE {
 ```
 Vi avslutter hver linje der ?s er subjekt med semikolon. Siste linje med ?s som subjekt, avsluttes med punktum. Det blir som å skrive leddsetninger i naturlig språk. Og slik fortsetter vi for hvert subjekt vi henter ting fra.
 
-Et annet lite triks er å erstatte prefiksen `rdf:` med bare `a`. Prefiksen `rdf:` er en innebygget prefiks i alle SPARQL-motorer. Da kan vi skrive spørringen vår slik:
+Et annet lite triks er å erstatte `rdf:type` med bare `a`. Da kan vi skrive spørringen vår slik:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT * WHERE { 
