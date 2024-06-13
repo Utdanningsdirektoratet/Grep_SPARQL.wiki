@@ -41,7 +41,64 @@ SELECT *
 ```
 
 WHERE:
-Denne delen inneholder mønstre (triple patterns) som dataene i resultatet må matche. Dette er kjernen i spørringen der du definerer hvilke data du er interessert i. For eksempel:
+Denne delen inneholder mønstre (triple patterns) som dataene i resultatet må matche. Dette er kjernen i spørringen der du definerer hvilke data du er interessert i. 
+
+```SPARQL
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT * WHERE { 
+	?subjekt ?predikat ?objekt
+}
+```
+Her ser vi at triple-mønsteret består av tre variabler (variabler er de med `?` foran). Et triple-mønster har en fast syntaks, der rekkefølgen betyr alt. Dette er grunnen til at vi kaller dette en semantisk teknologi. Spørringen over kan oversettes til noe i retning av "subjektet har objekt". Det blir som ordstilingen på norsk – det at vi sier at norsk er et SVO-språk (subjekt, verb, objekt).
+
+**Norsk som et SVO-språk**
+- **Subjekt (S)** er den som utfører handlignen
+- **Verb (V)** beskriver handlingen
+- **Objekt (O)** er den som blir påvirket av handlingen
+
+For eksempel:
+- "Katten (S) spiser (V) fisken (O)."
+
+**SPARQL og RDF-trekanter (eller tripler):**<br>
+I RDF og SPARQL, bruker vi en lignende struktur kalt "triple-patterns" (eller "triple-mønster" på norsk). Her har vi:
+- **Subjekt (S):** Ressursen eller entiteten vi snakker om.
+- **Predikat (P):** Egenskapen eller relasjonen som beskriver subjektet.
+- **Objekt (O):** Verdien eller en annen ressurs som predikatet peker til.
+
+For eksempel, hvis vi har en datauttalelse <sup>eller hva skal vi kalle det? Vi bruker "data statement" på engelsk</sup> om en katt, kan det se slik ut:<br>
+`<http://eksempel.org/katt123> <http://eksempel.org/harNavn> "Mons".`
+
+Her er:
+- **Subjekt:** `<http://eksempel.org/katt123>` (identifikatoren til en spesifikk katt)
+- **Predikat:** `<http://eksempel.org/harNavn>` (som å si: "navnet til katten:")
+- **Objekt:** "Mons" (selve navnet på katten)
+
+**Sammenhengen mellom verb og predikat**<br>
+For å knytte dette til SVO-strukturen i norsk, kan vi tenke på "predikat" som en type "verb" i setningen. I både naturlig språk og RDF, er predikatet/verb det som beskriver hva som skjer eller relasjonen mellom subjektet og objektet.
+
+I eksempelet over:<br>
+- I naturlig språk: "Katten (S) har navn (V) Mons(O)."
+- I RDF/SPARQL: `<http://eksempel.org/katt123> <http://eksempel.org/harNavn> "Mons"`.
+
+**Eksempel i SPARQL:**<br>
+Da kan det slik ut i en SAPRQL-spørring:
+```SPARQL
+PREFIX ex: <http://eksempel.org/>
+
+SELECT ?navn WHERE {
+  ex:katt123 ex:harNavn ?navn .
+}
+```
+
+Her sier vi:
+- Finn objektet `?navn`
+- hvor subjektet `ex:katt123`
+- har predikatet `ex:harNavn`.
+
+Inne i WHERE-klausulen kan vi bygge dette ut, for å påstå (statements) og finne ut mer og mer av dataene som ligger i databasen (eller "triplestore" som det heter på fagspråket. Vi kan legge til flere og flere setninger – og vi vender oss tilbake til data fra Grep.
+
+For eksempel:
 ```SPARQL
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -67,7 +124,7 @@ SELECT * WHERE {
 	   u:tittel ?tittel .
 }
 ```
-Vi avslutter hver linje der ?s er subjekt med semikolon. Siste linje med ?s som subjekt, avsluttes med punktum. Og slik fortsetter vi for hvert subjekt vi henter ting fra.
+Vi avslutter hver linje der ?s er subjekt med semikolon. Siste linje med ?s som subjekt, avsluttes med punktum. Det blir som å skrive leddsetninger i naturlig språk. Og slik fortsetter vi for hvert subjekt vi henter ting fra.
 
 Et annet lite triks er å erstatte prefiksen `rdf:` med bare `a`. Prefiksen `rdf:` er en innebygget prefiks i alle SPARQL-motorer. Da kan vi skrive spørringen vår slik:
 ```SPARQL
@@ -112,14 +169,16 @@ d:MAT01-05 u:tittel ?o .
 > *Hos oss i Grep er det slik at alle forekomster av typer ligger i `d:` (altså selve innholdet), mens alle typer og egenskaper (properties) ligger i `u:`. Mer om det senere...*
 
 
-Til nå har vi sett at `d:MAT01-05` er subjekt, og `u:tittel` er predikat, og `?o` er objekt i spørringen. Av og til benevner vi også predikatene som properties, eller egenskaper f.eks ved å si at "tittel" er en property/egenskap for `d:MAT01-05`, der verdien (`?o`) er selve tittelen (på flere språk). Det handler om at "predikat" er rollen i syntaksen til trippelen, mens den har en funksjon som "property" i dataene. Verdien for dette subjektet er "Læreplan i matematikk 1.–10. trinn"@nob, og vi ser at verdien for `?o` i dette tilfellet er en *literal*. Men objektet kan også være andre ting som senere kan brukes som subjekt (altså et element med eget innhold).
+Til nå har vi sett at `d:MAT01-05` er subjekt, og `u:tittel` er predikat, og `?o` er objekt i spørringen. Av og til benevner vi også predikatene som properties, eller egenskaper f.eks ved å si at "tittel" er en property/egenskap for `d:MAT01-05`, der verdien (`?o`) er selve tittelen (på flere språk). Det handler om at "predikat" er rollen i syntaksen til trippelen, mens den har en funksjon som "property" i dataene. Verdien for dette subjektet er "Læreplan i matematikk 1.–10. trinn"@nob, og vi ser at verdien for `?o` i dette tilfellet er en *literal*. 
+
+Men objektet kan også være andre ting som senere kan brukes som subjekt (altså et element med eget innhold).
 
 Ta f.eks egenskapen `u:kompetansemaalsett` for læreplanen vi ser på nå:
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT * WHERE { 
-d:MAT01-05 u:tittel ?o ;
+    d:MAT01-05 u:tittel ?o ;
            u:kompetansemaalsett ?kms .
     FILTER(LANG(?o)="nob")
 }
@@ -127,7 +186,7 @@ d:MAT01-05 u:tittel ?o ;
 
 Her binder vi variabelen vi kaller `?kms` til det vi i dataene finner som verdier for egenskapen `u:kompetansemaalsett`, og får som resultat lista over alle kompetansemålsett som denne læreplanen har.
 
-Så kan vi videre hente data fra hvert av kompetansmålsettene. Vi setter punktum for læreplanen som subjekt, og går videre og setter kompetansemålsettene på subjektplassen i neste trippel, og henter deres tittel, og bygger ut filteret slik at vi kun får ut ønsket språk/målform her også. I dette tilfellet bytter vi til et fiktivt "språk" vi i Grep har kalt "default". Det betyr bare det språket som det angitte elementet er fastsatt på. Ber du alltid om nynorsk (@nno), kan du fort gå glipp av elementer som kanskje ikke er oversatt til nynorsk. "Default" gir alltid resultat.
+Så kan vi videre hente data fra hvert av kompetansmålsettene. Vi setter punktum for læreplanen som subjekt, og går videre og setter kompetansemålsettene på subjektplassen i neste triple, og henter deres tittel, og bygger ut filteret slik at vi kun får ut ønsket språk/målform her også. I dette tilfellet bytter vi til et fiktivt "språk" vi i Grep har kalt "default". Det betyr bare det språket som det angitte elementet er fastsatt på. Ber du alltid om nynorsk (@nno), kan du fort gå glipp av elementer som kanskje ikke er oversatt til nynorsk. "Default" gir alltid resultat.
 
 > Her må vi smette inn med at det ikke er alle "literaler" som er språkversjonert. Skriv en spørring med `?s u:tilleggsopplysninger ?o` i WHERE-klausulen så ser du at tilleggsopplysninger for fagkoder er språkversjonert, men ikke det samme for læreplan.
 
