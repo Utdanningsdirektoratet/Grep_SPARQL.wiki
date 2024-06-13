@@ -111,6 +111,7 @@ SELECT ?navn WHERE {
   ex:katt123 ex:harNavn ?navn .
 }
 ```
+Og her har vi ikke skrevet `Mons` i objekt-delen av spørringen, men lagt til en variabel vi har kalt `?navn`. Da får vi alle katter som har navn i databasen.
 
 Her sier vi:
 - Finn objektet `?navn`
@@ -169,7 +170,9 @@ SELECT * WHERE {
 	   u:tittel ?tittel .
 }
 ```
-Vi avslutter hver linje der ?s er subjekt med semikolon. Siste linje med ?s som subjekt, avsluttes med punktum. Det blir som å skrive leddsetninger i naturlig språk. Og slik fortsetter vi for hvert subjekt vi henter ting fra.
+<sup>_Dette blir altså som å si at jeg vil hente mer fra `?s`, enn bare å gi et "statement" om at `?s` skal være av typen `u:laereplan_lk20`; jeg vil også ha `?s` sin tittel._</sup>
+
+Vi avslutter hver linje der `?s er subjekt med semikolon. Siste linje med `?s` som subjekt, avsluttes med punktum. Det blir som å skrive leddsetninger i naturlig språk. Og slik fortsetter vi for hvert subjekt vi henter ting fra.
 
 Et annet lite triks er å erstatte `rdf:type` med bare `a`. Da kan vi skrive spørringen vår slik:
 ```SPARQL
