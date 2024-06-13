@@ -24,12 +24,12 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
 #### En SPARQL-spørrings anatomi
 En SPARQL-spørring består av flere deler som hver har en spesifikk funksjon. Her er de viktigste delene av en SPARQL-spørring:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/6bdfb742-6e32-4aa4-8b65-195bd8386ed3)<br>
-PREFIX:
+##### PREFIX:
 Denne delen brukes til å definere forkortelser (prefikser) for URIer som brukes i spørringen, noe som gjør det enklere å lese og skrive spørringen. For eksempel:<br>
 Når jeg skriver `u:` i en spørring, er det det samme som å skrive `http://psi.udir.no/ontologi/kl06/`<br>
 `u:laereplan_lk20` er altså det samme som `http://psi.udir.no/ontologi/kl06/laereplan_lk20`
 
-SELECT:
+##### SELECT:
 Denne delen spesifiserer hvilke variabler som skal returneres i resultatsettet. For eksempel:
 ```SPARQL
 SELECT ?p ?o
@@ -40,7 +40,7 @@ Hvis du vil vise alle i variablene i spørringen, skriver du:
 SELECT *
 ```
 
-WHERE:
+##### WHERE:
 Denne delen inneholder mønstre (triple patterns) som dataene i resultatet må matche. Dette er kjernen i spørringen der du definerer hvilke data du er interessert i. 
 
 ```SPARQL
@@ -161,6 +161,25 @@ SELECT * WHERE {
 
 >*RDF-prefikset er en ressurs for URIer fra Resource Description Framework  
 (RDF) Model and Syntax Specification. Det er en ressurs som alle SPARQL-endepunkt bruker for å strukturere dataene etter RDF-standarden. Meningen er å ha en global standard for å definere ting som typer, egenskaper (properties) og datatyper, pluss en del ting som handler om datastruktur. Vi går ikke mer i detalj på dette her.*
+
+##### Modifikatorer
+De tingene vi skriver under WHERE-klausulen, kalles modifikatorer. Disse påvirker hvordan resultatene av spørringen blir behandlet eller presentert. Disse inkluderer `LIMIT`, `ORDER BY`, `OFFSET`, `GROUP BY`, og `HAVING`, som styrer sortering, antall resultater, gruppering og andre aspekter av hvordan resultatene presenteres. Vi tar ikke med alle disse i dette kurset, og vi kommer tilbake til de vi bruker etter hvert. Vi bare viser et kjapt et eksempel:<br>
+```SPARQL
+PREFIX ex: <http://example.org/>
+SELECT ?person ?boktittel
+WHERE {
+  ?person ex:harSkrevet ?bok .
+  ?bok ex:tittel ?boktittel .
+}
+ORDER BY ?person
+LIMIT 10
+```
+Modifikatorer: `ORDER BY ?person` sorterer resultatene etter personen, og `LIMIT 10` begrenser antall resultater til 10.
+<br><br><br>
+
+
+
+
 
 ##### Vi slår opp et kjent subjekt
 Subjektet trenger ikke å være en variabel. Den kan også være en konstant (noe vi kjenner og adresserer). La oss si at vi ønsker å se alt hva en gitt lærelan består av. Alle matte-lærere med respekt for seg selv vet at koden for læreplanen i matematikk er "MAT01-06". Vi skriver:
