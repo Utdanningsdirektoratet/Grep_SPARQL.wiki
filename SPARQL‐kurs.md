@@ -285,7 +285,11 @@ Her har vi lagt inn flere funkjsoner vi ikke har vært innom:
 - `?type` i SELECT-delen; vi vil kun ha `?type` med i resultatet (derfor ikke `*`)
 - `select DISTINCT`: Vi vil kun ha distinkt bare én av hver type (vi vil ikke ha "type" med hver gang vi treffer på den gitte typen)
 - `[]`= "Tomt array". Vi ønsker ikke å hente ut noe av objektet, bare markere objekt-plassen som et tomt array (eller bare markere objektet som fenomenet "denne mengden") siden vi kun er på jakt etter `?type`.
-### Noen eksplporative spørringer mot Grep
+
+
+<br><br><br>
+
+### Noen eksplorative spørringer mot Grep
 VI tar noen steg tilbake, og prøver å kjøre noen spørringer for å for oversikt over hva vi kan hente fra Greps SPARQL-endepunkt.
 
 Vi har allerede vært inne på dette med typer og egenskaper. Typer og egenskaper er hovedbestanddelene i en sk. [tripplestore](https://da.wikipedia.org/wiki/Triplestore)  (lager av tripler) som dette.
