@@ -1,4 +1,4 @@
-> _Denne artikkelen er skrevet som en dreiebok for et kurs for Udir-ansatte som ønsker å bli mer selvhjulpne i det å bruke SPARQL for å finne ut ting rundt fag og læreplaner. "Kurset" har helt klart en del pedagogiske og didaktiske utfordringer. Noen kjente svakheter: Vi går for fort fram, og dokumentet er alt for kompakt, så i en kurs-setting ville vi gått grundigere inn i hver del. Vi kunne hatt flere oppgaver/øvelser. Se på det som en førsteutgave av del 1 av et kurs._
+> _Denne artikkelen er skrevet som en dreiebok for et kurs for Udir-ansatte som ønsker å bli mer selvhjulpne i det å bruke SPARQL for å finne ut ting rundt fag og læreplaner. "Kurset" har helt klart en del pedagogiske og didaktiske utfordringer. Noen kjente svakheter: Vi går for fort fram, og dokumentet er alt for kompakt, så i en kurs-setting går vi grundigere inn i hver del. Vi kunne hatt flere oppgaver/øvelser. Se på det som en førsteutgave av del 1 av et kurs._
 
 # Søk i Grep ved hjelp av SPARQL
 Denne, siden er tenkt som en innføring i SPARQL, nok til å kunne være noenlunde selvhjulpen til å kunne søke i Grep-data ved hjelp av Greps SPARQL-grensesnitt.
