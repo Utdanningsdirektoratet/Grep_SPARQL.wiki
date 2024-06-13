@@ -12,6 +12,10 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
 ## Innhold
 - [Innledning](#innledning)
   - [En SPARQL-spørrings anatomi](#en-sparql-spørrings-anatomi)
+    - [PREFIX](#PREFIX)
+    - [SELECT](#SELECT)
+    - [WHERE](#WHERE)
+    - [Modifikatorer](#Modifikatorer)
 - [Noen eksplorative spørringer mot Grep](#noen-eksplorative-spørringer-mot-grep)
 - [Spørring: Hente kompetansemål knyttet til et kjerneelement i en gitt læreplan](#hente-kompetansemål-knyttet-til-et-kjerneelement-i-en-gitt-læreplan)
 - [Spørring: Blant alle LK-20-planene, hvilke av dem er gyldige fra et gitt år?](#blant-alle-lk-20-planene-hvilke-av-dem-er-gyldige-fra-et-gitt-år)
