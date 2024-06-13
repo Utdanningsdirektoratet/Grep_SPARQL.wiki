@@ -26,6 +26,8 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
   - [Forklaringer i MAT01-05](#forklaringer-i-MAT01-05)
 - [Fasit for øvelser](#fasit-for-øvelser)
 
+---
+<br><br><br>
 ### Innledning
 #### En SPARQL-spørrings anatomi
 En SPARQL-spørring består av flere deler som hver har en spesifikk funksjon. Her er de viktigste delene av en SPARQL-spørring:<br>
