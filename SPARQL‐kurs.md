@@ -5,6 +5,10 @@ Denne, siden er tenkt som en innføring i SPARQL, nok til å kunne være noenlun
 
 SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å forespørre og manipulere data som er lagret i RDF (Resource Description Framework) format. Sengelektyre: [W3C Recommendation: SPARQL Query Language for RDF](https://www.w3.org/TR/rdf-sparql-query/) :nerd_face: 
 
+> Spørringene i kurset kjøres her:<br>
+> https://sparql-beta-data.udir.no/sparql <br>
+> Velg repoet "201906" oppe i høyre hjørne, og klikk på "SPARQL" i venstremenyen så du ser feltet du kan skrive spørringene i.
+
 ## Innhold
 - [Innledning](#innledning)
   - [En SPARQL-spørrings anatomi](#en-sparql-spørrings-anatomi)
