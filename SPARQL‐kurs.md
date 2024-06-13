@@ -52,14 +52,14 @@ SELECT * WHERE {
 ```
 
 Legg merke til at WHERE-klausulen er rammet inn med klammeparenteser:
-```
+```SPARQL
 WHERE {
 
 }
 ```
 
 Så lenge variabelen `?s` er på subjekt-plassen, og du vil fortsette med `?s` i neste linje som i spørringen over, kan vi gjøre følgende for å effektivisere:
-```
+```SPARQL
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT * WHERE { 
