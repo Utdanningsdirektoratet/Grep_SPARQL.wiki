@@ -214,7 +214,7 @@ SELECT * WHERE {
 d:MAT01-05 ?p ?o
 }
 ```
-
+> _Kjør denne spørringen, og stopp opp og gjør deg kjent med det du får i resultat-tabellen. Legg spesielt merke til predikatene og se hvilke typer elementer denne læreplanen inneholder. Objektene – hvoran ser de ut? Er det tekst-strenger (med indikasjon på språk (`<sup>@default</sup>, <sup>@nno</sup> osv); eller er det referanser til andre objekter (som vi kan bruke til subjekter senere)?_
 Her er subjektet en gitt læreplan (`d:MAT01-05`) og vi lister alle predikater med tilhørende objekter. Dette er faktisk alt innholdet i denne læreplanen.
 
 Legg merke til predikatet `u:tittel`. Her listes tittelen på alle språk som denne læreplanen har tilgjengelig. Men hva om vi bare vil ha tittel? Vi gjør om predikatatet fra å være en variabel, til å være en konstant, `u:tittel`. Videre ønsker vi kun bokmålstittelen (@nob). For å få til det, må vi bruke filter:
