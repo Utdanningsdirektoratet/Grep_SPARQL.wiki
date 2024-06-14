@@ -443,6 +443,7 @@ select DISTINCT ?kmsTittel ?keTittel ?kmTittel  where {
         u:tilknyttede-kjerneelementer ?ke ;
         u:rekkefoelge ?kmR .
 ```
+<img align="right" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/e66b4169-f853-478d-b6b6-09e7bd0c81d5">
 ...og slik fortsetter vi til vi har skrevet hele spørringen.
 
 Denne metoden, kombinert med å ha den grafiske modellen foran seg, gjør at du relativt greit kan navigere rundt og få tak i den informasjonen du trenger. Øvelse gjør mester...
@@ -453,7 +454,10 @@ Lag en spørring som lister opp alle kompetansemålene som har "forklaring" i l�
 > *Tips:*
 *Kompetansemål har en egenskap som heter `u:tilhoerer-laereplan`, så her kan det være greit å starte bakfra. Kompetansemål som har forklaring, har en egenskap som heter `u:forklaring`*
 
-Se "fasit" nederst i artikkelen
+Se "fasit" nederst i artikkelen<br>
+
+
+<!-- ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/e66b4169-f853-478d-b6b6-09e7bd0c81d5)<br> -->
 
 
 ### Ny spørring: Blant alle LK20-planene, hvilke av dem er gyldige fra et gitt år?
