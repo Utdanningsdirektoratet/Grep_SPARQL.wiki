@@ -8,10 +8,24 @@ Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot milj�
 * Produksjon: https://sparql-data.udir.no/sparql (bruk denne kun til produksjonsformål) (data oppdateres nattlig)
 
 
+# Innhold
+- [Utforskende SPARQL-spørringer](#Utforskende-SPARQL-sp%C3%B8rringer)
+- [Spørringer mot innholdet](#sp%C3%B8rringer-mot-innholdet)
+  - [Spørringer i læreplan-sfæren](#sp%C3%B8rringer-i-l%C3%A6replan-sfæren)
+  - [Spørringer mot fagkode-sfæren](#sp%C3%B8rringer-mot-fagkode-sf%C3%A6ren)
+  - [Læreplaner og fagkoder](#l%C3%A6replaner-og-fagkoder)
+- [Andre spørringer](#andre-sp%C3%B8rringer)
+- [SPARQL-spørringer som tilsvarer "spesialspørringene" i REST](#sparql-sp%C3%B8rringer-som-tilsvarer-spesialsp%C3%B8rringene-i-rest)
+
+
+
 <!-- F Ø R S T    N O E N    I N N L E D E N D E    T I P S -->
 
 <details closed>
-  <summary><H1>Først noen innledende tips:</H1>&nbsp;&nbsp; [klikk for å åpne/lukke avsnittet]</summary>
+  <summary>
+    <H1>Først noen innledende tips:</H1>&nbsp;&nbsp; [klikk for å åpne/lukke kapittelet]<br>
+    <i>Nedenfor (hvis du klikker på overskriften over) har vi samlet noen innledende tips. Først noen anbefalinger til kilder du kan bruke til å sette deg inn i SPARQL generelt, deretter noen tips som handler om SPARQL-spørringer mot Grep spesielt.</i><br><br>
+  </summary>
   [Prof. Dr. Harald Sack](https://www.fiz-karlsruhe.de/en/forschung/lebenslauf-prof-dr-harald-sack) fra FIZ Karlsruhe – Leibniz Institute for Information Infrastructure, har laget et par foredragsserier på Youtube som kan anbefales for de som ønsker å gå i dybden:
 - [Linked Data Engenering (Semantic Web) OpenHPI](https://www.youtube.com/playlist?list=PLoOmvuyo5UAfY6jb46jCpMoqb-dbVewxg) (45 videoer fra 2019)
 - [Knowledge Engeneering with Semantic Web Technologies](https://www.youtube.com/playlist?list=PLoOmvuyo5UAcBXlhTti7kzetSsi1PpJGR) (70 videoer fra 2019)
@@ -838,6 +852,7 @@ SELECT DISTINCT ?up ?po ?lpKode ?tittel WHERE {
 
 <details open>  <!-- lærpelaner og fagkoder -->
   <summary><H2>Læreplaner og fagkoder</H2>&nbsp;&nbsp; [åpne/lukke]</summary>
+
 #### Gitt en fagkode, gi meg gjeldende læreplan (LK06)
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
