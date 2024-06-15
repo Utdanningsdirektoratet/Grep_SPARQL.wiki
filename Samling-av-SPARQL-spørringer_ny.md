@@ -7,8 +7,11 @@ Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot milj�
 * Beta: https://beta-data.udir.no/kl06/sparql (bruk denne til testing) (data oppdateres nattlig)
 * Produksjon: https://sparql-data.udir.no/sparql (bruk denne kun til produksjonsformål) (data oppdateres nattlig)
 
+
+<!-- F Ø R S T    N O E N    I N N L E D E N D E    T I P S -->
+
 <details closed>
-  <summary><H2>Først noen innledende tips:</H2>&nbsp;&nbsp; [klikk for å åpne avsnittet]</summary>
+  <summary><H1>Først noen innledende tips:</H1>&nbsp;&nbsp; [klikk for å åpne/lukke avsnittet]</summary>
   [Prof. Dr. Harald Sack](https://www.fiz-karlsruhe.de/en/forschung/lebenslauf-prof-dr-harald-sack) fra FIZ Karlsruhe – Leibniz Institute for Information Infrastructure, har laget et par foredragsserier på Youtube som kan anbefales for de som ønsker å gå i dybden:
 - [Linked Data Engenering (Semantic Web) OpenHPI](https://www.youtube.com/playlist?list=PLoOmvuyo5UAfY6jb46jCpMoqb-dbVewxg) (45 videoer fra 2019)
 - [Knowledge Engeneering with Semantic Web Technologies](https://www.youtube.com/playlist?list=PLoOmvuyo5UAcBXlhTti7kzetSsi1PpJGR) (70 videoer fra 2019)
@@ -29,3 +32,116 @@ SELECT DISTINCT ?s (concat(group_concat(distinct ?x;separator=', ')) as ?y) ...o
 Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene nevnt over er bygd på de samme prinsippene, og kan brukes hos oss. Nedenfor finner du mange eksempler du kan ta utgangspunkt i, og vi håper de er til hjelp.
 
 </details>
+
+
+
+
+<details closed>  <!-- details utforskende spørringer -->
+  <summary><H1>Utforskende SPARQL-spørringer</H1>&nbsp;&nbsp; [åpne/lukke]</summary>
+
+#### List opp typer (rdf-måten med prefix)
+
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+SELECT DISTINCT ?type
+WHERE { 
+[] rdf:type ?type 
+}
+```
+eller
+```sparql
+SELECT DISTINCT ?type
+WHERE { 
+[] rdf:type ?type 
+}
+```
+eller
+```sparql
+SELECT DISTINCT ?type WHERE
+{
+    [] a ?type 
+}
+```
+#### List opp typer på Grep-måten (med grep-typer)
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?type
+WHERE {
+[] u:grep-type ?type
+}
+```
+#### List opp alle properties
+
+```sparql
+SELECT DISTINCT ?property
+WHERE {
+  [] ?property ?o .
+FILTER (!CONTAINS(STR(?property), "gyldighet-"))
+}
+```
+
+#### Mer matnyttig: Hvilke properties blir brukt av en bestemt type
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?property
+WHERE {
+    [] a u:laereplan_lk20;
+     ?property ?o .
+FILTER (!CONTAINS(STR(?egenskaper), "gyldighet-"))
+}
+```
+Legg merke til filteret i de to forrige spørringene. Mange av predikatene (?property) fører til [[blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]. Disse kan elimineres med negasjonen "!CONTAINS".
+
+
+#### List opp hva et gitt element har
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/>
+SELECT * WHERE {
+    d:NOR01-06 ?p ?o
+}
+```
+## Statistikk
+#### Antall tripler
+```sparql
+SELECT (COUNT(*) AS ?tripler) WHERE {
+    ?s ?p ?o
+}
+```
+#### Antall entiteter
+```sparql
+SELECT (COUNT(distinct ?s) AS ?entiteter) WHERE{
+    ?s a []
+}
+```
+#### Antall typer A (RDF-typer)
+```sparql
+SELECT (COUNT(distinct ?o) AS ?typer) WHERE{
+    [] a ?o
+}
+```
+#### Antall typer B (Grep-typer)
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT (COUNT(distinct ?o) AS ?typer) WHERE{
+    [] u:grep-type ?o
+}
+```
+#### Antall distinkte predikater
+```sparql
+SELECT (COUNT(distinct ?p) AS ?predikater) WHERE{
+    [] ?p []
+}
+```
+#### Antall distinkte subjekt-noder
+```sparql
+SELECT (COUNT(DISTINCT ?s ) AS ?no) WHERE{
+    ?s ?p []
+}
+```
+#### Antall distinkte objekt-noder 
+Merk negasjonsfilteret `!isLiteral` som filtrerer bort alle ?o som er tekststrenger
+```sparql
+SELECT (COUNT(DISTINCT ?o ) AS ?no) { ?s ?p ?o filter(!isLiteral(?o)) }
+```
+
+</details> <!-- /details utforskende spørringer -->
