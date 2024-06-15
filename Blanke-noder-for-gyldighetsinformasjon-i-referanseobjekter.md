@@ -104,8 +104,6 @@ Vi har også med et filter: `FILTER isBlank(?bnode)` som gjør at vi kan tvinge 
 
 > Jeg har nederst satt "LIMIT 100", for dette gir like mange treff (i skrivende stund 9 745) som det er koblinger mellom fagkoder og opplæringsfag ganger antall gyldig-fra og/eller -til. Dette er altså en ganske tung spørring, så ikke kjør denne spørringen i produksjonsmiljøet uten at du enten bruker LIMIT (som i eksempelet over), paginerer (kombo av LIMIT og OFFSET) eller kun tar utgangspunkt i et mindre utvalg av fagkoder (f.eks ikke-utgåtte fagkoder, knyttet til en læreplan e.l.). Her kan spørringen fort bruke minutter, og ikke fraksjoner av et sekund som vi liker å holde oss til. Vi har selv ikke testet dette med Curl. Det er mulig man sparer noen sekunder da. Moralen er: Bruk med forsiktighet!
 
-<br><br><br>
-> Hvis noen med skills har ideer på hvordan den nederste spørringen kan effektiviseres, [[ta kontakt med oss]] :-)
 
 <!---
 ```sparql
@@ -126,3 +124,16 @@ PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select(COUNT(?f)AS ?a)where{?f a u:fagkode;u:opplaeringsfag/u:kode ?of;?kbl ?bn.FILTER (regex(str(?kbl),?of))?bn ?g [].}
 -->
+
+
+### Negativ konsekvens: Støy i søk, for å liste opp alle properties
+En kanskje negativ konsekvens, er at hvis du vil søke opp alle egenskaper/properties i løsningen, så får du automatisk også opp alle disse egenskapene med "gyldighet-..." i seg. Men etter en høring med brukerne våre, kom vi i felleskap fram til at vi likevel gjør det. Det er viktigere at vi enkelt kan få tak i eventuell gyldighetsinformasjon på koblinger. Derfor – hvis du vil ha et "rent" egenskap/property-resultat, må vi bruke negasjon i spørringen, f.eks på denne måten:
+
+```sparql
+SELECT DISTINCT ?property
+WHERE {
+    [] ?property ?o .
+    FILTER (!CONTAINS(STR(?property), "gyldighet-"))
+}
+```
+Derfor har vi også denne med i [Samling av SPARQL spørringer](Samling-av-SPARQL-spørringer#list-opp-alle-properties)
