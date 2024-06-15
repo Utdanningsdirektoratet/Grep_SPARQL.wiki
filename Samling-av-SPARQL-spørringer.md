@@ -162,7 +162,8 @@ SELECT (COUNT(DISTINCT ?s ) AS ?no) WHERE{
 Merk negasjonsfilteret `!isLiteral` som filtrerer bort alle ?o som er tekststrenger
 ```sparql
 SELECT (COUNT(DISTINCT ?o ) AS ?antallObjektnoder) {
-    ?s ?p ?o filter(!isLiteral(?o)) 
+    ?s ?p ?o 
+    filter(!isLiteral(?o)) 
 }
 ```
 
