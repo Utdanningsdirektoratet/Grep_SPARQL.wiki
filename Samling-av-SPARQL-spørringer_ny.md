@@ -201,6 +201,30 @@ SELECT (COUNT(DISTINCT ?o ) AS ?antallObjektnoder) {
 <details open>  <!-- details spørringer i lærpelansfæren -->
   <summary><H2>Spørringer i læreplan-sfæren</H2>&nbsp;&nbsp; [åpne/lukke]</summary>
 
+
+## Viktig informasjon om læreplan i Grep
+I Grep har vi to grep-typer som representerer læreplaner i Kunnskapsløftet:
+<ol>
+  <li><b>'laereplan'</b>: Lærpelaner i Kunnskapsløftet LK06 som var gyldige fra 2006, og til og med overgangen til "fagfdornyelsen" (våren 2023)</li>
+  <li><b>laereplan_lk20'</b>: Lærpelaner i Kunnskapsløftet LK20, "fagfornyelsen" som var gyldige fra 2020 (noe overlapp med LK06 i overgangen)</li>
+     <ol>
+      <li>Egenskapen 'laereplanstruktur' med verdien <a href="https://data.udir.no/kl06/v201906/laereplanstruktur/laereplanstruktur_1">laereplanstruktur_1</a> angir de "vanlige" læreplanene (uri i SPARQL: <a  href="http://psi.udir.no/kl06/laereplanstruktur_1">laereplanstruktur_1</a>).</li>
+      <li>Egenskapen 'laereplanstruktur' med verdien <a href="https://data.udir.no/kl06/v201906/laereplanstruktur/laereplanstruktur_2">laereplanstruktur_2</a> angir de moduslstrukturerte læreplanene som blir innført høsten 2024 (uri i SPARQL: <a href="http://psi.udir.no/kl06/laereplanstruktur_2">laereplanstruktur_2</a>).</li>
+    </ol>
+  </li>
+</ol>
+
+Når det gjelder LK20-planer, og du vil f.eks. ignorere de modulstrukturerte, så kan du spesifisere dette i spørringen ved å angi hvilken av de to du vil ha:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select * where { 
+	?s a u:laereplan_lk20 ;
+       u:laereplanstruktur d:laereplanstruktur_2
+}
+```
+<SUP>_Denne spørringen spesifiser at læreplanene som listes i resultatet skal være modulstrukturert. Hvis du vil ha de "vanlige", skriver du heller `d:laereplanstruktur_1`_
+
 #### List alle av typen laereplan i default-språket
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
