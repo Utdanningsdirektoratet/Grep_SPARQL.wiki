@@ -36,7 +36,7 @@ Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene nevn
 
 
 
-<details closed>  <!-- details utforskende spørringer -->
+<details open>  <!-- details utforskende spørringer -->
   <summary><H1>Utforskende SPARQL-spørringer</H1>&nbsp;&nbsp; [åpne/lukke]</summary>
 
 #### List opp typer (rdf-måten med prefix)
