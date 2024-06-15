@@ -968,6 +968,7 @@ SELECT ?kode ?psi ?tittel ?type WHERE {
 
 
 </details> <!-- /details Spørringer mot innholdet -->
+
 -----
 
 
