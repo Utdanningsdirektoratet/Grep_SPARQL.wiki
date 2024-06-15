@@ -9,6 +9,7 @@ Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot milj�
 
 
 # Innhold
+- [Først noen innledende tips](#F%C3%B8rst-noen-innledende-tips)
 - [Utforskende SPARQL-spørringer](#Utforskende-SPARQL-sp%C3%B8rringer)
 - [Spørringer mot innholdet](#sp%C3%B8rringer-mot-innholdet)
   - [Spørringer i læreplan-sfæren](#sp%C3%B8rringer-i-l%C3%A6replan-sfæren)
