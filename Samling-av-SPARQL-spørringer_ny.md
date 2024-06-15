@@ -36,6 +36,11 @@ Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene nevn
 
 
 
+
+
+
+<!-- U T F O R S K E N D E    S P Ø R R I N G E R -->
+
 <details open>  <!-- details utforskende spørringer -->
   <summary><H1>Utforskende SPARQL-spørringer</H1>&nbsp;&nbsp; [åpne/lukke]</summary>
 
@@ -45,14 +50,14 @@ Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene nevn
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
 SELECT DISTINCT ?type
 WHERE { 
-[] rdf:type ?type 
+    [] rdf:type ?type 
 }
 ```
 eller
 ```sparql
 SELECT DISTINCT ?type
 WHERE { 
-[] rdf:type ?type 
+    [] rdf:type ?type 
 }
 ```
 eller
@@ -75,10 +80,11 @@ WHERE {
 ```sparql
 SELECT DISTINCT ?property
 WHERE {
-  [] ?property ?o .
-FILTER (!CONTAINS(STR(?property), "gyldighet-"))
+    [] ?property ?o .
+    FILTER (!CONTAINS(STR(?property), "gyldighet-"))
 }
 ```
+Negasjonsfilteret for å fjerne "gyldighet-" fra resultatet handler om ett av våre tiltak for å _forflate_ gyldighetsinformasjon på koblinger/referanser. Se artikkelen: [[Blanke noder for gyldighetsinformasjon i referanseobjekter]].
 
 #### Mer matnyttig: Hvilke properties blir brukt av en bestemt type
 ```sparql
@@ -90,8 +96,7 @@ WHERE {
 FILTER (!CONTAINS(STR(?egenskaper), "gyldighet-"))
 }
 ```
-Legg merke til filteret i de to forrige spørringene. Mange av predikatene (?property) fører til [[blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]. Disse kan elimineres med negasjonen "!CONTAINS".
-
+<SUP>_Negasjonsfiltere: se forklaring til forrige spørring_</SUP>
 
 #### List opp hva et gitt element har
 ```sparql
@@ -141,7 +146,43 @@ SELECT (COUNT(DISTINCT ?s ) AS ?no) WHERE{
 #### Antall distinkte objekt-noder 
 Merk negasjonsfilteret `!isLiteral` som filtrerer bort alle ?o som er tekststrenger
 ```sparql
-SELECT (COUNT(DISTINCT ?o ) AS ?no) { ?s ?p ?o filter(!isLiteral(?o)) }
+SELECT (COUNT(DISTINCT ?o ) AS ?antallObjektnoder) {
+    ?s ?p ?o filter(!isLiteral(?o)) 
+}
 ```
 
 </details> <!-- /details utforskende spørringer -->
+
+
+
+
+
+
+
+<!-- S P Ø R R I N G E R    M O T    I N N H O L D E T -->
+
+<details open>  <!-- details spørringer mot innholdet -->
+  <summary><H1>Spørringer mot innholdet</H1>&nbsp;&nbsp; [åpne/lukke]</summary>
+
+#### Hva skjuler seg bak en UUID-referanse?
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT ?kode ?psi ?tittel ?type WHERE {
+    ?psi u:id "uuid:01b784dd-aebc-46ec-9dfd-a0ad38fe8225" ;
+         u:tittel ?tittel ;
+         u:url-data ?kode ;
+         a ?type .
+    FILTER (lang(?tittel) = "default")
+}
+```
+
+
+
+
+
+
+</details> <!-- /details Spørringer mot innholdet -->
+
+
+
+
