@@ -59,7 +59,7 @@ Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene nevn
 <details open>  <!-- details utforskende spørringer -->
   <summary><H1>Utforskende SPARQL-spørringer</H1>&nbsp;&nbsp; [åpne/lukke]</summary>
 
-#### List opp typer (rdf-måten med prefix)
+### List opp typer (rdf-måten med prefix)
 
 ```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
@@ -82,7 +82,7 @@ SELECT DISTINCT ?type WHERE
     [] a ?type 
 }
 ```
-#### List opp typer på Grep-måten (med grep-typer)
+### List opp typer på Grep-måten (med grep-typer)
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?type
@@ -90,7 +90,7 @@ WHERE {
 [] u:grep-type ?type
 }
 ```
-#### List opp alle properties
+### List opp alle properties
 
 ```sparql
 SELECT DISTINCT ?property
@@ -101,7 +101,7 @@ WHERE {
 ```
 Negasjonsfilteret for å fjerne "gyldighet-" fra resultatet handler om ett av våre tiltak for å _forflate_ gyldighetsinformasjon på koblinger/referanser. Se artikkelen: [[Blanke noder for gyldighetsinformasjon i referanseobjekter]].
 
-#### Mer matnyttig: Hvilke properties blir brukt av en bestemt type
+### Mer matnyttig: Hvilke properties blir brukt av en bestemt type
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?property
@@ -113,7 +113,7 @@ FILTER (!CONTAINS(STR(?egenskaper), "gyldighet-"))
 ```
 <SUP>_Negasjonsfiltere: se forklaring til forrige spørring_</SUP>
 
-#### List opp hva et gitt element har
+### List opp hva et gitt element har
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 SELECT * WHERE {
@@ -121,44 +121,44 @@ SELECT * WHERE {
 }
 ```
 ## Statistikk
-#### Antall tripler
+### Antall tripler
 ```sparql
 SELECT (COUNT(*) AS ?tripler) WHERE {
     ?s ?p ?o
 }
 ```
-#### Antall entiteter
+### Antall entiteter
 ```sparql
 SELECT (COUNT(distinct ?s) AS ?entiteter) WHERE{
     ?s a []
 }
 ```
-#### Antall typer A (RDF-typer)
+### Antall typer A (RDF-typer)
 ```sparql
 SELECT (COUNT(distinct ?o) AS ?typer) WHERE{
     [] a ?o
 }
 ```
-#### Antall typer B (Grep-typer)
+### Antall typer B (Grep-typer)
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT (COUNT(distinct ?o) AS ?typer) WHERE{
     [] u:grep-type ?o
 }
 ```
-#### Antall distinkte predikater
+### Antall distinkte predikater
 ```sparql
 SELECT (COUNT(distinct ?p) AS ?predikater) WHERE{
     [] ?p []
 }
 ```
-#### Antall distinkte subjekt-noder
+### Antall distinkte subjekt-noder
 ```sparql
 SELECT (COUNT(DISTINCT ?s ) AS ?no) WHERE{
     ?s ?p []
 }
 ```
-#### Antall distinkte objekt-noder 
+### Antall distinkte objekt-noder 
 Merk negasjonsfilteret `!isLiteral` som filtrerer bort alle ?o som er tekststrenger
 ```sparql
 SELECT (COUNT(DISTINCT ?o ) AS ?antallObjektnoder) {
@@ -202,7 +202,7 @@ SELECT (COUNT(DISTINCT ?o ) AS ?antallObjektnoder) {
   <summary><H2>Spørringer i læreplan-sfæren</H2>&nbsp;&nbsp; [åpne/lukke]</summary>
 
 
-## Viktig informasjon om læreplan i Grep
+### Viktig informasjon om læreplan i Grep
 I Grep har vi to grep-typer som representerer læreplaner i Kunnskapsløftet:
 <ol>
   <li><b>'laereplan'</b>: Lærpelaner i Kunnskapsløftet LK06 som var gyldige fra 2006, og til og med overgangen til "fagfdornyelsen" (våren 2023)</li>
@@ -225,7 +225,7 @@ select * where {
 ```
 <SUP>_Denne spørringen spesifiser at læreplanene som listes i resultatet skal være modulstrukturert. Hvis du vil ha de "vanlige", skriver du heller `d:laereplanstruktur_1`_
 
-#### List alle av typen laereplan i default-språket
+### List alle av typen laereplan i default-språket
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?kode ?tittel WHERE {
@@ -235,7 +235,7 @@ SELECT ?kode ?tittel WHERE {
     FILTER (lang(?tittel) = "default")
 } ORDER BY ?kode ?tittel
 ```
-#### Samme som over, men filtrert på status publisert
+### Samme som over, men filtrert på status publisert
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?tittel ?kode WHERE {
@@ -247,7 +247,7 @@ SELECT ?tittel ?kode WHERE {
     FILTER (lang(?tittel) = "default")
 } ORDER BY ?kode
 ```
-#### Alle publiserte "laereplaner" for grunnskolen i default-språket
+### Alle publiserte "laereplaner" for grunnskolen i default-språket
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?kode ?tittel WHERE {
@@ -262,7 +262,7 @@ SELECT ?kode ?tittel WHERE {
 } ORDER BY ?kode
 # endring: "u:har-opplaeringsnivaa" har byttet navn til "u:opplaeringsnivaa" for å forenkle, eller bedre matche navngivning i JSON-endepunktet
 ```
-#### Publiserte "laereplaner" uten erstatter-relasjon ved hjelp av negasjon
+### Publiserte "laereplaner" uten erstatter-relasjon ved hjelp av negasjon
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?kode ?tittel WHERE {
@@ -275,7 +275,7 @@ SELECT ?kode ?tittel WHERE {
     FILTER (lang(?tittel) = "default")
 } ORDER BY ?kode
 ```
-#### Engelsk oversettelse av angitt "tittel"
+### Engelsk oversettelse av angitt "tittel"
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT *
@@ -285,7 +285,7 @@ SELECT *
     FILTER langMatches(lang(?tittel), "eng" )
 }
 ```
-#### Tekstsøk i mutiple tekstfelt i LK06-planer (LP-tittel. formålkapittelet, kompetansemål)
+### Tekstsøk i mutiple tekstfelt i LK06-planer (LP-tittel. formålkapittelet, kompetansemål)
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
 PREFIX d:<http://psi.udir.no/kl06/>
@@ -332,7 +332,7 @@ SELECT DISTINCT ?soeketekst ?data ?type ?lptittel WHERE {
 } ORDER BY ?type ?data
 ```
 
-#### Tekstsøk i mutiple tekstfelt, en litt mer generisk versjon
+### Tekstsøk i mutiple tekstfelt, en litt mer generisk versjon
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?s ?tittel ?type ?soeketekst ?tekstFor ?tilhoererLaereplan ?laereplanTittel where { 
@@ -354,7 +354,7 @@ SELECT DISTINCT ?s ?tittel ?type ?soeketekst ?tekstFor ?tilhoererLaereplan ?laer
 ```
 
 
-#### Tekstsøk i kompetansemål (både LK06 og LK20) for å finne læreplan
+### Tekstsøk i kompetansemål (både LK06 og LK20) for å finne læreplan
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?s ?kmKode ?kmTekst ?laereplanTittel ?laereplan WHERE {
@@ -371,7 +371,7 @@ SELECT DISTINCT ?s ?kmKode ?kmTekst ?laereplanTittel ?laereplan WHERE {
  } ORDER BY ?laereplan ?kmKode
 ```
 
-#### Tekstsøk: Kompetansemål i LK20 som er likelydende
+### Tekstsøk: Kompetansemål i LK20 som er likelydende
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select DISTINCT ?tittel1 (concat(group_concat(distinct ?km2;separator=', ')) as ?kompArray) (COUNT (distinct ?k2 ) as ?antLike) where {
@@ -399,7 +399,7 @@ GROUP BY ?tittel1
 ORDER BY DESC(?antLike)
 ```
 
-#### Tekstsøk: Kompetansemål i LK06 som er likelydende med kompetansemål i LK20
+### Tekstsøk: Kompetansemål i LK06 som er likelydende med kompetansemål i LK20
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select DISTINCT ?tittel1 (concat(group_concat(distinct ?km1;separator=', ')) as ?kompArray1) (concat(group_concat(distinct ?km2;separator=', ')) as ?kompArray2) (COUNT (distinct ?k1 ) as ?antLike1)  (COUNT (distinct ?k2 ) as ?antLike2) where {
@@ -426,7 +426,7 @@ GROUP BY ?tittel1
 ORDER BY DESC(?antLike2) DESC(?antLike1)
 ```
 
-#### Kompetansemål som er koblet til flere oppgitte grunnleggende ferdigheter, listet i linje 9 (LK20)
+### Kompetansemål som er koblet til flere oppgitte grunnleggende ferdigheter, listet i linje 9 (LK20)
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -450,7 +450,7 @@ select distinct ?lp ?lpTittel ?kmsKode ?kmsTittel ?km ?tittel  where {
 } ORDER BY ?lp ?kms ?km
 ```
 
-#### List kompetansemål (LK20), vis default-språk, men tving nordsamisk til å vise bokmål
+### List kompetansemål (LK20), vis default-språk, men tving nordsamisk til å vise bokmål
 Legg spesielt merke til avsnittet der vi binder nordsamisk (@sme) til bokmål (@nob). I denne spørringen har vi i tillegg listet opp tilgjengelige språk som tilhørende læreplan har (kolonnen helt til høyre i resultatet). Av kapasitetshensyn har vi også satt en LIMIT på 1000, men denne kan fjernes ved ved faktisk bruk (10.386 rader i skrivende stund).
 ```sparql
 # Alle kompetansemål (LK20) sortert etter læreplan, kompetansemålsett og rekkefølgen til kompetansemålet innenfor hvert  kompetansemålsett
@@ -496,7 +496,7 @@ LIMIT 1000
 
 
 
-#### List læreplaner (LK06) som er fastsatt av Kunnskapsdepartementet
+### List læreplaner (LK06) som er fastsatt av Kunnskapsdepartementet
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -510,7 +510,7 @@ u:fastsettelsestekst ?fastsatt_av .
     FILTER (lang(?fastsatt_av) = "default")
 }
 ```
-#### Antall publiserte læreplaner
+### Antall publiserte læreplaner
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT (count (?telleobjekt) as ?antall) WHERE {
@@ -519,7 +519,7 @@ SELECT (count (?telleobjekt) as ?antall) WHERE {
     FILTER regex(str(?status), "publisert","i")
 }
 ```
-#### Antall læreplaner på et oppgitt språk/målform
+### Antall læreplaner på et oppgitt språk/målform
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select (count (?telleobjekt) as ?antall) where {
@@ -531,7 +531,7 @@ FILTER (lang(?tittel) = "nob")
 }
 ```
 
-#### Læreplan (LK20) og fastsatt språk: Bokmåls- og nynorskandel
+### Læreplan (LK20) og fastsatt språk: Bokmåls- og nynorskandel
 Antall læreplaner fastsatt på enten bokmål eller nynorsk (nordsamisk er trukket fra)
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -544,7 +544,7 @@ select  (COUNT(?nob) as ?antallBokmål) (COUNT(?nno) as ?antallNynorsk) (COUNT(*
 }
 ```
 
-#### Læreplan (LK20) og fastsatt språk: Andel fastsatt på bokmål nynorsk og nordsamisk
+### Læreplan (LK20) og fastsatt språk: Andel fastsatt på bokmål nynorsk og nordsamisk
 Antall læreplaner fastsatt på enten bokmål, nynorsk  eller nordsamisk
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -557,7 +557,7 @@ select  (COUNT ( ?nob ) as ?antallBokmål) (COUNT ( ?nno ) as ?antallNynorsk) (C
 }
 ```
 
-#### Læreplan (LK06 og LK20) og fastsatt språk: Bokmåls- nynorsk og  nordsamisk-andel
+### Læreplan (LK06 og LK20) og fastsatt språk: Bokmåls- nynorsk og  nordsamisk-andel
 Antall læreplaner fastsatt på enten bokmål, nynorsk eller nordsamisk (filtrert på publiserte)
 ```sparql
 # Fordeling av fastsatt-språk alle læreplaner (kun status publisert)
@@ -575,7 +575,7 @@ select (COUNT(?nob) as ?antallBokmål) (COUNT(?nno) as ?antallNynorsk) (COUNT(?s
 ```
 
 
-#### Hvilke læreplaner (LK06) har merkelappen "valgfag"?
+### Hvilke læreplaner (LK06) har merkelappen "valgfag"?
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?laereplan ?tittel WHERE {
@@ -588,7 +588,7 @@ SELECT ?laereplan ?tittel WHERE {
 ```
 
 
-#### Liste over publiserte læreplaner (LK06) som har merkelapp
+### Liste over publiserte læreplaner (LK06) som har merkelapp
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?laereplan ?tittel ?merkelappTittel WHERE {
@@ -603,7 +603,7 @@ SELECT ?laereplan ?tittel ?merkelappTittel WHERE {
 } ORDER BY ?laereplan ?merkelapp
 ```
 
-#### Hvilke trinn gjelder læreplanen for?
+### Hvilke trinn gjelder læreplanen for?
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -614,7 +614,7 @@ SELECT DISTINCT ?trinn WHERE {
     FILTER (lang(?trinn) = "default")
 } ORDER BY ?trinnOrder
 ```
-#### Fra kompetansemål til læreplan
+### Fra kompetansemål til læreplan
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -634,7 +634,7 @@ WHERE {
     )
 }
 ```
-#### Fra kompetansemål til trinn
+### Fra kompetansemål til trinn
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -652,7 +652,7 @@ SELECT ?tittel ?etterAarstrinn ?benyttesPaaAarstrinn WHERE {
     )
 } ORDER BY ?trinnOrder
 ```
-#### Fra fagområde til læreplan
+### Fra fagområde til læreplan
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -671,7 +671,7 @@ SELECT DISTINCT ?lp ?type ?tittel ?status WHERE {
 
 
 
-#### Liste over læreplaner som foreligger både på bokmål og nynorsk (LK06 og LK20)
+### Liste over læreplaner som foreligger både på bokmål og nynorsk (LK06 og LK20)
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?lp ?nobTittel ?nnoTittel ?fastsattSpraak WHERE {
@@ -685,7 +685,7 @@ SELECT DISTINCT ?lp ?nobTittel ?nnoTittel ?fastsattSpraak WHERE {
     )
 } ORDER BY ?lp ?fastsattSpraak 
 ```
-#### Antall kompetansemål pr. publiserte læreplan (LK20)
+### Antall kompetansemål pr. publiserte læreplan (LK20)
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?lp ?lpTittel (COUNT(?km) AS ?antKm)  where { 
@@ -722,7 +722,7 @@ ORDER BY DESC(?antKm)
 
 
 
-#### Hvilke fag har merkelappen "avviksfag"?
+### Hvilke fag har merkelappen "avviksfag"?
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?fagkode ?tittel WHERE {
@@ -735,7 +735,7 @@ SELECT ?fagkode ?tittel WHERE {
 ```
 
 
-#### Liste over fagkoder som har merkelapp
+### Liste over fagkoder som har merkelapp
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT * WHERE {
@@ -746,7 +746,7 @@ SELECT * WHERE {
 } ORDER BY ?fagkode ?merkelapp 
 ```
 
-#### Gitt en fagkode, list gjeldende opplaeringsfag
+### Gitt en fagkode, list gjeldende opplaeringsfag
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -762,7 +762,7 @@ SELECT ?fagkodetittel ?opplFag ?opplaeringsfag WHERE {
 ```
 
 
-#### List aarstrinn, sortert etter rekkefoelge-statementet
+### List aarstrinn, sortert etter rekkefoelge-statementet
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?rekkefoelge ?aarstrinn ?tittel WHERE {
@@ -774,7 +774,7 @@ SELECT ?rekkefoelge ?aarstrinn ?tittel WHERE {
 ```
 
 
-#### I hvilke fag (fagkoder) gis det undervisning første semester 2022?
+### I hvilke fag (fagkoder) gis det undervisning første semester 2022?
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?fagkode ?tittel WHERE {
@@ -785,7 +785,7 @@ SELECT ?fagkode ?tittel WHERE {
     FILTER (lang(?tittel) = "default")
 } ORDER BY ?fagkode
 ```
-#### I hvilke programområder gis det undervisning første semester 2022?
+### I hvilke programområder gis det undervisning første semester 2022?
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?po ?tittel WHERE {
@@ -799,7 +799,7 @@ SELECT ?po ?tittel WHERE {
         )
 } ORDER BY ?po
 ```
-#### I hvilke utdanningsprogram gis det undervisning første semester 2016?
+### I hvilke utdanningsprogram gis det undervisning første semester 2016?
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?up ?tittel WHERE {
@@ -812,7 +812,7 @@ SELECT ?up ?tittel WHERE {
     )
 } ORDER BY ?up
 ```
-#### Liste utdanningsprogram, fagtype, sluttkompetanse og yrkestittel
+### Liste utdanningsprogram, fagtype, sluttkompetanse og yrkestittel
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?up ?po ?poTittel ?lp ?fagtype ?sluttkompetanse ?yrkesTittel WHERE {
@@ -837,10 +837,10 @@ SELECT DISTINCT ?up ?po ?poTittel ?lp ?fagtype ?sluttkompetanse ?yrkesTittel WHE
 ORDER BY ?up ?po ?lp ?poStatus
 ```
 
-#### Gyldige kryssløp det kan søkes på i et gitt tidspunkt (et-litt-vrient-SPARQL-case)
+### Gyldige kryssløp det kan søkes på i et gitt tidspunkt (et-litt-vrient-SPARQL-case)
 Se artikkelen [[Gyldige-kryssløp-det-kan-søkes-på-i-et-gitt-tidspunkt-(et-litt-vrient-SPARQL-case)]]
 
-#### Liste over læreplaner for kun yrkesfag (uten fellesfag)
+### Liste over læreplaner for kun yrkesfag (uten fellesfag)
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?up ?po ?lpKode ?tittel WHERE {
@@ -878,7 +878,7 @@ SELECT DISTINCT ?up ?po ?lpKode ?tittel WHERE {
 <details open>  <!-- lærpelaner og fagkoder -->
   <summary><H2>Læreplaner og fagkoder</H2>&nbsp;&nbsp; [åpne/lukke]</summary>
 
-#### Gitt en fagkode, gi meg gjeldende læreplan (LK06)
+### Gitt en fagkode, gi meg gjeldende læreplan (LK06)
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -893,7 +893,7 @@ SELECT DISTINCT ?fagkodetittel ?lp ?lptittel  WHERE {
 } ORDER BY ?lp
 ```
 
-#### Fra opplæringsfag til trinn via kompetansemålsett v.1
+### Fra opplæringsfag til trinn via kompetansemålsett v.1
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -909,7 +909,7 @@ SELECT DISTINCT ?opplaeringsfag ?kmstittel ?ksett ?opplaeringsfagtittel ?trinn W
     )
 }
 ```
-#### Fra opplæringsfag til trinn via kompetansemålsett v.2
+### Fra opplæringsfag til trinn via kompetansemålsett v.2
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -917,7 +917,7 @@ SELECT DISTINCT ?trinn WHERE {
 d:NOR1Z37 u:tilhoerende-kompetansemaalsett/u:etter-aarstrinn ?trinn .
 }
 ```
-#### List kompetansemål for en gitt læreplan (sortert på trinn og kompetansemålsett
+### List kompetansemål for en gitt læreplan (sortert på trinn og kompetansemålsett
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX kode: <http://psi.udir.no/kl06/>
@@ -952,7 +952,7 @@ SELECT DISTINCT ?trinn ?kms ?km ?kmtittel WHERE {
   <summary><H2>Andre spørringer</H2>&nbsp;&nbsp; [åpne/lukke]</summary>
 
 
-#### Hva skjuler seg bak en UUID-referanse?
+### Hva skjuler seg bak en UUID-referanse?
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT ?kode ?psi ?tittel ?type WHERE {
@@ -987,7 +987,7 @@ SELECT ?kode ?psi ?tittel ?type WHERE {
   <summary><H1>SPARQL-spørringer som tilsvarer "spesialspørringene" i REST</H1>&nbsp;&nbsp; [åpne/lukke]</summary>
 
 
-#### Henter ut alle programområder for en fagkode
+### Henter ut alle programområder for en fagkode
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
 PREFIX d:<http://psi.udir.no/kl06/>
@@ -1002,7 +1002,7 @@ SELECT  ?po ?poStatus ?poTittel WHERE {
 } ORDER BY ?poStatus ?po
 ```
 
-#### Henter ut alle programområder for et opplæringsfag
+### Henter ut alle programområder for et opplæringsfag
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -1017,7 +1017,7 @@ SELECT ?opplaeringsfagTittel ?programomraader ?programomraadeTittel WHERE {
 }
 ```
 
-#### Henter ut alle læreplaner for et programområde
+### Henter ut alle læreplaner for et programområde
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -1029,7 +1029,7 @@ SELECT ?laereplan ?lpTittel WHERE {
     FILTER (lang(?lpTittel) = "default")
 } ORDER BY  ?laereplan
 ```
-#### Hent alle opplæringsfag for prograomområde med presisering av fagtype
+### Hent alle opplæringsfag for prograomområde med presisering av fagtype
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -1046,7 +1046,7 @@ SELECT DISTINCT ?of ?ofTittel ?fagtypeTittel  WHERE {
     ) 
 }
 ```
-#### Hent alle opplaeringsfag for fagkode med presisering av fagtype
+### Hent alle opplaeringsfag for fagkode med presisering av fagtype
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -1061,7 +1061,7 @@ SELECT DISTINCT ?opplaeringsfag ?tittel WHERE {
     )
 }
 ```
-#### Hent alle fagkoder for programområde med presisering av fagtype
+### Hent alle fagkoder for programområde med presisering av fagtype
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -1074,7 +1074,7 @@ SELECT DISTINCT ?fagkode ?tittel WHERE {
 }
 ORDER BY ?fagkode
 ```
-#### Hent forskjeller i kompetansemål for læreplan A og B
+### Hent forskjeller i kompetansemål for læreplan A og B
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 prefix d: <http://psi.udir.no/kl06/>
@@ -1118,7 +1118,7 @@ SELECT DISTINCT ?lptittel ?lpA ?lpB ?kode ?kmtekst ?kompetansemaalsett WHERE {
 }
 ORDER BY ?kmtekst ?kompetansemaalsett ?lpA ?lpB
 ```
-#### Som over, men sammenligner en LK06-plan med en LK20-plan
+### Som over, men sammenligner en LK06-plan med en LK20-plan
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 prefix d: <http://psi.udir.no/kl06/>
@@ -1161,7 +1161,7 @@ SELECT DISTINCT ?lptittel ?lpA ?lpB ?kode ?kmtekst ?kompetansemaalsett WHERE {
 }
 ORDER BY ?kmtekst ?kompetansemaalsett ?lpA ?lpB
 ```
-#### Liste over siste publiserte endringer
+### Liste over siste publiserte endringer
 
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
