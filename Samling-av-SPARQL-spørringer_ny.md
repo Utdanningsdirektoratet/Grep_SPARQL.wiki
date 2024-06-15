@@ -15,7 +15,7 @@ Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot milj�
   - [Spørringer i læreplan-sfæren](#sp%C3%B8rringer-i-l%C3%A6replan-sfæren)
   - [Spørringer mot fagkode-sfæren](#sp%C3%B8rringer-mot-fagkode-sf%C3%A6ren)
   - [Læreplaner og fagkoder](#l%C3%A6replaner-og-fagkoder)
-- [Andre spørringer](#andre-sp%C3%B8rringer)
+  - [Andre spørringer](#andre-sp%C3%B8rringer)
 - [SPARQL-spørringer som tilsvarer "spesialspørringene" i REST](#sparql-sp%C3%B8rringer-som-tilsvarer-spesialsp%C3%B8rringene-i-rest)
 
 
@@ -943,7 +943,7 @@ SELECT ?kode ?psi ?tittel ?type WHERE {
 
 
 
-
+</details> <!-- /details Spørringer mot innholdet -->
 -----
 
 
@@ -1159,7 +1159,7 @@ LIMIT 100
 
 
 
-</details> <!-- /details Spørringer mot innholdet -->
+
 
 
 
