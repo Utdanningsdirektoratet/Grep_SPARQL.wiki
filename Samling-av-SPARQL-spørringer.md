@@ -983,7 +983,7 @@ SELECT ?kode ?psi ?tittel ?type WHERE {
 
 
 
-<details open>  <!-- SPARQL-spørringer som tilsvarer "spesialspørringene" i REST -->
+<details closed>  <!-- SPARQL-spørringer som tilsvarer "spesialspørringene" i REST -->
   <summary><H1>SPARQL-spørringer som tilsvarer "spesialspørringene" i REST</H1>&nbsp;&nbsp; [åpne/lukke]</summary>
 
 
