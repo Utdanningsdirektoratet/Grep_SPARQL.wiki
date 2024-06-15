@@ -134,6 +134,13 @@ Merk negasjonsfilteret `!isLiteral` som filtrerer bort alle ?o som er tekststren
 SELECT (COUNT(DISTINCT ?o ) AS ?no) { ?s ?p ?o filter(!isLiteral(?o)) }
 ```
 
+
+
+
+
+
+
+
 ## Spørringer mot innholdet
 #### Hva skjuler seg bak en UUID-referanse?
 ```sparql
@@ -146,6 +153,9 @@ SELECT ?kode ?psi ?tittel ?type WHERE {
     FILTER (lang(?tittel) = "default")
 }
 ```
+
+
+
 #### List alle av typen laereplan i default-språket
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -807,7 +817,7 @@ ORDER BY DESC(?antKm)
 
 
 ---
-## SPARQL-spørringer som tilsvarer spesialspørringene i REST
+## SPARQL-spørringer som tilsvarer "spesialspørringene" i REST
 #### Henter ut alle programområder for en fagkode
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
