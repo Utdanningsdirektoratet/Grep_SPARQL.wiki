@@ -25,7 +25,7 @@ Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot milj�
 <details closed>
   <summary>
     <H1>Først noen innledende tips:</H1>&nbsp;&nbsp; [klikk for å åpne/lukke kapittelet]<br>
-    <i>Nedenfor (hvis du klikker på overskriften over) har vi samlet noen innledende tips. Først noen anbefalinger til kilder du kan bruke til å sette deg inn i SPARQL generelt, deretter noen tips som handler om SPARQL-spørringer mot Grep spesielt.</i><br><br>
+    <i>Nedenfor (hvis du klikker på overskriften over) har vi samlet noen innledende tips. Først noen anbefalinger til kilder du kan bruke til å sette deg inn i SPARQL generelt, deretter noen tips som handler om SPARQL-spørringer mot Grep spesielt.</i> [<u>Klikk for å åpne avsnittet</u>]<br><br>
   </summary>
   [Prof. Dr. Harald Sack](https://www.fiz-karlsruhe.de/en/forschung/lebenslauf-prof-dr-harald-sack) fra FIZ Karlsruhe – Leibniz Institute for Information Infrastructure, har laget et par foredragsserier på Youtube som kan anbefales for de som ønsker å gå i dybden:
 - [Linked Data Engenering (Semantic Web) OpenHPI](https://www.youtube.com/playlist?list=PLoOmvuyo5UAfY6jb46jCpMoqb-dbVewxg) (45 videoer fra 2019)
