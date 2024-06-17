@@ -8,6 +8,9 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
 > Spørringene i kurset kjøres her:<br>
 > https://sparql-beta-data.udir.no/sparql <br>
 > Velg repoet "201906" oppe i høyre hjørne, og klikk på "SPARQL" i venstremenyen så du ser feltet du kan skrive spørringene i.
+> 
+> Det finnes også endel spørringer i [[Samling av SPARQL-spørringer]] som kan være nyttige å kikke på.
+
 
 ## Innhold
 - [Innledning](#innledning)
