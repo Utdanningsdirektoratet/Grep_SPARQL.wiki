@@ -1,0 +1,225 @@
+<details closed>
+  <summary></summary>
+  
+  </details>
+
+# Del 1: Hva er SPARQL?
+
+  SPARQL er et spørrespråk som skiller seg fra SQL ved at spørringene er basert på en subjekt-predikat-objekt-struktur som er spesifisert i W3Cs anbefaling (en mildere for for standard), <a href="https://www.w3.org/RDF/">Resource Description Framework (RDF)</a>. Navnet er et akronym for "SPARQL Protocol And RDF Query Language" (et <a href="https://no.wikipedia.org/wiki/Rekursivt_akronym">rekursivt kronym</a> der, altså...).
+
+Men la oss gå tilbake til starten – det med at det skiller seg fra <a href="https://no.wikipedia.org/wiki/Structured_Query_Language">SQL</a>. SQL er det spørrespråket hvor du kan gjøre spørringer i databaser som er ordnet med en eller flere tabeller (som gjerne er relatert til hverandre). Ta for eksempel denne tabellen vi kan kalle "Person" (tabellen for [klassen](<https://en.wikipedia.org/wiki/Class_(computer_programming)>) Person):
+<table>  
+  <tr>  
+    <th>id</th>  
+    <th>Navn</th>  
+    <th>e-post</th>  
+  </tr>  
+  <tr>  
+    <td>14047512345</td>  
+    <td>Ola</td>  
+    <td>ola@eksempel.no</td>  
+  </tr>  
+  <tr>  
+    <td>13057212345</td>  
+    <td>Kari</td>  
+    <td>kari@eksempel.no</td>  
+  </tr>  
+</table>
+Dette er slik vi er vant til å ordne ting i Excel også, så dette er kjent. Men i RDF vil den samme informasjonen ordnes etter et semantisk prinsipp (som i språk), ved hjelp av såkalte tripler (triples). En triple består av subjekt, predikat og objekt (og i den rekkefølgen). Vi kommer nærmere tilbake til semantikken. En RDF-database blir gjerne kalt en "triple store", i prinsippet bare en masse linjer med tripler etter hverandre. Tabellen over skrives slik (i ttl-format):
+
+```turtle
+@prefix ex: <http://eksempel.no/>
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+ex:14047512345 rdf:type ex:Person .
+ex:14047512345 ex:Navn "Ola" .
+ex:14047512345 ex:e-post "ola@eksempel.no" .
+ex:13057212345 rdf:type ex:Person .
+ex:13057212345 ex:Navn "Kari" .
+ex:13057212345 ex:e-post "kari@eksempel.no" .
+ex:26127912345 rdf:type ex:Sjimpanse .
+ex:26127912345 ex:Navn "Julius" .
+```
+
+<SUP><i>Grafen over er en triple store som inneholder elementer av typen Person</i></SUP>
+
+Hver linje i koden over representerer en triple. Hver linje er et "triple pattern". Hele greia vi har skrevet, kalles "graph pattern" (kan vi si grafmønster på norsk?). Når vi kommer til dette med spørringer, kaller vi også spørringen vi kjører et grafmønster. Vi kan si at når vi kjører en spørring, så skal vi finne igjen det grafmønsteret vi skriver i grafen vi søker i.
+
+Med andre ord – hvis vi vil hente navnet til personen som har id'en "ex:13057212345", så kan vi lage følgende spørring i SPARQL:
+
+```SPARQL
+prefix ex: <http://eksempel.no/>
+
+SELECT ?o WHERE {
+   ex:13057212345 ex:Navn ?o .
+}
+```
+
+Som gir følgende resultat
+
+| &nbsp; |   o    |
+| :----: | :----: |
+|   1    | "Kari" |
+
+Eller hvis jeg vil liste opp alle navnene på elementene som er av typen Person:
+```SPARQL
+prefix ex: <http://eksempel.no/>
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?navn WHERE {
+   ?s rdf:type ex:Person .
+   ?s ex:Navn ?navn .
+}
+```
+
+Som gir:
+
+| &nbsp; |  navn  |
+| :----: | :----: |
+|   1    | "Kari" |
+|   2    | "Ola"  |
+
+Linjen i spørringen: ```?s rdf:type ex:Person .``` er altså en triple som består av tre deler; fra venstre, subjekt, predikat og objekt. `?s` er en variabel vi for øyeblikket kaller "s", så i prinsippet spør vi etter alt i hele grafen som står i subjekt-plassen som har `rdf:type` på predikat-plassen i tillegg til `ex:Person` på objekt-plassen. Hele mønsteret må tilfredstilles for at vi skal få treff. Vi vil med andre ord ikke få treff på tripler i grafen som har predikat, objekt: `rdf:type ex:Sjimpanse`.
+
+I spørringen over, utvider vi med enda et grafønster som sammen med det første må tilfredsstilles for at vi skal få treff: Vi vil i tillegg også ha `?s ex:Navn ?navn`. Med andre ord – i tilleg til at vi vil at ?s skal være av typen Person, vil vi også ha `?s` sitt `ex:Navn ?navn`. Siden det er navnene er det vi er ute etter, binder vi alle `?s ex:Navn` til variabelen vi kaller `?navn`. Til slutt – vi ønsker kanskje ikke å vise `?s` i resultat-tabellen, bare navnene. Da skriver vi `SELECT ?navn` øverst i spørringen. Om vi ønsker å vise alle variablene i resultatet, skriver vi `SELECT *`
+
+Om vi skulle ønske å vise hele den store grafen, kan vi skrive en spørring slik:
+```SPARQL
+SELECT * WHERE {
+   ?s ?p ?o
+}
+```
+Da ville vi i vårt tilfelle fått dette resultatet:
+
+http://eksempel.no/14047512345
+http://eksempel.no/26127912345
+http://eksempel.no/Person
+
+|     |                        s                         |     p     |                  o                  |
+| :-: | :----------------------------------------------: | :-------: | :---------------------------------: |
+|  1  | [ex:14047512345](http://eksempel.no/14047512345) | rdf:type  | [Person](http://eksempel.no/Person) |
+|  2  | [ex:14047512345](http://eksempel.no/14047512345) |  ex:Navn  |                "Ola"                |
+|  3  | [ex:14047512345](http://eksempel.no/14047512345) | ex:e-post |          "ola@eksempel.no"          |
+|  4  |                      osv..                       |           |                                     |
+
+Men hva om vi vil ha én person pr. linje i resultatet? Da kan vi skrive spørringen slik:
+
+```SPARQL
+prefix ex: <http://eksempel.no/>
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?personNr ?navn ?ePost WHERE {
+   ?personNr rdf:type ex:Person . # sikrer at vi kun får personer *
+   ?personNr ex:Navn ?navn .
+   ?personNr ex:e-post ?ePost .
+}
+```
+\* <i><SPAN STYLE="font-size:0.7em;">"#", og teksten etter i den femte linja, kalles kommentar og tas ikke med i spørringen, men er måte å forklare ting</SPAN></i>
+Som vil gi:
+
+|     | personNr                                         | navn   | ePost             |
+| --- | ------------------------------------------------ | ------ | ----------------- |
+| 1   | [ex:14047512345](http://eksempel.no/14047512345) | "Ola"  | "ola@eksempel.no" |
+| 2   | [ex:13057212345](http://eksempel.no/26127912345) | "Kari" | "kari@eksemel.no" |
+
+<br><br>
+## SPARQL-spørringens "anatomi"
+### prefix
+Helt øverst i noen av spørringene over, ser vi én eller flere linjer som ser slik ut:
+```SPARQL
+prefix ex: <http://eksempel.no/>
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+```
+så skriver vi lengre nede i spørringen, f.eks:
+```SPARQL
+ex:14047512345 rdf:type ex:Person .
+```
+Forklaringen er at det vi egentlig har gjort, er å skrive tre [URI](https://no.wikipedia.org/wiki/Uniform_Resource_Identifier)er:
+```SPARQL
+<http://eksempel.no/14047512345> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://eksempel.no/Person>
+```
+Vi bare definerer øverst hva hhv. "ex:" og "rdf:" skal stå for, slik at vi ikke trenger å ta med hele starten av URIen hver gang vi skal skrive det i spørringen.
+
+URI står for "Uniform Resource Identifier", og er en viktig ingrediens når vi snakker om RDF. Hele poenget med RDF, er at databasen er på nettet, og at vi kan referere til ting ved hjelp av disse identifikatorene som er globalt unike. På den måten blir en "triplestore" som er tilgjengelig og søkbar via SPARQL, en del av et globalt nettverk av data. Dette er kongstanken til oppfinneren av Hypertext i Internett, Tim Berners-Lee – det holder ikke med et nettverk av dokumenter over HTTP som er lenket sammen med URLer, men et nettverk av data (fortsatt over HTTP) som er lenket sammen. Dette kalles "[Linked Data](https://en.wikipedia.org/wiki/Linked_data)" (ofte kalt LOD, Linked Open Data). Jeg anbefaler å spandere et kvarter på [TED-foredraget hans](https://www.youtube.com/watch?v=OM6XIICm_qo), der han forklarer dette.
+
+### SELECT
+Neste bestanddel av en SPARQL-spørring er `select`. Det er den delen hvor vi definerer hva vi vil ha ut i resultatet av spørringen.
+```SPARQL
+select *
+```
+`*` gir oss alle variablene vi skriver med spørsmålstegn foran (`?`). Som vi har sett i eksempelsørringene over, kan vi også be om spesifikt de variablene vi vil fra spørringen som f.eks. :
+```SPARQL
+select ?navn ?ePost
+```
+Vi lister opp hvilke variabler som skal være kolonneoverskrifter i resultat-tabellen.
+
+**select distinct**<br>DISTINCT kommer vi tilbake til når vi skal gjøre søk i Grep, men vi nøyer oss med å bare ta med W3Cs forklaring som kanskje ikke gir så mye mening nå. Vi kommer som sagt tilbake til det, og da tror jeg det blir klarere. 
+
+_DISTINCT er en såkalt løsningsmodifikator ("solution modifier") som eliminerer dupliserte løsninger. Nærmere bestemt elimineres hver løsning som binder de samme variablene til de samme RDF-termene som en annen løsning fra løsningssettet._
+
+Hvis `ex:14047512345` hadde hatt to epostadresser:
+```Turtle
+ex:14047512345 ex:e-post "ola@eksempel.no" .
+ex:14047512345 ex:e-post "ola.nordmann@eksempel.no" .
+```
+og vi i spørringen bare ber om subjektet:
+```SPARQL
+prefix ex: <http://eksempel.no/>
+
+select ?s WHERE {
+   ?s ex:e-post ?o
+}
+```
+Får vi:
+
+|     |                        s                         |
+| :-: | :----------------------------------------------: |
+|  1  | [ex:14047512345](http://eksempel.no/14047512345) |
+|  2  | [ex:14047512345](http://eksempel.no/14047512345) |
+Men setter vi DISTINCT etter SELECT:
+```SPARQL
+prefix ex: <http://eksempel.no/>
+
+select distinct ?s WHERE {
+   ?s ex:e-post ?o
+}
+```
+Får vi:
+
+|     |                        s                         |
+| :-: | :----------------------------------------------: |
+|  1  | [ex:14047512345](http://eksempel.no/14047512345) |
+
+### WHERE
+Det er imellom krøllparentesene i WHERE-klausulen vi skriver de graf-mønstrene vi ønsker å ta med i spørringen.
+```SPARQL
+   WHERE {
+   
+}
+```
+Vi kommer tilbake til innmaten her.
+
+### Modifikatorer
+Helt til slutt i en spørring, kan vi legge til modifikatorer. 
+```SPARQL
+ select * where {
+ ...
+ }
+ LIMIT 100
+ ORDER BY ?ettEllerAnnet
+```
+Dette er ting som modifiserer spørringen. For eksempel kan vi si at vi kun vil ha 100 resultater (`LIMIT 100`), eller vi kan sortere alfabetisk etter en av variablene i spørringen (som i `ORDER BY ?ettEllerAnnet`).
+
+Du kan lese om alle modifikatorene som er mulig i WIKIBOOKS' [SPARQL/Modifiers](https://en.wikibooks.org/wiki/SPARQL/Modifiers), men her tar vi kun med de mest vanlige (`ORDER BY`, `LIMIT` og senere `GROUP BY`).
+
+### Oppsummering av anatomien
+Skal vi fullt ut illustrere SPARQL-spørringens anatomi, blir det som i illustrasjonen under, men holder oss til de mest vanlige delene foreløpig:
+![[Pasted image 20240620110003.png]]<br><i><SPAN STYLE="font-size:0.7em;">Kilde: <a href="https://www.researchgate.net/figure/Anatomy-of-a-SPARQL-query_fig4_327528286">ResearchGate</a></SPAN></i>
+For eksempel ser vi at vi kan ha flere grafmønstre i et spørringsmønster ("Graph Pattern"), men i starten forholder vi oss til kun ett grafmønster i en spørring.
+
+## Oppsummering av del 1
+Til nå har vi prøvd å forklare hva SPARQL er ved hjelp av noen fiktive eksempler. I del 2, skal vi gå til Greps SPARQL-løsning og kjøre noen innledende spørringer for gjøre oss kjent med hva vi kan finne i Grep*
+
+--- 
+
+> \* <i><SPAN STYLE="font-size:0.7em;">Grep er den nasjonale databasen for fag, læreplaner og opplæringstilbud i grunnopplæringen i Norge. Alle fastsatte læreplaner i Kunnskapsløftet legges inn i Grep. I tillegg finnes kodeverk og informasjon om fag i grunnskole og videregående opplæring (vgo), inkludert vurderingsordninger, samt fag- og vitnemålsmerknader til bruk i dokumentasjon av opplæringen.<br><br>Grep er ikke et eget nettsted, men en database som nettjenester og andre kan hente data fra og presentere videre for sluttbrukere. Eksempler på dette er <a href="https://www.udir.no/laring-og-trivsel/lareplanverket/">direktoratets egne presentasjon av innholdet</a>, og <a href="https://www.vilbli.no/">vilbli.no</a>, som er en ekstern tjeneste. På den måten er vi vår egen datakonsument på linje med hvem som helst av våre eksterne brukere.</SPAN></i>
