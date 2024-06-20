@@ -117,7 +117,8 @@ SELECT ?personNr ?navn ?ePost WHERE {
    ?personNr ex:e-post ?ePost .
 }
 ```
-\* <i><SPAN STYLE="font-size:0.7em;">"#", og teksten etter i den femte linja, kalles kommentar og tas ikke med i spørringen, men er måte å forklare ting</SPAN></i>
+\* <i><SUP>"#", og teksten etter i den femte linja, kalles kommentar og tas ikke med i spørringen, men er måte å forklare ting</SUP></i>
+
 Som vil gi:
 
 |     | personNr                                         | navn   | ePost             |
@@ -220,7 +221,7 @@ Du kan lese om alle modifikatorene som er mulig i WIKIBOOKS' [SPARQL/Modifiers](
 
 ### Oppsummering av anatomien
 Skal vi fullt ut illustrere SPARQL-spørringens anatomi, blir det som i illustrasjonen under, men holder oss til de mest vanlige delene foreløpig:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/4c6fdc16-bf04-4582-943f-8ac4a0581042)<br><i><SPAN STYLE="font-size:0.7em;">Kilde: <a href="https://www.researchgate.net/figure/Anatomy-of-a-SPARQL-query_fig4_327528286">ResearchGate</a></SPAN></i>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/4c6fdc16-bf04-4582-943f-8ac4a0581042)<br><i><SUP>Kilde: <a href="https://www.researchgate.net/figure/Anatomy-of-a-SPARQL-query_fig4_327528286">ResearchGate</a></SUP></i>
 For eksempel ser vi at vi kan ha flere grafmønstre i et spørringsmønster ("Graph Pattern"), men i starten forholder vi oss til kun ett grafmønster i en spørring.
 
 ## Oppsummering av del 1
