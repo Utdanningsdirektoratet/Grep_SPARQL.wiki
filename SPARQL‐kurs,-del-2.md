@@ -1,7 +1,9 @@
 # Del 2: Vi gjør oss kjent med Greps SPARQL-tjeneste
 **- og bruker det vi har lært i del 1**
 
-Gå til https://sparql-beta-data.udir.no/sparql (Vi bruker Beta til testing. Den har dagferske data. https://sparql-data.udir.no/sparql skal helt brukes til produksjonsformål).
+Gå til https://sparql-beta-data.udir.no/sparql 
+
+> Vi bruker Beta til testing. Den har dagferske data. https://sparql-data.udir.no/sparql skal kun brukes til produksjonsformål.
 
 ![Velg repository, klikk deretter på "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png)<br>
 Velg repoet "201906" oppe til høyre på siden, og klikk deretter "SPARQL" i venstremenyen hvis den ikke allerede er valgt (du trenger ikke logge inn).
