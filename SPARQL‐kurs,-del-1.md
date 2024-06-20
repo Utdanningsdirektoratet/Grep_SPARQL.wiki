@@ -5,7 +5,7 @@
 
 # Del 1: Hva er SPARQL?
 
-  SPARQL er et spørrespråk som skiller seg fra SQL ved at spørringene er basert på en subjekt-predikat-objekt-struktur som er spesifisert i W3Cs anbefaling (en mildere for for standard), <a href="https://www.w3.org/RDF/">Resource Description Framework (RDF)</a>. Navnet er et akronym for "SPARQL Protocol And RDF Query Language" (et <a href="https://no.wikipedia.org/wiki/Rekursivt_akronym">rekursivt kronym</a> der, altså...).
+SPARQL er et spørrespråk for databaser som er av RDF-typen (<a href="https://www.w3.org/RDF/">Resource Description Framework (RDF)</a>). SPARQL skiller seg fra SQL ved at spørringene er basert på en subjekt-predikat-objekt-struktur som i semantikken for språk. Derfor kalles RDF en semantisk teknologi. Navnet er et akronym for "SPARQL Protocol And RDF Query Language" (et <a href="https://no.wikipedia.org/wiki/Rekursivt_akronym">rekursivt kronym</a> der, altså...).
 
 Men la oss gå tilbake til starten – det med at det skiller seg fra <a href="https://no.wikipedia.org/wiki/Structured_Query_Language">SQL</a>. SQL er det spørrespråket hvor du kan gjøre spørringer i databaser som er ordnet med en eller flere tabeller (som gjerne er relatert til hverandre). Ta for eksempel denne tabellen vi kan kalle "Person" (tabellen for [klassen](<https://en.wikipedia.org/wiki/Class_(computer_programming)>) Person):
 <table>  
@@ -25,6 +25,8 @@ Men la oss gå tilbake til starten – det med at det skiller seg fra <a href="h
     <td>kari@eksempel.no</td>  
   </tr>  
 </table>
+<i><SUP>Tabell for klassen Person. Den inneholder alle forekomster av typen Person</SUP></i>
+
 Dette er slik vi er vant til å ordne ting i Excel også, så dette er kjent. Men i RDF vil den samme informasjonen ordnes etter et semantisk prinsipp (som i språk), ved hjelp av såkalte tripler (triples). En triple består av subjekt, predikat og objekt (og i den rekkefølgen). Vi kommer nærmere tilbake til semantikken. En RDF-database blir gjerne kalt en "triple store", i prinsippet bare en masse linjer med tripler etter hverandre. Tabellen over skrives slik (i ttl-format):
 
 ```turtle
@@ -40,10 +42,11 @@ ex:13057212345 ex:e-post "kari@eksempel.no" .
 ex:26127912345 rdf:type ex:Sjimpanse .
 ex:26127912345 ex:Navn "Julius" .
 ```
+<SUP><i>Grafen over er en triple store. Den inneholder blant annet elementer av typen Person.</i></SUP>
 
-<SUP><i>Grafen over er en triple store som inneholder elementer av typen Person</i></SUP>
+I en vanlig database, ville vi hatt en egen tabell med sjimpanser, men i RDF ligger alt i samme lager. Derfor må vi definere hvilken type de ulike elementene er ved å proklamere det i en egen triple (`ex:14047512345 rdf:type ex:Person`)
 
-Hver linje i koden over representerer en triple. Hver linje er et "triple pattern". Hele greia vi har skrevet, kalles "graph pattern" (kan vi si grafmønster på norsk?). Når vi kommer til dette med spørringer, kaller vi også spørringen vi kjører et grafmønster. Vi kan si at når vi kjører en spørring, så skal vi finne igjen det grafmønsteret vi skriver i grafen vi søker i.
+Hver linje i koden over representerer altså en triple. Hver linje er et "triple pattern". Hele greia vi har skrevet, kalles "graph pattern" (kan vi si grafmønster på norsk?). Når vi kommer til dette med spørringer, kaller vi også spørringen vi kjører et grafmønster. Vi kan si at når vi kjører en spørring, så skal vi finne igjen det grafmønsteret vi skriver i grafen vi søker i.
 
 Med andre ord – hvis vi vil hente navnet til personen som har id'en "ex:13057212345", så kan vi lage følgende spørring i SPARQL:
 
