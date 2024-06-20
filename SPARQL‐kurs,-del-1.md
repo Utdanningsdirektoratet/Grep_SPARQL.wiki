@@ -213,8 +213,8 @@ Dette er ting som modifiserer spørringen. For eksempel kan vi si at vi kun vil 
 Du kan lese om alle modifikatorene som er mulig i WIKIBOOKS' [SPARQL/Modifiers](https://en.wikibooks.org/wiki/SPARQL/Modifiers), men her tar vi kun med de mest vanlige (`ORDER BY`, `LIMIT` og senere `GROUP BY`).
 
 ### Oppsummering av anatomien
-Skal vi fullt ut illustrere SPARQL-spørringens anatomi, blir det som i illustrasjonen under, men holder oss til de mest vanlige delene foreløpig:
-![[Pasted image 20240620110003.png]]<br><i><SPAN STYLE="font-size:0.7em;">Kilde: <a href="https://www.researchgate.net/figure/Anatomy-of-a-SPARQL-query_fig4_327528286">ResearchGate</a></SPAN></i>
+Skal vi fullt ut illustrere SPARQL-spørringens anatomi, blir det som i illustrasjonen under, men holder oss til de mest vanlige delene foreløpig:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/4c6fdc16-bf04-4582-943f-8ac4a0581042)<br><i><SPAN STYLE="font-size:0.7em;">Kilde: <a href="https://www.researchgate.net/figure/Anatomy-of-a-SPARQL-query_fig4_327528286">ResearchGate</a></SPAN></i>
 For eksempel ser vi at vi kan ha flere grafmønstre i et spørringsmønster ("Graph Pattern"), men i starten forholder vi oss til kun ett grafmønster i en spørring.
 
 ## Oppsummering av del 1
