@@ -224,8 +224,8 @@ Skal vi fullt ut illustrere SPARQL-spørringens anatomi, blir det som i illustra
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/4c6fdc16-bf04-4582-943f-8ac4a0581042)<br><i><SUP>Kilde: <a href="https://www.researchgate.net/figure/Anatomy-of-a-SPARQL-query_fig4_327528286">ResearchGate</a></SUP></i>
 For eksempel ser vi at vi kan ha flere grafmønstre i et spørringsmønster ("Graph Pattern"), men i starten forholder vi oss til kun ett grafmønster i en spørring.
 
-## Oppsummering av del 1
-Til nå har vi prøvd å forklare hva SPARQL er ved hjelp av noen fiktive eksempler. I [del 2](SPARQL‐kurs,-del-2), skal vi gå til Greps SPARQL-løsning og kjøre noen innledende spørringer for gjøre oss kjent med hva vi kan finne i Grep*
+## Oppsummering, del 1
+Til nå har vi prøvd å forklare hva SPARQL er ved hjelp av noen fiktive eksempler. I [del 2](SPARQL‐kurs,-del-2), skal vi gå til Greps SPARQL-løsning og kjøre noen innledende spørringer for gjøre oss kjent med hva vi kan finne i Grep*.
 
 --- 
 
