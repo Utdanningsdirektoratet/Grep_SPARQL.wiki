@@ -143,7 +143,7 @@ Forklaringen er at det vi egentlig har gjort, er å skrive tre [URI](https://no.
 ```
 Vi bare definerer øverst hva hhv. "ex:" og "rdf:" skal stå for, slik at vi ikke trenger å ta med hele starten av URIen hver gang vi skal skrive det i spørringen.
 
-URI står for "Uniform Resource Identifier", og er en viktig ingrediens når vi snakker om RDF. Hele poenget med RDF, er at databasen er på nettet, og at vi kan referere til ting ved hjelp av disse identifikatorene som er globalt unike. På den måten blir en "triplestore" som er tilgjengelig og søkbar via SPARQL, en del av et globalt nettverk av data. Dette er kongstanken til oppfinneren av Hypertext i Internett, Tim Berners-Lee – det holder ikke med et nettverk av dokumenter over HTTP som er lenket sammen med URLer, men et nettverk av data (fortsatt over HTTP) som er lenket sammen. Dette kalles "[Linked Data](https://en.wikipedia.org/wiki/Linked_data)" (ofte kalt LOD, Linked Open Data). Jeg anbefaler å spandere et kvarter på [TED-foredraget hans](https://www.youtube.com/watch?v=OM6XIICm_qo), der han forklarer dette.
+URI står for "Uniform Resource Identifier", og er en viktig ingrediens når vi snakker om RDF. Hele poenget med RDF, er at databasen er på nettet, og at vi kan referere til ting ved hjelp av disse identifikatorene som er globalt unike. På den måten blir en "triplestore" som er tilgjengelig og søkbar via SPARQL, en del av et globalt nettverk av data. Dette er kongstanken til oppfinneren av Hypertext i Internett, Tim Berners-Lee – det holder ikke med et nettverk av dokumenter over HTTP som er lenket sammen med URLer, men et nettverk av data (fortsatt over HTTP) som er lenket sammen med URIer. Dette kalles "[Linked Data](https://en.wikipedia.org/wiki/Linked_data)" (ofte kalt LOD, Linked Open Data). Jeg anbefaler å spandere et kvarter på [TED-foredraget hans](https://www.youtube.com/watch?v=OM6XIICm_qo), der han forklarer dette.
 
 ### SELECT
 Neste bestanddel av en SPARQL-spørring er `select`. Det er den delen hvor vi definerer hva vi vil ha ut i resultatet av spørringen.
@@ -173,12 +173,14 @@ select ?s WHERE {
    ?s ex:e-post ?o
 }
 ```
+<i><SUP>Spørringen sier: Gi meg alle `?s` som har `ex:e-post`</SUP></i><br>
 Får vi:
 
 |     |                        s                         |
 | :-: | :----------------------------------------------: |
 |  1  | [ex:14047512345](http://eksempel.no/14047512345) |
 |  2  | [ex:14047512345](http://eksempel.no/14047512345) |
+
 Men setter vi DISTINCT etter SELECT:
 ```SPARQL
 prefix ex: <http://eksempel.no/>
@@ -187,6 +189,7 @@ select distinct ?s WHERE {
    ?s ex:e-post ?o
 }
 ```
+<i><SUP>Spørringen sier: Gi meg distinkt hver `?s` som har `ex:e-post`</SUP></i><br>
 Får vi:
 
 |     |                        s                         |
