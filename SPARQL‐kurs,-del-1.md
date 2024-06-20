@@ -1,7 +1,7 @@
-<details closed>
+<!-- <details closed>
   <summary></summary>
   
-  </details>
+  </details> -->
 
 # Del 1: Hva er SPARQL?
 
