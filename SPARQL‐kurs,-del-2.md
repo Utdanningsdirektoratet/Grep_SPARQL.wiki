@@ -103,7 +103,7 @@ select *  where {
 }
 ```
 Vi får dette resultatet:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/fa207ab4-8963-4737-8276-c14d357740fc)<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/48d8748e-2855-4b83-8029-96384d92b0cd)<br>
 Vi får tre resultater, fordi hver linje er sant for hvert språk av tittel. Hadde vi filtrert, slik at vi kun ser en av oversettelsene, hadde vi kun fått ett resultat.
 
 Vi ser også at kode er en tekststreng, `"aarstrinn10"` og at den ikke har definert noe språk.
