@@ -142,6 +142,50 @@ Bruk gjerne litt tid på å se nøye på hva vi faktisk ber om i selve spørring
 En annen måte å gjøre dette på, er ved å bruke en konstruksjon som kalles `BIND` (med bl.a. BIND-IF-setninger), men det blir i en senere del.
 
 <br><br><br>
+## Regex: Regular expression (regulært uttrykk)
+Regex er et ganske stort felt innen programmering, så vi skal ikke prøve en gang å gi en uttømmende innføring. Vi vil her bare gi noen tips og triks som vi av erfaring med hell kan bruke i spørringer mot Grep. Med regex kan vi f.eks. finne alle strenger som begynner eller slutter på en bokstav eller frase, eller f.eks. hoppe til det 4. tegnet (forfra eller bakfra) i en streng, og søke derfra. Dette kan være ganske nyttig i flere sammenhenger.
+
+La oss begynne med det aller enkleste – å finne en match på en streng vi angir i regex-filteret. Vi vil finne alle `?o` som inneholder "Musihka oahppoplána sámegillii", der predikatet er `u:tittel` og avsløre hvilke subjekter dette gjelder.
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+select ?s where { 
+    ?s u:tittel ?o
+    FILTER regex(str(?o), "Musihka oahppoplána sámegillii", "i")
+}
+```
+Da får vi som resultat, den læreplanen vi nettopp så, d:MUS02-02.
+
+Hva om vi forenkler strengen litt, men spør om litt mer info i spørringen, og i tillegg ber om en rekkefølge. Kan du se hva vi spør etter her?
+
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+select ?s ?type ?o ?tittelBm where { 
+    ?s u:tittel ?o ;
+       u:tittel ?tittelBm ;
+       a ?type .
+    FILTER (
+        regex(str(?o), "sámegillii", "i") &&
+        LANG(?tittelBm)="nob"
+    )
+} ORDER BY DESC(?type) ?s
+```
+Vi tar det trinn for trinn:<br>
+- SELECT: Vi ber om det opprinnelige subjektet (?s). Vi kunne like gjerne skrevet noe annet (?noeAnnet) siden dette er en variabel, men vi nøyer oss med ?s. Videre – ?type ?o og ?tittelBm
+- WHERE: `?s u:tittel ?o`: Vi ber om alle ?o som er u:tittel for alle ?s. Videre, for alle ?s, vi ber om u:tittel igjen, men denne gangen binder vi den til variabelen ?tittelBm (fordi vi tvinger disse til å være på bokmål i filteret nedenfor). Til slutt lokker vi fram hvilken type alle ?s er (`a ?type`).
+  - `FILTER REGEX`: Vi vil ha treff på "sámegillii" i strengene i ?o, og vi bryr oss ikke om store/små bokstaver (`, "i")
+  - `FILTER LANG`: Vi vil kun ha bokmålsvarianten av det vi har kalt ?tittelBm
+- Modifikatorer: `ORDER BY`: vi ønsker at tabellen skal sorteres omvendt alfabetisk for ?type (DESC= descending), og deretter ?s (vanlig alfabetisk orden)
+
+Vi får da noe sånt i retur
+
+<br><br><br><br>
+<div align="center"><a href="SPARQL‐kurs%2C-del-2/"><-- del 2</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs%2C-del-4/">del 4 --></a></div>
+<br><br><br>
+
 
 ---- 
 
