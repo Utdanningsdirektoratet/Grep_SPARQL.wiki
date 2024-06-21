@@ -1,15 +1,19 @@
 # Del 2: Vi gjør oss kjent med Greps SPARQL-tjeneste
 **- og bruker det vi har lært i del 1**
 
-Gå til https://sparql-beta-data.udir.no/sparql 
+#### 1. Åpne Workbench
+Vi går rett på sak, og går til https://sparql-beta-data.udir.no/sparql. Da kommer du til siden som er Greps implementasjon av et produkt som heter GraphDB, og det du ser, kalles GraphDBs Workbench. Det er her vi som mennesker kan lage og kjøre spørringer, og teste disse mot dataene til Grep. Det å bruke dette som maskiner, kommer vi tilbake til senere (og vi nevner det så vidt lengre nede i denne delen). 
 
-> Vi bruker Beta til testing. Den har dagferske data. https://sparql-data.udir.no/sparql skal kun brukes til produksjonsformål.
+> Vi bruker Beta til testing. Den har dagferske data, akkurat som "Prod."). https://sparql-data.udir.no/sparql skal kun brukes til produksjonsformål.
 
+#### 2. Velg riktig repositorie (repo)
 ![Velg repository, klikk deretter på "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png)<br>
 Velg repoet "201906" oppe til høyre på siden, og klikk deretter "SPARQL" i venstremenyen hvis den ikke allerede er valgt (du trenger ikke logge inn).
 
 Da får du dette bildet:
 ![Side med default-spørring ("gi meg alt du har, men bare 100 forekomster")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png)<br>
+Neste gang du kommer til denne siden, er det ikke sikkert at du er nødt til å velge repo, og klikke på "SPARQL" i venstremenyen (litt avhengig av nettleser og cookies lokalt hos deg).
+
 
 ## Den føsrste spørringen mot Grep
 Skriv spørringen ved å erstatte teksten i det store redigeringsfeltet med teksten med eksempelspørringen i boksen nedenfor.
@@ -17,7 +21,7 @@ Skriv spørringen ved å erstatte teksten i det store redigeringsfeltet med teks
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select * where { 
-	?s rdf:type u:aarstrinn .
+    ?s rdf:type u:aarstrinn .
 }
 ```
 Det skal nå se slik ut:<br>
@@ -33,7 +37,7 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 
 select distinct ?o where { 
-	?s rdf:type ?o .
+    ?s rdf:type ?o .
 }
 ```
 Som vi var inne på i del 1, så har vi `SELECT DISTINCT` og vi velger å vise kun `?o`. DISTINCT er nyttig her, for ellers ville vi vist alle forekomster av ting som er av en eller annen type. I vårt tilfelle ville vi fått nesten 60 000 treff. Men ved å skrive `SELECT DISTINCT ?s` vår vi (i skrivende stund) 51 treff. Her er et utsnitt av hva vi får:<br>
@@ -68,7 +72,7 @@ PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 
 select * where { 
-	d:aarstrinn10 ?p ?o .
+    d:aarstrinn10 ?p ?o .
 }
 ```
 Her har vi altså forekomsten av noe (i denne spørringen bryr vi oss ikke om type) på subjektplassen av spørringen, og vi ber om alle `?p` (predikat) og `?o` (objekt) for denne vi har slått opp direkte. Vi får dette resultatet:<br>
@@ -154,7 +158,7 @@ I denne delen har vi gjort oss litt kjent med Greps sparql-tjeneste, og vi har k
 
 <br><br><br><br>
 <div align="center"><a href="SPARQL‐kurs%2C-del-1/"><-- del 1</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs%2C-del-3/">del 3 --></a></div>
-
+<br><br><br>
 
 
 
@@ -178,7 +182,7 @@ Denne skulle være enkel. Vi bare bytter `rdf:type` med `u:grep-type`:
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 
 select distinct ?o where { 
-	?s u:grep-type ?o .
+    ?s u:grep-type ?o .
 }
 ```
 Vi får nå 44 treff (i skrivende stund), altså bare Grep-typer.<br>
