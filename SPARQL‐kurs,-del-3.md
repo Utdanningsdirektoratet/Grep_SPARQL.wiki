@@ -106,28 +106,64 @@ select *  where {
 ```
 Da får vi ingen treff. Det er fordi hele spørre-grafen må være sann for at vi skal få noe resultat. Det er ikke sant at vi har en tittel på bokmål OG en kortform på nordsamisk.
 
-### Øvelse 1: Gi meg tittelen på defult-språket for NOR01-06
-Læreplanen `d:NOR01-06` - finn default-språket for denne ved hjelp av det du kan fra del 2 og 3.<br>
-Se [fasit](#fasit-øvelse-1-gi-meg-tittelen-på-defult-språket-for-nor01-06) nederst på siden
+### Øvelse 1: Gi meg tittelen på nordsamisk og kortformen på bokmål for MUS02-02
+Læreplanen `d:MUS02-02` - finn nordsamisk tittel og kortform for denne ved hjelp av det du kan fra del 2 og 3.<br>
+Se [fasit](#fasit-øvelse-1-gi-meg-tittelen-på-nordsamisk-og-kortformen-på-bokmål-for-mus02-02) nederst på siden
+
+
+
+
+
+
+
+### Spre språkene utover i tabell-radene
+La oss si at vi ønsker et slikt resultat:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/52105005-1525-4e08-90c5-30334ff5ae6f)<br>
+Det er flere måter å få til dette på, men en av dem er å først lage alle de variablene vi ønsker oss i SELECT-delen, og deretter be om dem i spørringen på denne måten:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+select ?tittelBokmaal ?kortformBokmaal ?tittelNordsamisk ?kortformNordsamisk where { 
+    d:MUS02-02 u:tittel ?tittelBokmaal ;
+               u:tittel ?tittelNordsamisk ;
+               u:kortform ?kortformBokmaal ;
+               u:kortform ?kortformNordsamisk .
+    FILTER(
+        (LANG(?tittelBokmaal)="nob") &&
+        (LANG(?tittelNordsamisk)="sme") &&
+        (LANG(?kortformBokmaal)="nob") &&
+        (LANG(?kortformNordsamisk)="sme")
+    )
+}
+```
+Bruk gjerne litt tid på å se nøye på hva vi faktisk ber om i selve spørringene, og se det i sammenheng med de ulike filtrene.
+
+En annen måte å gjøre dette på, er ved å bruke en konstruksjon som kalles `BIND` (med bl.a. BIND-IF-setninger), men det blir i en senere del.
 
 <br><br><br>
 
 ---- 
 
 # Fasit, øvelser
-## Fasit, Øvelse 1: Gi meg tittelen på defult-språket for NOR01-06
-Først slår vi opp den angitte læreplanen, og ber om tittelen. Deretter filtrerer vi på default-språket for tittelen
+## Fasit, Øvelse 1: Gi meg tittelen på nordsamisk og kortformen på bokmål for MUS02-02
+Først slår vi opp den angitte læreplanen (`d:MUS02-02`), og ber om tittelen og deretter kortformen. Så filtrerer vi på nordsamisk for tittelen og bokmål for kortformen av tittelen:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 
-select ?tittel where { 
-    d:NOR01-06 u:tittel ?tittel .
-    FILTER(LANG(?tittel)="default")
+PREFIX d: <http://psi.udir.no/kl06/>
+select ?tittel ?kortform where { 
+    d:MUS02-02 u:tittel ?tittel ;
+               u:kortform ?kortform .
+    FILTER(
+        (LANG(?tittel)="sme") &&
+        (LANG(?kortform)="nob")
+    )
 }
 ```
 Jeg håper denne var ganske grei. Vi har nå brukt to ting vi har lært:<br>
-1. Vi har slått opp et gitt element (fra del 1) 
-1. Vi har laget et filter for språk (fra denne delen)
+1. Vi har slått opp et gitt element og bedt om et par egenskaper (fra del 1) 
+1. Vi har laget to filtre for språk (fra denne delen)
 
 <br><br><br><br><br>
 Denne siden er ikke ferdig
