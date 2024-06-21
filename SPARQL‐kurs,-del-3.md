@@ -85,6 +85,50 @@ select *  where {
 ```
 Det vi gjør, er å lage en egen FILTER-blokk innenfor en ny parentes, og legger til et `&&` etter hvert filter (unntatt det siste). På denne måten blir det lettere å lese spørringen, og den blir mer effektiv mot spørremotoren.
 
+
+
+<br><br>
+### Om å møte veggen fordi vi har bedt om for mye (i filteret)
+La oss si at vi også vil ha tittelen på bokmål, og kortformen på nordsamisk:
+```SPARQL
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+select *  where { 
+    d:aarstrinn10 u:tittel ?tittel ;
+                  u:kortform ?kortform .
+    FILTER(
+        (LANG(?tittel)="nob") &&
+        (LANG(?tittel)="sme")
+    )
+}
+```
+Da får vi ingen treff. Det er fordi hele spørre-grafen må være sann for at vi skal få noe resultat. Det er ikke sant at vi har en tittel på bokmål OG en kortform på nordsamisk.
+
+### Øvelse 1: Gi meg tittelen på defult-språket for NOR01-06
+Læreplanen `d:NOR01-06` - finn default-språket for denne ved hjelp av det du kan fra del 2 og 3.<br>
+Se [fasit](#fasit-øvelse-1-gi-meg-tittelen-på-defult-språket-for-nor01-06) nederst på siden
+
+<br><br><br>
+
+---- 
+
+# Fasit, øvelser
+## Fasit, Øvelse 1: Gi meg tittelen på defult-språket for NOR01-06
+Først slår vi opp den angitte læreplanen, og ber om tittelen. Deretter filtrerer vi på default-språket for tittelen
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+
+select ?tittel where { 
+    d:NOR01-06 u:tittel ?tittel .
+    FILTER(LANG(?tittel)="default")
+}
+```
+Jeg håper denne var ganske grei. Vi har nå brukt to ting vi har lært:<br>
+1. Vi har slått opp et gitt element (fra del 1) 
+1. Vi har laget et filter for språk (fra denne delen)
+
 <br><br><br><br><br>
 Denne siden er ikke ferdig
 
