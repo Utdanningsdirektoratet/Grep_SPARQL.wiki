@@ -140,6 +140,18 @@ Denne øvelsen har ingen fasit. Meningen er å få dette litt inn i fingrene
 
 > <H3>Tips</H3>I REST-wikien vår har vi <a href="https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/liste-over-alle-typene-i-Grep">listet opp alle typene i Grep</a>. Se på lenkene i den første kolonnen i tabellen på siden, og klikk på typene. Da får du blant annet lese en beskrivelse av de ulike typene - altså en forklaring på hva de ulike typene er/betyr (på norsk og engelsk)
 
+<br><br>
+## Oppsummering, del 2
+I denne delen har vi gjort oss litt kjent med Greps sparql-tjeneste, og vi har kjørt noen enkle spørringer. Vi skal nå ha det vi trenger får å kunne 
+- liste opp hvilke tilgjengelige typer/klasser Grep har å tilby
+- velge oss en type, og liste opp forekomster av denne
+- velge oss en forekomst av en type, og liste hva denne har å tilby
+
+<a href="SPARQL‐kurs%2C-del-3/">Del 3 </a></div> skal sette oss i stand til å kunne bruke noen enkle filtre i spørringene, og spesielt se på hvordan vi kan håndtere språkversjoering av tekststrenger.
+
+
+
+
 <br><br><br><br>
 <div align="center"><a href="SPARQL‐kurs%2C-del-1/"><-- del 1</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs%2C-del-3/">del 3 --></a></div>
 
