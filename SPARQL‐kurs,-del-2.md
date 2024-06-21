@@ -10,8 +10,9 @@ Vi går rett på sak, og går til https://sparql-beta-data.udir.no/sparql. Da ko
 ![Velg repository, klikk deretter på "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png)<br>
 Velg repoet "201906" oppe til høyre på siden, og klikk deretter "SPARQL" i venstremenyen hvis den ikke allerede er valgt (du trenger ikke logge inn).
 
-Da får du dette bildet:
+Da får du dette bildet:<br>
 ![Side med default-spørring ("gi meg alt du har, men bare 100 forekomster")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png)<br>
+<SUP><i>Spørringen du ser her, betyr: "gi meg alt du har i databasen (?s ?p ?o), men bare 100 forekomster"</i></SUP><br>
 Neste gang du kommer til denne siden, er det ikke sikkert at du er nødt til å velge repo, og klikke på "SPARQL" i venstremenyen (litt avhengig av nettleser og cookies lokalt hos deg).
 
 
@@ -83,7 +84,7 @@ Det første vi legger merke til, er at vi ser p-o-paret `rdf:type u:aarstrinn`, 
 
 De som bruker REST-APIet, bruker en annen identifikator for å slå opp elementer. De bruker egenskapen `u:url-data` (se etter den i resultatet). Det gjør at du kan slå opp json-fila https://beta-data.udir.no/kl06/v201906/aarstrinn/aarstrinn10 i dette tilfellet. Klikk på lenken til venstre, så får du se...
 
-Videre ser vi noen `?o` som har en alfakrøll og språkkoder etter seg. For eksempel: `u:tittel "Tiende årstrinn"<SUP>@default</SUP>`. For det første er dette en tekststreng (fordi teksten er mellom anførselstegn), og for det andre har vi markert hvilket språk teksten er på.
+Videre ser vi noen `?o` som har en alfakrøll og språkkoder etter seg. For eksempel: `u:tittel "Tiende årstrinn"`<SUP>`@default`</SUP>. For det første er dette en tekststreng (fordi teksten er mellom anførselstegn), og for det andre har vi markert hvilket språk teksten er på.
 
 > Vi har diktet opp et språk vi har kalt @default i tillegg til @nob (bokmål), @nno (nynorsk) og @sme (nordsamisk). Hvis språket vi spør etter ikke finnes i triplemønsteret du har i spørringen, kan du alltid bruke @default. Det er hovedspråket som du alltid kan bruke som et fallback-språk. Da får du tekststrengen på det språket elementet er fastsatt på. Dette er særlig viktig for læreplaner og tilhørende elementer. Læreplanen kan være fastsatt på bokmål, men ikke oversatt til nynorsk. Hvis du da spør spesifikt etter nynorsk-teksten, vil du ikke få treff. Da er @default bra å ha.
 
