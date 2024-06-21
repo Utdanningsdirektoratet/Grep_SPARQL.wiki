@@ -140,7 +140,7 @@ Denne øvelsen har ingen fasit. Meningen er å få dette litt inn i fingrene
 > <H3>Tips</H3>I REST-wikien vår har vi <a href="https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/liste-over-alle-typene-i-Grep">listet opp alle typene i Grep</a>. Se på lenkene i den første kolonnen i tabellen på siden, og klikk på typene. Da får du blant annet lese en beskrivelse av de ulike typene - altså en forklaring på hva de ulike typene er/betyr (på norsk og engelsk)
 
 <br><br><br><br>
-
+<div align="center"><a href="SPARQL‐kurs%2C-del-1/"><-- del 1</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs%2C-del-3/">del 3 --></a></div>
 
 
 
