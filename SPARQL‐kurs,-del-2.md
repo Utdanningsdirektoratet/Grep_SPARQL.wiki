@@ -40,19 +40,122 @@ Som vi var inne på i del 1, så har vi `SELECT DISTINCT` og vi velger å vise k
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/54862271-20d6-4b6d-8a1a-ff3bd6c77dec)<br>
 Legg merke til de 7 første treffene som er i [navnerommene](https://en.wikipedia.org/wiki/Namespace) til `rdf:`, `owl:` og `rdfs`. De har ingen praktisk bruk for oss i våre spørringer. I Grep har vi laget et navnerom vi har kalt `u:` som vi i PREFIXen øverst i spørringen har definert som  http://psi.udir.no/ontologi/kl06/. Alle forekomstene av disse listes altså opp under "o" i resultatsettet, sammen med de fra `rdf:` osv.
 
-Nå passer det faktisk bra å nevne at vi i Grep har vi laget vår egen type-referanse, kalt `u:grep-type` som vi kan skrive i stedet for `rdf:type`. Da får vi alle Grep-typene, uten de fra de andre navnerommene utenfor psi.udir.no. Alle elementer i Grep er da både `rdf:type` og `u:grep-type`. I spørringene i dette kurset hender det at vi veksler mellom dem, særlig fordi RDF-standarden har definert at vi i stedet for `rdf:` bare kan skrive `a` som i den grammatiske artikkelen "a" i engelsk. Altså som `?s a u:aarstrinn` ("?s is a u:aarstrinn"). Mer semantisk får du det ikke :wink:.
+Nå passer det faktisk bra å nevne at vi i Grep har vi laget vår egen type-referanse, kalt `u:grep-type` som vi kan skrive i stedet for `rdf:type`. Da får vi alle Grep-typene, uten de fra de andre navnerommene utenfor psi.udir.no. Alle elementer i Grep er da både `rdf:type` og `u:grep-type`. 
 
-## Øvelse 1: List Grep-typer
+> I spørringene i dette kurset hender det at vi veksler mellom dem, særlig fordi RDF-standarden har definert at vi i stedet for `rdf:` bare kan skrive `a` som i den grammatiske artikkelen "a" i engelsk. Altså som `?s a u:aarstrinn` ("?s is a u:aarstrinn"). Mer semantisk får du det ikke :wink:.
+
+### Øvelse 1: List Grep-typer
 Første øvelse blir da å skrive en spørring der vi kun lister opp grep-typene.<br>
 Se [fasit](#fasit-øvelse-1-list-grep-typer) nederst på siden
 
+<br><br>
 
----
+## Den andre spørringen mot Grep: Slå opp en forekomst av en type
+I den andre spørringen skal vi slå opp en forekomst av en type og se hva den har å by på.<br>
+OK – vi vet at subjektet nå skal være være med i regningen. Hvis vi nå fjerner `DISTINCT` og tar med `?s` i `SELECT, så får vi listet opp alle forekomstene av typen Årstinn. Deretter kan vi velge en av dem som vi slår opp.
+
+Først lister vi altså opp alle forekomstene av Årstinn:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+
+select ?s where { 
+	?s a u:aarstrinn .
+}
+```
+OK – la oss velge `d:aarstrinn10`. Da skriver vi:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+select * where { 
+	d:aarstrinn10 ?p ?o .
+}
+```
+Her har vi altså forekomsten av noe (i denne spørringen bryr vi oss ikke om type) på subjektplassen av spørringen, og vi ber om alle `?p` (predikat) og `?o` (objekt) for denne vi har slått opp direkte. Vi får dette resultatet:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/187b8f7e-91da-4e5a-84f7-34b9f7deb5e5)<br>
+Her ser vi alt hva elementet "Tiende årstrinn" har å by på. Studer alle predikat-objekt-parene en liten stund...
+
+Det første vi legger merke til, er at vi ser p-o-paret `rdf:type u:aarstrinn`, og `u:grep-type u:aarstrinn`. Disse kjenner vi nå, men vi ser nå viktigheten av at alle elementene er merket med hva de er. Videre ser vi en del ting som elementet _har_. Vi har ting som id, kode. Id kan enten være en URI, som i dette tilfellet, men også ting som ser slik ut: "e633b624-cdb0-4053-b522-8efc938304e9". Dette kalles UUID. Meningen med id, er uansett at de skal være globalt unike. I SPARQL bruker vi ikke så mye energi på IDer. Vi er mer opptatt av URIer som også er globalt unike identifikatorer. For eksempel ser vi nede i resultatsettet for `d:aarstrinn10` at den har p-o-paret `u:uri d:aartrinn10`. Vi sier da at tiende årstrinn har en egenskap `u:uri` med verdien `d:aarstrinn10`. Det er URIer vi slår opp for å se eller bruke det de har.
+
+De som bruker REST-APIet, bruker en annen identifikator for å slå opp elementer. De bruker egenskapen `u:url-data` (se etter den i resultatet). Det gjør at du kan slå opp json-fila https://beta-data.udir.no/kl06/v201906/aarstrinn/aarstrinn10 i dette tilfellet. Klikk på lenken til venstre, så får du se...
+
+Videre ser vi noen `?o` som har en alfakrøll og språkkoder etter seg. For eksempel: `u:tittel "Tiende årstrinn"<SUP>@default</SUP>`. For det første er dette en tekststreng (fordi teksten er mellom anførselstegn), og for det andre har vi markert hvilket språk teksten er på.
+
+> Vi har diktet opp et språk vi har kalt @default i tillegg til @nob (bokmål), @nno (nynorsk) og @sme (nordsamisk). Hvis språket vi spør etter ikke finnes i triplemønsteret du har i spørringen, kan du alltid bruke @default. Det er hovedspråket som du alltid kan bruke som et fallback-språk. Da får du tekststrengen på det språket elementet er fastsatt på. Dette er særlig viktig for læreplaner og tilhørende elementer. Læreplanen kan være fastsatt på bokmål, men ikke oversatt til nynorsk. Hvis du da spør spesifikt etter nynorsk-teksten, vil du ikke få treff. Da er @default bra å ha.
+
+Vi kommer tilbake til det med språk i neste del, men først tar vi med en spørring der vi ikke lister opp alle egenskapene til det årstrinnet vi har slått opp, men velger oss ut noen utvalgte:
+
+## Den tredje spørringen mot Grep: Velge noen utvalgte egenskaper vi viser i resultatet
+I denne spørringen kommer vi inn på tre nye ting vi kan lære:
+1. at teksten vi ber om, gjentas i resultatet for hvert språk (vi kommer tilbake til filtrering i neste del)
+1. at tekststrenger kan både være språkversjonert, og ikke
+1. at vi ikke trenger å gjenta objektet for hver ting vi spør om 
+
+Nå ønsker vi å vise koden til dette elementet, og vi vil vise kode og tittel:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+select *  where { 
+    d:aarstrinn10 u:kode ?kode .
+    d:aarstrinn10 u:rekkefoelge ?rekkefoelge .
+    d:aarstrinn10 u:tittel ?tittel .
+}
+```
+Vi får dette resultatet:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/fa207ab4-8963-4737-8276-c14d357740fc)<br>
+Vi får tre resultater, fordi hver linje er sant for hvert språk av tittel. Hadde vi filtrert, slik at vi kun ser en av oversettelsene, hadde vi kun fått ett resultat.
+
+Vi ser også at kode er en tekststreng, `"aarstrinn10"` og at den ikke har definert noe språk.
+
+Så ser vi også i spørringen vår, at vi har gjentatt objektet for hver linje i spørringen. Det trenger vi ikke. Spørringen nedenfor er i prinsippet helt lik den over:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+select *  where { 
+    d:aarstrinn10 u:kode ?kode ;
+                  u:rekkefoelge ?rekkefoelge ;
+                  u:tittel ?tittel .
+}
+```
+Vi bruker semikolon på slutten av hver triple så lenge det er det samme subjektet vi spør om. Så avslutter vi med punktum til slutt.
+
+En liten anekdote:<br>
+Vi trenger i prinsippet ikke å skrive spørringen så "pent" som i disse eksemplene, men det er lettere for oss som mennesker å lese dem slik. Den følgende spørringen er helt lik den forrige, og vil fungere helt fint:
+```SPARQL
+PREFIX u:<http://psi.udir.no/ontologi/kl06/>PREFIX d:<http://psi.udir.no/kl06/>select*where{d:aarstrinn10 u:kode ?kode;u:rekkefoelge ?rekkefoelge;u:tittel ?tittel.}
+```
+
+Faktisk er det mer slik SPARQL-motoren mottar spørringen. I tillegg, en interessant ting – spørringen er en eneste stor URL som vi kan sende over nettet. Klikk på denne lenken (det er den samme spørringen som over): https://sparql-beta-data.udir.no/sparql?name=&infer=true&sameAs=true&query=PREFIX%20u%3A%3Chttp%3A%2F%2Fpsi.udir.no%2Fontologi%2Fkl06%2F%3EPREFIX%20d%3A%3Chttp%3A%2F%2Fpsi.udir.no%2Fkl06%2F%3Eselect*where%7Bd%3Aaarstrinn10%20u%3Akode%20%3Fkode%3Bu%3Arekkefoelge%20%3Frekkefoelge%3Bu%3Atittel%20%3Ftittel.%7D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Fasit, øvelser
 ## Fasit, Øvelse 1: List Grep-typer
 Denne skulle være enkel. Vi bare bytter `rdf:type` med `u:grep-type`:
-```sparql
+```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 
 select distinct ?o where { 
