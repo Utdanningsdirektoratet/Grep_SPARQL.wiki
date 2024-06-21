@@ -180,7 +180,16 @@ Vi tar det trinn for trinn:<br>
   - `FILTER LANG`: Vi vil kun ha bokmålsvarianten av det vi har kalt ?tittelBm
 - Modifikatorer: `ORDER BY`: vi ønsker at tabellen skal sorteres omvendt alfabetisk for ?type (DESC= descending), og deretter ?s (vanlig alfabetisk orden)
 
-Vi får da noe sånt i retur
+Vi får da noe sånt i retur:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/927cc4b1-4d14-4d97-af5b-a96c4ed258c9)
+
+
+#### Oppgave 2
+1. Lek deg fram med "^oahppoplána" og "oahppoplána$" (hva gjør `^` og `$` for resultatet?) og andre ting. Kanskje du er nysgjerrig på om noen ord eller fraser finnes i Grep?
+1. Du er kanskje også i stand til å begrense søket til titlene for en bestemt type? Prøv det.
+1. Du kan også la predikatet være en variabel, og for sikkerhets skyld, hvis det er et veldig vanlig ord, kan du jo legge til et LIMIT 100 eller LIMIT 1000 særlig hvis spørringen din har tre variabler som s-p-o
+
+Denne øvelsen har egentlig ingen [fasit](#fasit-%C3%B8velse-2-pr%C3%B8v-ut-regex-p%C3%A5-egenh%C3%A5nd), men vi har skrevet noen forslag nederst på siden.
 
 <br><br><br><br>
 <div align="center"><a href="SPARQL‐kurs%2C-del-2/"><-- del 2</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs%2C-del-4/">del 4 --></a></div>
@@ -209,7 +218,58 @@ Jeg håper denne var ganske grei. Vi har nå brukt to ting vi har lært:<br>
 1. Vi har slått opp et gitt element og bedt om et par egenskaper (fra del 1) 
 1. Vi har laget to filtre for språk (fra denne delen)
 
+<br><br>
+## Fasit, Øvelse 2: Prøv ut regex på egenhånd
+Det er vel egentlig ikke noen fasit på denne øvelsen, men vi kan likevel gi noen eksempler. I den neste spørringen søkt etter strengen "oahppoplána$":
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+select ?s ?type ?o ?tittelBm where { 
+    ?s u:tittel ?o ;
+       u:tittel ?tittelBm ;
+       a ?type .
+    FILTER (
+        regex(str(?o), "oahppoplána$", "i") &&
+        LANG(?tittelBm)="nob"
+    )
+} ORDER BY DESC(?type) ?s
+```
+...og funnet ut at her gir søket treff der strengen er på slutten av tekststrengen, og at hvis vi skriver "^oahppoplána", begynnelsen. 
+
+Vi kan også begrense søket til titlene for en bestemt type, f.eks. slik:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+select ?s ?type ?o ?tittelBm where { 
+    ?s a u:laereplan_lk20 ;
+       u:tittel ?o ;
+       u:tittel ?tittelBm ;
+       a ?type .
+    FILTER (
+        regex(str(?o), "oahppoplána$", "i") &&
+        LANG(?tittelBm)="nob"
+    )
+} ORDER BY DESC(?type) ?s
+```
+Vi kan også la predikatet være en variabel:
+```SPARQL
+select * where { 
+    ?s ?p ?o ;
+       a ?type .
+    FILTER (
+        regex(str(?o), "algoritme", "i") &&
+        lang(?o)="default"
+    )
+}
+ORDER BY ?s
+LIMIT 100
+```
+
+> Hvis du finner ressurser på nettet som handler om regex, så kan du prøve deg fram her. Du vil da finne at noen av dem er skrevet i en annen kontekst (utenfor SPARQL, og utenfor GrpahDB), så kanskje de ikke kan overføres direkte hit. Men hovedprinsippene i regex skal kunne fungere. Jeg vil uansett love deg at timene vil fly. Definitivt et eget kaninhull...
+
 <br><br><br><br><br>
-Denne siden er ikke ferdig
+
 
 
