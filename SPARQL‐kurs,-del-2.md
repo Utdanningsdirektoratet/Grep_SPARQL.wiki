@@ -127,6 +127,7 @@ Vi trenger i prinsippet ikke å skrive spørringen så "pent" som i disse eksemp
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>PREFIX d:<http://psi.udir.no/kl06/>select*where{d:aarstrinn10 u:kode ?kode;u:rekkefoelge ?rekkefoelge;u:tittel ?tittel.}
 ```
 
+<br><br>
 > Faktisk er det mer slik SPARQL-motoren mottar spørringen. I tillegg en interessant ting – spørringen er en eneste stor URL som vi kan sende over nettet. Klikk på denne lenken (det er den samme spørringen som over), så får du se: https://sparql-beta-data.udir.no/sparql?name=&infer=true&sameAs=true&query=PREFIX%20u%3A%3Chttp%3A%2F%2Fpsi.udir.no%2Fontologi%2Fkl06%2F%3EPREFIX%20d%3A%3Chttp%3A%2F%2Fpsi.udir.no%2Fkl06%2F%3Eselect*where%7Bd%3Aaarstrinn10%20u%3Akode%20%3Fkode%3Bu%3Arekkefoelge%20%3Frekkefoelge%3Bu%3Atittel%20%3Ftittel.%7D
 > 
 > De som kjører SPARQL-spørringer maskinelt i sine applikasjonskoder, bruker en URL som ligner denne, men da en slags API-variant. Dette er beskrevet nærmere i avsnittet "[endepunkt for maskiner](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#endepunkt-for-maskiner)" i artikkelen "Hvordan-bruke-Greps-SPARQL-tjeneste" i denne wikien. Men vi er ikke helt der ennå :wink:
