@@ -1,4 +1,8 @@
-> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)<br><br>
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)
+
+<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-3"><-- del 3</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-5">del 5 --></a></div>
+
+---
 
 # Del 4, Flere baller i lufta
 <img align="right" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/acb14aab-5755-4923-a4fe-59a607928904"><br>
@@ -74,12 +78,24 @@ ORDER BY ?kmsR
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/cfe6a7d3-6289-4602-9be3-438554fc6b05)<br>
 Vi henter fram rekkefølgen ved hjelp av `?kms u:rekkefoelge ?kmsR`, så bruker vi det i siste linje i spørringen etter `ORDER BY`.
 
-### Øvelse 1: Traversere kompetansemål fra kompetansemålsett
+### Øvelse 1: Traversere og parse kompetansemål fra kompetansemålsett
 Kan du overføre det vi har sett på til nå, til også å liste opp kompetansemålene til hvert enkelt kompetansemålsett, og i tillegg sortere kompetansemålene? Med andre ord – kan du liste alle kompetansemålene til hvert kompetansemålsett for NOR01-06, og samtidig ta med kompetansemålenes tittel på default-språket?
 
+Se "[fasit](#fasit-%C3%B8velse-1-traversere-og-parse-kompetansem%C3%A5l-fra-kompetansem%C3%A5lsett)" nederst på siden.
+
+
+
+
+<br><br><br><br>
+<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-3"><-- del 3</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-5">del 5 --></a></div>
+<br><br><br>
+
+
+---
+
 # Fasit, øvelser
-## Fasit, Øvelse 1: Traversere kompetansemål fra kompetansemålsett
-Svaret er egentlig bare å gjøre nøyaktig det samme for kompetansemål som vi gjorde for kompetansemålsett. 
+## Fasit, Øvelse 1: Traversere og parse kompetansemål fra kompetansemålsett
+Svaret er egentlig bare å gjøre nøyaktig det samme for kompetansemål som vi gjorde for kompetansemålsett. Du har kanskje kalt variablene noe annet enn meg, men her er et forslag:
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -97,6 +113,26 @@ select * where {
 }
 ORDER BY ?kmsR ?kmR
 ```
+
+Hvis du ønsker, kan du jo droppe å vise ?kms ?kmsR ?km og ?kmR. Da skriver du bare de variablene du vil ha med i stedet for `*` etter `SELECT`, f.eks.:
+```SPARQL
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select ?kmsTittel ?kmTittel where { 
+    d:NOR01-06 u:kompetansemaalsett ?kms .
+    ?kms u:tittel ?kmsTittel ;
+         u:rekkefoelge ?kmsR ;
+         u:kompetansemaal ?km .
+    ?km u:tittel ?kmTittel ;
+        u:rekkefoelge ?kmR .
+    FILTER(
+        (LANG(?kmsTittel)="default") &&
+        (LANG(?kmTittel)="default")
+    )
+}
+ORDER BY ?kmsR ?kmR
+```
+
 
 <br><br><br><br>
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-3"><-- del 3</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-5">del 5 --></a></div>
