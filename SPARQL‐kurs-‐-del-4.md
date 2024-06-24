@@ -1,7 +1,5 @@
 # Del 4, Flere baller i lufta
-<!-- <div align="right"><img width="250" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/3de07474-fc2f-4c59-9503-5f260f5bc105"><br>
-</SUP>Bildet er generert av DALL-E</SUP></div>
--->
+<img align="right" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/acb14aab-5755-4923-a4fe-59a607928904"><br>
 
 
 I de tidligere delene har vi blant annet sett på hvordan vi med en sparql-spørring kan liste opp alle typene/klassene i Grep, og vi har valgt oss én type og vi har slått opp én forekomst og "brettet" dette elementet ut for å se hva den inneholder.
