@@ -1,3 +1,5 @@
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)<br><br>
+
 # Del 4, Flere baller i lufta
 <img align="right" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/acb14aab-5755-4923-a4fe-59a607928904"><br>
 
