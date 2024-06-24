@@ -37,7 +37,7 @@ select * where {
 }
 ```
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/cc2b1994-8089-46ae-b7ee-37c53da64bae)<br>
-Men alt dette kunne vi ikke se fra `d:NOR01-06` selv om vi faktisk sier at kompetansemålsettene er en del av denne læreplanen. Vi sier også at læreplanen består av disse og disse kompetansemålsettene.
+Men alt dette kunne vi ikke se fra `d:NOR01-06` selv om vi faktisk sier at kompetansemålsettene er en del av denne læreplanen. Vi sier også at læreplanen _består av_ disse og disse kompetansemålsettene.
 > Termen "Kompetansemålsett" er noe vi i Grep-teamet har funnet opp og konstruert for å kunne digitalisere læreplanen. Den jobben krevde bl.a. at vi delte opp læreplanen og dens bestanddeler i mindre deler, og an av dem er kompetamsemålsett. Den skulle fungere som en "kontainer" for kompetansemålene for de ulike målgruppene eller fagene i læreplanen. Definisjonen på et kompetansemålsett (LK20) er: "Et sett med kompetansemål, som gjelder for et angitt trinn eller nivå etter Kunnskapsløftet LK20 (fagfornyelsen)"
 
 
