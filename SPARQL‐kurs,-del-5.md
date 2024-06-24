@@ -1,5 +1,6 @@
 <br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/255eb83f-6e5b-433d-bf69-2299b522ee5f)
+![image](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/blob/master/wiki-img/sjonglere.png)
+
 <br>
 
 
