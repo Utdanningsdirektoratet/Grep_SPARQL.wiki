@@ -30,7 +30,12 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
 <!-- 
 - [Del 5: ](SPARQL%E2%80%90kurs-%E2%80%90-del-5)
 - [Del 6: ](SPARQL%E2%80%90kurs-%E2%80%90-del-6)
-- [Del 6: ](SPARQL%E2%80%90kurs-%E2%80%90-del-6)
-- [Del 6: ](SPARQL%E2%80%90kurs-%E2%80%90-del-6)
-- [Del 6: ](SPARQL%E2%80%90kurs-%E2%80%90-del-6)
+- [Del 7: ](SPARQL%E2%80%90kurs-%E2%80%90-del-7)
+- [Del 8: ](SPARQL%E2%80%90kurs-%E2%80%90-del-8)
+- [Del 9: ](SPARQL%E2%80%90kurs-%E2%80%90-del-9)
+- [Del 10: ](SPARQL%E2%80%90kurs-%E2%80%90-del-10)
+- [Del 11: ](SPARQL%E2%80%90kurs-%E2%80%90-del-11)
+- [Del 12: ](SPARQL%E2%80%90kurs-%E2%80%90-del-12)
+- [Del 13: ](SPARQL%E2%80%90kurs-%E2%80%90-del-13)
+- [Del 14: ](SPARQL%E2%80%90kurs-%E2%80%90-del-14)
 -->
