@@ -1,5 +1,5 @@
 <br>
-![image](https://raw.githubusercontent.com/Utdanningsdirektoratet/KL06-LK20-public/master/wiki-img/sjonglere.png![test](https://raw.githubusercontent.com/Utdanningsdirektoratet/KL06-LK20-public/master/wiki-img/sjonglere.png))
+![test](https://raw.githubusercontent.com/Utdanningsdirektoratet/KL06-LK20-public/master/wiki-img/sjonglere.png)
 
 <br>
 
