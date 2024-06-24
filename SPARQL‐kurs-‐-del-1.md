@@ -2,6 +2,7 @@
   <summary></summary>
   
   </details> -->
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)<br><br>
 
 # Del 1: Hva er SPARQL?
 
