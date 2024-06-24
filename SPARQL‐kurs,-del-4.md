@@ -1,5 +1,28 @@
 # Del 4, Flere baller i lufta
-<img align="right" width="250" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/3de07474-fc2f-4c59-9503-5f260f5bc105"><br>
+<!-- <div align="right"><img width="250" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/3de07474-fc2f-4c59-9503-5f260f5bc105"><br>
+</SUP>Bildet er generert av DALL-E</SUP></div>
+-->
+Her er litt tekst som skal stå til venstre på siden. Dette er en vanlig tekst som du skriver i Markdown.
+
+<div style="display: flex; align-items: flex-start;">
+    <div style="flex: 1; padding-right: 20px;">
+        <p>Dette er mer tekst som skal stå til venstre og fylle mesteparten av bredden.</p>
+        <p>Her er enda litt mer tekst på venstre side for å demonstrere layouten.</p>
+        <p>Her er mer tekst som står til venstre på siden. Dette er også vanlig Markdown-tekst.</p>
+        <p>Her er enda en paragraf med tekst for å sikre at vi har nok innhold på venstre side for å teste layouten.</p>
+    </div>
+    <div style="flex: 0 0 300px; text-align: center;">
+        <figure style="margin: 0;">
+            <img src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/3de07474-fc2f-4c59-9503-5f260f5bc105" alt="Beskrivelse av bildet" style="max-width: 100%;">
+            <figcaption>Dette er teksten under bildet.</figcaption>
+        </figure>
+    </div>
+</div>
+
+<p>Her er mer tekst som står til venstre på siden. Dette er også vanlig Markdown-tekst.</p>
+<p>Her er enda en paragraf med tekst for å sikre at vi har nok innhold på venstre side for å teste layouten.</p>
+
+
 I de tidligere delene har vi blant annet sett på hvordan vi med en sparql-spørring kan liste opp alle typene/klassene i Grep, og vi har valgt oss én type og vi har slått opp én forekomst og "brettet" dette elementet ut for å se hva den inneholder.
 
 I denne delen skal vi ha flere baller i lufta samtidig. Vi skal blant annet kunne slå opp et element, og vi skal via dette elementet slå opp tilhørende eller relaterte elementer og se hva disse har å tilby av data. Vi skal "traversere" og "parse".
@@ -33,6 +56,8 @@ select * where {
 Men alt dette kunne vi ikke se fra `d:NOR01-06` selv om vi faktisk sier at kompetansemålsettene er en del av denne læreplanen. Vi sier også at læreplanen består av disse og disse kompetansemålsettene.
 > Termen "Kompetansemålsett" er noe vi i Grep-teamet har funnet på og konstruert for å kunne digitalisere læreplanen. Vi trengte en mindre digital del som skulle være en "kontainer" for kompetansemålene for de ulike målgruppene eller fagene i læreplanen. Definisjonen på et kompetansemålsett (LK20) er: "Et sett med kompetansemål, som gjelder for et angitt trinn eller nivå etter Kunnskapsløftet LK20 (fagfornyelsen)"
 
+
+## Vi traverserer
 OK – til nå har vi, hver for seg, slått opp "NOR01-06" og "KV116". Det er nå moroa begynner; vi skal stå på "NOR01-06" og traversere oss videre ned i strukturen etter lista over kompetansemålsett for denne læreplanen. Så skal vi hente fram (parse) tittelen til de ulike komtansemålsettene:
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -56,16 +81,38 @@ PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select * where { 
     d:NOR01-06 u:kompetansemaalsett ?kms .
     ?kms u:tittel ?kmsTittel ;
-         u:rekkefoelge ?kmsR.
+         u:rekkefoelge ?kmsR.    # Her henter vi fram rekkefølge
     FILTER(LANG(?kmsTittel)="default")
 }
-ORDER BY ?kmsR
+# Og i linjen nedenfor bruker vi rekkefølgen til å sortere resultatet
+ORDER BY ?kmsR  
 ```
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/cfe6a7d3-6289-4602-9be3-438554fc6b05)<br>
+Vi henter fram rekkefølgen ved hjelp av `?kms u:rekkefoelge ?kmsR`, så bruker vi det i siste linje i spørringen etter `ORDER BY`.
 
+### Øvelse 1: Traversere kompetansemål fra kompetansemålsett
+Kan du overføre det vi har sett på til nå, til også å liste opp kompetansemålene til hvert enkelt kompetansemålsett, og i tillegg sortere kompetansemålene? Med andre ord – kan du liste alle kompetansemålene til hvert kompetansemålsett for NOR01-06?
 
-
-
+# Fasit, øvelser
+## Fasit, Øvelse 1: Traversere kompetansemål fra kompetansemålsett
+Svaret er egentlig bare å gjøre nøyaktig det samme for kompetansemål som vi gjorde for kompetansemålsett. 
+```SPARQL
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select * where { 
+    d:NOR01-06 u:kompetansemaalsett ?kms .
+    ?kms u:tittel ?kmsTittel ;
+         u:rekkefoelge ?kmsR ;
+         u:kompetansemaal ?km .
+    ?km u:tittel ?kmTittel ;
+        u:rekkefoelge ?kmR .
+    FILTER(
+        (LANG(?kmsTittel)="default") &&
+        (LANG(?kmTittel)="default")
+    )
+}
+ORDER BY ?kmsR ?kmR
+```
 
 <br><br><br><br>
 <div align="center"><a href="SPARQL‐kurs%2C-del-3/"><-- del 3</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs%2C-del-5/">del 5 --></a></div>
