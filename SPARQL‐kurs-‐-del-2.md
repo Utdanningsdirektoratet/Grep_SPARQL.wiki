@@ -1,3 +1,5 @@
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)<br><br>
+
 # Del 2: Vi gjør oss kjent med Greps SPARQL-tjeneste
 **- og bruker det vi har lært i del 1**
 
