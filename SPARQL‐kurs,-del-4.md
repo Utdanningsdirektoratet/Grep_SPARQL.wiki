@@ -2,25 +2,6 @@
 <!-- <div align="right"><img width="250" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/3de07474-fc2f-4c59-9503-5f260f5bc105"><br>
 </SUP>Bildet er generert av DALL-E</SUP></div>
 -->
-Her er litt tekst som skal stå til venstre på siden. Dette er en vanlig tekst som du skriver i Markdown.
-
-<div style="display: flex; align-items: flex-start;">
-    <div style="flex: 1; padding-right: 20px;">
-        <p>Dette er mer tekst som skal stå til venstre og fylle mesteparten av bredden.</p>
-        <p>Her er enda litt mer tekst på venstre side for å demonstrere layouten.</p>
-        <p>Her er mer tekst som står til venstre på siden. Dette er også vanlig Markdown-tekst.</p>
-        <p>Her er enda en paragraf med tekst for å sikre at vi har nok innhold på venstre side for å teste layouten.</p>
-    </div>
-    <div style="flex: 0 0 300px; text-align: center;">
-        <figure style="margin: 0;">
-            <img src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/3de07474-fc2f-4c59-9503-5f260f5bc105" alt="Beskrivelse av bildet" style="max-width: 100%;">
-            <figcaption>Dette er teksten under bildet.</figcaption>
-        </figure>
-    </div>
-</div>
-
-<p>Her er mer tekst som står til venstre på siden. Dette er også vanlig Markdown-tekst.</p>
-<p>Her er enda en paragraf med tekst for å sikre at vi har nok innhold på venstre side for å teste layouten.</p>
 
 
 I de tidligere delene har vi blant annet sett på hvordan vi med en sparql-spørring kan liste opp alle typene/klassene i Grep, og vi har valgt oss én type og vi har slått opp én forekomst og "brettet" dette elementet ut for å se hva den inneholder.
