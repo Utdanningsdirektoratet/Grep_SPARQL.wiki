@@ -1,6 +1,6 @@
 # Del 3: Håndtere språk i tesktstrenger
 
-## Filtrere på språk
+
 Kjør først denne spørringen:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
