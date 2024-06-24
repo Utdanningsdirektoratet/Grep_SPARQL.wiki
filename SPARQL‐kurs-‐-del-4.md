@@ -38,11 +38,11 @@ select * where {
 ```
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/cc2b1994-8089-46ae-b7ee-37c53da64bae)<br>
 Men alt dette kunne vi ikke se fra `d:NOR01-06` selv om vi faktisk sier at kompetansemålsettene er en del av denne læreplanen. Vi sier også at læreplanen _består av_ disse og disse kompetansemålsettene.
-> Termen "Kompetansemålsett" er noe vi i Grep-teamet har funnet opp og konstruert for å kunne digitalisere læreplanen. Den jobben krevde bl.a. at vi delte opp læreplanen og dens bestanddeler i mindre deler, og an av dem er kompetamsemålsett. Den skulle fungere som en "kontainer" for kompetansemålene for de ulike målgruppene eller fagene i læreplanen. Definisjonen på et kompetansemålsett (LK20) er: "Et sett med kompetansemål, som gjelder for et angitt trinn eller nivå etter Kunnskapsløftet LK20 (fagfornyelsen)"
+> Termen "Kompetansemålsett" er noe vi i Grep-teamet har funnet opp og konstruert for å kunne digitalisere læreplanen. Den jobben krevde bl.a. at vi delte opp læreplanen og dens bestanddeler i mindre deler, og én av dem er kompetansemålsett. Den skulle fungere som en "kontainer" for kompetansemålene for de ulike målgruppene eller fagene i læreplanen. Definisjonen på et kompetansemålsett (LK20) er: "Et sett med kompetansemål, som gjelder for et angitt trinn eller nivå etter Kunnskapsløftet LK20 (fagfornyelsen)"
 
 
 ## Vi traverserer
-OK – til nå har vi, hver for seg, slått opp "NOR01-06" og "KV116". Det er nå moroa begynner; vi skal stå på "NOR01-06" og traversere oss videre ned i strukturen etter lista over kompetansemålsett for denne læreplanen. Så skal vi hente fram (parse) tittelen til de ulike komtansemålsettene:
+OK – til nå har vi, hver for seg, slått opp "NOR01-06" og "KV116". Det er nå moroa begynner; vi skal stå på "NOR01-06" og traversere oss videre ned i strukturen etter lista over kompetansemålsett for denne læreplanen. Så skal vi hente fram (parse) tittelen til de ulike kompetansemålsettene:
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -57,8 +57,8 @@ Da får vi dette resultatet:<br>
 ...og ikke tenk på rekkefølge ennå.
 
 Det vi altså har gjort, er at vi i den første linja i SELECT-delen, slår opp en gitt læreplan. Variabelen på objekt-plassen har vi for enkelhets skyld kalt "?kms" (for kompetansemålsett), for det er jo en liste av kompetansemålsett ligger bak dette objektet, siden vi i predikatet ber om `u:kompetansemaalsett`. Så er det punktum, og ny linje.
-Vi henter fram igjen det som vi satt på objektplassen, og setter dette inn som subjekt i neste linje, og spør videre derfra: `d:KV116 ?p ?o`.
-Da vi kun slo opp "KV116", la du merke til egenskapen "rekkefoelge" i resultatet? Se evt. også bildet under den spørringen ovenfor (se rad 17). Nå kan vi faktisk benytte oss av den for å sortere kompetansemålsettene i det endelige resulatatsettet:
+Vi henter fram igjen det som vi satt på objekt-plassen, og setter dette inn som subjekt i neste linje, og spør videre derfra: `d:KV116 ?p ?o`.
+Da vi kun slo opp "KV116", la du merke til egenskapen "rekkefoelge" i resultatet? Se evt. også bildet under spørringen ovenfor (se rad 17). Nå kan vi faktisk benytte oss av den for å sortere kompetansemålsettene i det endelige resultatsettet:
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -75,7 +75,7 @@ ORDER BY ?kmsR
 Vi henter fram rekkefølgen ved hjelp av `?kms u:rekkefoelge ?kmsR`, så bruker vi det i siste linje i spørringen etter `ORDER BY`.
 
 ### Øvelse 1: Traversere kompetansemål fra kompetansemålsett
-Kan du overføre det vi har sett på til nå, til også å liste opp kompetansemålene til hvert enkelt kompetansemålsett, og i tillegg sortere kompetansemålene? Med andre ord – kan du liste alle kompetansemålene til hvert kompetansemålsett for NOR01-06?
+Kan du overføre det vi har sett på til nå, til også å liste opp kompetansemålene til hvert enkelt kompetansemålsett, og i tillegg sortere kompetansemålene? Med andre ord – kan du liste alle kompetansemålene til hvert kompetansemålsett for NOR01-06, og samtidig ta med kompetansemålenes tittel på default-språket?
 
 # Fasit, øvelser
 ## Fasit, Øvelse 1: Traversere kompetansemål fra kompetansemålsett
