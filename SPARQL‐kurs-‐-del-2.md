@@ -1,4 +1,8 @@
-> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)<br><br>
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)
+
+<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-1"><-- del 1</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-3">del 3 --></a></div>
+
+---
 
 # Del 2: Vi gjør oss kjent med Greps SPARQL-tjeneste
 **- og bruker det vi har lært i del 1**
@@ -191,3 +195,10 @@ select distinct ?o where {
 ```
 Vi får nå 44 treff (i skrivende stund), altså bare Grep-typer.<br>
 Men legg merke til at vi har fjernet linjen `PREFIX rdf: ...`. Den trenger vi ikke lenger i denne spørringen.
+
+
+
+
+<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-1"><-- del 1</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-3">del 3 --></a></div>
+
+---
