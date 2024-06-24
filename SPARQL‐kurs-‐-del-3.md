@@ -1,3 +1,5 @@
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)<br><br>
+
 # Del 3: Håndtere språk i tesktstrenger
 
 
