@@ -2,7 +2,7 @@
 > _Disse sidene var opprinnelig skrevet som en slags dreiebok for et kurs for en Udir-ansatt som ønsker å bli mer selvhjulpen i det å bruke SPARQL for å finne ut ting rundt fag og læreplaner. "Kurset" har helt klart en del pedagogiske og didaktiske utfordringer, men kanskje du likevel kan lære noe av det? Sidene revideres etter hvert som vi oppdager feil og får tips og forslag om endringer. Kurset er også "under arbeid". Det kommer flere deler etter hvert._
 
 # Søk i Grep ved hjelp av SPARQL
-Denne siden er tenkt som en innføring i SPARQL, nok til å kunne være noenlunde selvhjulpen til å kunne søke i Grep-data ved hjelp av Greps SPARQL-grensesnitt.
+Dette kurset er tenkt som en innføring i SPARQL, nok til å kunne være noenlunde selvhjulpen til å kunne søke i Grep-data ved hjelp av Greps SPARQL-grensesnitt.
 
 SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å forespørre og manipulere data som er lagret i RDF (Resource Description Framework) format. Sengelektyre: [W3C Recommendation: SPARQL Query Language for RDF](https://www.w3.org/TR/rdf-sparql-query/) :nerd_face: 
 
@@ -11,6 +11,8 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
 > Velg repoet "201906" oppe i høyre hjørne, og klikk på "SPARQL" i venstremenyen så du ser feltet du kan skrive spørringene i.
 > 
 > Det finnes også en del spørringer i [[Samling av SPARQL-spørringer]] som kan være nyttige å kikke på.
+>
+> Men alt dette kommer vi tilbake til...
 
 
 ## Innhold
