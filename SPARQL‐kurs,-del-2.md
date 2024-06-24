@@ -158,7 +158,7 @@ I denne delen har vi gjort oss litt kjent med Greps sparql-tjeneste, og vi har k
 
 
 <br><br><br><br>
-<div align="center"><a href="SPARQL‐kurs%2C-del-1/"><-- del 1</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs%2C-del-3/">del 3 --></a></div>
+<div align="center"><a href="SPARQL‐kurs%2C-del-2/"><-- del 2</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs%2C-del-4/">del 4 --></a></div>
 <br><br><br>
 
 
