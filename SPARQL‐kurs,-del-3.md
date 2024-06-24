@@ -67,7 +67,7 @@ Filteret i spørringen handler altså om språk (`FILTER(LANG`). Så kan vi se l
 Med andre ord – variabelen `?tittel` skal være av LANG "nob": `LANG(?tittel)="nob"`
 
 ### En bedre måte å håndtere flere filtre
-I stedet for å gjenta `FILTER` for hvert filter, legger vi på et parentes til – et parentes som rommer alle filtrene i spørringen:<br>
+I stedet for å gjenta `FILTER` for hvert filter, legger vi på et parentes til – et parentes som rommer alle filtrene i spørringen, og hvert filter avsluttes med `&&`, unntatt den siste:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/1291b3c8-0353-4de7-a521-4486d8846c89)<br>
 Da ser spørringen slik ut:
 ```SPARQL
