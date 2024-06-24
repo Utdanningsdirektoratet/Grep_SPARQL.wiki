@@ -94,7 +94,7 @@ ORDER BY ?kmsR ?kmR
 ```
 
 <br><br><br><br>
-<div align="center"><a href="SPARQL‐kurs---del-3/"><-- del 3</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs---del-5/">del 5 --></a></div>
+<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-3"><-- del 3</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-5">del 5 --></a></div>
 <br><br><br>
 
 
