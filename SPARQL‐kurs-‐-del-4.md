@@ -28,7 +28,8 @@ Denne læreplanen har koblinger til 9 kompetansemålsett, men hva disse heter og
 
 Med den kunnskapen vi har til nå, så kan vi jo ta en stikkprøve, og slå opp ett av disse kompetansemålsettene. La oss slå opp `d:KV116`:
 
-> _"KV" i "KV116" står for "kompetansemål og vurdering" etter kapittelet i læreplanen
+> <i>"KV" i "KV116" står for "kompetansemål og vurdering" etter kapittelet i læreplanen</i>
+
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
 select * where { 
