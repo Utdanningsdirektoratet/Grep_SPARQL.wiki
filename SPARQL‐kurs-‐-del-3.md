@@ -1,4 +1,8 @@
-> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)<br><br>
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)
+
+<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-2"><-- del 2</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-4">del 4 --></a></div>
+
+---
 
 # Del 3: Håndtere språk i tesktstrenger
 
@@ -272,7 +276,8 @@ LIMIT 100
 
 > Hvis du finner ressurser på nettet som handler om regex, så kan du prøve deg fram her. Du vil da finne at noen av dem er skrevet i en annen kontekst (utenfor SPARQL, og utenfor GrpahDB), så kanskje de ikke kan overføres direkte hit. Men hovedprinsippene i regex skal kunne fungere. Jeg vil uansett love deg at timene vil fly. Definitivt et eget kaninhull...
 
-<br><br><br><br><br>
+<br><br>
 
+<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-2"><-- del 2</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-4">del 4 --></a></div>
 
-
+---
