@@ -14,16 +14,23 @@ SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å f
 
 
 ## Innhold
-- [Del 1: Hva er SPARQL](SPARQL‐kurs-‐-del-1)
-  - [SPARQL-spørringens anatomi](SPARQL‐kurs-‐-del-1#sparql-spørringens-anatomi)
-- [Del 2: Vi gjør oss kjent med Greps SPARQL-tjeneste](SPARQL‐kurs-‐-del-2)
-  - [Den første spørringen mot Grep: List opp forekomster av en type](SPARQL‐kurs-‐-del-2#den-første-spørringen-mot-grep)
+- **[Del 1: Hva er SPARQL](SPARQL%E2%80%90kurs-%E2%80%90-del-1)**
+  - [SPARQL-spørringens anatomi](SPARQL%E2%80%90kurs-%E2%80%90-del-1#sparql-spørringens-anatomi)
+- **[Del 2: Vi gjør oss kjent med Greps SPARQL-tjeneste](SPARQL%E2%80%90kurs-%E2%80%90-del-2)**
+  - [Den første spørringen mot Grep: List opp forekomster av en type](SPARQL%E2%80%90kurs-%E2%80%90-del-2#den-første-spørringen-mot-grep)
   - [Den andre spørringen mot Grep: Slå opp en forekomst av en type](SPARQL%E2%80%90kurs-%E2%80%90-del-2/#den-andre-sp%C3%B8rringen-mot-grep-sl%C3%A5-opp-en-forekomst-av-en-type)
   -[Den andre spørringen mot Grep: Slå opp en forekomst av en type](SPARQL%E2%80%90kurs-%E2%80%90-del-2#den-tredje-sp%C3%B8rringen-mot-grep-velge-noen-utvalgte-egenskaper-vi-viser-i-resultatet)
-- [Del 3: Håndtere språk i tekststrenger](SPARQL‐kurs-‐-del-3)
+- **[Del 3: Håndtere språk i tekststrenger](SPARQL%E2%80%90kurs-%E2%80%90-del-3)**
   - [Filter](SPARQL%E2%80%90kurs-%E2%80%90-del-3#filter)
   - [En bedre måte å håndtere flere filtre](SPARQL%E2%80%90kurs-%E2%80%90-del-3#en-bedre-m%C3%A5te-%C3%A5-h%C3%A5ndtere-flere-filtre)
   - [Om å møte veggen fordi vi har bedt om for mye (i filteret)](SPARQL%E2%80%90kurs-%E2%80%90-del-3#om-%C3%A5-m%C3%B8te-veggen-fordi-vi-har-bedt-om-for-mye-i-filteret)
   - [Regex: Regular expression (regulært uttrykk)](SPARQL%E2%80%90kurs-%E2%80%90-del-3#regex-regular-expression-regul%C3%A6rt-uttrykk)
-- [Del 4: Flere baller i lufta](SPARQL‐kurs-‐-del-4/)
+- **[Del 4: Flere baller i lufta](SPARQL%E2%80%90kurs-%E2%80%90-del-4/)**
   - [Vi traverserer](SPARQL%E2%80%90kurs-%E2%80%90-del-4/#vi-traverserer)
+<!-- 
+- [Del 5: ](SPARQL%E2%80%90kurs-%E2%80%90-del-5)
+- [Del 6: ](SPARQL%E2%80%90kurs-%E2%80%90-del-6)
+- [Del 6: ](SPARQL%E2%80%90kurs-%E2%80%90-del-6)
+- [Del 6: ](SPARQL%E2%80%90kurs-%E2%80%90-del-6)
+- [Del 6: ](SPARQL%E2%80%90kurs-%E2%80%90-del-6)
+-->
