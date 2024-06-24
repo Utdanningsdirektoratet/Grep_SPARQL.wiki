@@ -99,9 +99,6 @@ SELECT * WHERE {
 ```
 Da ville vi i vårt tilfelle fått dette resultatet:
 
-http://eksempel.no/14047512345
-http://eksempel.no/26127912345
-http://eksempel.no/Person
 
 |     |                        s                         |     p     |                  o                  |
 | :-: | :----------------------------------------------: | :-------: | :---------------------------------: |
