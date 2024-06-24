@@ -15,6 +15,8 @@ I denne delen skal vi ha flere baller i lufta samtidig. Vi skal blant annet kunn
 >_Forestill deg at du har laget kaken og den står foran deg med flere lag. Traversering er som å undersøke kaken lag for lag. Du ser på toppen, deretter skjærer du gjennom hvert lag og ser hva som er inni. I data-verdenen betyr det å gå gjennom en strukturert datastruktur (som et tre eller en liste) og besøke hver enkelt del av den. Det handler om å navigere gjennom dataene som er blitt strukturert._
 > 
 >_Parsing er å forstå og strukturere dataene, mens traversering er å navigere gjennom og undersøke de strukturerte dataene._
+>
+> <SUP><nocode>[</nocode><i>Her har jeg bedt ChatGPT forklare disse begrepene. Ikke den dummeste forklaringen jeg har sett...</i><nocode>]</nocode><SUP>
 
 Vi har sett at et element (en forekomst av en type/grep-type) han inneholde flere typer ting, eller sagt på en annen måte; et element kan ha flere typer ting på objekt-plassen når du ser på elementet.
 
