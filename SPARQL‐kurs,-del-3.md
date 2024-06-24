@@ -192,7 +192,7 @@ Vi får da noe sånt i retur:<br>
 Denne øvelsen har egentlig ingen [fasit](#fasit-%C3%B8velse-2-pr%C3%B8v-ut-regex-p%C3%A5-egenh%C3%A5nd), men vi har skrevet noen forslag nederst på siden.
 
 <br><br><br><br>
-<div align="center"><a href="SPARQL‐kurs%2C-del-3/"><-- del 3</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs%2C-del-5/">del 5 --></a></div>
+<div align="center"><a href="SPARQL‐kurs%2C-del-2/"><-- del 2</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL‐kurs%2C-del-4/">del 4 --></a></div>
 <br><br><br>
 
 
