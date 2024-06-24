@@ -146,6 +146,13 @@ Vi bare definerer øverst hva hhv. "ex:" og "rdf:" skal stå for, slik at vi ikk
 
 > URI står for "Uniform Resource Identifier", og er en viktig ingrediens når vi snakker om RDF. Hele poenget med RDF, er at databasen er på nettet, og at vi kan referere til ting ved hjelp av disse identifikatorene som er globalt unike. På den måten blir en "triplestore" som er tilgjengelig og søkbar via SPARQL, en del av et globalt nettverk av data. Dette er kongstanken til oppfinneren av World Wide Web, Tim Berners-Lee – det holder ikke med et nettverk av dokumenter over HTTP som er lenket sammen med URLer (hypertekst-lenker), men et nettverk av data (fortsatt over HTTP) som er lenket sammen med URIer. Dette kalles "[Linked Data](https://en.wikipedia.org/wiki/Linked_data)" (ofte kalt LOD, Linked Open Data). Jeg anbefaler å spandere et kvarter på [TED-foredraget hans](https://www.youtube.com/watch?v=OM6XIICm_qo), der han forklarer dette.
 
+I Greps "Workbench", som vi skal jobbe med utover i dette kurset, har vi forhåndsdefinert to prefikser for løsningen:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+```
+der `u:` er prefiksen for typer og egenskaper, og `d:` er for forekomster av typer. Dette kommer vi tilbake til senere utover i kurset.
+
 ### SELECT
 Neste bestanddel av en SPARQL-spørring er `select`. Det er den delen hvor vi definerer hva vi vil ha ut i resultatet av spørringen.
 ```SPARQL
