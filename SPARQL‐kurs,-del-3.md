@@ -184,7 +184,7 @@ Vi får da noe sånt i retur:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/927cc4b1-4d14-4d97-af5b-a96c4ed258c9)
 
 
-#### Oppgave 2
+#### Øvelse 2
 1. Lek deg fram med "^oahppoplána" og "oahppoplána$" (hva gjør `^` og `$` for resultatet?) og andre ting. Kanskje du er nysgjerrig på om noen ord eller fraser finnes i Grep?
 1. Du er kanskje også i stand til å begrense søket til titlene for en bestemt type? Prøv det.
 1. Du kan også la predikatet være en variabel, og for sikkerhets skyld, hvis det er et veldig vanlig ord, kan du jo legge til et LIMIT 100 eller LIMIT 1000 særlig hvis spørringen din har tre variabler som s-p-o
