@@ -18,9 +18,9 @@ Vi har sett at et element (en forekomst av en type/grep-type) han inneholde fler
 
 En av de andre type tingene du ser på objekt-plassen for et element, er referanser til andre elementer, f eks. at en fagkode kan være koblet til ett eller flere opplæringsfag, eller at en læreplan har ett eller flere kompetansemålsett. Det siste (det at læreplanen har flere kompetansemålsett) kan se slik ut hvis spørringen din er `d:NOR01-06 ?p ?o`:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/571cf7b3-23dd-475f-ac2d-02504f5b78a6)<br>
-Denne læreplanen har koblinger til 12 kompetansemålsett, men hva disse heter og hva de inneholder er ukjent for oss her vi "står" nå. Vi må traversere og parse videre for å få tak i den informasjonen. Det eneste vi har, er identifikatoren (URIen) som tar oss til den informasjonen.
+Denne læreplanen har koblinger til 9 kompetansemålsett, men hva disse heter og hva de inneholder er ukjent for oss her vi "står" nå. Vi må traversere og parse videre for å få tak i den informasjonen. Det eneste vi har, er identifikatoren (URIen) som tar oss til den informasjonen.
 
-Med den kunnskapen vi har til nå, så kan vi jo ta en stikkprøve, og slå opp ett av disse kompetansemålsettene. La oss ta `d:KV116`:
+Med den kunnskapen vi har til nå, så kan vi jo ta en stikkprøve, og slå opp ett av disse kompetansemålsettene. La oss slå opp `d:KV116`:
 
 > _"KV" i "KV116" står for "kompetansemål og vurdering" etter kapittelet i læreplanen
 ```SPARQL
@@ -29,9 +29,39 @@ select * where {
     d:KV116 ?p ?o
 }
 ```
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/7405b960-0917-4547-af6b-2f6fc739a7ab)
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/cc2b1994-8089-46ae-b7ee-37c53da64bae)<br>
+Men alt dette kunne vi ikke se fra `d:NOR01-06` selv om vi faktisk sier at kompetansemålsettene er en del av denne læreplanen. Vi sier også at læreplanen består av disse og disse kompetansemålsettene.
+> Termen "Kompetansemålsett" er noe vi i Grep-teamet har funnet på og konstruert for å kunne digitalisere læreplanen. Vi trengte en mindre digital del som skulle være en "kontainer" for kompetansemålene for de ulike målgruppene eller fagene i læreplanen. Definisjonen på et kompetansemålsett (LK20) er: "Et sett med kompetansemål, som gjelder for et angitt trinn eller nivå etter Kunnskapsløftet LK20 (fagfornyelsen)"
 
+OK – til nå har vi, hver for seg, slått opp "NOR01-06" og "KV116". Det er nå moroa begynner; vi skal stå på "NOR01-06" og traversere oss videre ned i strukturen etter lista over kompetansemålsett for denne læreplanen. Så skal vi hente fram (parse) tittelen til de ulike komtansemålsettene:
+```SPARQL
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select * where { 
+    d:NOR01-06 u:kompetansemaalsett ?kms .
+    ?kms u:tittel ?kmsTittel .
+    FILTER(LANG(?kmsTittel)="default")
+}
+```
+Da får vi dette resultatet:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/315d0cc8-7691-48ce-b120-2bc33dd510b1)<br>
+...og ikke tenk på rekkefølge ennå.
 
+Det vi altså har gjort, er at vi i den første linja i SELECT-delen, slår opp en gitt læreplan. Variabelen på objekt-plassen har vi for enkelhets skyld kalt "?kms" (for kompetansemålsett), for det er jo en liste av kompetansemålsett ligger bak dette objektet, siden vi i predikatet ber om `u:kompetansemaalsett`. Så er det punktum, og ny linje.
+Vi henter fram igjen det som vi satt på objektplassen, og setter dette inn som subjekt i neste linje, og spør videre derfra: `d:KV116 ?p ?o`.
+Da vi kun slo opp "KV116", la du merke til egenskapen "rekkefoelge" i resultatet? Se evt. også bildet under den spørringen ovenfor (se rad 17). Nå kan vi faktisk benytte oss av den for å sortere kompetansemålsettene i det endelige resulatatsettet:
+```SPARQL
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select * where { 
+    d:NOR01-06 u:kompetansemaalsett ?kms .
+    ?kms u:tittel ?kmsTittel ;
+         u:rekkefoelge ?kmsR.
+    FILTER(LANG(?kmsTittel)="default")
+}
+ORDER BY ?kmsR
+```
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/cfe6a7d3-6289-4602-9be3-438554fc6b05)<br>
 
 
 
