@@ -29,6 +29,7 @@ Det skal nå se slik ut:<br>
 ![Lim inn spørringen og klikk "Run"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/e5a510d7-91c5-4bf2-924e-a0eaf912b3f1))<br>
 Trykk på knappen "Run", så får du dette resultatet:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/8269106a-bd0f-4404-9108-5ae96738573b)<br>
+<SUP>Den oppmerksomme leser ser at forekomster av ting får prefiksen `d:`. Det er fordi vi har forhåndsdefinert denne prefixen til å være http://psi.udir.no/kl06/ i GraphDB, Workbench for Grep. Vi utdyper dette med prefikser for Grep senere</SUP> 
 
 I denne spørringen er subjektet en variabel vi har kalt opp etter "subjekt", `?s`. Predikatet er `rdf:type`. Vi vil altså liste opp forekomster av en spesifikk type, nemlig den typen vi har spesifisert på objekt-plassen, `u:aarstrinn`. 
 
