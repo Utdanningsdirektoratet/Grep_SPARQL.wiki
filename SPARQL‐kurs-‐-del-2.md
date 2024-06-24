@@ -16,7 +16,7 @@ Da får du dette bildet:<br>
 Neste gang du kommer til denne siden, er det ikke sikkert at du er nødt til å velge repo, og klikke på "SPARQL" i venstremenyen (litt avhengig av nettleser og cookies lokalt hos deg).
 
 
-## Den føsrste spørringen mot Grep
+## Den første spørringen mot Grep
 Skriv spørringen ved å erstatte teksten i det store redigeringsfeltet med teksten med eksempelspørringen i boksen nedenfor.
 ```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
