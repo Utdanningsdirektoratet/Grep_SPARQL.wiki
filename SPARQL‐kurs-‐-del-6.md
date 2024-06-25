@@ -8,7 +8,7 @@
 <img width="800" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Stone_skimming_-Patagonia-9Mar2010.jpg/1280px-Stone_skimming_-Patagonia-9Mar2010.jpg"><br>
 <SUP><a href="https://commons.wikimedia.org/w/index.php?curid=10275490">Av Killy Ridols – Patagonia</a>, CC BY-SA 2.0</SUP>
 
-Det å kaste flyndre på vannet er gøy. Det å kast flyndre med SPARQL er praktisk. VI tar utgangspunkt i denne spørringen:
+Det å kaste flyndre på vannet er gøy. Det å kaste flyndre med SPARQL er praktisk. Vi tar utgangspunkt i denne spørringen:
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -63,7 +63,7 @@ select  * where {
 } ORDER BY ?fagkoder
 ```
 Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av proprties. Derav navnet "Proprty Paths". <br>
-![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png)
+![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png)<br>
 
 Hvis man skulle spørre om de samme uten å bruke Property Path, ville spørringen se slik ut:
 ```sparql
@@ -77,7 +77,8 @@ select  * where {
 ```
 <br><br><br><br>
 
-
+## Oppgave 1: Fra et gitt kompetansemål til utdanningsprogram med property path
+Dette er en litt søkt problemstilling. I hvilket scenario vil vi vite hvilket utdanningsprogram dette kompetansemålet lyder? Men prøv å ta utfordringen. Ta utgangspunkt i kompetansemålet d:KM5652, og end opp med tittelen til utdanningsprogrammet (default-språket).
 
 
 
