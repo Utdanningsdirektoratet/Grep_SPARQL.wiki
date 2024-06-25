@@ -127,7 +127,7 @@ select(COUNT(?f)AS ?a)where{?f a u:fagkode;u:opplaeringsfag/u:kode ?of;?kbl ?bn.
 
 
 ### Negativ konsekvens: Støy i søk, for å liste opp alle properties
-En kanskje negativ konsekvens, er at hvis du vil søke opp alle egenskaper/properties i løsningen, så får du automatisk også opp alle disse egenskapene med "gyldighet-..." i seg. Men etter en høring med brukerne våre, kom vi i felleskap fram til at vi likevel gjør det. Det er viktigere at vi enkelt kan få tak i eventuell gyldighetsinformasjon på koblinger. Derfor – hvis du vil ha et "rent" egenskap/property-resultat, må vi bruke negasjon i spørringen, f.eks på denne måten:
+En kanskje negativ konsekvens av måten vi har valgt å eksponere koder for elementer i disse gyldighet-...-predikatene, er at hvis du vil søke opp alle egenskaper/properties i løsningen, så får du automatisk også opp alle disse predikatene med "gyldighet-..." i seg. Men etter en høring med brukerne våre, kom vi i felleskap fram til at vi likevel gjør det. Det er viktigere at vi enkelt kan få tak i eventuell gyldighetsinformasjon på koblinger på en enkel måte (vi slipper unna med enda et lag med blanke noder). Derfor – hvis du vil ha et "rent" egenskap/property-resultat når vu vil lage en spørring som ber om alle properties, må vi bruke negasjon i spørringen, f.eks på denne måten:
 
 ```sparql
 SELECT DISTINCT ?property
