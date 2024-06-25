@@ -80,6 +80,7 @@ select  * where {
 ## Oppgave 1: Fra et gitt kompetansemål til utdanningsprogram med property path
 Dette er en litt søkt problemstilling. I hvilket scenario vil vi vite hvilket utdanningsprogram dette kompetansemålet lyder? Men prøv å ta utfordringen. Ta utgangspunkt i kompetansemålet d:KM5652, og end opp med tittelen til utdanningsprogrammet (default-språket).
 
-
+Bruk gjerne illustrasjonen øverst på siden <a href="https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Grafer-om-Grep">Grafer om Grep</a> i den andre wikien vår som støtte for å finne stien du skal gå (hva er korteste vei?)
+<br><br><br>
 
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-5"><-- del 5</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-7">del 7 --></a></div>
