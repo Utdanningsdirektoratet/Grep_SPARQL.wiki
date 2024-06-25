@@ -5,7 +5,7 @@
 ---
 
 # Del 6: Property paths - om å kaste flyndre med SPARQL
-<img width="800" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Stone_skimming_-Patagonia-9Mar2010.jpg/1280px-Stone_skimming_-Patagonia-9Mar2010.jpg"><br>
+<img width="500" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Stone_skimming_-Patagonia-9Mar2010.jpg/1280px-Stone_skimming_-Patagonia-9Mar2010.jpg"><br>
 <SUP><a href="https://commons.wikimedia.org/w/index.php?curid=10275490">Av Killy Ridols – Patagonia</a>, CC BY-SA 2.0</SUP>
 
 Det å kaste flyndre på vannet er gøy. Det å kaste flyndre med SPARQL er praktisk. Vi tar utgangspunkt i denne spørringen:
