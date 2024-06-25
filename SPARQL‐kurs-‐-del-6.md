@@ -78,9 +78,30 @@ select  * where {
 <br><br><br><br>
 
 ## Oppgave 1: Fra et gitt kompetansemål til utdanningsprogram med property path
-Dette er en litt søkt problemstilling. I hvilket scenario vil vi vite hvilket utdanningsprogram dette kompetansemålet lyder? Men prøv å ta utfordringen. Ta utgangspunkt i kompetansemålet d:KM5652, og end opp med tittelen til utdanningsprogrammet (default-språket).
+Dette er en litt søkt problemstilling. I hvilket scenario vil vi vite i hvilket utdanningsprogram dette kompetansemålet lyder? Men prøv å ta utfordringen. Ta utgangspunkt i kompetansemålet d:KM5652, og end opp med tittelen til utdanningsprogrammet, og bind det til variabelen `?up` (etter utdanningsprogram). Filtrer så vi kun ser default-språket i resultatet.'
 
-Bruk gjerne illustrasjonen øverst på siden <a href="https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Grafer-om-Grep">Grafer om Grep</a> i den andre wikien vår som støtte for å finne stien du skal gå (hva er korteste vei?)
+Se "[fasit](#fasit-oppgave-1-fra-et-gitt-kompetansem%C3%A5l-til-utdanningsprogram-med-property-path)" nederst på siden.
+
+Bruk gjerne illustrasjonen øverst på siden "<a href="https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Grafer-om-Grep">Grafer om Grep</a>" i den andre wikien vår som støtte for å finne stien av egenskaper du skal gå (hva er korteste vei?). Illustrasjonen er forresten en bra støtte for å se for seg hvordan de viktigste typene i Grep henger sammen. Jeg (Are) bruker den omtrent daglig, og har hengt den opp på hjemmekontoret mitt.
 <br><br><br>
 
+## Oppsummering, del 6
+Vi har vært igjennom et triks vi kan bruke for å effektivisere enkelte spørringssituasjoner der vi vil ha et subjekt på den ene siden, og via flere ledd med predikater, ende opp med et objekt i den andre enden av datamodellen. Property paths er et nyttig hjelpemiddel i så måte, og fortjener derfor en egen del i dette kurset.
+
+I den neste delen skal vi bevege oss inn i de mørkeste avkroker av Grep. Vi skal inn i det skjulte. Det skal handle om å finne fram i det som i RDF kalles blanke noder (bNodes).
+
+<br><br><br>
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-5"><-- del 5</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-7">del 7 --></a></div>
+<br><br><br>
+
+## Fasit, oppgave 1: Fra et gitt kompetansemål til utdanningsprogram med property path
+I denne oppgaven, tvang jeg deg til hele 5 fiskesprett når du skulle kaste flyndre med proprty path (en sti med egenskaper). Her er et forslag til løsning på oppgaven:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select distinct * where { 
+	d:KM5652 u:tilhoerer-kompetansemaalsett/u:etter-fag/u:programomraader-referanse/u:utdanningsprogram-referanse/u:tittel ?up .
+    FILTER (LANG(?up)="default")
+}
+```
+
