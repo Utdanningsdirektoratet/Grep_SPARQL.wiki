@@ -4,7 +4,7 @@
 # Søk i Grep ved hjelp av SPARQL
 Dette kurset er tenkt som en innføring i SPARQL, nok til å kunne være noenlunde selvhjulpen til å kunne søke i Grep-data ved hjelp av Greps SPARQL-grensesnitt.
 
-SPARQL (SPARQL Protocol and RDF Query Language) er et språk som brukes til å forespørre og manipulere data som er lagret i RDF (Resource Description Framework) format. Sengelektyre: [W3C Recommendation: SPARQL Query Language for RDF](https://www.w3.org/TR/rdf-sparql-query/) :nerd_face: 
+SPARQL (**SPARQL** **P**rotocol **a**nd **R**DF **Q**uery **L**anguage) er et språk som brukes til å forespørre og manipulere data som er lagret i RDF (**R**esource **D**escription **F**ramework) format. Sengelektyre: [W3C Recommendation: SPARQL Query Language for RDF](https://www.w3.org/TR/rdf-sparql-query/) :nerd_face: 
 
 > Spørringene i kurset kjøres her:<br>
 > https://sparql-beta-data.udir.no/sparql <br>
