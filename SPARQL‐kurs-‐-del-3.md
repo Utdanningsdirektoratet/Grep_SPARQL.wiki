@@ -113,6 +113,15 @@ select *  where {
 ```
 Da får vi ingen treff. Det er fordi hele spørre-grafen må være sann for at vi skal få noe resultat. Det er ikke sant at vi har en tittel på bokmål OG en kortform på nordsamisk.
 
+
+
+
+
+
+
+
+
+
 ### Øvelse 1: Gi meg tittelen på nordsamisk og kortformen på bokmål for MUS02-02
 Læreplanen `d:MUS02-02` - finn nordsamisk tittel og kortform for denne ved hjelp av det du kan fra del 2 og 3.<br>
 Se [fasit](#fasit-øvelse-1-gi-meg-tittelen-på-nordsamisk-og-kortformen-på-bokmål-for-mus02-02) nederst på siden
@@ -276,7 +285,18 @@ LIMIT 100
 
 > Hvis du finner ressurser på nettet som handler om regex, så kan du prøve deg fram her. Du vil da finne at noen av dem er skrevet i en annen kontekst (utenfor SPARQL, og utenfor GrpahDB), så kanskje de ikke kan overføres direkte hit. Men hovedprinsippene i regex skal kunne fungere. Jeg vil uansett love deg at timene vil fly. Definitivt et eget kaninhull...
 
-<br><br>
+<br><br><br>
+
+## Oppsummering, del 3
+I denne delen har vi tatt for oss en munnfull. Det kan hende du må gå igjennom noe av dette flere ganger før det sitter. Vi har sett på<br>
+- språk, og hvordan språkversjonerte strenger er løst i SPARQL
+- filtrering på språk i tekststrenger
+  - hvordan vi kan lage en filter-blokk for alle filtrene i spørrignen
+- regex (og her har vi bare så vidt skrapt i overflaten)
+
+Det er ganske viktig at denne delen sitter sånn noenlunde når vi nå går over i neste del. Den handler om å ha flere baller i lufta samtidig (uten at de faller ned). Alle spørringene så langt har handlet om spørringer som tar utgangspunkt i ett subjekt (én ball). Det vi skal gjøre videre er, med utgangspunkt i det første subjektet, få en ball til til å sprette opp, og kanskje enda en...
+
+<br><br><br>
 
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-2"><-- del 2</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-4">del 4 --></a></div>
 
