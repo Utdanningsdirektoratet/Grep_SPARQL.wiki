@@ -104,4 +104,7 @@ select distinct * where {
     FILTER (LANG(?up)="default")
 }
 ```
+Og resultatet er ganske enkelt:<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/5b4296cd-f9e1-4a2d-b964-064ab1b36bfb)
+
 
