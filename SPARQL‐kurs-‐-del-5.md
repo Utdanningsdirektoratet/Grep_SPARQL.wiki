@@ -161,7 +161,9 @@ Vi tar det linje for linje, trinn for trinn etter SELECT:<br>
 1. og vi sorterer etter `?sorteringskode`
 1. `OFFSET 720`: ...og vi hopper i resultatsettet så resultatet begynner fra linje 721, slik at vi lett finner igjen Norsk-planene fra forklaringene over.
 
-Da ser vi at NOR01-06 kommer etter NOR1-05.
+Da ser vi at NOR01-06 kommer etter NOR1-05.<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/f08a58d8-0435-4e17-8372-b5b5ce83e053)<br>
+
 
 
 Denne delen har ikke oppgaver, men her er det stoff nok til å prøve seg fram med egne eksempler. 
