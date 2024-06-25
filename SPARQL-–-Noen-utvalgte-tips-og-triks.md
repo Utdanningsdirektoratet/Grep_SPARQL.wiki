@@ -323,7 +323,7 @@ select  * where {
     FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
 } ORDER BY ?gyldigFra
 ```
-Her har vi tatt med gyldig fra-dato slik at vi kan sortere (`ORDER BY`) kronologisk etter ?gyldigFra. Vi får da hele rekken med erstatter-relasjoner med utgangspunkt i NOR01-06. Vi har kastet flyndre fra NOR01-05...
+Her har vi tatt med gyldig fra-dato slik at vi kan sortere (`ORDER BY`) kronologisk etter ?gyldigFra. Vi får da hele rekken med erstatter-relasjoner med utgangspunkt i NOR01-06. Vi har kastet flyndre fra NOR01-06...
 Hvis du ikke vil ha med elementet du har tatt utgangspunkt i, erstatter du `*` med `+` i spørringen.
 
 Du kan gjøre samme øvelsen med `u:erstattes-av`. Dette er den samme relasjonen, bare andre veien.
