@@ -12,14 +12,14 @@ Kjør først denne spørringen:
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 
-select *  where { 
+select * where { 
     d:aarstrinn10 u:tittel ?tittel ;
                   u:kortform ?kortform .
 }
 ```
-Da får vi et veldig rart resultat – vi får 9 resultater med kombinasjoner av tittel og kortform med de ulike språk-taggene. Hver rad er sanne "påstander" fordi det for eksempel er sant at `d:aarstrinn10` har en tittel på nynorsk og kortform på bokmål (en av radene i tabellen sier det).
+Da får vi et veldig rart resultat – vi får 9 resultater med kombinasjoner av tittel og kortform med de ulike språk-taggene. Hver rad er sanne, simpelt hen fordi det for eksempel er sant at `d:aarstrinn10` har en tittel på nynorsk og kortform på bokmål (en av radene i tabellen sier det; prøv å finne hvilken).
 
-Vi ser altså at `?tittel` og `kortform` har en alfakrøll med ulike språkkoder etter seg. For eksempel: `u:tittel "Tiende årstrinn"`<SUP>`@default`</SUP>. For det første er dette en tekststreng (fordi teksten er mellom anførselstegn), og for det andre har vi i dataene markert hvilket språk teksten er på.
+Vi ser altså at `?tittel` og `kortform` har en krøllalfa med ulike språkkoder etter seg. For eksempel: `u:tittel "Tiende årstrinn"`<SUP>`@default`</SUP>. For det første er dette en tekststreng (fordi teksten er mellom anførselstegn), og for det andre har vi i dataene markert hvilket språk teksten er på.
 
 > Vi har diktet opp et språk vi har kalt @default i tillegg til @nob (bokmål), @nno (nynorsk) og @sme (nordsamisk). Hvis språket vi spør etter ikke finnes i triplemønsteret du har i spørringen, kan du alltid bruke @default. Det er hovedspråket som du alltid kan bruke som et fallback-språk. Da får du tekststrengen på det språket elementet er fastsatt på. Dette er særlig viktig for læreplaner og tilhørende elementer. Læreplanen kan være fastsatt på bokmål, men ikke oversatt til nynorsk. Hvis du da spør spesifikt etter nynorsk-teksten, vil du ikke få treff. Da er @default bra å ha.
 
@@ -56,9 +56,9 @@ Og får:<br>
 Men la oss se nærmere på filteret vi har brukt.<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/aa07bacc-ec39-4bf9-af47-59f59fc9670d)<br>
 For det første, kaller vi på funksjonen `FILTER`, og filteret vi skriver, er innenfor parentesene som her er markert med grønt.<br>
-Den grønne parentesen starter med `LANG`, som indikerer at det vi vil filtrere på, er språk. RDF har sin måte å indikere at en tekststreng er på et gitt språk, nemlig ved å legge til en "<SUP>@</SUP>" med en språk-kode etter seg. 
+Den grønne parentesen starter med `LANG`, som indikerer at det vi vil filtrere på, er språk. RDF har sin måte å indikere at en tekststreng er på et gitt språk, nemlig ved å legge til en "<SUP>@</SUP>" med en språkkode etter seg. 
 
-> Det finnes egne ISO-standarder for språk-koder
+> Det finnes egne ISO-standarder for språkkoder
 > - <a href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes">ISO 639-1</a>: Kode med to bokstaver som indikerer språk. "no" er norsk, men vi kan også bruke "nb" for bokmål og "nn" for nynorsk. Nordamisk har "se". Lule- og sørsamisk finnes ikke i ISO 639-1.
 > - <a href="https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes">ISO 639-2</a>: Kode med tre bokstaver som indikerer språk. "nor" er norsk, men vi kan også bruke "nob" for bokmål og "nno" for nynorsk. Nordsamisk har "sme", lulesamisk har "smj" og sørsamisk har "sma".
 >
@@ -74,7 +74,7 @@ Filteret i spørringen handler altså om språk (`FILTER(LANG`). Så kan vi se l
 Med andre ord – variabelen `?tittel` skal være av LANG "nob": `LANG(?tittel)="nob"`
 
 ### En bedre måte å håndtere flere filtre
-I stedet for å gjenta `FILTER` for hvert filter, legger vi på et parentes til – et parentes som rommer alle filtrene i spørringen, og hvert filter avsluttes med `&&`, unntatt den siste:<br>
+Hvis vi i spørringen har flere filtre, kan vi i stedet for å gjenta `FILTER` for hvert filter, legge på et parentes til – et parentes som rommer alle filtrene i spørringen, og hvert filter avsluttes med `&&`, unntatt den siste:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/1291b3c8-0353-4de7-a521-4486d8846c89)<br>
 Da ser spørringen slik ut:
 ```SPARQL
@@ -146,13 +146,13 @@ select ?tittelBokmaal ?kortformBokmaal ?tittelNordsamisk ?kortformNordsamisk whe
 ```
 Bruk gjerne litt tid på å se nøye på hva vi faktisk ber om i selve spørringene, og se det i sammenheng med de ulike filtrene.
 
-En annen måte å gjøre dette på, er ved å bruke en konstruksjon som kalles `BIND` (med bl.a. BIND-IF-setninger), men det blir i en senere del.
+En annen måte å gjøre dette på, er ved å bruke en funksjon som kalles `BIND` (med bl.a. BIND-IF-setninger), men det blir i en senere del.
 
 <br><br><br>
 ## Regex: Regular expression (regulært uttrykk)
-Regex er et ganske stort felt innen programmering, så vi skal ikke prøve en gang å gi en uttømmende innføring. Vi vil her bare gi noen tips og triks som vi av erfaring med hell kan bruke i spørringer mot Grep. Med regex kan vi f.eks. finne alle strenger som begynner eller slutter på en bokstav eller frase, eller f.eks. hoppe til det 4. tegnet (forfra eller bakfra) i en streng, og søke derfra. Dette kan være ganske nyttig i flere sammenhenger.
+Regex er et ganske stort felt innen programmering, så vi skal ikke prøve en gang å gi en uttømmende innføring. Vi vil her bare gi noen tips og triks som vi av erfaring kan bruke i spørringer mot Grep. Med regex kan vi f.eks. finne alle strenger som begynner eller slutter på en bokstav eller frase, eller f.eks. hoppe til det 4. tegnet (forfra eller bakfra) i en streng, og søke derfra. Dette kan være ganske nyttig i flere sammenhenger.
 
-La oss begynne med det aller enkleste – å finne en match på en streng vi angir i regex-filteret. Vi vil finne alle `?o` som inneholder "Musihka oahppoplána sámegillii", der predikatet er `u:tittel` og avsløre hvilke subjekter dette gjelder.
+La oss begynne med det aller enkleste – å finne en match på en streng vi angir i regex-filteret. Vi vil finne alle `?o` som inneholder "Musihka oahppoplána sámegillii", der predikatet er `u:tittel` og så avsløre hvilke subjekter dette gjelder.
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
