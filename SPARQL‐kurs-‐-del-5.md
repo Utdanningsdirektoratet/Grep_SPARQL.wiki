@@ -296,6 +296,15 @@ Dette er noen av de mest brukte funksjonene du kan bruke i BIND-instruksjonen i 
 
 Denne delen har ikke oppgaver, men her er det stoff nok til å prøve seg fram med egne eksempler. 
 
+<br><br>
+
+## Oppsummering, Del 5
+Denne delen av kurset er tenkt som et oppslagsverk for BIND-instruksjonen i SPARQL. Vi har vært innom hvordan BIND brukes for å tildele verdier til nye variabler, og hvordan dette kan brukes sammen med funksjoner som IF, CONCAT og SUBSTR for å manipulere og analysere data. Praktiske eksempler illustrerer hvordan BIND kan tilpasses ulike behov. Målet er å gi deg en verktøykasse med eksempler du kan eksperimentere med i dine egne SPARQL-spørringer.
+
+I den neste delen skal vi også inn i en litt kompleks verden i SPARQL, nemlig blanke noder.
+
+
+
 <br><br><br>
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-4"><-- del 4</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-6">del 6 --></a></div>
 
