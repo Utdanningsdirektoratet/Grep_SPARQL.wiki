@@ -165,6 +165,134 @@ Da ser vi at NOR01-06 kommer etter NOR1-05.<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/f08a58d8-0435-4e17-8372-b5b5ce83e053)<br>
 
 
+## Andre funksjoner BIND kan ha:
+Her er en liste over noen vanlige funksjoner som kan brukes innenfor BIND-instruksjonen i SPARQL. Disse funksjonene hjelper deg med å utføre forskjellige operasjoner på dataene dine. Vi har delt dem inn i kategorier, og vi tar også med de vi har vært innom:
+
+### Strengfunksjoner
+**CONCAT:** Setter sammen flere strenger til én streng.
+```SPARQL
+BIND(CONCAT(?firstName, " ", ?lastName) AS ?fullName)
+```
+**STRLEN:** Returnerer lengden på en streng.
+```SPARQL
+BIND(STRLEN(?str) AS ?length)
+```
+**UCASE:** Konverterer en streng til store bokstaver.
+```SPARQL
+BIND(UCASE(?str) AS ?upperCase)
+```
+**LCASE:** Konverterer en streng til små bokstaver.
+```SPARQL
+BIND(LCASE(?str) AS ?lowerCase)
+```
+
+**SUBSTR:** Henter en delstreng fra en streng.
+```SPARQL
+BIND(SUBSTR(?str, 1, 3) AS ?substring)
+```
+
+**REPLACE:** Erstatter deler av en streng med en annen streng.
+```SPARQL
+BIND(REPLACE(?str, "old", "new") AS ?newStr)
+```
+
+
+### Matematiske funksjoner
+**+, -, *, /:** Utfører grunnleggende matematiske operasjoner.
+```SPARQL
+BIND(?a + ?b AS ?sum)
+BIND(?a - ?b AS ?difference)
+BIND(?a * ?b AS ?product)
+BIND(?a / ?b AS ?quotient)
+```
+
+**ABS:** Returnerer den absolutte verdien av et tall.
+```SPARQL
+BIND(ABS(?number) AS ?absoluteValue)
+```
+
+**CEIL:** Returnerer det minste heltallet som er større enn eller lik et tall.
+```SPARQL
+BIND(CEIL(?number) AS ?ceiling)
+```
+
+**FLOOR:** Returnerer det største heltallet som er mindre enn eller lik et tall.
+```SPARQL
+BIND(FLOOR(?number) AS ?floor)
+```
+
+**ROUND:** Avrunder et tall til nærmeste heltall.
+```SPARQL
+BIND(ROUND(?number) AS ?rounded)
+```
+
+### Datofunksjoner
+**NOW:** Returnerer dagens dato og tid.
+```SPARQL
+BIND(NOW() AS ?currentDate)
+```
+
+**YEAR:** Returnerer året fra en dato.
+```SPARQL
+BIND(YEAR(?date) AS ?year)
+```
+
+**MONTH:** Returnerer måneden fra en dato.
+```SPARQL
+BIND(MONTH(?date) AS ?month)
+```
+
+**DAY:** Returnerer dagen fra en dato.
+```SPARQL
+BIND(DAY(?date) AS ?day)
+```
+
+**HOURS, MINUTES, SECONDS:** Returnerer timer, minutter og sekunder fra en dato.
+```SPARQL
+BIND(HOURS(?dateTime) AS ?hours)
+BIND(MINUTES(?dateTime) AS ?minutes)
+BIND(SECONDS(?dateTime) AS ?seconds)
+```
+
+
+### Logiske funksjoner
+IF: Evaluerer en betingelse og returnerer én verdi hvis betingelsen er sann, og en annen verdi hvis betingelsen er falsk.
+```SPARQL
+BIND(IF(?age > 18, "Adult", "Minor") AS ?status)
+```
+
+**COALESCE:** Returnerer den første ikke-null verdien fra en liste med argumenter.
+```SPARQL
+BIND(COALESCE(?optionalValue, "DefaultValue") AS ?value)
+```
+
+**EXISTS / NOT EXISTS:** Sjekker om et mønster eksisterer eller ikke eksisterer.
+```SPARQL
+BIND(EXISTS { ?s ?p ?o } AS ?exists)
+```
+
+### Andre funksjoner
+**IRI:** Konstruerer en IRI fra en streng.
+```SPARQL
+BIND(IRI(?uriString) AS ?iri)
+```
+
+**STR:** Konverterer en IRI til en streng.
+```SPARQL
+BIND(STR(?iri) AS ?str)
+```
+
+**LANG:** Returnerer språktaggen for en tekstverdi.
+```SPARQL
+BIND(LANG(?label) AS ?language)
+```
+
+**DATATYPE:** Returnerer datatype-IRI for en verdi.
+```SPARQL
+BIND(DATATYPE(?value) AS ?dataType)
+```
+
+Dette er noen av de mest brukte funksjonene du kan bruke i BIND-instruksjonen i SPARQL. Ved å kombinere BIND med disse funksjonene, kan du utføre komplekse datamanipuleringer og få de nøyaktige resultatene du trenger i ulike situasjoner.
 
 Denne delen har ikke oppgaver, men her er det stoff nok til å prøve seg fram med egne eksempler. 
 
