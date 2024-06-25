@@ -106,7 +106,7 @@ select * where {
 ```
 Ville vi ikke fått treff, fordi begge mønstrene må tilfredsstilles for at vi skal få treff. Det slipper vi å ta hensyn til når vi bruker valgfrie mønstre. Vi bruker dem kun når vi må, for spørringene kan fort bli unødvendig tunge å kjøre om vi overdriver bruken.
 
-Denne siden er ikke ferdig
+Denne siden er ikke ferdig, men vi er i ferd med å avrunde...
 
 
 
