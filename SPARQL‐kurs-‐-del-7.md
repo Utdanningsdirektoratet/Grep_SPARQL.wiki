@@ -9,7 +9,7 @@
 
 Grunnen til at vi kaller dataene i en triple store for en graf, er at når vi gjør spørringer, så beveger vi oss fra node til node via noen kanter (engelsk "node" og "edge"). Dette er begreper vi kanskje kjenner igjen fra grafteori i matematikk. Faktisk er det slik at SPARQL i stor grad er bygd på grafteori, så om dette er et tema du er god på, er det en god ballast når vi i SPARQL går fra node til node i grafen til Grep. 
 
-> For de som virkelig trenger et kaninhull å dykke ned i, vil jeg anbefale [Prof. Dr. Harald Sack](https://www.fiz-karlsruhe.de/en/forschung/lebenslauf-prof-dr-harald-sack) fra FIZ Karlsruhe – Leibniz Institute for Information Infrastructure, som har laget et par foredragsserier på Youtube som kan anbefales i så henseende: - [Linked Data Engenering (Semantic Web) OpenHPI](https://www.youtube.com/playlist?list=PLoOmvuyo5UAfY6jb46jCpMoqb-dbVewxg) (45 videoer fra 2019). Her er det mye SPARQL-algebra. Men det var grafteori, generelt. Nå handler det om blanke noder:
+> For de som virkelig trenger et kaninhull å dykke ned i, vil jeg anbefale Professur fur Wissensbasierte Systeme, Markus Krötzsch fra Technische Universität Dresden som blant annet delt denne spillelisten: [Knowledgde Graphs (lecture)](https://www.youtube.com/playlist?list=PLar5iR7mhb4dJHDSjmeo6W7HomHBSZf9t) (33 videoer, februar 2021). Her er det mye SPARQL-algebra. Nok om grafteori generelt – nå handler det om blanke noder:
 
 <img width="600" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/graf_lp-fagkode.png">
 
