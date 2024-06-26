@@ -1,4 +1,4 @@
-> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs#Innhold)
 
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-1"><-- del 1</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-3">del 3 --></a></div>
 
