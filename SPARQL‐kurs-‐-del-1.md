@@ -4,7 +4,7 @@
   </details> -->
 > Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)
 
-<div align="center"><a href="SPARQL%E2%80%90kurs"><-- Forsiden</a>&nbsb;&anbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-2">del 2 --></a></div>
+<div align="center"><a href="SPARQL%E2%80%90kurs"><-- Forsiden</a>&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-2">del 2 --></a></div>
 
 ---
 
@@ -241,7 +241,7 @@ For eksempel ser vi at vi kan ha flere grafmønstre i et spørringsmønster ("Gr
 ## Oppsummering, del 1
 Til nå har vi prøvd å forklare hva SPARQL er ved hjelp av noen fiktive eksempler. I [del 2](SPARQL‐kurs,-del-2) skal vi gå til Greps SPARQL-tjneneste og kjøre noen innledende spørringer for gjøre oss kjent med hva vi kan finne i Grep<a href="#*1">*<SUP>1</SUP></a>, samtidig som vi repeterer og øver på spørringer som ligner på de i denne innledende delen.
 
-<div align="center"><a href="SPARQL%E2%80%90kurs"><-- Forsiden</a>&nbsb;&anbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-2/">del 2 --></div>
+<div align="center"><a href="SPARQL%E2%80%90kurs"><-- Forsiden</a>&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-2">del 2 --></a></div>
 
 --- 
 
