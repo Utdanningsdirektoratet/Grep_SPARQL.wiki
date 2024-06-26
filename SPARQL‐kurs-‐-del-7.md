@@ -39,7 +39,7 @@ Men i praksis, siden dataene finnes der bak klammene, slik:
     ?person ex:harAdresse _:address .
     _:bNode123 ex:gate "Hovedgata" .
 ```
-Men likevel ikke slik, fordi vi ikke kan bruke den blanke node-IDen (se subjektet i 2. linje) i en spørring
+Men likevel ikke slik, fordi vi ikke kan bruke den blanke node-IDen som en referanse i en spørring (se subjektet i 2. linje).
 
 Legg spesielt merke til prefiksen `_:`. Det er måten RDF lager et midlertidig holdepunkt, som ikke er en URI, men som likevel kan holde på informasjonen bak den blanke noden under kjøringen av spørringen.
 
@@ -71,7 +71,7 @@ Med andre ord – fagkoden AKT2002 sin kobling til opplæringsfaget AKT2Z02 er g
 
 Vi har skrevet en egen artikkel i wikien som handler om dette: [[Blanke noder for gyldighetsinformasjon i referanseobjekter]]. Les denne og kom tilbake.
 
-Et annet triks, er å putte det vi kjenner til er egenskaper vi forventer bak de blanke nodene inni et klammeparentes, slik:
+Et annet triks, er å putte det vi vet er egenskaper som vi forventer bak de blanke nodene inni et klammeparentes, slik:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
