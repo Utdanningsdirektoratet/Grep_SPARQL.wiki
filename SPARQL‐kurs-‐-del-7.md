@@ -127,7 +127,7 @@ select * where {
 ...ville vi ikke fått treff, fordi begge mønstrene må tilfredsstilles for at vi skal få treff. Det slipper vi å ta hensyn til når vi bruker valgfrie mønstre. Vi bruker dem kun når vi må, for spørringene kan fort bli unødvendig tunge å kjøre om vi overdriver bruken. 
 
 Men prøv den med `d:MAT1001`. Da får du flere treff. Dette illustrerer viktigheten av å tenke på hva vi faktisk ber om i en spørring.
-
+<br><br><br>
 ## Oppsummering
 I denne delen har vi sett på hva blanke noder er, og hvordan disse brukes i Grep. Vi har også brukt andre deler av wikien vår for å dykke ned i temaet.
 
