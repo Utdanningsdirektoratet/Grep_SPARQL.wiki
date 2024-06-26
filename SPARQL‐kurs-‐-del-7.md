@@ -5,6 +5,8 @@
 ---
 
 # Del 6: Blanke noder
+> Denne delen handler om to forskjellige ting; blanke noder og valgfrie mønstre (`OPTIONAL`). Disse to tingene har ikke noe med hverandre å gjøre, men vi kom tilfeldigvis til å trenge OPTIONAL i en av spørringene underveis.
+
 Grunnen til at vi kaller dataene i en triple store for en graf, er at når vi gjør spørringer, så beveger vi oss fra node til node via noen kanter (engelsk "node" og "edge"). Dette er begreper vi kanskje kjenner igjen fra grafteori i matematikk.<br>
 <img width="600" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/graf_lp-fagkode.png"><br>
 Rundingene i illustrasjonen representerer noen noder i en del av den store grafen som utgjør Grep. Strekene imellom dem representerer kantene (pilene er bare noe ekstrainformasjon vi har lagt på for å vise hvilken retning relasjonen mellom de ulike nodene har (dvel ved det foreløpig). La oss ta grafen `u:fagkode u:opplaeringsfag u:opplaeringsfag` (tilfeldigvis har predikatet og objektet samme navn). Her er nodene og kantene i grafen godt synlig. Men i realiteten er det slik at relasjonen mellom en gitt fagkode og et opplæringsfag har det vi kaller "gyldighet for koblingen". Koblingen er gyldig fra/til en gitt dato. Det er ikke mulig å uttrykke med bare en triple. Derfor må vi ty til noe som i RDF kalle blanke noder.
