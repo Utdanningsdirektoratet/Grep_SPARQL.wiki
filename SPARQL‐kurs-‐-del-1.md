@@ -2,7 +2,7 @@
   <summary></summary>
   
   </details> -->
-> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs)
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs#Innhold)
 
 <div align="center"><a href="SPARQL%E2%80%90kurs"><-- Forsiden</a>&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-2">del 2 --></a></div>
 
