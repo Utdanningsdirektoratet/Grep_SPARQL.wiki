@@ -68,10 +68,11 @@ Som faktisk gir:<br>
 
 Med andre ord – fagkoden AKT2002 sin kobling til opplæringsfaget AKT2Z02 er gyldig fra 01.08.2007 og til 31.07.2015.
 
+Merk deg hele strengen som begynner med "_:". Hvis du gjør samme spørring senere i dag, eller i morgen, vil denne strengen ikke være lik. Det er en midlertidig "referanse" som oppstår når du vil ha fram det som er bak den blanke noden.
 
-Vi har skrevet en egen artikkel i wikien som handler om dette: [[Blanke noder for gyldighetsinformasjon i referanseobjekter]]. Les denne og kom tilbake.
+Jeg har skrevet en egen artikkel i wikien som handler om blanke noder i Grep: [[Blanke noder for gyldighetsinformasjon i referanseobjekter]]. Les denne og kom tilbake. Se på det som en del av kurset.
 
-Et annet triks, er å putte det vi vet er egenskaper som vi forventer bak de blanke nodene inni et klammeparentes, slik:
+Et annet triks, er å putte inni et klammeparentes det vi vet er egenskaper som vi forventer bak de blanke nodene, slik:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -110,7 +111,22 @@ select * where {
     FILTER REGEX(str(?p), "gyldighet-", "i")
 } 
 ```
-...ville vi ikke fått treff, fordi begge mønstrene må tilfredsstilles for at vi skal få treff. Det slipper vi å ta hensyn til når vi bruker valgfrie mønstre. Vi bruker dem kun når vi må, for spørringene kan fort bli unødvendig tunge å kjøre om vi overdriver bruken.
+...eller slik (som er det samme som over):
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+select * where { 
+    d:MAT0016 ?p [
+        u:gyldig-fra ?gyldigFra ;
+        u:gyldig-til ?gyldigTil 
+        ]
+    FILTER REGEX(str(?p), "gyldighet-", "i")
+} 
+```
+
+...ville vi ikke fått treff, fordi begge mønstrene må tilfredsstilles for at vi skal få treff. Det slipper vi å ta hensyn til når vi bruker valgfrie mønstre. Vi bruker dem kun når vi må, for spørringene kan fort bli unødvendig tunge å kjøre om vi overdriver bruken. 
+
+Men prøv den med `d:MAT1001`. Da får du flere treff. Dette illustrerer viktigheten av å tenke på hva vi faktisk ber om i en spørring.
 
 ## Oppsummering
 I denne delen har vi sett på hva blanke noder er, og hvordan disse brukes i Grep. Vi har også brukt andre deler av wikien vår for å dykke ned i temaet.
