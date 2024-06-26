@@ -1,0 +1,1 @@
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs#Innhold)
