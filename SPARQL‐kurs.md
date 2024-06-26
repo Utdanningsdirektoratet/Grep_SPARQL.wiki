@@ -35,14 +35,16 @@ SPARQL (**SPARQL** **P**rotocol **a**nd **R**DF **Q**uery **L**anguage) er et sp
   - [BIND SUBSTR](SPARQL%E2%80%90kurs-%E2%80%90-del-5#bind-substr)
   - [Andre funkjoner BIND kan ha](SPARQL%E2%80%90kurs-%E2%80%90-del-5#andre-funksjoner-bind-kan-ha)
 - **[Del 6: Property paths - om å kaste flyndre/fiskesprett med SPARQL](SPARQL%E2%80%90kurs-%E2%80%90-del-6)**
-
+- **[Del 7: Blanke noder og valgfrie mønstre (OPTIONAL)](SPARQL%E2%80%90kurs-%E2%80%90-del-7)**
+  - [Hva er blanke noder?](SPARQL%E2%80%90kurs-%E2%80%90-del-7#hva-er-blanke-noder)
+  - [Valgfrie mønstre (OPTIONAL)](SPARQL%E2%80%90kurs-%E2%80%90-del-7#valgfrie-m%C3%B8nstre-optional)
 <!--
-- [Del 7: ](SPARQL%E2%80%90kurs-%E2%80%90-del-7)
-- [Del 8: ](SPARQL%E2%80%90kurs-%E2%80%90-del-8)
-- [Del 9: ](SPARQL%E2%80%90kurs-%E2%80%90-del-9)
-- [Del 10: ](SPARQL%E2%80%90kurs-%E2%80%90-del-10)
-- [Del 11: ](SPARQL%E2%80%90kurs-%E2%80%90-del-11)
-- [Del 12: ](SPARQL%E2%80%90kurs-%E2%80%90-del-12)
-- [Del 13: ](SPARQL%E2%80%90kurs-%E2%80%90-del-13)
-- [Del 14: ](SPARQL%E2%80%90kurs-%E2%80%90-del-14)
+
+- **[Del 8: ](SPARQL%E2%80%90kurs-%E2%80%90-del-8)**
+- **[Del 9: ](SPARQL%E2%80%90kurs-%E2%80%90-del-9)**
+- **[Del 10: ](SPARQL%E2%80%90kurs-%E2%80%90-del-10)**
+- **[Del 11: ](SPARQL%E2%80%90kurs-%E2%80%90-del-11)**
+- **[Del 12: ](SPARQL%E2%80%90kurs-%E2%80%90-del-12)**
+- **[Del 13: ](SPARQL%E2%80%90kurs-%E2%80%90-del-13)**
+- **[Del 14: ](SPARQL%E2%80%90kurs-%E2%80%90-del-14)**
 -->
