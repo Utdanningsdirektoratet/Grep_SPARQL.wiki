@@ -29,12 +29,12 @@ SPARQL (**SPARQL** **P**rotocol **a**nd **R**DF **Q**uery **L**anguage) er et sp
   - [Regex: Regular expression (regulært uttrykk)](SPARQL%E2%80%90kurs-%E2%80%90-del-3#regex-regular-expression-regul%C3%A6rt-uttrykk)
 - **[Del 4: Flere baller i lufta](SPARQL%E2%80%90kurs-%E2%80%90-del-4/)**
   - [Vi traverserer](SPARQL%E2%80%90kurs-%E2%80%90-del-4/#vi-traverserer)
-- [Del 5: Instruksjonen BIND og dens funksjoner](SPARQL%E2%80%90kurs-%E2%80%90-del-5)
+- **[Del 5: Instruksjonen BIND og dens funksjoner](SPARQL%E2%80%90kurs-%E2%80%90-del-5)**
   - [BIND IF](SPARQL%E2%80%90kurs-%E2%80%90-del-5#bind-if)
   - [BIND CONCAT](SPARQL%E2%80%90kurs-%E2%80%90-del-5#bind-concat)
   - [BIND SUBSTR](SPARQL%E2%80%90kurs-%E2%80%90-del-5#bind-substr)
   - [Andre funkjoner BIND kan ha](SPARQL%E2%80%90kurs-%E2%80%90-del-5#andre-funksjoner-bind-kan-ha)
-- [Del 6: Property paths - om å kaste flyndre/fiskesprett med SPARQL](SPARQL%E2%80%90kurs-%E2%80%90-del-6)
+- **[Del 6: Property paths - om å kaste flyndre/fiskesprett med SPARQL](SPARQL%E2%80%90kurs-%E2%80%90-del-6)**
 
 <!--
 - [Del 7: ](SPARQL%E2%80%90kurs-%E2%80%90-del-7)
