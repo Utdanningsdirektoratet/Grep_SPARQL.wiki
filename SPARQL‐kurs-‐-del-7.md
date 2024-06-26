@@ -106,43 +106,17 @@ select * where {
 ```
 ...ville vi ikke fått treff, fordi begge mønstrene må tilfredsstilles for at vi skal få treff. Det slipper vi å ta hensyn til når vi bruker valgfrie mønstre. Vi bruker dem kun når vi må, for spørringene kan fort bli unødvendig tunge å kjøre om vi overdriver bruken.
 
-Denne siden er ikke ferdig, men vi er i ferd med å avrunde...
+## Oppsummering
+I denne delen har vi sett på hva blanke noder er, og hvordan disse brukes i Grep. Vi har også brukt andre deler av wikien vår for å dykke ned i temaet.
+
+Deretter, i jakten på noen blanke noder, fikk vi bruk for "valgfrie mønstre" i SPARQL, og vi gikk igjennom hvordan disse brukes.
+
+Når du bruker data fra Grep via SPARQL, kan det være en grei huskeregel å sjekke om referansen fra et element til et annet har en predikat som heter noe med "gyldighet-..." og som berører den referansen du bruker. F.eks. har fagkoden "AKT2002" et predikat som heter `u:opplaeringsfag`, men så ser vi også at den har et predikat som heter `u:gyldighet-opplaeringsfag-AKT2Z02` (altså det samme som selve koblingen, bare med `-` etterfulgt av koden til det koblede elementet. Da vet vi at koblingen `d:AKT2002 u:opplaeringsfag d:AKT2Z02` er en kobling som som har gyldighetsinformasjon som vi kanskje må ta hensyn til.
+
+Denne delen har ingen oppgaver, men prøv de ulike spørringene på denne siden (og de i artikkelen om blanke noder og gyldighetsinformasjon) selv, og studer dem.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<br><br><br>
 
 
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-6"><-- del 6</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-8">del 8 --></a></div>
