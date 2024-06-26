@@ -14,6 +14,7 @@ SPARQL (**SPARQL** **P**rotocol **a**nd **R**DF **Q**uery **L**anguage) er et sp
 >
 > Men alt dette kommer vi tilbake til...
 
+Bruk resten av denne siden som en innholdsfortegnelse, og start med del 1. Hver side har en lenke øverst og nederst hvor du kan bla frem og tilbake, men øverst også en lenke til denne siden.
 
 ## Innhold
 - **[Del 1: Hva er SPARQL](SPARQL%E2%80%90kurs-%E2%80%90-del-1)**
