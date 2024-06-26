@@ -146,7 +146,7 @@ OFFSET 720   # bare for at vi lett finner igjen NOR01-eksemplene i resultatet
 ```
 Vi tar det linje for linje, trinn for trinn etter SELECT:<br>
 1. Alt inni det tomme/anonyme arrayet `[]` som er opplæringsfag
-1. som har `u:laereplan-referanse` vi binder til variabelen ?lp .
+1. og som har `u:laereplan-referanse`, binder vi til variabelen ?lp .
 1. Vi slår opp disse læreplanene i `?lp` og henter koden `?kode`
 1. og henter dennes tittel
 1. og grep-type (som enten er `u:laereplan` eller `u:laereplan_lk20`
