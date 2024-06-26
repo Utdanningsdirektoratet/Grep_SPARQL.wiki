@@ -1,6 +1,6 @@
 > Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs#Innhold)
 
-
+Denne siden er bare påbegynt, og jeg har foreløpig bare samlet opp og laget noen spørringer som handler om COUNT, altså ulike måter å telle ting i SPARQL. 
 
 Antall tripler i hele Grep
 ```SPARQL
