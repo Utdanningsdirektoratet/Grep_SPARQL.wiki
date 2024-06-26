@@ -17,7 +17,7 @@ Rundingene i illustrasjonen over representerer noen noder i en del av den store 
 
 Her er et eksempel på en blank node i Grep:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/928ac5ad-8808-4814-a781-4e845e61e935)<br>
-<SUP>Vi ser at det er en blank node fordi den begynner med `_:`</SUP>
+<SUP>Vi ser at det er en blank node fordi den begynner med `_:`. Les den som en "tom prefiks".</SUP>
 
 La oss rygge tilbake noen steg:
 
