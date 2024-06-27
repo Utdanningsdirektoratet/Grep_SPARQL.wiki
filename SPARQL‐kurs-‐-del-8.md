@@ -197,7 +197,12 @@ I den siste spørringen innfører vi egentlig også to nye ting; delspørringer 
 Se "[fasit](#fasit-oppgave-2)" nederst på siden.
 
 
+<br><br>
 
+## Oppsummering del 8
+I denne delen har sett og øvd på hvordan vi kan bruke aggregeringsfunksjonen COUNT for å telle ting i Grep. Vi har også brukt COUNT med grupperinger for å telle antall forekomster noe pr. gruppe ved hjelp av `GROUP BY`.
+
+I den neste delen skal vi gå inn på delspørringer generelt, og vi skal se på UNION spesielt. Det er en operator som brukes for å kombinere resultatene av to eller flere mønstre i én spørring.
 
 
 
