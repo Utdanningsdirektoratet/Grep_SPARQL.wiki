@@ -1,6 +1,10 @@
 > Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs#Innhold)
 
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-8"><-- del 8</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-10">del 10 --></a></div>
+<br><br>
+
+**Denne siden er under arbeid**
+<br><br>
 
 ---
 
@@ -95,12 +99,75 @@ Begge teknikkene er nyttige i SPARQL for å hente og manipulere data på forskje
 
 
 ## Vi bruker UNION i Grep
+Vi slår til med en spørring med mange UNION-deler, og om ønskelig, er det bare å bygge på. Denne spørringen handler om å søke etter et ord eller streng i multiple tekststrenger, knyttet til læreplanene (LK20). Hver UNION-del handler om å binde en spesifikk tekststreng til en felles variabel `?soeketekst`. Det kan vøre tittelen til kompetansemål, beskrivelsen til et kjerneelement osv. Les spørringen nøye og se hva den gjør i UNION. Hva er forskjellig, og hva er likt (og hvorfor). Søketeksten ser du i filteret nederst i spørringen "respekt" (som du kan bytte ut med noe annet):
+```SPARQL
+PREFIX u:<http://psi.udir.no/ontologi/kl06/>
+PREFIX d:<http://psi.udir.no/kl06/>
+SELECT DISTINCT ?soeketekst ?type ?lpTittel WHERE {
+    {
+        ?kompetansemaal a u:kompetansemaal_lk20 ;
+                        u:tittel ?soeketekst ;
+                        u:kode ?kode ;
+                        u:grep-type ?type ;
+                        u:tilhoerer-laereplan ?lp ;
+                        u:tilhoerer-kompetansemaalsett ?kms .
+        ?lp u:tittel ?lpTittel .
+        FILTER (lang(?lpTittel) = "default")
+        FILTER (lang(?soeketekst) = "default")
+    }
+    UNION
+    {
+        ?laereplan a u:laereplan_lk20 ;
+                   u:tittel ?soeketekst ;
+                   u:tittel ?lpTittel ;
+                   u:kode ?kode ;
+                   u:status ?status ;
+                   u:grep-type ?type .
+        FILTER regex(str(?status), "publisert", "i")
+        FILTER (lang(?lpTittel) = "default")
+        FILTER (lang(?soeketekst) = "default")
+    }
+    UNION
+    {
+        ?laereplan a u:laereplan_lk20 ;
+                   u:u:fagets-relevans ?soeketekst ;
+                   u:kode ?kode ;
+                   u:tittel ?lpTittel ;
+                   u:grep-type ?type ;
+                   u:status ?status .
+        FILTER regex(str(?status), "publisert", "i")
+        FILTER (lang(?lpTittel) = "default")
+        FILTER (lang(?soeketekst) = "default")
+    }
+    
+    UNION
+    {
+        ?laereplan a u:laereplan_lk20 ;
+                   u:kjerneelementer ?ke ;
+                   u:kode ?kode ;
+                   u:tittel ?lpTittel ;
+                   u:status ?status .
+        ?ke u:beskrivelse ?soeketekst ;
+            u:grep-type ?type .
+        FILTER regex(str(?status), "publisert", "i")
+        FILTER (lang(?lpTittel) = "default")
+        FILTER (lang(?soeketekst) = "default")
+    }
+    FILTER regex(str(?soeketekst), "respekt", "i")
+} ORDER BY ?type ?data
+```
+Her er det også mulig å se hvorfor jeg beskriver delspørring og UNION i samme del. Denne spørringen med flere UNION-ledd, ligner på delspørringer fordi også UNION-spørringer kan ha en hovedspørring (altså en del utenfor delspørringene `{ } UNION { } UNION { } utenfor`): Det eneste hovedspørringen i denne spørringen gjør, er å lage et filter for søketeksten. Dette filteret blir da gjeldende for alle UNION-leddene.
 
+### Oppgave 1:
+...
 
-
+## Vi bruker delspørringer i Grep
+...
+### Oppgave 2:
+...
 
 ## Oppsummering del 9
-
+...
 <br><br><br>
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-8"><-- del 8</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-10">del 10 --></a></div>
 
