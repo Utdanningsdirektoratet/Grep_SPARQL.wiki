@@ -1,6 +1,6 @@
 > Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs#Innhold)
 
-Denne siden er bare påbegynt, og jeg har foreløpig bare samlet opp og laget noen spørringer som handler om COUNT, altså ulike måter å telle ting i SPARQL. 
+Denne delen er bare påbegynt, og jeg har foreløpig bare samlet opp og laget noen spørringer som handler om COUNT, altså ulike måter å telle ting i SPARQL. 
 
 Antall tripler i hele Grep
 ```SPARQL
@@ -53,4 +53,37 @@ WHERE {
 } 
 GROUP BY ?lp
 ORDER BY DESC(?kmPrKms) ASC(?lp)
+```
+
+
+```
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT distinct ?lpType (COUNT(DISTINCT ?km) / (COUNT(DISTINCT ?kms)) as ?kmPrKms)
+WHERE { 
+    [] a u:opplaeringsfag ;
+       u:laereplan-referanse ?lp .
+    ?lp u:grep-type ?lpType ;
+        u:kompetansemaalsett ?kms .
+    ?kms u:kompetansemaal ?km .  
+} 
+GROUP BY ?lpType
+ORDER BY ?lpType
+```
+
+
+```SPARQL
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT distinct ?lpType (COUNT(DISTINCT ?km) / (COUNT(DISTINCT ?kms)) as ?kmPrKms)
+WHERE { 
+    [] a u:opplaeringsfag ;
+       u:laereplan-referanse ?lp .
+    ?lp u:grep-type ?lpType ;
+        u:fagtype d:fagtype_grunnskolefag ; # vi legger på krav om grunnskolefag
+        u:kompetansemaalsett ?kms .
+    ?kms u:kompetansemaal ?km .  
+} 
+GROUP BY ?lpType
+ORDER BY ?lpType
 ```
