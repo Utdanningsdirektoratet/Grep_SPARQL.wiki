@@ -77,21 +77,21 @@ Hovedspørringen filtrerer resultatene ytterligere for å inkludere bare de `?ti
 ```
 -->
 
-## De viktigste forskjellene mellom UNION og delspørringer
-### Kombinering av data
+### De viktigste forskjellene mellom UNION og delspørringer
+#### Kombinering av data
 - UNION kombinerer data fra to eller flere alternative mønstre og returnerer et samlet resultatsett.
 - En delspørring lager midlertidige resultater som brukes til videre filtrering eller beregning i hovedspørringen.
 
-### Bruksområder
+#### Bruksområder
 - UNION brukes når du vil hente data som matcher forskjellige mønstre.
 - Delspørringer brukes når du trenger å utføre mellomliggende beregninger eller filtrering før du bestemmer de endelige resultatene.
 
-### Resultatsett
+#### Resultatsett
 - UNION returnerer alle unike resultater fra alle alternative mønstre.
 - Delspørringer lager et midlertidig resultatsett som hovedspørringen kan operere på.
 
 
-## Oppsummert
+#### Oppsummert
 - UNION brukes til å kombinere resultater fra flere mønstre og inkluderer alle resultater fra disse mønstrene.
 - Delspørringer brukes til å lage midlertidige resultater for videre bruk i en større spørring, ofte for filtrering eller beregning.
 
