@@ -45,7 +45,7 @@ Bruk resten av denne siden som en innholdsfortegnelse, og start med del 1. Hver 
   - [Hva er UNION og delspørringer, og hva er forskjellen?](SPARQL%E2%80%90kurs-%E2%80%90-del-9#hva-er-union-og-delsp%C3%B8rringer-og-hva-er-forskjellen)
     - [UNION](SPARQL%E2%80%90kurs-%E2%80%90-del-9#union)
     - [Delspørring (subquery)](SPARQL%E2%80%90kurs-%E2%80%90-del-9#delsp%C3%B8rring-subquery)
-  - [De viktigste forskjellene mellom UNION og delspørringer](SPARQL%E2%80%90kurs-%E2%80%90-del-9#de-viktigste-forskjellene-mellom-union-og-delsp%C3%B8rringer)
+    - [De viktigste forskjellene mellom UNION og delspørringer](SPARQL%E2%80%90kurs-%E2%80%90-del-9#de-viktigste-forskjellene-mellom-union-og-delsp%C3%B8rringer)
   - [Vi bruker UNION i Grep](SPARQL%E2%80%90kurs-%E2%80%90-del-9#vi-bruker-union-i-grep)
   - [Vi bruker delspørringer i Grep](SPARQL%E2%80%90kurs-%E2%80%90-del-9#vi-bruker-delsp%C3%B8rringer-i-grep)
 
