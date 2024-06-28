@@ -5,7 +5,7 @@
 
 ---
 
-# Del 11: Eksportere til Excel
+# Del 11: Eksportere et resultat til Excel
 Denne delen handler ikke om SPARQL generelt, men verktøyet vi i Grep har valgt for å kunne gjøre SPARQL-spørringer mot Grep, "GrpahDB, workbench". Dette er grensesnittet vi til nå har brukt for å gjøre spørringer i dette kurset. I GraphDB finnes det en orange-farget knapp, "Download as", som gir oss mulighet til å laste ned resultatet til egen datamaskin.
 
 Vi går rett på sak, og kjører en tilfeldig spørring (hvilke læreplaner er tilgjengelig på bokmål og nynorsk?):
