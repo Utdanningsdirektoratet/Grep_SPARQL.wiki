@@ -5,7 +5,7 @@
 
 ---
 
-
+# Negasjoner i SPARQL
 Negasjon er en viktig del av spørringer. Det lar oss ekskludere bestemte data fra resultatene våre. I SPARQL kan vi håndtere negasjoner ved hjelp av `FILTER NOT EXISTS` og `MINUS`. I denne delen har jeg valgt å forklare disse tingene ved hjelp av mengdelære. Jeg tror det hjelper oss til å få et mentalt bilde av hva disse operatorene er og forskjellen mellom dem.
 
 ## Mengdelære og negasjoner
