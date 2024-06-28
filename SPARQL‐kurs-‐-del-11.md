@@ -1,10 +1,8 @@
-Kandidater til nye deler:
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs#Innhold)
 
-- Eksportere resultatsettet til CSV og bruke det i Excel
-  - og andre formater
-- Bruke Greps SPARQL-endepunkt som maskin
-  - Curl
-  - Python (med Curl)
-  - REST
+<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-10"><-- del 10</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-12">del 12 --></a></div>
+<br><br>
 
-Ris/ros/forslag mottas med takk (amj@udir.no)
+---
+
+# Del 11: Eksportere til Excel
