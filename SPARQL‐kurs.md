@@ -51,9 +51,8 @@ Bruk resten av denne siden som en innholdsfortegnelse, og start med del 1. Hver 
 - **[Del 10: Mengdelære og negasjoner](SPARQL%E2%80%90kurs-%E2%80%90-del-10)**
   - [Mengdelære bak MINUS](SPARQL%E2%80%90kurs-%E2%80%90-del-10#mengdel%C3%A6re-bak-minus)
   - [Mengdelære bak FILTER NOT EXISTS](SPARQL%E2%80%90kurs-%E2%80%90-del-10#mengdel%C3%A6re-bak-filter-not-exists)
-  - []()
-  - []()
-  - []()
+  - [Viktige forskjeller](SPARQL%E2%80%90kurs-%E2%80%90-del-10#viktige-forskjeller)
+  - [Negasjon ved hjelp av utropstegn](SPARQL%E2%80%90kurs-%E2%80%90-del-10#negasjon-ved-hjelp-av-utropstegn)
 <!--
 
 
