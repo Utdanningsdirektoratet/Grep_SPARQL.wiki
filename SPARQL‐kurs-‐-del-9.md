@@ -3,9 +3,6 @@
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-8"><-- del 8</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-10">del 10 --></a></div>
 <br><br>
 
-**Denne siden er under arbeid**
-<br><br>
-
 ---
 
 # Del 9 UNION og delspørringer
