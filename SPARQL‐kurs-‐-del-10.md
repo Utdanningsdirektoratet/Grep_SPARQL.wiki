@@ -181,7 +181,7 @@ select * where {
 ```
 
 
-### Fasit oppgave 1
+### Fasit oppgave 2
 Her er et forslag til løsning:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
