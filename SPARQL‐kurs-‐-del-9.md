@@ -11,7 +11,7 @@
 # Del 9 UNION og delspørringer
 ## Hva er UNION og delspørringer, og hva er forskjellen? 
 ### UNION
-<img width="400" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/union.png"><br>
+<img width="400" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/union2.png"><br>
 Operatoren `UNION` kombinerer resultatene av to eller flere alternative mønstre i en spørring. Det returnerer alle resultater som matcher noen av de spesifiserte mønstrene. UNION opererer på lik linje og inkluderer alle resultater fra hvert mønster, inkludert overlappende og unike resultater.
 
 Dette krever et eksempel for å gjøre det klarere:
