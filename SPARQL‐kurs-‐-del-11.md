@@ -36,9 +36,43 @@ Så popper filvelgeren opp, og du klikker på den nedlastede fila og velger "Imp
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/6ee4d362-426e-431b-96b0-bf58d23452a5)<br>
 Da får du opp felgende "dialogboks":<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/283e5103-3491-4c8e-a245-e3a36c39be61)<br>
-Før du klikker "Last inn", husk å velge "65001: Unicode (UTF-8)" for "Filopprinnelse" øverst til venstre (så får du æÆøØåÅ og de samiske tegnene med i resultatet).
+Før du klikker "Transformer data", nederst til høyre, husk å velge "65001: Unicode (UTF-8)" for "Filopprinnelse" øverst til venstre (så får du æÆøØåÅ og de samiske tegnene med i resultatet).
 
-Når du har lastet inn dataene, dukker ...
+Nå får du opp et vindu som kalles "Power Query-redigering":<br>
+![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/ab9c01e7-3774-4234-a52c-e1c4ba0b1683)<br>
+Her klikker du
+1. "Bruk første rad som overskrifter" og deretter
+1. Lukk og last inn
+
+Nå er du ferdig - du har en Excel-fil du kan lagre og dele.
+
+Verre var det ikke :wink:
+
+
+### Et lite triks:
+Som regel trenger vi ikke URIer i Excel-filene, bare rene koder. Derfor kan det lønne seg å heller kun vise koder eller titler for elementer som listes opp som URIer. Ta spørringen vi startet med – i varianten nedenfor har jeg "preppet" spørringen så den blir "penere" I Excel:
+```SPARQL
+prefix u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?kode ?nobTittel ?nnoTittel ?fastsattSpraak WHERE {
+    [] a u:opplaeringsfag ; u:laereplan-referanse ?lp .
+    ?lp u:tittel ?nobTittel ;
+        u:kode ?kode ;
+        u:tittel ?nnoTittel ;
+        u:fastsatt-spraak/u:tittel ?fastsattSpraak .
+    FILTER (
+        (lang(?nobTittel) = "nob") &&
+        (lang(?nnoTittel) = "nno") &&
+        (lang(?fastsattSpraak) = "default")
+    )
+} ORDER BY ?lp ?fastsattSpraak 
+```
+
+Eksporter denne til SCV, og importer som beskrevet over, så ser du forskjellen,
+
+
+<br><br><br>
+<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-10"><-- del 10</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-12">del 12 --></a></div>
+<br><br>
 
 
 
