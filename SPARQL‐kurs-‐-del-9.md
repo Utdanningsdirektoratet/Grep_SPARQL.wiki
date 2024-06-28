@@ -5,7 +5,7 @@
 
 ---
 
-# Del 9 UNION og delspørringer
+# Del 9: UNION og delspørringer
 ## Hva er UNION og delspørringer, og hva er forskjellen? 
 ### UNION
 <img width="400" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/union2.png"><br>
