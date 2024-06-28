@@ -36,7 +36,7 @@ I denne spørringen:
 - `UNION` kombinerer resultatene fra begge mønstrene til ett samlet resultatsett.
 
 ### Delspørring (subquery)
-<img width="300" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/delspoerring.png"><br>
+<img width="300" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/delspoerring2.png"><br>
 En delspørring i SPARQL er en spørring innenfor en større spørring. Den brukes til å beregne midlertidige resultater som deretter kan brukes i hovedspørringen. Delspørringer kan brukes til å filtrere eller gruppere data før de endelige resultatene blir returnert.
 
 Her er et eksempel:
