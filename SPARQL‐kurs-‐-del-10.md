@@ -157,7 +157,7 @@ I den neste delen skal vi se på hvordan vi kan eksportere resultatet vårt til 
 ### Oppgave 1
 Skriv en SPARQL-spørring som henter alle kompetansemål som ikke er knyttet til noen kjerneelementer. Bruk FILTER NOT EXISTS.
 
-Se "[fasit](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL%E2%80%90kurs-%E2%80%90-del-10t#oppgave-1)" nederst på siden
+Se "[fasit](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL%E2%80%90kurs-%E2%80%90-del-10#oppgave-1)" nederst på siden
 
 ### Oppgave 2
 Skriv en SPARQL-spørring som henter alle kompetansemål som ikke kobling til noen grunnleggende ferdighet. Bruk MINUS.
