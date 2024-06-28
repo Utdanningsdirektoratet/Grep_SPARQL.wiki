@@ -157,9 +157,8 @@ SELECT DISTINCT ?soeketekst ?type ?lpTittel WHERE {
 } ORDER BY ?type ?data
 ```
 Her er det også mulig å se hvorfor jeg beskriver delspørring og UNION i samme del. Denne spørringen med flere UNION-ledd, ligner på delspørringer fordi også UNION-spørringer kan ha en hovedspørring (altså en del utenfor delspørringene `{ } UNION { } UNION { } utenfor`): Det eneste hovedspørringen i denne spørringen gjør, er å lage et filter for søketeksten. Dette filteret blir da gjeldende for alle UNION-leddene.
+<br><br><br>
 
-### Oppgave 1:
-...
 
 ## Vi bruker delspørringer i Grep
 Jeg (Are) har ikke hatt så mye bruk for delspørringer foreløpig, men eksempelet nedenfor kan likevel illustrere fenomenet:
@@ -186,24 +185,13 @@ I denne spørringen:
 
 Dette kan være et eksempel på hvordan du kan bruke delspørringer til å strukturere en kompleks spørring (og i en reell setting, ville kanskje den indre spørringen vært mer kompleks). Eksempelet kan likevel gi deg en idé om hvordan du kan bryte ned en problemstilling i mindre deler og bygge den opp igjen for å få det ønskede resultatet.
 
-Jeg har valgt å ikke lage en oppgave om delspørringer. Jeg tror du får mer bruk for UNION.
+
 
 ## Oppsummering del 9
 I denne delen av kurset lærer vi om UNION og delspørringer i SPARQL. UNION brukes til å kombinere resultatene fra flere mønstre i en spørring, slik at du får et samlet resultatsett som inkluderer alle unike treff fra hvert mønster. Delspørringer derimot, brukes til å lage midlertidige resultater som videre kan brukes i hovedspørringen for filtrering eller beregninger. Vi har sett eksempler på begge teknikkene i bruk, noe som viser hvordan du kan strukturere komplekse spørringer mer effektivt ved hjelp av disse verktøyene.
-<br><br><br>
-<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-8"><-- del 8</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-10">del 10 --></a></div>
 
-
-<br><br><br>
-
-
-
-
-## Fasit oppgaver
-### Fasit oppgave 1
-
-
-
+Denne delen har ikke oppgaver. Det viktigste med denne delen er å forstå hva UNION og delspørringer er, og hvordan de fungerer slik at du lettere kan lese spørringer der dette forekommer, f.eks. i [[Samling av SPARQL-spørringer]]. Men du er selvsagt velkommen til å prøve deg fram.
 
 <br><br><br>
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-8"><-- del 8</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-10">del 10 --></a></div>
+
