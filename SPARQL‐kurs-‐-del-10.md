@@ -1,11 +1,9 @@
-Kandidater til nye deler:
-- Negasjoner
-- 
-- Eksportere resultatsettet til CSV og bruke det i Excel
-  - og andre formater
-- Bruke Greps SPARQL-endepunkt som maskin
-  - Curl
-  - Python (med Curl)
-  - REST
+> Denne siden er en del av [SPARQL-kurs](SPARQL%E2%80%90kurs#Innhold)
 
-Ris/ros/forslag mottas med takk (amj@udir.no)
+<div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-9"><-- del 9</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-11">del 11 --></a></div>
+<br><br>
+
+---
+
+# Del 10: Negasjoner
+
