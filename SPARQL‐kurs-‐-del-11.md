@@ -25,7 +25,7 @@ SELECT DISTINCT ?lp ?nobTittel ?nnoTittel ?fastsattSpraak WHERE {
 Klikk "Run"-knappen, så ser du på høyre side at "Download as"-knappen dukker opp mellom spørre-vinduet og resultatet. Klikk på denne, så får du opp en meny med flere valg. Vi velger "CSV", og klikker på den.<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/28fa0ac3-c753-42d0-8a74-cc33e292287d)<br>
 
-Da vil du se at fila lastes ned (på det området på maskina di nedlastingsfiler pleier å havne typeik "Download" eller "Nedlastinger"). Hvordan dette vises, er litt plattform- og nettleseravhengig. Vi skal nå ikke klikke direkte på fila (ellers åpner fila i et "rått" csv-format.
+Da vil du se at fila lastes ned (på det området på maskina di nedlastingsfiler pleier å havne, typisk "Download" eller "Nedlastinger"). Hvordan dette vises, er litt plattform- og nettleseravhengig. Vi skal nå **ikke** klikke direkte på fila (ellers åpner fila i et "rått" csv-format.
 
 Neste steg er å åpne Excel, og åpne et nytt, tomt ark.
 
