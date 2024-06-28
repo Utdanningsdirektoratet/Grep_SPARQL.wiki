@@ -162,12 +162,34 @@ Her er det også mulig å se hvorfor jeg beskriver delspørring og UNION i samme
 ...
 
 ## Vi bruker delspørringer i Grep
-...
-### Oppgave 2:
-...
+Jeg (Are) har ikke hatt så mye bruk for delspørringer foreløpig, men eksempelet nedenfor kan likevel illustrere fenomenet:
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX d: <http://psi.udir.no/kl06/>
+
+SELECT ?laereplan ?fagkode
+WHERE {
+  {
+    SELECT ?fagkode
+    WHERE {
+      ?fagkode a u:fagkode ;
+           u:kode "MAT0008" .
+    }
+  }
+  ?laereplan a u:laereplan_lk20 ;
+             u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkode .
+}
+```
+I denne spørringen:
+- Delspørring: Den indre spørringen (`SELECT ?fagkode WHERE { ?fagkode a u:fagkode ; u:kode "MAT0008" . }`) finner fagkoder som har en bestemt kode, i dette tilfellet "MAT0008".
+- Hovedspørring: Den ytre spørringen bruker resultatene fra delspørringen for å finne læreplaner (av type `u:laereplan_lk20`) som refererer til disse fagkodene via kompetansemålsett (her har vi brukt property path som vi så på i [del 6](SPARQL%E2%80%90kurs-%E2%80%90-del-6).
+
+Dette kan være et eksempel på hvordan du kan bruke delspørringer til å strukturere en kompleks spørring (og i en reell setting, ville kanskje den indre spørringen vært mer kompleks). Eksempelet kan likevel gi deg en idé om hvordan du kan bryte ned en problemstilling i mindre deler og bygge den opp igjen for å få det ønskede resultatet.
+
+Jeg har valgt å ikke lage en oppgave om delspørringer. Jeg tror du får mer bruk for UNION.
 
 ## Oppsummering del 9
-...
+I denne delen av kurset lærer vi om UNION og delspørringer i SPARQL. UNION brukes til å kombinere resultatene fra flere mønstre i en spørring, slik at du får et samlet resultatsett som inkluderer alle unike treff fra hvert mønster. Delspørringer derimot, brukes til å lage midlertidige resultater som videre kan brukes i hovedspørringen for filtrering eller beregninger. Vi har sett eksempler på begge teknikkene i bruk, noe som viser hvordan du kan strukturere komplekse spørringer mer effektivt ved hjelp av disse verktøyene.
 <br><br><br>
 <div align="center"><a href="SPARQL%E2%80%90kurs-%E2%80%90-del-8"><-- del 8</a>&nbsp;&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-10">del 10 --></a></div>
 
