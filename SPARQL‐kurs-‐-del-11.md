@@ -29,7 +29,7 @@ Da vil du se at fila lastes ned (på det området på maskina di nedlastingsfile
 
 Neste steg er å åpne Excel, og åpne et nytt, tomt ark.
 
-Klikk så på "Data" øverst, for å frigjøre Data-båndet:<br>
+Klikk så på "Data" øverst, for å vise Data-båndet:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/2bb5b8ea-db02-47e9-8207-7649cd0db103)<br>
 Og i dette båndet, finner du valget "Fra tekst/SCV", som du så klikker på:<br>
 Så popper filvelgeren opp, og du klikker på den nedlastede fila og velger "Importer":<br>
