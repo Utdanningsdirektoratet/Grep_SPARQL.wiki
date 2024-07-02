@@ -14,7 +14,8 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 - 📅 [[GREPF-2272]] (dato ikke satt) Eksponere de fagspesifikke beskrivelsene til grunnleggende ferdigheter og tverrfaglige temaer i grafen
 - 📅 [[GREPF-2196]] (dato ikke satt) Feil med bNoder i koblingen mellom programfag og underliggende-hovedoråder
 - 📅 [[GREPF-2268]] (dato ikke satt) Feil i bNoder i vurderingsuttrykk og deres kobling til tillatte karkaterer uten gyldighet
-- 📅 [[GREPF-1228]] (2024.05.27) Forflate vurderingsordninger-kapittel i læreplanen
+- ✔️ INNHOLD (2024.06.34) Redaksjonelt innhold: [[Numerisk verdi for aarstrinn tatt i bruk]]
+- ✔️ [[GREPF-1228]] (2024.05.27) Forflate vurderingsordninger-kapittel i læreplanen
 - ✔️ [[GREPF-2074]] (2023.09.28) Kobling, vurderingsuttrykk mot karakter, kalt "tillatte-uttrykk"
 - ✔️ [[GREPF-2142]] (2023.11.15) "laereplanstruktur" i KL06 (nytt attributt for læreplaner for å angi om en læreplan er [modulstrukturert](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien)) eller ikke
 - ✔️ [[GREPF‐2158]] (2023.09.28) "opprinnelige-planer" i KL06 (ny referanse mellom læreplaner for [modulstrukturerte læreplaner](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien))
