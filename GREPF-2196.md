@@ -38,18 +38,20 @@ Men denne spørringen gir ingen treff.
 
 Det er fordi jsonld-versjonen av programfag er skrevet slik (for f.eks programfaget PF255):
 ```JSON
-"gyldighet-underliggende-hovedomraader-HO1669": {
-    "gyldig-fra": null,
-    "gyldig-til": null
-  },
-  "gyldighet-underliggende-hovedomraader-HO1671": {
-    "gyldig-fra": null,
-    "gyldig-til": null
-  },
-  "gyldighet-underliggende-hovedomraader-HO1670": {
-    "gyldig-fra": null,
-    "gyldig-til": null
-  } 
+{
+    "gyldighet-underliggende-hovedomraader-HO1669": {
+        "gyldig-fra": null,
+        "gyldig-til": null
+    },
+    "gyldighet-underliggende-hovedomraader-HO1671": {
+        "gyldig-fra": null,
+        "gyldig-til": null
+    },
+    "gyldighet-underliggende-hovedomraader-HO1670": {
+        "gyldig-fra": null,
+        "gyldig-til": null
+    }
+}
 ```
 og ikke slik:
 ```JSON
