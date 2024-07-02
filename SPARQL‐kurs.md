@@ -41,7 +41,7 @@ Bruk resten av denne siden som en innholdsfortegnelse, og start med del 1. Hver 
   - [Valgfrie mønstre (OPTIONAL)](SPARQL%E2%80%90kurs-%E2%80%90-del-7#valgfrie-m%C3%B8nstre-optional)
 - **[Del 8: Aggregeringsfunksjonen COUNT (hvordan telle ting)](SPARQL%E2%80%90kurs-%E2%80%90-del-8)**
   - [Bruk av COUNT med grupperinger](SPARQL%E2%80%90kurs-%E2%80%90-del-8#bruk-av-count-med-grupperinger)
-- **[Del 9: UNION og delspørringer](SPARQL%E2%80%90kurs-%E2%80%90-del-9)** (ikke ferdig)
+- **[Del 9: UNION og delspørringer](SPARQL%E2%80%90kurs-%E2%80%90-del-9)**
   - [Hva er UNION og delspørringer, og hva er forskjellen?](SPARQL%E2%80%90kurs-%E2%80%90-del-9#hva-er-union-og-delsp%C3%B8rringer-og-hva-er-forskjellen)
     - [UNION](SPARQL%E2%80%90kurs-%E2%80%90-del-9#union)
     - [Delspørring (subquery)](SPARQL%E2%80%90kurs-%E2%80%90-del-9#delsp%C3%B8rring-subquery)
