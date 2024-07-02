@@ -899,7 +899,7 @@ ORDER BY ?up ?po ?lp ?poStatus
 Se artikkelen [[Gyldige-kryssløp-det-kan-søkes-på-i-et-gitt-tidspunkt-(et-litt-vrient-SPARQL-case)]]
 
 ### Liste over læreplaner for kun yrkesfag (uten fellesfag)
-<SUP><a name="xb11g00Ä"></a>Ref.: <a href="#xb11g00Ä">xb11g00Ä</a></SUP>
+<SUP><a name="xb11g00Z"></a>Ref.: <a href="#xb11g00Z">xb11g00Z</a></SUP>
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?up ?po ?lpKode ?tittel WHERE {
