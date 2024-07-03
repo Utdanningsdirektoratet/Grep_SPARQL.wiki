@@ -87,3 +87,5 @@ WHERE {
 # Og vipps, så har vi laget vår egen UID til wikien som funker helt til 2060 (ville begrense antall tegn) ;-)
 }
 ```
+
+En svakhet er selvfølgelig at URLer ikke tar hensyn til minuskler og versaler ("små" og "store" bokstaver). Dag 30 og 31 blir A og B, som i en URL blir det samme som 1. og 2. ("a" og "b"). Den samme problemstillingen har vi for sekunder. For sikkerhets skyld blir rutinen når jeg legger til en ny spørring med en slik referanse, at jeg bare søker på siden for å se om koden finnes fra før. I så fall er det bare å generere en ny (men sjansen er liten). Som "anchor" skal jo koden tross alt bare være unik for denne siden.
