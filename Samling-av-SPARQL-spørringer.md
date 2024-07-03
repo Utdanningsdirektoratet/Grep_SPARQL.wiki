@@ -1,4 +1,4 @@
-> 2024-06-15: Dette er en ny revisjon etter en gjennomgang av alle spørringene etter inntreden av moduslstrukturerte læreplaner (for voksne). Vi benyttet også anledningen til å omstrukturere ved å lage kapitler etter hvilken grep-type som har hovedrollen i spørringen. Noen ganger også etter forholdet mellom to typer (f.eks. fra læreplaner til fagkoder, og omvendt). Den forrige versjonen kan nås på [[Samling av SPARQL-spørringer_2022]]
+> 2024-06-15: Dette er en ny revisjon etter en gjennomgang av alle spørringene etter inntreden av moduslstrukturerte læreplaner (for voksne). Vi benyttet også anledningen til å omstrukturere ved å lage kapitler etter hvilken grep-type som har hovedrollen i spørringen. Noen ganger også etter forholdet mellom to typer (f.eks. fra læreplaner til fagkoder, og omvendt). <!-- Den forrige versjonen kan nås på [[Samling av SPARQL-spørringer_2022]] -->
 
 
 ## Miljøer
