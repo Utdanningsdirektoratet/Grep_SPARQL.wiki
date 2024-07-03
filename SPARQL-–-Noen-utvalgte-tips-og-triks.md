@@ -1,4 +1,4 @@
-> Denne siden er under utvikling <br>
+> Se også vårt eget kurs i SPARQL: [Søk i Grep med hjelp av SPARQL](SPARQL%E2%80%90kurs). Dette skal forsøksvis passe om du er uten forkunnskaper i emnet.<br>
 
 Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfor i SPARQL-løsningen vår. Gå til https://sparql-beta-data.udir.no/sparql og kjør spørringene der, så ser du resultatene. Da er det også lettere å følge og forstå forklaringene. På siden [Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker) kan du sette deg inn i hvordan du kommer i gang.
 
