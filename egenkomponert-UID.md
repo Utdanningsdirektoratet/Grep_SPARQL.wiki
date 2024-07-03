@@ -83,6 +83,7 @@ WHERE {
   
   # Oppretter ?limInn med spesialhåndtering for norske tegn (det er denne jeg limer inn over hver spørring i SPARQL-samlingen)
   BIND(CONCAT("<SUP><a name=\"", ?kode, "\"></a>Ref.: <a href=\"#", ?kodeSpecial, "\">", ?kodeSpecial, "</a></SUP>") AS ?limInn)
-}
+
 # Og vipps, så har vi laget vår egen UID til wikien som funker helt til 2060 (ville begrense antall tegn) ;-)
+}
 ```
