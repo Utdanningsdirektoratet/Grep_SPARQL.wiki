@@ -50,7 +50,7 @@ Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene nevn
 
 </details>
 
-
+Du er kanskje vant til å se at alle variabler skrives med `?` foran, som i `?s ?p ?o`. Men i de tilfellene vi ikke bryr oss om hva som er bak variabelen, kan vi bruke variablene anonymt ved å bruke symbolet for "array"/liste, nemlig `[]`. Vi kaller ikke på innholdet, men det må uansett representeres av noe i enten subjekt-plassen og/eller i objektplassen trippelen. Derfor er f.eks `[] u:grep-type []` en gyldig triple, og den betyr "_alt `[`hva som helst`]` som er `u:grep-type` `[`hva som helst`]`, vi bryr oss verken om hva subjektet eller objektet er, bare at det er noe...._"
 
 
 
