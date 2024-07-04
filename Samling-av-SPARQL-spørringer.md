@@ -107,7 +107,7 @@ WHERE {
 ```sparql
 SELECT DISTINCT ?property
 WHERE {
-    [] ?property ?o .
+    [] ?property [] .
     FILTER (!CONTAINS(STR(?property), "gyldighet-"))
 }
 ```
@@ -122,7 +122,7 @@ PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?property
 WHERE {
     [] a u:laereplan_lk20;
-     ?property ?o .
+     ?property [] .
 FILTER (!CONTAINS(STR(?egenskaper), "gyldighet-"))
 }
 ```
