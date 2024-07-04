@@ -177,8 +177,9 @@ WHERE {
        u:grep-type ?type .
 }
 GROUP BY ?property
-HAVING (COUNT(distinct ?type) = 44)
+HAVING (COUNT(distinct ?type) >= 44)
 ```
+<SUP>_Vi har uten hell lett etter måter å dynamisk hente antallet typer og bruke det i stedet for å skrive "44" manuelt. Derfor ">=" (større eller lik). Har du en løsning, [del det gjerne med oss](Ta-kontakt-med-oss)_</SUP>
 
 ### Antall distinkte subjekt-noder
 <SUP><a name="xb10g49G"></a>Ref.: <a href="#xb10g49G">xb10g49G</a></SUP>
