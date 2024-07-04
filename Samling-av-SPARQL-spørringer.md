@@ -197,12 +197,12 @@ For noen spørringer siden så vi at vi kunne telle antall grep-typer (<a href="
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?property
 WHERE {
-    ?s ?property [] ;
+    [] ?property [] ;
        u:grep-type ?type .
     {
         SELECT (COUNT(DISTINCT ?type) AS ?totaltAntallTyper)
         WHERE {
-            ?s u:grep-type ?type .
+            [] u:grep-type ?type .
         }
     }
 }
