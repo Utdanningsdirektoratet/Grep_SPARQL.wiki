@@ -253,6 +253,41 @@ SELECT ?kode ?tittel WHERE {
     FILTER (lang(?tittel) = "default")
 } ORDER BY ?kode ?tittel
 ```
+
+
+
+### Hvilke predikater har LK06- og LK20-lærpelaner felles?
+Læreplaner av LK06-typen og LK20-typen har mange egenskaper som er ulike, men også en del som er like. Her er en spørring som viser hvilke (hvis vi snakker med RDF-terminologi) "predikater" de begge har:
+<SUP><a name="xd11g22k"></a>Ref.: <a href="#xd11g22k">xd11g22k</a></SUP>
+```SPARQL
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?predikat WHERE { 
+    {
+        SELECT DISTINCT ?predikat WHERE {
+            ?s a u:laereplan ;
+               ?predikat ?o.
+        }
+    }
+    FILTER EXISTS {
+        ?s2 a u:laereplan_lk20 ;
+            ?predikat ?o2.
+    }
+}
+ORDER BY ?predikat
+```
+Vi kan også nevne at i listen over predikater som både LK06 og LK20 har, så er `u:fastsatt-spraak` en god kandidat å ta utgangspunkt i for å liste alle læreplaner uansett "reform":
+
+### List læreplaner uansett om de er fra LK06 eller LK20:
+<SUP><a name="xd11g27i"></a>Ref.: <a href="#xd11g27i">xd11g27i</a></SUP>
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+select * where { 
+    ?laereplan u:fastsatt-spraak  [] .
+}
+```
+
+
 ### Samme som over, men filtrert på status publisert
 <SUP><a name="xb11g18K"></a>Ref.: <a href="#xb11g18K">xb11g18K</a></SUP>
 ```sparql
