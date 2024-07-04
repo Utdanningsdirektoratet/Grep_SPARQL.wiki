@@ -197,13 +197,19 @@ Siden vi for noen spørringer siden fant at vi i skrivende stund har 44 grep-typ
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?property
 WHERE {
-    [] ?property [] ;
+    ?s ?property [] ;
        u:grep-type ?type .
+    {
+        SELECT (COUNT(DISTINCT ?type) AS ?totaltAntallTyper)
+        WHERE {
+            ?s u:grep-type ?type .
+        }
+    }
 }
-GROUP BY ?property
-HAVING (COUNT(distinct ?type) >= 44)
+GROUP BY ?property ?totaltAntallTyper
+HAVING (COUNT(DISTINCT ?type) = ?totaltAntallTyper)
 ```
-<SUP>_Vi har uten hell lett etter måter å dynamisk hente antallet typer og bruke det i stedet for å skrive "44" manuelt. Derfor ">=" (større eller lik). Har du en løsning, [del det gjerne med oss](Ta-kontakt-med-oss)_</SUP>
+
 
 <a name="xb10g49G"></a>
 
