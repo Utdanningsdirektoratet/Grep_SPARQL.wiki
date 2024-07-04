@@ -191,7 +191,7 @@ SELECT (COUNT(distinct ?p) AS ?predikater) WHERE{
 <a name="xd12g38D"></a>
 
 ### Hvilke egenskaper er like for alle typer
-Siden vi for noen spørringer siden fant at vi i skrivende stund har 44 grep-typer (<a href="#xb10g49l">xb10g49l</a>), kan vi liste opp alle predikater/properties som er brukt av 44 typer. Med andre ord – hvilke egenskaper finnes for alle grep-typer?
+For noen spørringer siden så vi at vi kunne telle antall grep-typer (<a href="#xb10g49l">xb10g49l</a>). I denne spørringen lister vi opp alle predikater/properties som er brukt av alle disse typene. Med andre ord – hvilke egenskaper finnes for alle grep-typer?
 <SUP>Ref.: <a href="#xd12g38D">xd12g38D</a></SUP><br>
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
