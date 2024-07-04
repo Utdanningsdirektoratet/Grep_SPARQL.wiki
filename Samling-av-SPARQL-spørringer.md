@@ -209,7 +209,20 @@ WHERE {
 GROUP BY ?property ?totaltAntallTyper
 HAVING (COUNT(DISTINCT ?type) = ?totaltAntallTyper)
 ```
+I denne spørringen bruker vi en delspørring inne i det vi kan kalle hovedspørringen. Den evalueres først, og formålet er å telle totalt antall typer som vi bruker i HAVING nederst der vi modifiserer spørringen. Der teller vi `?type` for mønsteret der vi har alle `?property` for hver `u:grep-type ?type`, og bestemmer at det skal være likt med `?totaltAntallTyper` som vi fant i den indre spørringen. Siden vi vet at (i skrivende stund) har 44 grep-typer totalt, kunne vi også skrevet en enklere spørring, slik:
 
+<SUP><a name="xd21g20g"></a>Ref.: <a href="#xd21g20g">xd21g20g</a></SUP>
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?property
+WHERE {
+    [] ?property [] ;
+       u:grep-type ?type .
+}
+GROUP BY ?property
+HAVING (COUNT(distinct ?type) >= 44)
+```
+Og for fremtiden vil denne trolig også fungere også etter at vi får flere typer enn 44, siden vi bruker `>=` (større eller lik).
 
 <a name="xb10g49G"></a>
 
