@@ -165,6 +165,21 @@ SELECT (COUNT(distinct ?p) AS ?predikater) WHERE{
     [] ?p []
 }
 ```
+
+### Hvilke egenskaper er like for alle typer
+Siden vi for noen spørringer siden fant at vi i skrivende stund har 44 grep-typer (<a href="#xb10g49l">xb10g49l</a>), kan vi liste opp alle predikater/properties som er brukt av 44 typer. Med andre ord – hvilke egenskaper finnes for alle grep-typer?
+<SUP><a name="xd12g38D"></a>Ref.: <a href="#xd12g38D">xd12g38D</a></SUP><br>
+```SPARQL
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT DISTINCT ?property
+WHERE {
+    [] ?property [] ;
+       u:grep-type ?type .
+}
+GROUP BY ?property
+HAVING (COUNT(distinct ?type) = 44)
+```
+
 ### Antall distinkte subjekt-noder
 <SUP><a name="xb10g49G"></a>Ref.: <a href="#xb10g49G">xb10g49G</a></SUP>
 ```sparql
@@ -181,6 +196,8 @@ SELECT (COUNT(DISTINCT ?o ) AS ?antallObjektnoder) {
     filter(!isLiteral(?o)) 
 }
 ```
+
+
 
 </details> <!-- /details utforskende spørringer -->
 
