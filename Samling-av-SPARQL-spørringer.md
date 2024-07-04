@@ -256,6 +256,22 @@ SELECT ?kode ?tittel WHERE {
 
 
 
+
+### Samme som over, men filtrert på status publisert
+<SUP><a name="xb11g18K"></a>Ref.: <a href="#xb11g18K">xb11g18K</a></SUP>
+```sparql
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+SELECT ?tittel ?kode WHERE {
+    ?uri a u:laereplan_lk20 ;
+         u:tittel ?tittel ;
+         u:status ?status ;
+         u:kode ?kode .
+    FILTER REGEX(str(?status), "publisert", "i")
+    FILTER (lang(?tittel) = "default")
+} ORDER BY ?kode
+```
+
+
 ### Hvilke predikater har LK06- og LK20-lærpelaner felles?
 Læreplaner av LK06-typen og LK20-typen har mange egenskaper som er ulike, men også en del som er like. Her er en spørring som viser hvilke (hvis vi snakker med RDF-terminologi) "predikater" de begge har:
 <SUP><a name="xd11g22k"></a>Ref.: <a href="#xd11g22k">xd11g22k</a></SUP>
@@ -288,19 +304,8 @@ select * where {
 ```
 
 
-### Samme som over, men filtrert på status publisert
-<SUP><a name="xb11g18K"></a>Ref.: <a href="#xb11g18K">xb11g18K</a></SUP>
-```sparql
-PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-SELECT ?tittel ?kode WHERE {
-    ?uri a u:laereplan_lk20 ;
-         u:tittel ?tittel ;
-         u:status ?status ;
-         u:kode ?kode .
-    FILTER REGEX(str(?status), "publisert", "i")
-    FILTER (lang(?tittel) = "default")
-} ORDER BY ?kode
-```
+
+
 ### Alle publiserte "laereplaner" for grunnskolen i default-språket
 <SUP><a name="xb10g51N"></a>Ref.: <a href="#xb10g51N">xb10g51N</a></SUP>
 ```sparql
