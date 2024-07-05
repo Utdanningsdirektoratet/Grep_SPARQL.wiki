@@ -10,7 +10,9 @@
 
 # Del 1: Hva er SPARQL?
 
-SPARQL er et spørrespråk for databaser som er av RDF-typen (<a href="https://www.w3.org/RDF/">**R**esource **D**escription **F**ramework (RDF)</a>). SPARQL skiller seg fra SQL ved at spørringene er basert på en subjekt-predikat-objekt-struktur som i semantikken for språk. Derfor kalles RDF en semantisk teknologi. Navnet er et akronym for "**SPARQL** **P**rotocol **A**nd **R**DF **Q**uery **L**anguage" (et <a href="https://no.wikipedia.org/wiki/Rekursivt_akronym">rekursivt kronym</a> der, altså...).
+SPARQL er et spørrespråk for databaser som er av RDF-typen (<a href="https://www.w3.org/RDF/">**R**esource **D**escription **F**ramework (RDF)</a>). SPARQL skiller seg fra SQL ved at spørringene er basert på en subjekt-predikat-objekt-struktur som i semantikken for språk. Derfor kalles RDF en semantisk teknologi. Navnet er et akronym for "**SPARQL** **P**rotocol **A**nd **R**DF **Q**uery **L**anguage" (et <a href="https://no.wikipedia.org/wiki/Rekursivt_akronym">rekursivt akronym</a> der, altså...).
+
+Hvis du har lyst, kan du gjerne spandere 11 minutter og 18 sekunder på Prof. Dr. Harald Sack's video "[Knowledge Graphs - 1.6 The Semantic Web](https://www.youtube.com/watch?v=eJ2SPniB0VY)", som jeg synes har en bra intro til temaet. Hvis ikke, kan du bare å lese videre.
 
 Men la oss gå tilbake til starten – det med at det skiller seg fra <a href="https://no.wikipedia.org/wiki/Structured_Query_Language">SQL</a>. SQL er det spørrespråket hvor du kan gjøre spørringer i databaser som er ordnet med en eller flere tabeller (som gjerne er relatert til hverandre). Ta for eksempel denne tabellen vi kan kalle "Person" (tabellen for [klassen](<https://en.wikipedia.org/wiki/Class_(computer_programming)>) Person):
 <table>  
