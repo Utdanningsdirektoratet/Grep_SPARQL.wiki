@@ -149,7 +149,7 @@ Forklaringen er at det vi egentlig har gjort, er å skrive tre [URI](https://no.
 ```SPARQL
 <http://eksempel.no/14047512345> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://eksempel.no/Person>
 ```
-Vi bare definerer øverst hva hhv. "ex:" og "rdf:" skal stå for, slik at vi ikke trenger å ta med hele starten av URIen hver gang vi skal skrive det i spørringen. Det er derfor vi i dette kurset snakker om å slå opp ting. Vi slår opp ressurser fra Internett. Nå skal det sies at at det ikke er sikker på at hvis du limer inn disse adressene i nettleseren din, så er det ikke sikkert du får treff. URIer er ikke nødvendigvis URLer (der "L" står for "Locator"). Vi bruker URIer til globalt unike identifikatorer. 
+Vi bare definerer øverst hva hhv. "ex:" og "rdf:" skal stå for, slik at vi ikke trenger å ta med hele starten av URIen hver gang vi skal skrive det i spørringen. Det er derfor vi i dette kurset snakker om å slå opp ting. Vi slår opp ressurser fra Internett. Nå skal det sies at at det ikke er sikkert at du får treff hvis du limer inn disse adressene i nettleseren. URIer er ikke nødvendigvis URLer (der "L" står for "Locator"). Vi bruker URIer til globalt unike identifikatorer. Men du får treff i grafen, og det er det som er selve meningen.
 
 URI står for "**U**niform **R**esource **I**dentifier", og er en viktig ingrediens når vi snakker om RDF. Hele poenget med RDF, er at databasen er på nettet, og at vi kan referere til ting ved hjelp av disse identifikatorene som er globalt unike. På den måten blir en "triplestore" som er tilgjengelig og søkbar via SPARQL, en del av et globalt nettverk av data. 
 
