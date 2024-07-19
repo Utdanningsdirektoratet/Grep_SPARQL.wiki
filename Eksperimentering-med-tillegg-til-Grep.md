@@ -103,7 +103,7 @@ select distinct ?id ?nob ?commentNob ?eng ?commentEng ?kilde ?ListeDataforekomst
 ```
 
 Ved søk (se REGEX-filteret nederst) på "programområde", fikk jeg dette treffet (utsnitt):<br>
-![image](https://github.com/user-attachments/assets/eb046041-b668-4969-ac1e-0cefcffb8a77)<br>
+![image](https://github.com/user-attachments/assets/d4b699af-53f0-48fc-82de-cad8e8a55a11)<br>
 
 
 Følg med for å se flere eksperimenter, og kom gjerne med forslag ([[Ta kontakt med oss]])
