@@ -49,7 +49,7 @@ o:2124 o:source-date "2017-11-08T00:00:00"^^xsd:dateTime ;
 
 ```
 
-Og deretter fra Greps ontologi-forsøk:
+Så et eksempel fra Greps ontologi-forsøk:
 ```turtle
 o:3181 a o:entry ;
     u:array-of-occurrences-json <https://data.udir.no/kl06/v201906/programomraader/> ;
