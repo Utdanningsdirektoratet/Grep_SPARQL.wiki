@@ -459,6 +459,8 @@ ORDER BY DESC(?aarstall)
 limit 100 
 ```
 Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:dateTime). Dermed kan vi behandle '?SitEndretDato' i neste linje som en faktisk dato, og videre gjøre det vi får av `?aarstall` om til nettopp årstall (med `BIND(YEAR`-funksjonen). Men disse to BIND-setningene kan skrives i én linje slik:
+<a name="q27"></a>
+<br><a href="#q27"><sup>Spørring 27</sup></a>
 ```SPARQL
 # Spørring 27
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -472,11 +474,13 @@ where {
 ORDER BY DESC(?aarstall)
 limit 100 
 ```
-
+<a name="q28"></a>
+<br><a href="#q28"><sup>Spørring 28</sup></a>
 ## Fra liste over typer, hente data fra en tilfeldig forekomst av hver av typene ved hjelp av SAMPLE-funksjonen
 La oss si at ønsker å se hvordan 'url-data'-verdier er utformet for hver av grep-typene. Først må vi lage en spørring som distinkt (se 'DISTINCT' i spørringen nedenfor) lister opp alle typene i grep. Vi har i Grep en egen property som heter 'grep-type', så vi kan bruke den som predikat i stedet for 'a' eller 'rdf:type':
 
 ```SPARQL
+# Spørring 28
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?type WHERE { 
     ?s u:grep-type ?type .
@@ -487,7 +491,10 @@ Denne spørringen gir i skrivende stund 44 typer. Det er dels fordi vi i SELECT-
 > Subjektet ?s i denne spørringen representerer forekomstene av det vi har angitt som ?type
 
 Vi ønsker å bygge ut denne spørringen videre for å hente ut 'url-data'-verdier fra hver type. Vi kan ikke skrive slik:
+<a name="q29"></a>
+<br><a href="#q29"><sup>Spørring 29</sup></a>
 ```SPARQL
+# Spørring 29
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?type WHERE { 
     ?s u:grep-type ?type ;
@@ -496,7 +503,10 @@ SELECT DISTINCT ?type WHERE {
 ORDER BY ?type
 ```
 Da får vi samme problem som om vi skrev ?s i SELECT-delen. Vi får listet opp 'url-data'verdien for hver og en av forekomstene av ?s. Derfor må vi ty til en annen angrepsvinkel, nemlig SAMPLE-funksjonen:
+<a name="q30"></a>
+<br><a href="#q30"><sup>Spørring 30</sup></a>
 ```SPARQL
+# Spørring 30
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 SELECT DISTINCT ?type (SAMPLE(?urlData) AS ?sampleData) WHERE { 
     ?s u:grep-type ?type ;
