@@ -458,7 +458,20 @@ where {
 ORDER BY DESC(?aarstall)
 limit 100 
 ```
-Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:dateTime). Dermed kan vi behandle '?SitEndretDato' i neste linje som en faktisk dato, og videre gjøre det vi får av `?aarstall` om til nettopp årstall (med `BIND(YEAR`-funksjonen).
+Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:dateTime). Dermed kan vi behandle '?SitEndretDato' i neste linje som en faktisk dato, og videre gjøre det vi får av `?aarstall` om til nettopp årstall (med `BIND(YEAR`-funksjonen). Men disse to BIND-setningene kan skrives i én linje slik:
+```SPARQL
+# Spørring 27
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+select ?lp ?dato ?aarstall
+where {
+    ?lp a u:laereplan_lk20 ;
+        u:sist-endret ?dato
+    BIND (YEAR(xsd:dateTime(?dato)) AS ?aarstall) 
+} 
+ORDER BY DESC(?aarstall)
+limit 100 
+```
 
 ## Fra liste over typer, hente data fra en tilfeldig forekomst av hver av typene ved hjelp av SAMPLE-funksjonen
 La oss si at ønsker å se hvordan 'url-data'-verdier er utformet for hver av grep-typene. Først må vi lage en spørring som distinkt (se 'DISTINCT' i spørringen nedenfor) lister opp alle typene i grep. Vi har i Grep en egen property som heter 'grep-type', så vi kan bruke den som predikat i stedet for 'a' eller 'rdf:type':
