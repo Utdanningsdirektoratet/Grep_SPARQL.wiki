@@ -458,7 +458,7 @@ where {
 ORDER BY DESC(?aarstall)
 limit 100 
 ```
-Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:dateTime). Dermed kan vi behandle '?SitEndretDato' i neste linje som en faktisk dato, og videre gjøre det vi får av `?aarstall` om til nettopp årstall (med `BIND(YEAR`-funksjonen). Men disse to BIND-setningene kan skrives i én linje slik:
+Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:dateTime). Dermed kan vi behandle '?SitEndretDato' i neste linje som en faktisk dato, og videre gjøre det vi får av `?aarstall` om til nettopp årstall (med `BIND(YEAR`-funksjonen). Disse to BIND-operasjonene kan kombineres slik:
 <a name="q27"></a>
 <br><a href="#q27"><sup>Spørring 27</sup></a>
 ```SPARQL
