@@ -2,7 +2,7 @@
 
 
 ---
-Vår referanse: GREPF-2268, release-dato: Ikke satt
+Vår referanse: GREPF-2268, release-dato: 2024.09.12
 
 # Feil i blanke noder i vurderingsuttrykk og deres kobling til tillatte karakterer uten gyldighet
 
