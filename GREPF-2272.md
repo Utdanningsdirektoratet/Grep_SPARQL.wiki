@@ -2,7 +2,7 @@
 > - Denne saken er ikke ferdigutredet internt hos oss, men vi gjengir saken slik den står nå.
 
 ---
-Vår referanse: GREPF-2272, release-dato: Ikke satt, men det nærmer seg (status: til akseptansetesting)
+Vår referanse: GREPF-2272, release-dato: 2024-09-12
 
 # Eksponere de fagspesifikke beskrivelsene til grunnleggende ferdigheter og tverrfaglige temaer i grafen
 
