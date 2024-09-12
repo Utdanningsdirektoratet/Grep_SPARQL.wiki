@@ -3,7 +3,7 @@
 
 
 ---
-Vår referanse: GREPF-2196, release-dato: Ikke satt
+Vår referanse: GREPF-2196, release-dato: 2024.09.12
 
 # Feil med blanke noder (bNoder) i koblingen mellom programfag og underliggende-hovedområder
 
