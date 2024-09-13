@@ -11,9 +11,9 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 ## Endringslogg
 > fallende sortering
 <!--- 📅 -->
-- 📅 [[GREPF-2272]] (dato for release nærmer seg) Eksponere de fagspesifikke beskrivelsene til grunnleggende ferdigheter og tverrfaglige temaer i grafen
-- 📅 [[GREPF-2196]] (dato for release nærmer seg) Feil med bNoder i koblingen mellom programfag og underliggende-hovedoråder
-- 📅 [[GREPF-2268]] (dato for release nærmer seg) Feil i bNoder i vurderingsuttrykk og deres kobling til tillatte karkaterer uten gyldighet
+- ✔️ [[GREPF-2272]] (2024.09.12) Eksponere de fagspesifikke beskrivelsene til grunnleggende ferdigheter og tverrfaglige temaer i grafen
+- ✔️ [[GREPF-2196]] (2024.09.12) Feil med bNoder i koblingen mellom programfag og underliggende-hovedoråder
+- ✔️ [[GREPF-2268]] (2024.09.12) Feil i bNoder i vurderingsuttrykk og deres kobling til tillatte karkaterer uten gyldighet
 - ✔️ INNHOLD (2024.06.34) Redaksjonelt innhold: [[Numerisk verdi for aarstrinn tatt i bruk]]
 - ✔️ [[GREPF-1228]] (2024.05.27) Forflate vurderingsordninger-kapittel i læreplanen
 - ✔️ [[GREPF-2074]] (2023.09.28) Kobling, vurderingsuttrykk mot karakter, kalt "tillatte-uttrykk"
