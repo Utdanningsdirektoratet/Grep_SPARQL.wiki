@@ -1,7 +1,7 @@
 > Denne siden er en del av [[videreutvikling]]<br>
 
 ---
-Vår referanse: GREPF-1983, release-dato: ikke satt
+Vår referanse: GREPF-1983, release-dato: 2024.12.02
 
 # GREPF-1983 – Ny sluttvurdering, "modulvurdering" (boolsk egenskap på fagkode)
 
