@@ -1,3 +1,5 @@
+> This is the translated version of "[[Hvordan bruke Greps SPARQL-tjeneste]]"
+
 # What is SPARQL?
 
 The term SPARQL is an acronym for **"SPARQL Protocol and RDF Query Language"**. In other words, it is a query language for RDF, or more precisely, a semantic query language for databases to retrieve (and manipulate) data stored in the Resource Description Framework (RDF) format. Such databases are often called **"Triple Stores"** because all data is represented as **statements** consisting of three semantic components: _subject_, _predicate_, and _object_ (in that order).
