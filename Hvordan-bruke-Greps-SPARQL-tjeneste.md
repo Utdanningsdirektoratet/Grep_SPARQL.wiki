@@ -1,3 +1,5 @@
+> English translation of this article: [[How to Use Grep's SPARQL Service]]
+
 # Hva er SPARQL?
 Termen SPARQL er et akronym som står for "SPARQL Protocol and RDF Query Language". Med andre ord, et spørrespråk for RDF, eller mer presist et semantisk spørrespråk for databaser for å motta (og manipulere) data som er lagret i formatet Resource Description Framework (RDF). Slike databaser blir ofte kalt "Tripple store" fordi alle data foreligger som "statements"/"påstander" som består av de tre semantiske bestanddelene _subjekt_, _predikat_ og _objekt_ (og i den rekkefølgen).
 
