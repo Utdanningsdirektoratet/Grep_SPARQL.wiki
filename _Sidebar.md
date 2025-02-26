@@ -12,3 +12,4 @@
 - [[Forflatning og oppløfting|Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]
 - [[Blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]
 - [[Eksperimentering med tillegg til Grep]]
+- [[Referanse fra merknad og programområde tilbake til deres tidligere navn]]
