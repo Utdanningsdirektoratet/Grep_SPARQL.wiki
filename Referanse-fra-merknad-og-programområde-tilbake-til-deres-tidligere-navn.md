@@ -181,7 +181,8 @@ som gir dette resultatet (utsnitt):<br>
 Med andre ord – noen har og andre har ikke tidligere navn-informasjon
 
 ## Løsning ved hjelp av Python
-Jeg (Are som skriver dette) har begrenset kunnskap om Python, men jeg ba CharGPT om å lage et script som gjør følgende:
+Nedenfor følger et eksempel på et scenario der vi ønsker å liste opp alle merknader men kun returnere titler slik de var på en gitt dato (01.01.2007).
+Jeg som skriver dette har begrenset kunnskap om Python, men jeg ba CharGPT om hjelp til å lage et script som gjør følgende:
 
 **Henter data:**<br>
 Scriptet henter data fra to REST-endepunkter: ett for "merknader" og ett for "tidligere navn".
