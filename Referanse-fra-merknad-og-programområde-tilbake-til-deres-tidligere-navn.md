@@ -15,6 +15,8 @@ Eksempler:
 Det er kun utdanningsprogram som har referanse tilbake til det tidligere navnet i selve elementet. For de andre typene (programområde og merknad) må du slå opp de ulike tidligere_navn-elementene og se hva de er tidligere navn for og hva det tidligere navnet var. Du må med andre ord spørre baklengs, og det er det vi tenker å vise i denne saken.
 
 ## Løsning
+> - Se Python-eksempel nederst på siden
+
 La oss ta utgangspunkt i et eksempel der elementet vi skal se på er gitt, nemlig merknaden [VMM15 i json-visning](https://data.udir.no/kl06/v201906/merknader/VMM15) eller [VMM15 i SPARQL-visning](https://sparql-data.udir.no/resource?uri=http:%2F%2Fpsi.udir.no%2Fkl06%2FVMM15&role=subject). Det vi ønsker i første omgang er å se om VMM15 forekommer i listen over tidligere navn, altså hva de er tidligere navn for. Da kan vi kjøre følgende spørring (for tips om hvordan du kjører SPARQL-spørringer, se [denne veiledningen](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#slik-gjør-du)):
 
 ```SPARQL
@@ -177,6 +179,130 @@ where {
 som gir dette resultatet (utsnitt):<br>
 ![{DB7AC264-FF0A-4254-ADF0-7B62B5B87E6D}](https://github.com/user-attachments/assets/c6890eb7-d5bf-4f05-96d2-0d6d0f56b317)<br>
 Med andre ord – noen har og andre har ikke tidligere navn-informasjon
+
+## Løsning ved hjelp av Python
+Jeg (Are som skriver dette) har begrenset kunnskap om Python, men jeg ba CharGPT om å lage et script som gjør følgende:
+
+**Henter data:**<br>
+Scriptet henter data fra to REST-endepunkter: ett for "merknader" og ett for "tidligere navn".
+
+**Oppretter oppslag:**<br>
+For hver merknad lages et oppslagsobjekt som inneholder:
+
+- kode: En unik identifikator.
+- tittel: Standardtittelen som hentes fra merknaden.
+- flag_gammelt_navn: Et flagg som settes til False som standard.
+- Oppdaterer basert på gyldighetsperiode:
+
+**Scriptet går gjennom alle tidligere navn og:**
+- henter koden fra feltet url-data i objektet tidligere-navn-for
+- sjekker om gyldighetsperioden (fra "gyldig-fra" til "gyldig-til") inkluderer datoen 1. januar 2007
+- dersom datoen ligger innenfor gyldighetsperioden, oppdateres merknadens tittel med tittelen fra tidligere navn, og flagget settes til True.
+- returnerer resultatet
+
+Til slutt konverteres alle dataene til JSON-format og skrives ut. Dette gjør det enkelt å se hvilke merknader som har fått oppdatert tittel basert på tidligere navn.<br>
+
+Med andre ord, scriptet sjekker om et tidligere navn var gyldig på en bestemt dato (1. januar 2007) og oppdaterer tittelen på den tilhørende merknaden dersom det er tilfellet, før det returnerer alt i JSON-format.
+
+
+
+```py
+import requests
+import datetime
+import json
+
+BASE_URL = "https://data.udir.no/kl06/v201906"
+MERKNADER_URL = f"{BASE_URL}/merknader"
+TIDLIGERE_NAVN_URL = f"{BASE_URL}/tidligere-navn"
+
+# Datoen vi vil sjekke gyldighet mot
+CHECK_DATE = datetime.date(2007, 1, 1)
+
+def get_json_list(url):
+    """Henter JSON fra gitt URL og antar at svaret er en liste."""
+    resp = requests.get(url)
+    resp.raise_for_status()
+    return resp.json()
+
+def get_default_title(json_obj):
+    """
+    Henter ut tittel fra et JSON-objekt.
+    Dersom 'tittel' er en streng, returneres den direkte,
+    ellers sjekkes en liste etter et objekt med spraak 'default'.
+    """
+    tittel = json_obj.get('tittel')
+    if isinstance(tittel, str):
+        return tittel
+    elif isinstance(tittel, list):
+        for t in tittel:
+            if t.get('spraak') == 'default':
+                return t.get('verdi')
+    return None
+
+def is_valid_for_date(gyldigFra, gyldigTil, date_to_check):
+    """Returnerer True hvis date_to_check er innenfor [gyldigFra, gyldigTil]."""
+    from_str = gyldigFra.replace('Z', '')
+    to_str = gyldigTil.replace('Z', '')
+    from_date = datetime.datetime.fromisoformat(from_str).date()
+    to_date = datetime.datetime.fromisoformat(to_str).date()
+    return from_date <= date_to_check <= to_date
+
+def extract_code_from_url(url):
+    """Ekstraherer koden fra en URL, dvs. den siste delen etter skråstrek."""
+    return url.rstrip('/').split('/')[-1]
+
+def main():
+    # 1. Hent alle merknader
+    merknader_list = get_json_list(MERKNADER_URL)
+    # 2. Hent alle "tidligere navn"
+    tidligere_navn_list = get_json_list(TIDLIGERE_NAVN_URL)
+
+    # Lag et oppslagsverk for merknader (key = kode) med standardtittel
+    merknader_dict = {}
+    for merknad in merknader_list:
+        kode = merknad.get('kode')
+        merknader_dict[kode] = {
+            'kode': kode,
+            'title': get_default_title(merknad),  # standard "ny" tittel
+            'flag_gammelt_navn': False             # settes til True om vi finner et gyldig "tidligere navn"
+        }
+
+    # 3. Gå gjennom alle "tidligere navn" og sjekk gyldighet
+    for tn in tidligere_navn_list:
+        ref_obj = tn.get('tidligere-navn-for')
+        if not isinstance(ref_obj, dict):
+            continue
+
+        # Hent koden fra "url-data"
+        rest_url = ref_obj.get('url-data')
+        if not rest_url:
+            continue
+        ref_kode = extract_code_from_url(rest_url)
+
+        # Hent gyldighetsdata fra objektet "gyldighet"
+        gyldighet = ref_obj.get('gyldighet', {})
+        gyldigFra = gyldighet.get('gyldig-fra')
+        gyldigTil = gyldighet.get('gyldig-til')
+
+        # Sjekk om 1.1.2007 faller innenfor gyldighetsintervallet
+        if gyldigFra and gyldigTil and is_valid_for_date(gyldigFra, gyldigTil, CHECK_DATE):
+            if ref_kode in merknader_dict:
+                old_title = get_default_title(ref_obj)
+                if old_title:
+                    merknader_dict[ref_kode]['title'] = old_title
+                    merknader_dict[ref_kode]['flag_gammelt_navn'] = True
+
+    # 4. Returner resultatet som JSON
+    # Her konverterer vi dictionary til en liste med objekter før vi dumper det som JSON
+    result = list(merknader_dict.values())
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+if __name__ == "__main__":
+```
+
+Kjøring av scriptet gir et resultat som ser slik ut (utsnitt):<br>
+![{FA28FAA6-F919-47DE-B349-83FEBF6CC80B}](https://github.com/user-attachments/assets/e2464bde-e525-4855-8b64-e1c86f33ee87)
+
 
 
 
