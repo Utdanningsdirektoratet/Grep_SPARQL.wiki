@@ -149,7 +149,7 @@ Som gir:<br>
 ![{14E32A42-8BD6-4D28-88EC-E2EDD79DC219}](https://github.com/user-attachments/assets/6e0ff07d-cf7a-4c93-b51d-bc0fd43a0bc6)<br>
 
 ## Eksempel med OPTIONAL
-I eksempelet nedenfor lister iv opp alle merknader, og vi tar med tidligere navn med gyldighetsinformasjon der dette finnes. Da bruker vi operatoren OPTIONAL i SPARQL:
+I eksempelet nedenfor lister vi opp alle merknader, og vi tar med tidligere navn med gyldighetsinformasjon der dette finnes. Da bruker vi operatoren OPTIONAL i SPARQL:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
