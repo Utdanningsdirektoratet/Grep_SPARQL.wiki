@@ -123,7 +123,7 @@ SELECT DISTINCT ?property
 WHERE {
     [] a u:laereplan_lk20;
      ?property [] .
-FILTER (!CONTAINS(STR(?egenskaper), "gyldighet-"))
+FILTER (!CONTAINS(STR(?property), "gyldighet-"))
 }
 ```
 <SUP>_Negasjonsfiltere: se forklaring til forrige spørring_</SUP>
