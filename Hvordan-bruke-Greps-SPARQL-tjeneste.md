@@ -47,7 +47,7 @@ SELECT DISTINCT ?kmkode ?kmtekst ?laereplantittel ?laereplan WHERE {
  } ORDER BY ?laereplan ?kmkode
 ```
 Det skal nå se slik ut:
-![Lin inn spørringen og klikk "Run"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/003-sparql-lim-inn-spoerring.png)<br>
+![Lim inn spørringen og klikk "Run"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/003-sparql-lim-inn-spoerring.png)<br>
 Trykk på knappen "Run", så får du dette resultatet:
 
 ![Retur etter sparql-spørring](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/004-sparql-resultat.png)<br>
@@ -83,5 +83,7 @@ Prinsippet er det samme som for Postman-eksemplet over; send URL-request med URL
 ```
  $ curl -H "Accept:application/json" https://sparql-beta-data.udir.no/repositories/201906?query=prefix%20u%3A%20%3Chttp%3A%2F%2Fpsi.udir.no%2Fontologi%2Fkl06%2F%3E%20%0Aprefix%20rdf%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT%20%20%2A%20WHERE%20%7B%0A%3Furi%20rdf%3Atype%20u%3Alaereplan_lk20%20%0A%7D%20LIMIT%2010
 ```
+<br>
+Se også [[Kjøring av store SPARQL-spørringer med POST (curl)]].
 <br><br>
 Sjekk også ut denne [YouTube-videoen av Prof. Dr. Harald Sack der han bl.a. snakker om ulike "SPARQL Output Formats"](https://youtu.be/73c0if13l-4?t=72) (1:12–7:10). Altså ikke bare json...
