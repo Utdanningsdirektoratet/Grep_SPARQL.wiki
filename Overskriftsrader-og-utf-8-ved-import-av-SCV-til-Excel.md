@@ -15,7 +15,7 @@ Når du laster ned resultater fra GraphDB som CSV og åpner dem i Excel, kan to 
 
 2. **Velg tegnsett (UTF-8)**  
    - I importvinduet: velg *Filopprinnelse → 65001: Unicode (UTF-8)*.  
-   - Da vises æ, ø og å korrekt.  
+   - Da vises æ, ø, å og de nordsamiske spesialtegnene korrekt.  
 
 3. **Pass på overskriftsraden**  
    - Hak av for *Bruk første rad som overskrifter* hvis du vil at variabelnavnene skal bli kolonnenavn i Excel.  
