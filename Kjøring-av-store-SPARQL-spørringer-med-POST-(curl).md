@@ -1,5 +1,4 @@
-# Kjøring av store SPARQL-spørringer med POST (curl)  
-**Hvordan unngå feilen “Request header is too large” i GraphDB**
+– **Hvordan unngå feilen “Request header is too large” i GraphDB**
 
 Hvis du kjører en stor spørring i nettleseren og bruker **Download as**-knappen, kan du i sjeldne tilfeller få feilmeldingen:  
 
