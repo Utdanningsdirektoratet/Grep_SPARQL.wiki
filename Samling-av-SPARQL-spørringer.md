@@ -74,6 +74,7 @@ WHERE {
 <a name="xb10g46s"></a>eller<br>
 <SUP>Ref.: <a href="#xb10g46s">xb10g46s</a></SUP>
 ```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
 SELECT DISTINCT ?type
 WHERE { 
     [] rdf:type ?type 
@@ -1311,6 +1312,7 @@ ORDER BY ?kmtekst ?kompetansemaalsett ?lpA ?lpB
 ### <a name="xb11g04K"></a>Som over, men sammenligner en LK06-plan med en LK20-plan
 <SUP>Ref.: <a href="#xb11g04K">xb11g04K</a></SUP>
 ```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
 prefix u: <http://psi.udir.no/ontologi/kl06/>
 prefix d: <http://psi.udir.no/kl06/>
 SELECT DISTINCT ?lptittel ?lpA ?lpB ?kode ?kmtekst ?kompetansemaalsett WHERE {
