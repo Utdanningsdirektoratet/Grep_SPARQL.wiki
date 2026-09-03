@@ -11,7 +11,8 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 ## Endringslogg
 > fallende sortering
 <!--- 📅 -->
-- 📅 [[GREPF‐1983]] (2024.12.02) Ny sluttvurdering, "modulvurdering" (boolsk egenskap på fagkode)
+- 📅 [[GREPF‐2827]] (Release ikke satt, men høsten 2026) Bytte SPARQL-motor fra GraphDB til Jena Fuseki
+- ✔️ [[GREPF‐1983]] (2024.12.02) Ny sluttvurdering, "modulvurdering" (boolsk egenskap på fagkode)
 - ✔️ [[GREPF-2272]] (2024.09.12) Eksponere de fagspesifikke beskrivelsene til grunnleggende ferdigheter og tverrfaglige temaer i grafen
 - ✔️ [[GREPF-2196]] (2024.09.12) Feil med bNoder i koblingen mellom programfag og underliggende-hovedoråder
 - ✔️ [[GREPF-2268]] (2024.09.12) Feil i bNoder i vurderingsuttrykk og deres kobling til tillatte karkaterer uten gyldighet
