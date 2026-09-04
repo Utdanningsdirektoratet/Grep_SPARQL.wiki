@@ -3,7 +3,7 @@
 ---
 Vår referanse: GREPF‐2827, release-dato: ikke satt
 
-# GREPF-1983 – Bytte SPARQL-motor fra GraphDB til Jena Fuseki
+# GREPF‐2827 – Bytte SPARQL-motor fra GraphDB til Jena Fuseki
 
 # Bakgrunn
 På grunn av lisens-forhold, ønsker vi nå å bytte SPARQL-motor. Etter en god del testing og research av ulike SPARQL-motorer, landet vi på slutt på at Jena Fuseki best vil ivareta våre behov. Ett av kriteriene er at overgangen skal oppleves sømløs for brukerne våre. Ja, brukergrensenittet på workbench-delen (det å kjøre spørringer som menneske) er annerledes, men spørringer mot API-endepunktet vil i de aller fleste tilfelle ikke oppleves forskjellig fra dagens løsning. Se nærmere beskrivelse nedenfor, men bruk også tiden fram til overgangen til å teste dine egne spørringer mot endepunktet vi har lagt ut på Beta.
