@@ -1,5 +1,5 @@
 > Denne siden er en del av [[videreutvikling]]<br>
-> Denne artikkelen er skrevet før vi faktisk har lagt ut testmiljø på Beta. Teksten er offisiell først når det er lenke til den fra [[videreutvikling]]
+> Denne artikkelen er skrevet før vi faktisk har lagt ut testmiljø på Beta. Vi arbeder for tiden med å få miljøet på plass på Beta. Vi varsler på Slack så snart vi vet når vi får miljøet på plass.
 ---
 Vår referanse: GREPF‐2827, release-dato: ikke satt
 
