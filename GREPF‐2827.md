@@ -20,6 +20,7 @@ Merk at [dump av json-ld](https://github.com/Utdanningsdirektoratet/KL06-LK20-pu
 
 Observert i vår testing:
 
+- **Ikke innebygde prefixer:** I GraphDB kunne vi skrive f.eks. `rdf:` uten å innlede spørringen med `PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>`. I Jena Fuseki må alle prefixer defineres i spørringen.
 - **`xsd:string`:** GraphDB utelater datatypen på rene strenger, Fuseki tar den med. Behandle «ren literal» og `xsd:string` som samme term.
 - **Ubundet vs. tom streng:** en variabel kan mangle helt i en rad i stedet for å være `""`. Særlig `GROUP_CONCAT` / `MIN` / `MAX` / `SAMPLE` over en tom gruppe: GraphDB gir `""`, Fuseki gir ubundet. Ikke anta at hver SELECT-variabel finnes i hver rad.
 - **Rekkefølge:** verdier i `GROUP_CONCAT`, og rader uten eksplisitt `ORDER BY`,
