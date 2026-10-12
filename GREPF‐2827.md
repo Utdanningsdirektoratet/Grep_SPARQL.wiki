@@ -10,12 +10,11 @@ På grunn av lisens-forhold, ønsker vi nå å bytte SPARQL-motor. Etter en god 
 
 Merk at [dump av json-ld](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Dump) ikke er berørt av dette.
 
-## Gjør dette nå
-
-Test-endepunkt:
+## Test-endepunkt:
 - for maskiner: https://sparql-beta-data.udir.no/repositories/201906?query
 - for mennesker: https://sparql-beta-data.udir.no/#/dataset/repositories/query
 
+## Gjør dette nå
 - Kjør spørringene dine mot testendepunktet og sammenlign svarene med produksjon.
 - [[Meld avvik til oss|Ta kontakt med oss]] så tidlig som mulig.
 - Grunnregel: sammenlign (semantisk) på RDF-*verdinivå*, ikke tegn-for-tegn på serialiseringen.
