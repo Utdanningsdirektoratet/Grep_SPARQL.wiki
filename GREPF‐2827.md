@@ -1,5 +1,5 @@
 > Denne siden er en del av [[videreutvikling]]<br>
-> Denne artikkelen er skrevet før vi faktisk har lagt ut testmiljø på Beta. Vi arbeder for tiden med å få miljøet på plass på Beta. Vi varsler på Slack så snart vi vet når vi får miljøet på plass.
+
 ---
 Vår referanse: GREPF‐2827, release-dato: 2026-11-09
 
@@ -11,6 +11,10 @@ På grunn av lisens-forhold, ønsker vi nå å bytte SPARQL-motor. Etter en god 
 Merk at [dump av json-ld](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Dump) ikke er berørt av dette.
 
 ## Gjør dette nå
+
+Test-endepunkt:
+- for maskiner: https://sparql-beta-data.udir.no/repositories/201906?query
+- for mennesker: https://sparql-beta-data.udir.no/#/dataset/repositories/query
 
 - Kjør spørringene dine mot testendepunktet og sammenlign svarene med produksjon.
 - [[Meld avvik til oss|Ta kontakt med oss]] så tidlig som mulig.
