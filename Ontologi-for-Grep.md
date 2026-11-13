@@ -7,21 +7,21 @@
 Arbeidet med ontologi for Grep fortsetter nå i **Grep-sandkassen**: et åpent SPARQL-endepunkt med en kopi av Grep-dataene, der ontologien ligger sammen med dataene. Sandkassen er et eksperiment, utviklet av Are Mjølsnes. Han jobber riktig nok med Grep i Udir, men det er likevel viktig å påpeke at Sandkassen ikke er en offisiell Udir-tjeneste. Den kan endres, være nede eller forsvinne uten varsel. Til produksjonsbruk gjelder fortsatt [[Hvordan bruke Greps SPARQL tjeneste]].
 
 ## Hva du finner i sandkassen
-- **Ontologien:** klasser med stor forbokstav (fra versjon 0.2), koblet til typene i dataene, med rettet domene og rekkevidde. Se [Ontologien↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#ontologien).
-- **[Normaliserte data↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#normaliserte-data):** 
+- **Ontologien:** klasser med stor forbokstav (fra versjon 0.2), koblet til typene i dataene, med rettet domene og rekkevidde. Se [Ontologien ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#ontologien).
+- **[Normaliserte data ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#normaliserte-data):** 
   - gyldighet som egne ressurser (altså gyldighetsinformasjon på referanseobjekter, løst på en litt annen måte enn i de offisielle dataene), 
   - perioder som "ekte" datoer og ikke som tekststrenger med f.eks `semester_hoest_2026`
   - tittel per målform.
-- **Koblinger til andre kunnskapsgrafer:** STYRK-08, NUS, ESCO og ISCED. Se [Koblinger↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#koblinger-til-andre-kunnskapsgrafer).
-- **Eksperimentell anvendelse av Sandkassen:** [laereplan-prompt↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen&side=laereplan-prompt), fra fagkode til AI-prompt.
+- **Koblinger til andre kunnskapsgrafer:** STYRK-08, NUS, ESCO og ISCED. Se [Koblinger ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#koblinger-til-andre-kunnskapsgrafer).
+- **Eksperimentell anvendelse av Sandkassen:** [laereplan-prompt ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen&side=laereplan-prompt), fra fagkode til AI-prompt.
 
 ## Slik prøver du
 | | |
 |---|---|
-| **Dokumentasjon** | [sparql.mjolne.com/dokumentasjon](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen) |
-| **Skriv og kjør spørringer** | [sparql.mjolne.com](https://sparql.mjolne.com) (velg endepunktet «Sandkassen») |
-| **SPARQL-endepunkt** | `https://grep-fuseki-v3.fly.dev/ds/query` |
-| **Kildekode** | [grep-jena-fuseki](https://github.com/aremjolsnes/grep-jena-fuseki) (sandkassen) og [laereplan-prompt](https://github.com/aremjolsnes/laereplan-prompt) (anvendelsen) |
+| **Dokumentasjon** ↗| [sparql.mjolne.com/dokumentasjon](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen) |
+| **Skriv og kjør spørringer** ↗| [sparql.mjolne.com](https://sparql.mjolne.com) (velg endepunktet «Sandkassen») |
+| **SPARQL-endepunkt** ↗| `https://grep-fuseki-v3.fly.dev/ds/query` |
+| **Kildekode** ↗| [grep-jena-fuseki](https://github.com/aremjolsnes/grep-jena-fuseki) (sandkassen) og [laereplan-prompt↗](https://github.com/aremjolsnes/laereplan-prompt) (anvendelsen) |
 
 ## Tidligere artikler
 Versjon 0.1 og 0.2 beskriver de første utkastene til ontologien. De er utgått, men står som historikk (se artikkeloversikten øverst på siden).
