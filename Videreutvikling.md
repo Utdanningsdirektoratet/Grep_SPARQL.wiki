@@ -6,7 +6,6 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 ## Større "epics" og ymse:
 <!-- - [[Ontologi for Grep]] (under fundering/planlegging/eksperimentering). Fullt mulig vi går for [SKOS](https://data.norge.no/specification/skos-ap-no-begrep/)) -->
 - [[Ontologi for Grep]] (under utprøving. Det er også mulig vi også går for [SKOS](https://data.norge.no/specification/skos-ap-no-begrep/))
-- [[Eksperimentering med tillegg til Grep]]
 
 ## Endringslogg
 > fallende sortering
