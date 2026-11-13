@@ -13,7 +13,7 @@ Arbeidet med ontologi for Grep fortsetter nå i **Grep-sandkassen**: et åpent S
   - perioder som "ekte" datoer og ikke som tekststrenger som f.eks. `semester_hoest_2026`
   - tittel per målform.
 - **Koblinger til andre kunnskapsgrafer:** STYRK-08, NUS, ESCO og ISCED. Se [Koblinger ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#koblinger-til-andre-kunnskapsgrafer).
-- **Eksperimentell anvendelse av Sandkassen:** [laereplan-prompt ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen&side=laereplan-prompt), fra fagkode til AI-prompt.
+- **Eksperimentell anvendelse av Sandkassen:** [laereplan-prompt ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen&side=laereplan-prompt), fra fagkode til AI-prompt (AI-drevet vurderingsstøtte med Grep og ESCO-kompetanser/-ferdigheter koblet sammen som grunnlag (se på det som en skisse til anvendelse).
 
 ## Slik prøver du
 | | |
