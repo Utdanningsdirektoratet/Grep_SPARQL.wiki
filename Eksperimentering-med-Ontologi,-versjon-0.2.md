@@ -1,6 +1,7 @@
 > Denne siden er en del av [[Ontologi for Grep]]<br>
 > Skrevet: 28.05.2024
 
+> Innholdet på denne siden er utgått etter at vi 9. november 2026 gikk over fra GraphDB til Apache Jena Fuseki. Se [[Ontologi for Grep]] for oppdatert informasjon
 
 # Ny tilnærming: Typer (owl) med stor forbokstav
 Den første delen av artikkelen bygger på en ontologi der URI-endelser for typer/Classes er med liten forbokstav. Fila kan lastes ned [her](https://raw.githubusercontent.com/Utdanningsdirektoratet/Grep_SPARQL/main/ontologi-draft/ontologi-test_lowercase.ttl) og implementeres i en egen løsning, og er midlertidig tilgjengelig for SPARQL-søk [her](https://sparql-beta-data.udir.no/sparql) (velg repoet "OntologiLowercase").
