@@ -13,15 +13,16 @@ Arbeidet med ontologi for Grep fortsetter nå i **Grep-sandkassen**: et åpent S
   - perioder som "ekte" datoer og ikke som tekststrenger som f.eks. `semester_hoest_2026`
   - tittel per målform.
 - **Koblinger til andre kunnskapsgrafer:** STYRK-08, NUS, ESCO og ISCED. Se [Koblinger ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#koblinger-til-andre-kunnskapsgrafer).
-- **Eksperimentell anvendelse av Sandkassen:** [laereplan-prompt ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen&side=laereplan-prompt), fra fagkode til AI-prompt. Dette er en AI-drevet vurderingsstøtte med Grep og ESCO-kompetanser/-ferdigheter koblet sammen som grunnlag (se på det som en skisse til anvendelse).
+- **Eksperimentell anvendelse av Sandkassen:** [laereplan-prompt ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen&side=laereplan-prompt), fra fagkode til AI-prompt. Dette er en skisse til AI-støtte i vurderingsarbeid: den delen av læreplanen som gjaldt på vurderingsdatoen, hentes fra Sandkassen og settes sammen med vurderingsdata til en prompt til videre AI-bruk.
 
 ## Slik prøver du
 | | |
 |---|---|
-| **Dokumentasjon** ↗| [sparql.mjolne.com/dokumentasjon](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen) |
-| **Skriv og kjør spørringer** ↗| [sparql.mjolne.com](https://sparql.mjolne.com) (velg endepunktet «Sandkassen») |
-| **SPARQL-endepunkt** ↗| `https://grep-fuseki-v3.fly.dev/ds/query` |
-| **Kildekode** ↗| [grep-jena-fuseki](https://github.com/aremjolsnes/grep-jena-fuseki) (sandkassen) og [laereplan-prompt↗](https://github.com/aremjolsnes/laereplan-prompt) (anvendelsen) |
+| **Dokumentasjon** | [sparql.mjolne.com/dokumentasjon ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen) |
+| **Skriv og kjør spørringer** | [sparql.mjolne.com ↗](https://sparql.mjolne.com) (velg endepunktet «Sandkassen») |
+| **SPARQL-endepunkt** | `https://grep-fuseki-v3.fly.dev/ds/query` |
+| **Kildekode** | [grep-jena-fuseki ↗](https://github.com/aremjolsnes/grep-jena-fuseki) (sandkassen) og [laereplan-prompt ↗](https://github.com/aremjolsnes/laereplan-prompt) (anvendelsen) |
+
 
 ## Tidligere artikler
 Versjon 0.1 og 0.2 beskriver de første utkastene til ontologien. De er utgått, men står som historikk (se artikkeloversikten øverst på siden).
