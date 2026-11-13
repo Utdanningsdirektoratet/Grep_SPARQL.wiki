@@ -10,7 +10,7 @@ Arbeidet med ontologi for Grep fortsetter nå i **Grep-sandkassen**: et åpent S
 - **Ontologien:** klasser med stor forbokstav (fra versjon 0.2), koblet til typene i dataene, med rettet domene og rekkevidde. Se [Ontologien ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#ontologien).
 - **[Normaliserte data ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#normaliserte-data):** 
   - gyldighet som egne ressurser (altså gyldighetsinformasjon på referanseobjekter, løst på en litt annen måte enn i de offisielle dataene), 
-  - perioder som "ekte" datoer og ikke som tekststrenger som f.eks. `semester_hoest_2026`
+  - perioder som "ekte" datoer og ikke som tekststrenger som f.eks. `semester_hoest_2026` (eller rettere, i tillegg til...)
   - tittel per målform.
 - **Koblinger til andre kunnskapsgrafer:** STYRK-08, NUS, ESCO og ISCED. Se [Koblinger ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#koblinger-til-andre-kunnskapsgrafer).
 - **Eksperimentell anvendelse av Sandkassen:** [laereplan-prompt ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen&side=laereplan-prompt), fra fagkode til AI-prompt. Dette er en skisse til AI-støtte i vurderingsarbeid: den delen av læreplanen som gjaldt på vurderingsdatoen, hentes fra Sandkassen og settes sammen med vurderingsdata til en prompt til videre AI-bruk.
