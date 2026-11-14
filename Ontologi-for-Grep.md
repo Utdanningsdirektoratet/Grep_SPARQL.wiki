@@ -6,6 +6,10 @@
 # Eksperimentering med ontologi for Grep
 Arbeidet med ontologi for Grep fortsetter nå i **Grep-sandkassen**: et åpent SPARQL-endepunkt med en kopi av Grep-dataene, der ontologien ligger sammen med dataene. Sandkassen er et eksperiment, utviklet av Are Mjølsnes. Han jobber riktig nok med Grep i Udir, men det er likevel viktig å påpeke at Sandkassen ikke er en offisiell Udir-tjeneste. Den kan endres, være nede eller forsvinne uten varsel. Til produksjonsbruk gjelder fortsatt [[Hvordan bruke Greps SPARQL tjeneste]].
 
+> _Årsaken til at jeg (Are) har trukket dette eksperimentelle ut til en privat infrastruktur er dels_ <br>
+> - _for å understreke at vi her snakker om **anvendelse** av data fra Udir, og at koblingene/mappingene mellom Grep-data og de eksterne kildne, ikke er Udirs offisielle, mmen subjektive tolkninger_
+> - _men også fordi mange av koblingene er gjort av AI. Selv om en beregning basert på stikkprøver har vist en 95% treffsikkerhet med 93% sikkerhet, måtte vi brukt større andel mennskelige ressurser fra fagfolk i Udir om dette skulle være utgitt med Udir som avsender. Dette er tross alt bare en mockup for å vise hvilke muligheter disse koblingene kan gi._
+
 ## Hva du finner i sandkassen
 - **Ontologien:** klasser med stor forbokstav (fra versjon 0.2), koblet til typene i dataene, med rettet domene og rekkevidde. Se [Ontologien ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#ontologien).
 - **[Normaliserte data ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen#normaliserte-data):** 
