@@ -1,7 +1,15 @@
 ## E-post til Grep-teamet
-- [teknisk.grep@udir.no](mailto:teknisk.grep@udir.no)
-## Slack
-Høsten 2018 inviterte vi brukerne (datakonsumentene) våre til et møte der vi informerte om endringene API-et vårt i forbindelse med fagfornyelsen. Dette kunngjorde vi via Twitter-kanalen vår, siden vi ikke fører noe kartotek over brukerne våre. I dette møtet (som ble holdt 30.11.2018) ble vi enige om at vi skulle opprette en Slack-kanal der vi kunne holde kontakt underveis. Her er formålet at vi informerer og svarer på spørsmål fra brukerne våre, og at spørsmål og svar kan bli til felles nytte. Kanalen har også en egen bolk med [#varslinger](https://data-udir-no-kl06.slack.com/archives/CEK0XT708) der vi varsler om endringer og hendelser.
+- teknisk.grep@udir.no
 
-Her har vi også en [#uptime-logg](https://data-udir-no-kl06.slack.com/archives/C02852EPSUA) som er automatiske varsler fra uptime-monitor-tjenesten. Detaljer finnes på https://stats.uptimerobot.com/z4vzJuRljR. Denne er også utstyrt med en [RSS-feed](https://rss.uptimerobot.com/u1371728-8282044d949b2ac417c1f8517e5ca3df) som ligger lenket fra tittelen ("Grep") på monitor-siden.
-- [Slack](https://join.slack.com/t/data-udir-no-kl06/shared_invite/zt-4gyicqzjm-exGfMhF0R7P5gZg1zvn8wA) (invitasjonslenke)
+## Slack
+Vi har et eget Slack-arbeidsområde for datakonsumenter og utviklere som integrerer mot Grep og KL06 som inneholder både LK06- og LK20-data. Her kan du stille faglige og tekniske spørsmål direkte til Grep-teamet, og finne tidligere svar og diskusjoner som er til felles nytte for flere konsumenter.
+
+Arbeidsområdet inneholder også den viktige kanalen `#varslinger`, hvor vi aktivt varsler om tekniske endringer, nye funksjoner og eventuelle driftshendelser.
+
+**Slik får du tilgang**
+For å holde arbeidsområdet trygt og fritt for automatiserte boter, må alle nye brukere godkjennes av en administrator før de slippes inn:
+1. Følg invitasjonslenken under og opprett en bruker (bruk gjerne samme e-postadresse som du bruker i APIM / utviklerportalen vår).
+2. Forespørselen din sendes til Grep-teamet for manuell godkjenning.
+3. Du får en bekreftelse på e-post så snart vi har sluppet deg inn.
+
+- [Bli med i Slack-arbeidsområdet vårt (invitasjonslenke)](https://join.slack.com/t/data-udir-no-kl06/shared_invite/zt-4gyicqzjm-exGfMhF0R7P5gZg1zvn8wA)
