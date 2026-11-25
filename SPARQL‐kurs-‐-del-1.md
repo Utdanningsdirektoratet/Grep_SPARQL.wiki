@@ -131,7 +131,7 @@ Som vil gi:
 |     | personNr                                         | navn   | ePost             |
 | --- | ------------------------------------------------ | ------ | ----------------- |
 | 1   | [ex:14047512345](http://eksempel.no/14047512345) | "Ola"  | "ola@eksempel.no" |
-| 2   | [ex:13057212345](http://eksempel.no/26127912345) | "Kari" | "kari@eksemel.no" |
+| 2   | [ex:13057212345](http://eksempel.no/13057212345) | "Kari" | "kari@eksempel.no" |
 
 <br><br>
 ## SPARQL-spørringens "anatomi"
@@ -155,7 +155,7 @@ URI står for "**U**niform **R**esource **I**dentifier", og er en viktig ingredi
 
 > Dette er kongstanken til oppfinneren av World Wide Web (www), Tim Berners-Lee. Det holder ikke med et nettverk av dokumenter over HTTP som er lenket sammen med URLer (hypertekst-lenker), men et nettverk av data (fortsatt over HTTP) som er lenket sammen med URIer. Dette kalles "[Linked Data](https://en.wikipedia.org/wiki/Linked_data)" (ofte kalt LOD, eller Linked Open Data). Jeg anbefaler å spandere et kvarter på det flammende [TED-foredraget hans](https://www.youtube.com/watch?v=OM6XIICm_qo), der han snakker om dette.
 
-I Greps "Workbench", som vi skal jobbe med utover i dette kurset, har vi forhåndsdefinert to prefikser for løsningen:
+Mot Grep bruker vi to prefikser i dette kurset. De må skrives øverst i spørringene dine:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -237,11 +237,11 @@ Du kan lese om alle modifikatorene som er mulig i WIKIBOOKS' [SPARQL/Modifiers](
 
 ### Oppsummering av anatomien
 Skal vi fullt ut illustrere SPARQL-spørringens anatomi, blir det som i illustrasjonen under, men holder oss til de mest vanlige delene foreløpig:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/4c6fdc16-bf04-4582-943f-8ac4a0581042)<br><i><SUP>Kilde: <a href="https://www.researchgate.net/figure/Anatomy-of-a-SPARQL-query_fig4_327528286">ResearchGate</a></SUP></i>
+![Anatomien til en SPARQL-spørring](bilder/sparql_anatomi.png)<br><i><SUP>Kilde: <a href="https://www.researchgate.net/figure/Anatomy-of-a-SPARQL-query_fig4_327528286">ResearchGate</a></SUP></i>
 For eksempel ser vi at vi kan ha flere grafmønstre i et spørringsmønster ("Graph Pattern"), men i starten forholder vi oss til kun ett grafmønster i en spørring.
 
 ## Oppsummering, del 1
-Til nå har vi prøvd å forklare hva SPARQL er ved hjelp av noen fiktive eksempler. I [del 2](SPARQL‐kurs,-del-2) skal vi gå til Greps SPARQL-tjneneste og kjøre noen innledende spørringer for gjøre oss kjent med hva vi kan finne i Grep<a href="#*1">*<SUP>1</SUP></a>, samtidig som vi repeterer og øver på spørringer som ligner på de i denne innledende delen.
+Til nå har vi prøvd å forklare hva SPARQL er ved hjelp av noen fiktive eksempler. I [del 2](SPARQL%E2%80%90kurs-%E2%80%90-del-2) skal vi gå til Greps SPARQL-tjneneste og kjøre noen innledende spørringer for gjøre oss kjent med hva vi kan finne i Grep<a href="#*1">*<SUP>1</SUP></a>, samtidig som vi repeterer og øver på spørringer som ligner på de i denne innledende delen.
 
 <div align="center"><a href="SPARQL%E2%80%90kurs"><-- Forsiden</a>&nbsp;&nbsp;<a href="SPARQL%E2%80%90kurs-%E2%80%90-del-2">del 2 --></a></div>
 
