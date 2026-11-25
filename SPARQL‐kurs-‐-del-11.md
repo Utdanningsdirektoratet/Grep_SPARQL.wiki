@@ -6,7 +6,7 @@
 ---
 
 # Del 11: Eksportere et resultat til Excel
-Denne delen handler ikke om SPARQL generelt, men verktøyet vi i Grep har valgt for å kunne gjøre SPARQL-spørringer mot Grep, "GrpahDB, workbench". Dette er grensesnittet vi til nå har brukt for å gjøre spørringer i dette kurset. I GraphDB finnes det en orange-farget knapp, "Download as", som gir oss mulighet til å laste ned resultatet til egen datamaskin.
+Denne delen handler ikke om SPARQL generelt, men om det vi kan gjøre med resultatet i Workbench, grensesnittet vi til nå har brukt for å gjøre spørringer i dette kurset. Der finnes det en nedlastingsknapp som lar oss laste ned resultatet til egen datamaskin.
 
 Vi går rett på sak, og kjører en tilfeldig spørring (hvilke læreplaner er tilgjengelig på bokmål og nynorsk?):
 ```SPARQL
@@ -22,7 +22,7 @@ SELECT DISTINCT ?lp ?nobTittel ?nnoTittel ?fastsattSpraak WHERE {
     )
 } ORDER BY ?lp ?fastsattSpraak 
 ```
-Klikk "Run"-knappen, så ser du på høyre side at "Download as"-knappen dukker opp mellom spørre-vinduet og resultatet. Klikk på denne, så får du opp en meny med flere valg. Vi velger "CSV", og klikker på den.<br>
+Kjør spørringen med kjør-knappen (▶, eller `Ctrl`+`Enter`). Oppe til høyre i resultatområdet finner du et nedlastingsikon (en pil ned mot en strek). Klikk på det, så lastes resultatet ned som en CSV-fil.<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/28fa0ac3-c753-42d0-8a74-cc33e292287d)<br>
 
 Da vil du se at fila lastes ned (på det området på maskina di nedlastingsfiler pleier å havne, typisk "Download" eller "Nedlastinger"). Hvordan dette vises, er litt plattform- og nettleseravhengig. Vi skal nå **ikke** klikke direkte på fila (ellers åpner fila i et "rått" csv-format.
@@ -31,7 +31,7 @@ Neste steg er å åpne Excel, og åpne et nytt, tomt ark.
 
 Klikk så på "Data" øverst, for å vise Data-båndet:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/2bb5b8ea-db02-47e9-8207-7649cd0db103)<br>
-Og i dette båndet, finner du valget "Fra tekst/SCV", som du så klikker på:<br>
+Og i dette båndet, finner du valget "Fra tekst/CSV", som du så klikker på:<br>
 Så popper filvelgeren opp, og du klikker på den nedlastede fila og velger "Importer":<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/6ee4d362-426e-431b-96b0-bf58d23452a5)<br>
 Da får du opp følgende "dialogboks":<br>
@@ -68,7 +68,7 @@ SELECT DISTINCT ?kode ?nobTittel ?nnoTittel ?fastsattSpraak WHERE {
 } ORDER BY ?lp ?fastsattSpraak 
 ```
 
-Eksporter denne til SCV, og importer som beskrevet over, så ser du forskjellen,
+Eksporter denne til CSV, og importer som beskrevet over, så ser du forskjellen.
 
 
 <br><br><br>
