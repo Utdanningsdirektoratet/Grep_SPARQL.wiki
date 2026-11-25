@@ -47,12 +47,12 @@ SELECT DISTINCT ?kmkode ?kmtekst ?laereplantittel ?laereplan WHERE {
  } ORDER BY ?laereplan ?kmkode
 ```
 Kjør spørringen med kjør-knappen (▶, eller `Ctrl`+`Enter`), så får du resultatet i en tabell under spørrevinduet.
-![image](bilder\fuseki_resultat_broek.png)<br>
+![image](bilder/fuseki_resultat_broek.png)<br>
 
 Rull opp til spørrevinduet igjen. Legg merke til at det står "brøk" i regex-filteret. Erstatt ordet "brøk" med et annet ord du vil søke på og kjør spørringen igjen.
 
 Du kan også se resultatet som rått svar: fanen "Response" viser svaret slik tjenesten leverer det, og med nedlastingsikonet kan du laste ned resultatet som CSV (se [del 11 i SPARQL-kurset](SPARQL%E2%80%90kurs-%E2%80%90-del-11)). Hvordan et json-resultat ser ut, ser du også i avsnittet under om endepunkt for maskiner.
-![image](bilder\fuseki_resultat_broek_resposne.png)<br>
+![image](bilder/fuseki_resultat_broek_response.png)<br>
 
 ## Endepunkt for maskiner
 Først noen hovedprinsipper:
