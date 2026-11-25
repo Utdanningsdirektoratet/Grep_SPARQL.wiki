@@ -1,6 +1,6 @@
 # Overskriftsrader og UTF-8 ved import av CSV til Excel  
 
-Når du laster ned resultater fra GraphDB som CSV og åpner dem i Excel, kan to ting ofte skape trøbbel:  
+Når du laster ned resultater fra Workbench som CSV og åpner dem i Excel, kan to ting ofte skape trøbbel:  
 
 1. **Overskriftsraden** – Første rad inneholder alltid variabelnavnene fra SPARQL-spørringen. Men i Excel (særlig første gang på en ny PC eller ny Office-installasjon) er valget *“Bruk første rad som overskrifter”* som regel **ikke huket av**. Da tolkes rad 1 som vanlig data i stedet for kolonnenavn.  
 2. **UTF-8-tegnsettet** – Resultatfila er lagret som UTF-8, men Excel i norsk standardoppsett forventer ofte ANSI/Latin1. Det gjør at æ, ø og å kan bli til rare symboler.  

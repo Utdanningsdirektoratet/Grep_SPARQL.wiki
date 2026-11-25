@@ -1,14 +1,13 @@
-– **Hvordan unngå feilen “Request header is too large” i GraphDB**
+– **Hvordan unngå feilen “Request Header Fields Too Large” (HTTP 431)**
 
-Hvis du kjører en stor spørring i nettleseren og bruker **Download as**-knappen, kan du i sjeldne tilfeller få feilmeldingen:  
+Hvis du kjører en veldig stor spørring som sendes som HTTP GET (for eksempel fra nettleseren), kan du i sjeldne tilfeller få feilmeldingen:  
 
 ```
-HTTP Status 400 – Bad Request
-Message: Request header is too large
+HTTP 431 – Request Header Fields Too Large
 ```
 
 Dette betyr to ting:  
-1. Spørringen din er blitt så stor at den overstiger 2 KB, som er standardgrensen for HTTP-GET i GraphDB.  
+1. Spørringen din er blitt så stor at den overstiger grensen for en HTTP-GET-forespørsel. I våre tester mot Beta gikk 48 000 tegn bra, mens 70 000 tegn ga denne feilen, så det skal mye til. (I GraphDB, som vi brukte tidligere, var grensen bare 2 KB.)  
 2. Dette er typisk ikke en spørring som bør kjøres ofte i produksjonsmiljøet – det kan sammenlignes med å kjøre bred last over begge felt på E6 med følgebiler: det tar plass og bremser for andre brukere.  
 
 > ⚠️ **Merk**  
@@ -45,7 +44,7 @@ For å omgå GET-begrensningen må du bruke **HTTP POST**. Det gjør du enklest 
    - `-o resultater.csv` lagrer resultatene lokalt.  
 
 5. **Velg resultatformat**  
-   Du kan bytte ut `"Accept: text/csv"` med andre formater som GraphDB støtter:  
+   Du kan bytte ut `"Accept: text/csv"` med andre formater som Fuseki støtter:  
    - `text/csv`  
    - `text/tab-separated-values` (TSV)  
    - `application/sparql-results+json`  
