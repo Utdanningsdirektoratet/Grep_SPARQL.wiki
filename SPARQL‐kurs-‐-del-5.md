@@ -5,9 +5,10 @@
 ---
 
 # Del 5, Instruksjonen BIND og dens funksjoner
-Overskriften høres ganske pretensiøs ut, og den er kanskje det, rett ut sagt, men vi skal ta det, skritt for skritt. Denne delen er det ikke meningen at vi i dette kurset skal ha i fingrene, slik som de forrige. Vi kan heller se på det som et lite oppslagsverk vi kan ty til ved behov. Jeg gir noen eksempler på BIND-instruksjoner du kan leke deg med (vri og endre på), og bruke eksemplene som en liten verktøykasse. Det kan også hende du kan finne ressurser på nettet som bruker BIND-instruksjoner som møter dine behov som kanskje ikke blir besvart her. Meningen her er bare å gi deg eksempler på hvilke type ting du kan gjøre med BIND.
 
-`BIND` er en SPARQL-instruksjon som brukes for å tildele verdien av et uttrykk til en ny variabel i en SPARQL-forespørsel. Dette er nyttig når du vil beregne en verdi eller gjøre en operasjon på eksisterende data og deretter bruke denne nye verdien i resten av forespørselen.
+`BIND` er en SPARQL-instruksjon som tildeler verdien av et uttrykk til en ny variabel. Den er nyttig når du vil beregne en verdi eller gjøre en operasjon på dataene, og så bruke resultatet videre i spørringen.
+
+Denne delen er litt annerledes enn de forrige. Du trenger ikke å ha den i fingrene. Tenk på den som et oppslagsverk og en liten verktøykasse: eksemplene kan du vri og endre på, og du kan komme tilbake hit når du trenger dem. Vi går gjennom `BIND` med `IF`, `CONCAT` og `SUBSTR`, og avslutter med en oversikt over andre funksjoner du kan bruke. Eksemplene viser hva som er mulig, men de dekker ikke alt. Mer finner du i annen dokumentasjon på nettet.
 
 
 ## BIND IF
