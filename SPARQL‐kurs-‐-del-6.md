@@ -22,7 +22,7 @@ select  * where {
     FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
 } ORDER BY ?gyldigFra
 ```
-Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og helt fram til dagens revisjon, NOR01-06.
+Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og fram til nyere revisjoner. Da kurset ble skrevet, var NOR01-06 den gjeldende planen, og det er den vi bruker som utgangspunkt i eksemplene.
 
 NOR01-06 erstatter NOR1-05 som erstatter NOR1-04 som erstatter NOR1-03 som erstatter NOR1-02 som til slutt erstatter NOR1-01. For å få fram dette i SPARQL, trenger vi bare å tilføye ett eneste tegn, nemlig `*` etter predikatet `u:erstatter`, slik: `u:erstatter* ?erstatter .`
 
@@ -75,6 +75,30 @@ select  * where {
         ?opplaeringsfag u:fagkode-referanser ?fagkoder .
 } ORDER BY ?fagkoder
 ```
+<br><br>
+
+### Finn gjeldende læreplan
+Kurset ble skrevet da NOR01-06 var den gjeldende læreplanen i norsk. Det har kommet nyere versjoner siden, og det vil det fortsette å gjøre. Hvordan finner vi planen som gjelder nå, uten å vite koden på forhånd?
+
+Vi starter på en plan vi kjenner, følger `u:erstattes-av` så langt kjeden går, og velger den med nyest gyldig-fra-dato:
+```sparql
+PREFIX d: <http://psi.udir.no/kl06/>
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
+
+select ?ny ?gyldigFra where {
+    d:NOR01-06 u:erstattes-av* ?ny .
+    ?ny u:gyldig-fra ?gyldigFra .
+} ORDER BY DESC(?gyldigFra) LIMIT 1
+```
+Slik leser vi spørringen:
+- `u:erstattes-av*` følger kjeden fremover, fra planen vi starter på til den nyeste. Stjernen gjør at vi også får med utgangspunktet selv. Da får vi riktig svar også hvis vi starter på en plan som allerede er den nyeste.
+- `?ny u:gyldig-fra ?gyldigFra` henter datoen hver plan i kjeden gjelder fra.
+- `ORDER BY DESC(?gyldigFra) LIMIT 1` sorterer med nyeste først, og beholder bare den første raden.
+
+Prøv å fjerne `ORDER BY` og `LIMIT 1`. Da ser du hele kjeden, fra planen vi starter på og fram til den nyeste.
+
+Merk at `u:erstatter*` går motsatt vei, fra en nyere plan og bakover til de eldre. Den kan derfor ikke brukes for å finne gjeldende plan fra en eldre plan. Til det trenger vi `u:erstattes-av*`.
+
 <br><br><br><br>
 
 ## Oppgave 1: Fra et gitt kompetansemål til utdanningsprogram med property path

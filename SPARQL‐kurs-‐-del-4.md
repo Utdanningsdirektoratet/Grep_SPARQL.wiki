@@ -5,7 +5,7 @@
 ---
 
 # Del 4, Flere baller i lufta
-<img align="right" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/acb14aab-5755-4923-a4fe-59a607928904"><br>
+<img align="right" src="bilder/baller_i_lufta.png"><br>
 
 
 I de tidligere delene har vi blant annet sett på hvordan vi med en sparql-spørring kan liste opp alle typene/klassene i Grep, og vi har valgt oss én type, og vi har slått opp én forekomst og deretter "brettet" dette elementet ut for å se hva den inneholder.
@@ -25,6 +25,8 @@ I denne delen skal vi ha flere baller i lufta samtidig. Vi skal blant annet kunn
 Vi har sett at et element (en forekomst av en type/grep-type) han inneholde flere typer ting, eller sagt på en annen måte; et element kan ha flere typer ting på objekt-plassen når du ser på elementet. Det kan være tekststrenger og tall, men det kan også være referanser til andre elementer. Det er det vi skal beskjeftige oss med videre i denne delen.
 
 > Litt om sjargongen her. Når vi har slått opp et element, så har vi en triple i spørringen som starter med `[referansen til elementet] [predikat] [objekt]`. Da sier vi ofte at vi "står på" dette objektet. Vi "står på d:NOR01-06" og spør videre på... noe annet". Vi traverserer.
+
+> **Merk:** Kurset ble skrevet da `d:NOR01-06` var den gjeldende læreplanen i norsk. Nyere versjoner har kommet siden, men NOR01-06 ligger fortsatt i Grep, så eksemplene i kurset virker som før. Hvordan du finner den planen som gjelder nå, viser vi i [del 6](SPARQL%E2%80%90kurs-%E2%80%90-del-6#finn-gjeldende-l%C3%A6replan).
 
 En av de andre type tingene du ser på objekt-plassen for et element, er som vi har nevnt, referanser til andre elementer, f eks. at en fagkode kan være koblet til ett eller flere opplæringsfag, eller at en læreplan har ett eller flere kompetansemålsett. Det siste (det at læreplanen har flere kompetansemålsett) kan se slik ut hvis spørringen din er `d:NOR01-06 ?p ?o` der "NOR01-06" er læreplankoden:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/571cf7b3-23dd-475f-ac2d-02504f5b78a6)<br>
