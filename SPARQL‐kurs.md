@@ -7,8 +7,8 @@ Dette kurset er tenkt som en innføring i SPARQL, nok til å kunne være noenlun
 SPARQL (**SPARQL** **P**rotocol **a**nd **R**DF **Q**uery **L**anguage) er et språk som brukes til å forespørre og manipulere data som er lagret i RDF (**R**esource **D**escription **F**ramework) format. Sengelektyre: [SPARQL Query Language for RDF – W3C Recommendation](https://www.w3.org/TR/rdf-sparql-query/) :nerd_face: 
 
 > Spørringene i kurset kjøres her:<br>
-> https://sparql-beta-data.udir.no/sparql <br>
-> Velg repoet "201906" oppe i høyre hjørne, og klikk på "SPARQL" i venstremenyen så du ser feltet du kan skrive spørringene i.
+> https://sparql-beta-data.udir.no/#/dataset/repositories/query <br>
+> Her finner du spørrevinduet du skriver spørringene i. Du trenger ikke å logge inn.
 > 
 > Det finnes også en del spørringer i [[Samling av SPARQL-spørringer]] som kan være nyttige å kikke på.
 >
@@ -34,8 +34,9 @@ Bruk resten av denne siden som en innholdsfortegnelse, og start med del 1. Hver 
   - [BIND IF](SPARQL%E2%80%90kurs-%E2%80%90-del-5#bind-if)
   - [BIND CONCAT](SPARQL%E2%80%90kurs-%E2%80%90-del-5#bind-concat)
   - [BIND SUBSTR](SPARQL%E2%80%90kurs-%E2%80%90-del-5#bind-substr)
-  - [Andre funkjoner BIND kan ha](SPARQL%E2%80%90kurs-%E2%80%90-del-5#andre-funksjoner-bind-kan-ha)
+  - [Andre funksjoner BIND kan ha](SPARQL%E2%80%90kurs-%E2%80%90-del-5#andre-funksjoner-bind-kan-ha)
 - **[Del 6: Property paths - om å kaste flyndre/fiskesprett med SPARQL](SPARQL%E2%80%90kurs-%E2%80%90-del-6)**
+  - [Finn gjeldende læreplan](SPARQL%E2%80%90kurs-%E2%80%90-del-6#finn-gjeldende-l%C3%A6replan)
 - **[Del 7: Blanke noder og valgfrie mønstre (OPTIONAL)](SPARQL%E2%80%90kurs-%E2%80%90-del-7)**
   - [Hva er blanke noder?](SPARQL%E2%80%90kurs-%E2%80%90-del-7#hva-er-blanke-noder)
   - [Valgfrie mønstre (OPTIONAL)](SPARQL%E2%80%90kurs-%E2%80%90-del-7#valgfrie-m%C3%B8nstre-optional)
