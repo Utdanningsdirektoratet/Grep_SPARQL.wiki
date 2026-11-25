@@ -13,7 +13,7 @@ Overskriften høres ganske pretensiøs ut, og den er kanskje det, rett ut sagt, 
 ## BIND IF
 Instruksjonen `BIND` kan ha mange funksjoner, og IF er en av dem. Du har kanskje hørt om IF-setninger som brukes i mange sammenhenger med programmering. 
   
-La os ta et praktisk eksempel fra Grep. Jeg ønsker å liste opp alle læreplanene i LK20 sammen med titlene. Men så vet jeg at det finnes 16 læreplaner som er fastsatt på nordsamisk. I de tilfellene, ønsker jeg å heller vise bokmålsoversettelsen av tittelen, sien jeg ikke forstår samisk.
+La os ta et praktisk eksempel fra Grep. Jeg ønsker å liste opp alle læreplanene i LK20 sammen med titlene. Men så vet jeg at det finnes en del læreplaner som er fastsatt på nordsamisk. I de tilfellene, ønsker jeg å heller vise bokmålsoversettelsen av tittelen, sien jeg ikke forstår samisk.
 
 For å få til dette, må vi ty til BIND, sammen med funksjonen IF:<br>
 Hvis fastsatt språk er nordsamisk, gi meg tittelen på bokmål. Ellers, bare gi meg default-språket (tittelen på default-språket for de læreplanene som er fastsatt på nordsamisk, er nemlig på nordsamisk). Da kan vi gjøre slik:
@@ -61,7 +61,7 @@ Instruksjonen `BIND` kan ha mange funksjoner, og eksempelet over bruker funksjon
 La oss starte med ytterpunktene av BIND-delen: `BIND(CONCAT(det som skjer i dette parenteset) AS ?fulltNavn), eller sagt med ord; konkatener det som er inni parentesen, og bind det til en ny variabel vi kaller ?fulltNavn.
 
 Så har vi det som skjer inni parentesen:<br>
-`(?firstName, " ", ?lastName)`<br>
+`(?fornavn, " ", ?etternavn)`<br>
 Med ord: Fornavn, mellomrom og etternavn. Det er det vi skal konkatenere. Du kan lese mer generelt om konkatenering på [Wikipedia](https://no.wikipedia.org/wiki/Konkatenering).
 
 Så kan vi uppe gamet ved å snakke om BIND IF, og i tillegg bestemme hvilken datatype vi ønsker å få ut (IRI):
@@ -76,7 +76,7 @@ select distinct * where {
         u:grep-type ?grepType.
     BIND(
         IF(?grepType = u:laereplan_lk20, IRI(CONCAT("https://www.udir.no/lk20/", ?kode)),
-            IRI(CONCAT("https://www.udir.no/kl06/)", ?kode))) AS ?lpUrl
+            IRI(CONCAT("https://www.udir.no/kl06/", ?kode))) AS ?lpUrl
         )
 }
 ```
@@ -96,7 +96,7 @@ IF-setningen er bygd opp slik:<br>
 ```SPARQL
     BIND(
         IF(?grepType = u:laereplan_lk20, IRI(CONCAT("https://www.udir.no/lk20/", ?kode)),
-            IRI(CONCAT("https://www.udir.no/kl06/)", ?kode))) AS ?lpUrl
+            IRI(CONCAT("https://www.udir.no/kl06/", ?kode))) AS ?lpUrl
         )
 ```
 Hvis ?grepType er `u:laereplan_lk20`, så skal vi konkatenere slik at vi får ut <nocode>"https:\//www.udir.no/lk20/"</nocode>, etterfulgt av `?kode`<br>
@@ -120,8 +120,8 @@ Koden til LK20-planer er derimot bygd opp slik: \[tre bokstaver][**to tall**][bi
 > Anekdote:<br>
 Tallene før bindestreken i læreplankodene representerer hvilken læreplan det er snakk om NOR1 eller NOR01 er fellesfaget Norsk. Tallene etter bindestreken representerer hvilken revisjon det er snakk om. NOR1-01 er den første revisjonen, etterfulgt av NOR1-02, NOR1-3, NOR1-04, NOR1-05 og til slutt NOR01-06 (og her smatt nullen inn i forbindelse med fagfornyelsen og læreplanen bytter i tillegg grep-type). Koder som begynner med NOR3 eller NOR03 er læreplan for norsk med elever med samisk som førstespråk, og er altså en helt annen læreplan i NOR-serien. Så fikk du litt læreplankodehistorikk fra Grep på kjøpet...
 
-Så til det praktiske behovet vi ønsker å tilfredsstille med en spørring. Vi ønsker å liste opp læreplanene alfabetisk etter læreplan-koden, slik at vi lett kan følge hver læreplan-revisjon. Men det blir ikke lett hvis LK06- og LK20-kodene er bygd opp forskjellig. Hva om vi i spørringen tvinger LK06-kodene til å ha samme mønster som LK20-kodene – alstå med et "0" rett etter de tre bokstavene? Da kan vi sortere slik at NOR01-06 (som egentlig er NOR1-05) kommer etter NOR01-5. Hvis ikke, får vi dette resultatet (og her har jeg markert "NOR1-" og vi ser at NOR01-06 ikke ligger etter NOR1-05 slik vi ønsker i dette eksempelet.<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/9928550f-ef08-461c-a697-3ba5c31c8a94)<br>
+Så til det praktiske behovet vi ønsker å tilfredsstille med en spørring. Vi ønsker å liste opp læreplanene alfabetisk etter læreplan-koden, slik at vi lett kan følge hver læreplan-revisjon. Men det blir ikke lett hvis LK06- og LK20-kodene er bygd opp forskjellig. Hva om vi i spørringen tvinger LK06-kodene til å ha samme mønster som LK20-kodene – alstå med et "0" rett etter de tre bokstavene? Da kan vi sortere slik at NOR01-06 (som egentlig kunne vært NOR1-06) kommer etter NOR1-05. Hvis ikke, får vi dette resultatet (og her har jeg markert "NOR1-" og vi ser at NOR01-06 ikke ligger etter NOR1-05 slik vi ønsker i dette eksempelet).<br>
+![image](bilder/graphDB_nor01-sortering.png)<br>
 
 Her er hva vi kan gjøre:
 ```SPARQL
@@ -140,9 +140,9 @@ SELECT DISTINCT ?kode ?sorteringskode  ?tittel where {
                (CONCAT(?grunnkode, "0",(SUBSTR(?kode, 4, 5)) ))
             ) AS ?sorteringskode
         )
-    FILTER (lang(?tittel) = "default")
+    # Vi tar bare med norskplanene (NOR1- og NOR01-), så resultatet blir kort
+    FILTER (REGEX(?kode, "^NOR0?1-") && lang(?tittel) = "default")
 } ORDER BY ?sorteringskode
-OFFSET 720   # bare for at vi lett finner igjen NOR01-eksemplene i resultatet
 ```
 Vi tar det linje for linje, trinn for trinn etter SELECT:<br>
 1. Alt inni det tomme/anonyme arrayet `[]` som er opplæringsfag
@@ -157,11 +157,10 @@ Vi tar det linje for linje, trinn for trinn etter SELECT:<br>
 1. ...og konkatener de 8 første tegnene (som i prinsippet er alle)
 1. hvis `?grepType` ikke er av LK20-typen, ta grunnkoden, og legg til "0" foran tegnene fra 4. til 5. posisjon¨
 1. og bind alt dette til variabelen `?sorteringskode`
-1. Puhh - så var det filteret: `?tittel` skal være i default-språket
+1. Puhh - så var det filteret: `?tittel` skal være i default-språket. I tillegg tar vi bare med norskplanene, for å holde resultatet kort. `REGEX(?kode, "^NOR0?1-")` betyr at koden skal begynne (`^`) på "NOR", etterfulgt av en valgfri null (`0?`), så "1-". Det treffer både `NOR1-` (LK06) og `NOR01-` (LK20)
 1. og vi sorterer etter `?sorteringskode`
-1. `OFFSET 720`: ...og vi hopper i resultatsettet så resultatet begynner fra linje 721, slik at vi lett finner igjen Norsk-planene fra forklaringene over.
 
-Da ser vi at NOR01-06 kommer etter NOR1-05.<br>
+Da ser vi at NOR01-06 kommer etter NOR1-05, og at de nyere revisjonene følger etter.<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/f08a58d8-0435-4e17-8372-b5b5ce83e053)<br>
 
 
