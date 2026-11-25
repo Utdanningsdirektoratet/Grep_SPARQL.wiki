@@ -13,7 +13,7 @@ Negasjon er en viktig del av spørringer. Det lar oss ekskludere bestemte data f
 ### Mengdelære bak MINUS
 `MINUS`-operatoren fungerer ved å fjerne elementer fra en mengde som også finnes i en annen mengde. Dette betyr at du har to mengder med data, og du ønsker å ekskludere alle elementene i den andre mengden fra den første mengden.
 
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/ccf06b3e-b505-43fb-8c44-fbf339e6af72)<br>
+![Mengdelære bak MINUS: A minus B](bilder/minus_mengde.png)<br>
 
 #### Eksempel:
 - Mengde A: Alle personer (`?person`) som er av typen `ex:Person`.
@@ -41,7 +41,7 @@ Resultat = 𝐴 − 𝐵
 ### Mengdelære bak FILTER NOT EXISTS
 `EXISTS` og `NOT EXISTS` <SUP>(that's the question 😉)</SUP> er mulig å bruke i SPARQL hvis det er brukt i `FILTER`. `FILTER NOT EXISTS` fungerer ved å ekskludere elementer fra resultatet hvis et bestemt mønster eksisterer. Her handler det om å sjekke om et mønster ikke finnes for hvert element i den første mengden.
 
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/48f02f45-76be-4cd4-9bde-55aea53783e4)<br>
+![Mengdelære bak FILTER NOT EXISTS](bilder/not_exists_mengde.png)<br>
 
 Eksempel:<br>
 - Mengde A: Alle personer (`?person`) som er av typen `ex:Person`.
@@ -66,8 +66,8 @@ Resultat = { x ∈ A | ¬(∃y ∈ B | x relaterer til y) }
 
 
 ## Viktige forskjeller
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/d5f8ae57-234c-42fa-abd4-a1e4d351c4b1)
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/d225300d-2cbf-42f2-801e-415c93715e1c)<br>
+![MINUS](bilder/minus_mengde.png)
+![FILTER NOT EXISTS](bilder/not_exists_mengde.png)<br>
 
 Hva ekskluderes?
 - `MINUS`: Fjerner elementer fra resultatsettet basert på om de finnes i en annen mengde. Her ekskluderer vi hele elementer som også er i Mengde B.
@@ -78,7 +78,7 @@ Hva ekskluderes?
 ### MINUS:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX st: <https://beta-data.udir.no/kl06/v201906/status/status_>
+PREFIX st: <https://data.udir.no/kl06/v201906/status/status_>
 
 SELECT ?up
 WHERE {
@@ -97,7 +97,7 @@ Resultat=A−B
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
-PREFIX st: <https://beta-data.udir.no/kl06/v201906/status/status_>
+PREFIX st: <https://data.udir.no/kl06/v201906/status/status_>
 
 SELECT ?up
 WHERE {
@@ -132,7 +132,7 @@ I dette eksempelet bruker vi `OPTIONAL` for å hente informasjon om jobben derso
 ### Eksempel fra Grep
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
-PREFIX st: <https://beta-data.udir.no/kl06/v201906/status/status_>
+PREFIX st: <https://data.udir.no/kl06/v201906/status/status_>
 select distinct ?kode ?tittel where { 
     ?lp a u:laereplan_lk20 ;
         u:kode ?kode ;
