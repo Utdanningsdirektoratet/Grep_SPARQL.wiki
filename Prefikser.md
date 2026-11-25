@@ -11,7 +11,7 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 
 * "u:" som står for "uri for _typen_" (altså egenskaper med "grep-type:" i datasettet (slik som i REST))
 * "d:" som står for "uri for _data_" (egenskaper med "uri:" i datasettet (slik som i REST))
-![uri og grep-type i REST](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/uri_og_grep-type.png)<br>
+![uri og grep-type i REST](bilder/uri_og_grep-type.png)<br>
 Du står selvsagt fritt til å dikte opp dine egne prefikser, f.eks:
 ```sparql
 PREFIX ontologi: <http://psi.udir.no/ontologi/kl06/>
