@@ -10,12 +10,12 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 ## Endringslogg
 > fallende sortering
 <!--- 📅 -->
-- 📅 [[GREPF‐2827]] (Release-dato: 2026-11-09) Bytte SPARQL-motor fra GraphDB til Apache Jena Fuseki
+- ✔️ [[GREPF‐2827]] (2026.11.09) Bytte SPARQL-motor fra GraphDB til Apache Jena Fuseki
 - ✔️ [[GREPF‐1983]] (2024.12.02) Ny sluttvurdering, "modulvurdering" (boolsk egenskap på fagkode)
 - ✔️ [[GREPF-2272]] (2024.09.12) Eksponere de fagspesifikke beskrivelsene til grunnleggende ferdigheter og tverrfaglige temaer i grafen
 - ✔️ [[GREPF-2196]] (2024.09.12) Feil med bNoder i koblingen mellom programfag og underliggende-hovedoråder
 - ✔️ [[GREPF-2268]] (2024.09.12) Feil i bNoder i vurderingsuttrykk og deres kobling til tillatte karkaterer uten gyldighet
-- ✔️ INNHOLD (2024.06.34) Redaksjonelt innhold: [[Numerisk verdi for aarstrinn tatt i bruk]]
+- ✔️ INNHOLD (2024.06.24) Redaksjonelt innhold: [[Numerisk verdi for aarstrinn tatt i bruk]]
 - ✔️ [[GREPF-1228]] (2024.05.27) Forflate vurderingsordninger-kapittel i læreplanen
 - ✔️ [[GREPF-2074]] (2023.09.28) Kobling, vurderingsuttrykk mot karakter, kalt "tillatte-uttrykk"
 - ✔️ [[GREPF-2142]] (2023.11.15) "laereplanstruktur" i KL06 (nytt attributt for læreplaner for å angi om en læreplan er [modulstrukturert](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Modulstrukturerte-læreplaner-for-voksne) (link til REST-wikien)) eller ikke
