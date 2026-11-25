@@ -30,11 +30,11 @@ Before using SPARQL in your own code or service, it might be useful to test your
 ### Steps:
 Go to [https://sparql-data.udir.no/sparql](https://sparql-data.udir.no/sparql) for the production environment or [https://sparql-beta-data.udir.no/sparql](https://sparql-beta-data.udir.no/sparql) (prefer Beta for testing). See the article on [[Environments|Tilgang til miljøer]] for more details.
 
-![Select repository, then click "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png)<br>
+![Select repository, then click "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png?raw=true)<br>
 Select the repository "201906" at the top right of the page, then click "SPARQL" in the left menu (no login required).
 
 You’ll then see this interface:
-![Page with default query ("give me everything, but only 100 instances")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png)<br>
+![Page with default query ("give me everything, but only 100 instances")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png?raw=true)<br>
 Write your query by replacing the text in the large editor with the example query below.
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
@@ -53,14 +53,14 @@ SELECT DISTINCT ?kmkode ?kmtekst ?laereplantittel ?laereplan WHERE {
  } ORDER BY ?laereplan ?kmkode
 ```
 It should now look like this:
-![Lin inn spørringen og klikk "Run"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/003-sparql-lim-inn-spoerring.png)<br>
+![Lin inn spørringen og klikk "Run"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/003-sparql-lim-inn-spoerring.png?raw=true)<br>
  Click the "Run" button, and you’ll see this result:
 
-![Return after SPARQL query](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/004-sparql-resultat.png)<br>
+![Return after SPARQL query](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/004-sparql-resultat.png?raw=true)<br>
 Go back to the query window. Notice the word "brøk" in the regex filter. Replace it with another word you’d like to search for and click "Run" again.
 
 You can also get results in other formats, like JSON (called "Raw Response" in Workbench):<br>
-![Select "Raw respons" or another format](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/005-sparql-resultat_raw-responce.png)<br>
+![Select "Raw respons" or another format](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/005-sparql-resultat_raw-responce.png?raw=true)<br>
 This shows what a JSON result looks like (see the section below on endpoints for machines).
 
 ## Endpoint for Machines

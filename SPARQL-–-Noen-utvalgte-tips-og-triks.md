@@ -351,7 +351,7 @@ select  * where {
 } ORDER BY ?fagkoder
 ```
 Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av proprties. Derav navnet "Proprty Paths".
-![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png)
+![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png?raw=true)
 
 <a name="q22"></a>Hvis man skulle spørre om de samme uten å bruke Property Path, ville spørringen se slik ut:
 <br><a href="#q22"><sup>Spørring 22</sup></a>

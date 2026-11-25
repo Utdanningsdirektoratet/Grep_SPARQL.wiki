@@ -13,11 +13,11 @@ Vi går rett på sak, og går til https://sparql-beta-data.udir.no/sparql. Da ko
 > Vi bruker Beta til testing. Den har dagferske data, akkurat som "Prod."). Som navnet indikerer – [Prod.](https://sparql-data.udir.no/sparql) skal kun brukes til produksjonsformål.
 
 #### 2. Velg riktig repositorium (repo)
-![Velg repository, klikk deretter på "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png)<br>
+![Velg repository, klikk deretter på "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png?raw=true)<br>
 Velg repoet "201906" oppe til høyre på siden, og klikk deretter "SPARQL" i venstremenyen hvis den ikke allerede er valgt (du skal ikke logge inn).
 
 Da får du dette bildet:<br>
-![Side med default-spørring ("gi meg alt du har, men bare 100 forekomster")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png)<br>
+![Side med default-spørring ("gi meg alt du har, men bare 100 forekomster")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png?raw=true)<br>
 <SUP><i>Spørringen du ser her, betyr: "gi meg alt du har i databasen (?s ?p ?o), men bare 100 forekomster"</i></SUP><br>
 Neste gang du kommer til denne siden, er det ikke sikkert at du er nødt til å velge repo, og klikke på "SPARQL" i venstremenyen, men det er litt avhengig av nettleser og cookies lokalt hos deg.
 

@@ -11,7 +11,7 @@ Grunnen til at vi kaller dataene i en triple store for en graf, er at når vi gj
 
 > For de som virkelig trenger et kaninhull å dykke ned i, vil jeg anbefale Professur fur Wissensbasierte Systeme, Markus Krötzsch fra Technische Universität Dresden som blant annet har delt denne spillelisten: [Knowledgde Graphs (lecture)](https://www.youtube.com/playlist?list=PLar5iR7mhb4dJHDSjmeo6W7HomHBSZf9t) (33 videoer, februar 2021). Her er det mye SPARQL-algebra. Nok om grafteori generelt – nå handler det om blanke noder:
 
-<img width="600" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/graf_lp-fagkode.png">
+<img width="600" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/graf_lp-fagkode.png?raw=true">
 
 Rundingene i illustrasjonen over representerer noen noder i en del av den store grafen som utgjør Grep. Strekene imellom dem representerer kantene (pilene er bare noe ekstrainformasjon vi har lagt på for å vise hvilken retning relasjonen mellom de ulike nodene har (ikke dvel ved det foreløpig). La oss ta grafen `u:fagkode u:opplaeringsfag u:opplaeringsfag` (tilfeldigvis har predikatet og objektet samme navn her). Her er nodene og kantene i grafen godt synlig. Men i realiteten er det slik at relasjonen mellom en gitt fagkode og et opplæringsfag har det vi kaller "gyldighet for koblingen". Koblingen er gyldig fra/til en gitt dato. Det er ikke mulig å uttrykke med bare en triple. Derfor må vi ty til noe som i RDF kalle blanke noder.
 

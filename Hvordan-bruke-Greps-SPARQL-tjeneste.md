@@ -24,11 +24,11 @@ Før du tenker å bruke SPARQL i egen kode/tjeneste, kan det være praktisk å t
 ### Slik gjør du:
 Gå til https://sparql-data.udir.no/sparql hvis du vil bruke produksjonsmiljøet, eller https://sparql-beta-data.udir.no/sparql (bruk helst Beta til testing). Se også artikkelen om [[miljøene|Tilgang til miljøer]] du kan bruke.
 
-![Velg repository, klikk deretter på "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png)<br>
+![Velg repository, klikk deretter på "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png?raw=true)<br>
 Velg repoet "201906" oppe til høyre på siden, og klikk deretter "SPARQL" i venstremenyen  (du trenger ikke logge inn).
 
 Da får du dette bildet:
-![Side med default-spørring ("gi meg alt du har, men bare 100 forekomster")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png)<br>
+![Side med default-spørring ("gi meg alt du har, men bare 100 forekomster")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png?raw=true)<br>
 Skriv spørringen ved å erstatte teksten i det store redigeringsfeltet med teksten med eksempelspørringen i boksen nedenfor.
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
@@ -47,14 +47,14 @@ SELECT DISTINCT ?kmkode ?kmtekst ?laereplantittel ?laereplan WHERE {
  } ORDER BY ?laereplan ?kmkode
 ```
 Det skal nå se slik ut:
-![Lim inn spørringen og klikk "Run"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/003-sparql-lim-inn-spoerring.png)<br>
+![Lim inn spørringen og klikk "Run"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/003-sparql-lim-inn-spoerring.png?raw=true)<br>
 Trykk på knappen "Run", så får du dette resultatet:
 
-![Retur etter sparql-spørring](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/004-sparql-resultat.png)<br>
+![Retur etter sparql-spørring](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/004-sparql-resultat.png?raw=true)<br>
 Rull opp til spørrevinduet igjen. Legg merke til at det står "brøk" i regex-filteret. Erstatt ordet "brøk" med et annet ord du vil søke på og trykk på "Run" igjen.
 
 Du kan også få resultatet i andre formater, f.eks json (kalt "Raw respons" i Workbench)
-![Velg "Raw respons" eller et annet format](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/005-sparql-resultat_raw-responce.png)<br>
+![Velg "Raw respons" eller et annet format](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/005-sparql-resultat_raw-responce.png?raw=true)<br>
 Da ser du hvordan et json-resultat vil se ut (se avsnittet under om endepunkt for maskiner)
 
 ## Endepunkt for maskiner

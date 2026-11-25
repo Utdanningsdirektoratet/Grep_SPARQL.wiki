@@ -8,7 +8,7 @@
 # Del 9: UNION og delspørringer
 ## Hva er UNION og delspørringer, og hva er forskjellen? 
 ### UNION
-<img width="400" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/union2.png"><br>
+<img width="400" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/union2.png?raw=true"><br>
 Operatoren `UNION` kombinerer resultatene av to eller flere alternative mønstre i en spørring. Det returnerer alle resultater som matcher noen av de spesifiserte mønstrene. UNION opererer på lik linje og inkluderer alle resultater fra hvert mønster, inkludert overlappende og unike resultater.
 
 Dette krever et eksempel for å gjøre det klarere:
@@ -33,7 +33,7 @@ I denne spørringen:
 - `UNION` kombinerer resultatene fra begge mønstrene til ett samlet resultatsett.
 
 ### Delspørring (subquery)
-<img width="300" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/delspoerring2.png"><br>
+<img width="300" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/delspoerring2.png?raw=true"><br>
 En delspørring i SPARQL er en spørring innenfor en større spørring. Den brukes til å beregne midlertidige resultater som deretter kan brukes i hovedspørringen. Delspørringer kan brukes til å filtrere eller gruppere data før de endelige resultatene blir returnert.
 
 Her er et eksempel:

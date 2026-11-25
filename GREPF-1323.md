@@ -6,7 +6,7 @@ Denne oppgaven hører til releasen [[GraphDB-1.5]]
 Mange typer i Grep har referanser til andre objekter i Grep, og noen av dem er i APIet skrevet som JSON-objekter med gyldighetsdatoer for selve koblingen (altså at den gitte koblingen er gyldig fra og/eller til en gitt dato).
 
 I JSON-LD-versjonen av APIet (som GraphDB henter data fra), viser den delen av koblingsobjektet som holder på gyldighetsinformasjonen inne i selve objektet feil data (en slags rekursiv feilkobling). Dette kan illustreres med bildet nedenfor:<br>
-![gyldighetsinformasjonen til "bygger-paa-programomraade" gir feil kobling](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/GREPF%201323_img001.png)<br>
+![gyldighetsinformasjonen til "bygger-paa-programomraade" gir feil kobling](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/GREPF%201323_img001.png?raw=true)<br>
 Den nederste propertien, "u:gyldighet-bygger-paa-programomraade-BAANG3----" (med blank node som holder på selve gyldighetsinformasjonen) er feil. Her forventet vi følgende i stedet:
 * "u:gyldighet-bygger-paa-programomraade-BABAT1----" (+ blank node)
 * "u:gyldighet-bygger-paa-programomraade-NANAB1----" (+ blank node)

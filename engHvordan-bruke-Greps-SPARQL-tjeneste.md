@@ -20,11 +20,11 @@ Before you plan to use SPARQL in your own code / service, it may be useful to te
 ### This is what you do:
 Go to https://sparql-data.udir.no/sparql if you want to use the production environment, or https://sparql-beta-data.udir.no/sparql (preferably use Beta for testing)
 
-![Select repository, then click on "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png) <br>
+![Select repository, then click on "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png?raw=true) <br>
 Select the last repo at the top right of the page, and then click "SPARQL" in the left menu (you do not need to log in).
 
 Then you get this picture:
-[Default query page ("give me everything you have but only 100 instances")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png)<br>
+[Default query page ("give me everything you have but only 100 instances")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png?raw=true)<br>
 Write the query by replacing the text in the large edit window with the text of the sample query in the box below.
 ```sparql
 prefix u: <http://psi.udir.no/ontologi/kl06/>
@@ -43,14 +43,14 @@ SELECT DISTINCT ?CompAimCode ?CompAimTxt ?currTitle ?curr WHERE {
  } ORDER BY ?curr ?CompAimCode
 ```
 It should now look like this (norwegian version of the query):
-![Paste the query and click "Run"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/003-sparql-lim-inn-spoerring.png)<br>
+![Paste the query and click "Run"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/003-sparql-lim-inn-spoerring.png?raw=true)<br>
 Press the "Run" button and you will get this result:
 
-![Return after sparql query](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/004-sparql-resultat.png)<br>
+![Return after sparql query](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/004-sparql-resultat.png?raw=true)<br>
 Scroll up to the query window again. Note that there is a "brøk" (fraction) in the regex filter. Replace the word "brøk" with another word you want to search for (for example "polynomer") and press "Run" again.
 
 You can also get the result in other formats, eg json (called "Raw response" in Workbench)
-![Select "Raw response" or another format](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/005-sparql-resultat_raw-responce.png)<br>
+![Select "Raw response" or another format](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/005-sparql-resultat_raw-responce.png?raw=true)<br>
 Then you see what a json result will look like (see the section below on endpoints for machines)
 
 ## End point for machines
