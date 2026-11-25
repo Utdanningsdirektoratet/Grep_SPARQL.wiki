@@ -153,7 +153,7 @@ ORDER BY ?lpType
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/99ba244c-d2a9-4a23-b442-14fda0eeb9ec)<br>
 I følge denne beregningen, har vi redusert antall kompetansemål med ca 8 pr kompetansemålsett.
 
-Men jeg er ikke helt fornøyd - husk at LK06-planene kan ha mange revisjoner bakover i tid, så antallet læreplaner er større på LK06-siden av ligningen. Derfor tar jeg meg bryet å kun ta med LK06-læreplaner som er erstattet av en LK20-lærpelan (i skrivende stund er det ikke noen revisjoner av LK20-planer). Det er overgangen til fagfornyelsen vi er ute etter. Jeg må også presisere at slik spørringen nedenfor er utformet, kun tar med LK20-læreplaner som erstatter en annen læreplan. Men det er kanskje like greit, for det vi ønsker er jo å sammenligne LK06 og LK20, og se utviklingen.
+Men jeg er ikke helt fornøyd - husk at LK06-planene kan ha mange revisjoner bakover i tid, så antallet læreplaner er større på LK06-siden av ligningen. Derfor tar jeg meg bryet å kun ta med LK06-læreplaner som er erstattet av en LK20-lærpelan (LK20-planer kan også få revisjoner, men det tar vi ikke hensyn til her). Det er overgangen til fagfornyelsen vi er ute etter. Jeg må også presisere at slik spørringen nedenfor er utformet, kun tar med LK20-læreplaner som erstatter en annen læreplan. Men det er kanskje like greit, for det vi ønsker er jo å sammenligne LK06 og LK20, og se utviklingen.
 
 PREFIX d: <http://psi.udir.no/kl06/>
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -272,7 +272,7 @@ select ?lp (COUNT(DISTINCT ?kms) / COUNT(DISTINCT ?lp) AS ?kmsPrLp) where {
 GROUP BY ?lp
 ORDER BY DESC(?kmsPrLp)
 ```
-De to første læreplanene i resultatsettet (når vi har sortert synkende på ?kmsPrLp), sier at de har 16 kompetansemålsett. Ved første øyekast virker det ganske mye. Men hvis vi tar en titt på https://www.udir.no/lk20/NAT01-04 og https://www.udir.no/lk20/NAT02-04 (som er udir.no sin visning av disse to læreplanene), så ser vi at "Naturfag" og "Naturfag samisk" også har egne kompetansemål pr utdanningsprogram i tillegg til de "vanlige" kompetansemålsettene (2. til 10. trinn).
+De øverste læreplanene i resultatsettet (når vi har sortert synkende på ?kmsPrLp), blant dem NAT01-04 og NAT02-04, har 16 kompetansemålsett. Ved første øyekast virker det ganske mye. Men hvis vi tar en titt på https://www.udir.no/lk20/NAT01-04 og https://www.udir.no/lk20/NAT02-04 (som er udir.no sin visning av disse læreplanene), så ser vi at "Naturfag" og "Naturfag samisk" også har egne kompetansemål pr utdanningsprogram i tillegg til de "vanlige" kompetansemålsettene (2. til 10. trinn).
 
 Men ba vi ikke kun om grunnskolefag? Hvorfor blir læreplaner for videregående (vgo) med? Jo, for å ta NAT01-04 som eksempel; kjør følgende spørring, så ser du:
 ```SPARQL
