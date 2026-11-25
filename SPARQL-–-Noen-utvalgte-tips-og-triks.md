@@ -1,6 +1,6 @@
 > Se også vårt eget kurs i SPARQL: [Søk i Grep med hjelp av SPARQL](SPARQL%E2%80%90kurs). Dette skal forsøksvis passe om du er uten forkunnskaper i emnet.<br>
 
-Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfor i SPARQL-løsningen vår. Gå til https://sparql-beta-data.udir.no/sparql og kjør spørringene der, så ser du resultatene. Da er det også lettere å følge og forstå forklaringene. På siden [Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#graphdb-workbench-for-mennesker) kan du sette deg inn i hvordan du kommer i gang.
+Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfor i SPARQL-løsningen vår. Gå til https://sparql-beta-data.udir.no/#/dataset/repositories/query og kjør spørringene der, så ser du resultatene. Da er det også lettere å følge og forstå forklaringene. På siden [Hvordan bruke Greps SPARQL-tjeneste](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#workbench-for-mennesker) kan du sette deg inn i hvordan du kommer i gang.
 
 ### Innhold:
 - [Det mest grunnleggende](#det-mest-grunnleggende)
@@ -124,6 +124,7 @@ Vi bruker symbolet for array (`[]`) når vi ikke bryr oss om hvilke elementer so
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 select distinct ?type where { 
     ?s rdf:type ?type
+}
 ```
 
 <a name="q9"></a>eller enda enklere:
@@ -132,6 +133,7 @@ select distinct ?type where {
 # Spørring 9
 select distinct ?type where { 
     ?s a ?type
+}
 ```
 `a` her, er bare en innebygget måte etter SPARQL-standarden å skrive `rdf:type` uten å bruke prefixet rdf:. `a` er alltid predikat i spørringen. Bokstaven "a" er rett og slett den ubestemte artikkelen på engelsk, som i "?s is a ?type".
 
@@ -237,9 +239,9 @@ Legg merke til at når vi får fram noe fra en variabel, kan vi spørre videre p
 # Spørring 15
     FILTER(lang(?tittel) = "default")
     FILTER (lang(?erstTittel) = "default")
-<br><a href="#q16"><sup>Spørring 16</sup></a>
 ```
 <a name="q16"></a>Apropos filter – vi kan også bruke regulære uttrykk (regular expressions/regex) i filtre. I spørringen under, spør vi etter alle læreplaner av LK20-typen som inneholder "norsk" i tittelen:
+<br><a href="#q16"><sup>Spørring 16</sup></a>
 ```sparql
 # Spørring 16
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -253,7 +255,7 @@ ORDER BY ?lp
 ```
 Husk at vi må spesifisere datatypen vi vil behandle ?tittel med, derfor skriver vi `REGEX(str(` - altså "str" for string (tekststreng). "i"-flagget betyr at vi ikke bryr oss om store og små bokstaver. Vi tar ikke opp mer om regex i denne omgang, men det finnes mange ressurser der ute som handler om det. Regex er noe som kan brukes i mange (alle?) programmerings- og spørrespråk.
 
-> Setningen over om å spesifisere datatype for regex, gjelder ikke alle SPARQL-løsninger. I GraphDB som vi bruker for Grep i dag, må vi gjøre det. I Virtuoso som som vi brukte tidligere, var ikke dette nødvendig (det kan hende dette er innstilling man kan gjøre i bakkant).
+> Setningen over om å spesifisere datatype for regex, gjelder ikke alle SPARQL-løsninger. I Apache Jena Fuseki som vi bruker for Grep i dag, må vi gjøre det. I Virtuoso som som vi brukte tidligere, var ikke dette nødvendig (det kan hende dette er innstilling man kan gjøre i bakkant).
 
 <a name="q17"></a>En annen ting vi i Grep ofte bruker regex-filter til, er å filtrere på status – om vi skal returnere enten utgåtte eller publiserte elementer. Ting som er utgått, slettes ikke. Vi bare setter et utgått-stempel på dem.
 
@@ -275,16 +277,17 @@ SELECT DISTINCT * WHERE {
 }
 ```
 
+> **Merk:** Alle LK06-læreplaner har nå status utgått, så denne spørringen viser i dag bare den publiserte LK20-planen.
 
 > **Husk:** En læreplan kan ha 'status' "publisert", men ikke gyldig (ennå/lenger). Bruk derfor egenskapen 'gyldig-fra' og evt. 'gyldig-til' for å avgjøre om læreplanen er i bruk. Læreplanene bruker å bli publisert i god tid før de skal gjelde, slik at skolen kan forberede seg.
 
 Legg også merke til `||` (OR) i det første regex-filteret. Her sier vi at vi kun er ute etter `?lp` som inneholder "NOR1-" **ELLER** "NOR01-". 
 
-> Kodene til LK06-læreplaner består av tre bokstaver, etterfulgt av ett tall + bindesstrek + to tall (f.eks. NOR1-01), mens LK20-planer har dette mønsteret: Tre bokstaver, etterfulgt av to tall + bindestrek + to tall (f.eks. NOR01-06). Læreplan i norsk har disse revisjonene: NOR1-01, NOR1-02, NOR1-03, NOR1-04, NOR1-05 og så kom fagfornyelsen (LK20) og vi fikk NOR01-06.<br><br>De to siste tallene er altså løpenummer for revisjoner/versjoner av en og samme læreplan.<br><br>_Vi har bare måttet legge til en posisjon etter det vi kaller "grunnkoden" ("NOR") fordi vi for noen læreplaner er oppe i 9  ulike varianter av et fag, f.eks. MAT09-01, "Læreplan i matematikk fellesfag vg1 teoretisk (matematikk T)". Hadde vi ikke hatt to tall etter grunnkoden, ville vi fått problemer hvis det skulle dukke opp en tiende variant.<br><br>Dette er selvsagt en av ulempene med å putte menneskelig semantikk i koder. Fordelen er på den andre siden at lærere i hele landet kan kodene på sine fag, og da er det greit at det er et mennskelesbart mønster._
+> Kodene til LK06-læreplaner består av tre bokstaver, etterfulgt av ett tall + bindesstrek + to tall (f.eks. NOR1-01), mens LK20-planer har dette mønsteret: Tre bokstaver, etterfulgt av to tall + bindestrek + to tall (f.eks. NOR01-06). Læreplan i norsk har disse revisjonene: NOR1-01, NOR1-02, NOR1-03, NOR1-04, NOR1-05 og så kom fagfornyelsen (LK20) og vi fikk NOR01-06. Siden har det kommet flere revisjoner, som NOR01-07 og NOR01-08.<br><br>De to siste tallene er altså løpenummer for revisjoner/versjoner av en og samme læreplan.<br><br>_Vi har bare måttet legge til en posisjon etter det vi kaller "grunnkoden" ("NOR") fordi vi for noen læreplaner er oppe i 9  ulike varianter av et fag, f.eks. MAT09-01, "Læreplan i matematikk fellesfag vg1 teoretisk (matematikk T)". Hadde vi ikke hatt to tall etter grunnkoden, ville vi fått problemer hvis det skulle dukke opp en tiende variant.<br><br>Dette er selvsagt en av ulempene med å putte menneskelig semantikk i koder. Fordelen er på den andre siden at lærere i hele landet kan kodene på sine fag, og da er det greit at det er et mennskelesbart mønster._
 
 <a name="q17_om_status"></a>
 ### Litt om "status":
-Tilbake til regex-filteret på `?status` i spørringen over. Vi kan selvsagt skrive URLen til status-verdien direkte på objektplassen i spørringen, f.eks `?lp u:status st:publisert` der vi på forhånd har prefikset `PREFIX st: <https://beta-data.udir.no/kl06/v201906/status/status_>`, men det gjør spørringen miljøspesifikk. I Beta-miljøet er prefikset `st:` "https:\/\/beta-data.udir.no/kl06/v201906/status/status_", mens det samme prefikset er i Prod-miljøet  "https:\/\/data.udir.no/kl06/v201906/status/status_". <a name="*1"></a>Med andre ord – status-verdien er ikke en del av ontologien (som kan nås via `u:`), men en 'url-data'-verdi <a href="#f1"><sup>*1</sup></a>. Men når du har testet spørringen din, og vil bruke Prod-miljøet i ditt produksjonssystem, kan du fint filtrere på publiserte elementer ved å skrive `?lp u:status st:publisert`, forutsatt at du tar med prefixen `PREFIX st: <https://data.udir.no/kl06/v201906/status/status_` i spørringen.
+Tilbake til regex-filteret på `?status` i spørringen over. Vi kan selvsagt skrive URLen til status-verdien direkte på objektplassen i spørringen, f.eks `?lp u:status st:publisert` der vi på forhånd har prefikset `PREFIX st: <https://data.udir.no/kl06/v201906/status/status_>`, men det gjør spørringen avhengig av hvordan status-adressen er skrevet. I dag er prefikset `st:` det samme i alle miljøene, "https://data.udir.no/kl06/v201906/status/status_" (tidligere var det forskjellig i Beta og Prod). Regex-filteret over treffer uansett hva adressen er, og er derfor mer robust. <a name="*1"></a>Med andre ord – status-verdien er ikke en del av ontologien (som kan nås via `u:`), men en 'url-data'-verdi <a href="#f1"><sup>*1</sup></a>. Men når du har testet spørringen din, og vil bruke Prod-miljøet i ditt produksjonssystem, kan du fint filtrere på publiserte elementer ved å skrive `?lp u:status st:publisert`, forutsatt at du tar med prefixen `PREFIX st: <https://data.udir.no/kl06/v201906/status/status_>` i spørringen.
 
 <br><br><br>
 
@@ -307,7 +310,7 @@ select  * where {
     FILTER(lang(?tittel) = "default" && (lang(?erstTittel) = "default"))
 } ORDER BY ?gyldigFra
 ```
-Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og helt fram til dagens revisjon, NOR01-06.
+Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og fram til nyere revisjoner. Da denne siden ble skrevet, var NOR01-06 den gjeldende planen, og det er den vi bruker som utgangspunkt i eksemplene.
 <a name="q19"></a>NOR01-06 erstatter NOR1-05 som erstatter NOR1-04 som erstatter NOR1-03 som erstatter NOR1-02 som til slutt erstatter NOR1-01. For å få fram dette i SPARQL, trenger vi bare å tilføye ett eneste tegn, nemlig `*` etter predikatet `u:erstatter`, slik: `u:erstatter* ?erstatter .`
 <br><a href="#q19"><sup>Spørring 19</sup></a>
 ```sparql
@@ -326,7 +329,7 @@ select  * where {
 Her har vi tatt med gyldig fra-dato slik at vi kan sortere (`ORDER BY`) kronologisk etter ?gyldigFra. Vi får da hele rekken med erstatter-relasjoner med utgangspunkt i NOR01-06. Vi har kastet flyndre fra NOR01-06...
 Hvis du ikke vil ha med elementet du har tatt utgangspunkt i, erstatter du `*` med `+` i spørringen.
 
-Du kan gjøre samme øvelsen med `u:erstattes-av`. Dette er den samme relasjonen, bare andre veien.
+Du kan gjøre samme øvelsen med `u:erstattes-av`. Dette er den samme relasjonen, bare andre veien. Hvordan du bruker den til å finne planen som gjelder nå, viser vi i [SPARQL-kurset, del 6](SPARQL%E2%80%90kurs-%E2%80%90-del-6#finn-gjeldende-l%C3%A6replan).
 
 <a name="q20"></a>Spørringen over bruker et prinsipp i SPARQL, kalt "Property Path". Vi kan skrive
 <br><a href="#q20"><sup>Spørring 20</sup></a>
@@ -350,8 +353,8 @@ select  * where {
 	d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder .
 } ORDER BY ?fagkoder
 ```
-Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av proprties. Derav navnet "Proprty Paths".
-![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png?raw=true)
+Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av properties. Derav navnet "Property Paths".
+![Fra læreplan til fagkoder](bilder/lp-graf-lp-til-fagkode.png)
 
 <a name="q22"></a>Hvis man skulle spørre om de samme uten å bruke Property Path, ville spørringen se slik ut:
 <br><a href="#q22"><sup>Spørring 22</sup></a>
@@ -381,7 +384,7 @@ La oss si du har en spørring som lister opp alle læreplaner, uansett "reform" 
 - NOR01-06
 > _Hver av disse kodene representerer hver sin revisjon av læreplanen i Norsk_<br>
 
-Men problemet er at LK20-læreplanene har en ekstra posisjon etter bokstavdelen av koden (i dette tilfellet "NOR"), derfor vil den siste i rekken (NOR01-06) være den første i sorteringen.
+Men problemet er at LK20-læreplanene har en ekstra posisjon etter bokstavdelen av koden (i dette tilfellet "NOR"), derfor vil de nyeste i rekken (NOR01-06 og senere) komme først i sorteringen.
 
 Løsningen kan være å kombinere funksjonene ```BIND```, ```BIND(IF``` og konkatinering ```CONCAT```. Vi konstruerer rett og slett vår egen kode vi kan sortere på.
 
@@ -539,10 +542,10 @@ I forkant av hver vår får vi spørsmål om hvilke gyldige kryssløp elever, l�
 <br><br><br>
 ----
 > <a name="f1">Fotnote 1:</a><br><sup>(<a href="#*1">Se "*1" i teksten</a>)</sup><br> _Merk at status-verdiene ligger i samme navnerom som når vi spør etter 'url-data' for alle elementer i Grep, altså slik, enten_
-> - _http\:\/\/data.udir.no/kl06/v201906/status/status_publisert eller_
-> - _http\:\/\/data.udir.no/kl06/v201906/status/status_utgaatt._
+> - _https\:\/\/data.udir.no/kl06/v201906/status/status_publisert eller_
+> - _https\:\/\/data.udir.no/kl06/v201906/status/status_utgaatt._
 >
-> _Prefikset `PREFIX d: <http://data.udir.no/kl06/v201906/>` gjør at man da kunne tenke seg å skrive `d:status/status_`, men siden SPARQL ikke tillater skråstrek i prefikset, har vi derfor valgt å lage oss en egen prefiks for status:_
-> - _`PREFIX st: <http://data.udir.no/kl06/v201906/status/status_>`_
+> _Prefikset `PREFIX d: <https://data.udir.no/kl06/v201906/>` gjør at man da kunne tenke seg å skrive `d:status/status_`, men siden SPARQL ikke tillater skråstrek i prefikset, har vi derfor valgt å lage oss en egen prefiks for status:_
+> - _`PREFIX st: <https://data.udir.no/kl06/v201906/status/status_>`_
 >
 > _Da kan vi kalle på de to statusene ved enten å skrive `st:publisert` eller `st:utgaatt`._ <br>

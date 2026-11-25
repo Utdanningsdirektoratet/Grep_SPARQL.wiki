@@ -38,7 +38,7 @@ En annen som også kan anbefales i samme sjanger, er Professur fur Wissensbasier
 
 I tillegg til mye matnyttig (i betydningen praktisk og håndfast), byr han også på en del om grafteori i denne sammenhengen.
 
-Merk at Harald Sack bruker Virtuoso i eksemplene sine, og ikke Apache Jena Fuseki, som er motoren vi bruker. Derfor kan det være noen få avvik på hvordan man utformer spørringer. Dette er også greit å vite for de som har brukt forrige versjon av Greps SPARQL-tjeneste, som jo var basert på Virtuoso. Vi har f.eks. funnet at
+Merk at Harald Sack bruker Virtuoso i eksemplene sine, og ikke Apache Jena Fuseki, som er motoren vi bruker. Derfor kan det være noen få avvik på hvordan man utformer spørringer. Dette er også greit å vite for de som brukte den første versjonen av Greps SPARQL-tjeneste, som jo var basert på Virtuoso. Vi har f.eks. funnet at
 - i Fuseki må du i "FILTER(LANG("... eksplisitt definere "default" for å få default-språket for en språkversjonert streng, og ikke en tom streng ("") som vi gjorde i Virtuoso
 - i Fuseki krever REGEX-filteret "str" for å gjøre om til streng hvis du vil filtrere på noe som er url - f.eks i `"FILTER REGEX(str(?status), "publisert", "i")"` er `?status` i dette tilfellet i utgangspunktet returnert som url, om du ikke som i eksempelet over spesifiserer at du vil ha den som en streng. Dette filteret finner du mange eksempler på i samlingen nedenfor.
 - Når du konkatenerer i SELECT-delen av spørringer, må du i Fuseki sette hele konkateneringsuttrykket i en ytre parentes, slik som i snutten nedenfor:<br>
