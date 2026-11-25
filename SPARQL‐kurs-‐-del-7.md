@@ -4,14 +4,16 @@
 
 ---
 
-# Del 6: Blanke noder
+# Del 7: Blanke noder og valgfrie mønstre (OPTIONAL)
 > Denne delen handler om to forskjellige ting; blanke noder og valgfrie mønstre (`OPTIONAL`). Disse to tingene har ikke noe med hverandre å gjøre, men vi kom tilfeldigvis til å trenge OPTIONAL i en av spørringene underveis.
+
+> **Varsel om mulig feil i dataene:** Det ser ut til å være en feil i dataene i Beta, slik at hver blank node for gyldighet finnes to ganger. Derfor kan noen av spørringene i denne delen gi flere rader enn forklaringene beskriver, for eksempel to blanke noder (`_:b0` og `_:b1`) med samme innhold i stedet for én. Vi har opprettet en sak på dette, og teksten oppdateres når saken er løst. Skjermbildene i denne delen er dessuten tatt med en tidligere versjon av SPARQL-tjenesten, der blanke noder vises som lange `_:genid-…`-referanser. I Fuseki vises de som `_:b0`, `_:b1` og så videre. Forklaringene gjelder uansett.
 
 Grunnen til at vi kaller dataene i en triple store for en graf, er at når vi gjør spørringer, så beveger vi oss fra node til node via noen kanter (engelsk "node" og "edge"). Dette er begreper vi kanskje kjenner igjen fra grafteori i matematikk. Faktisk er det slik at SPARQL i stor grad er bygd på grafteori, så om dette er et tema du er god på, er det en god ballast når vi i SPARQL går fra node til node i grafen til Grep. 
 
 > For de som virkelig trenger et kaninhull å dykke ned i, vil jeg anbefale Professur fur Wissensbasierte Systeme, Markus Krötzsch fra Technische Universität Dresden som blant annet har delt denne spillelisten: [Knowledgde Graphs (lecture)](https://www.youtube.com/playlist?list=PLar5iR7mhb4dJHDSjmeo6W7HomHBSZf9t) (33 videoer, februar 2021). Her er det mye SPARQL-algebra. Nok om grafteori generelt – nå handler det om blanke noder:
 
-<img width="600" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/graf_lp-fagkode.png?raw=true">
+<img width="600" src="bilder/graf_lp-fagkode.png">
 
 Rundingene i illustrasjonen over representerer noen noder i en del av den store grafen som utgjør Grep. Strekene imellom dem representerer kantene (pilene er bare noe ekstrainformasjon vi har lagt på for å vise hvilken retning relasjonen mellom de ulike nodene har (ikke dvel ved det foreløpig). La oss ta grafen `u:fagkode u:opplaeringsfag u:opplaeringsfag` (tilfeldigvis har predikatet og objektet samme navn her). Her er nodene og kantene i grafen godt synlig. Men i realiteten er det slik at relasjonen mellom en gitt fagkode og et opplæringsfag har det vi kaller "gyldighet for koblingen". Koblingen er gyldig fra/til en gitt dato. Det er ikke mulig å uttrykke med bare en triple. Derfor må vi ty til noe som i RDF kalle blanke noder.
 
@@ -54,7 +56,7 @@ select * where {
 Da får vi noe sånt som resultat:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/2b3e50d4-6a9f-4239-8f79-85cdf41e4457)<br>
 
-Så det betyr at vi faktisk kan lure fram informasjonen bak `?o` siden vi ikke bruker _:genid-adressen direkte, men bruker variabelen `?o`:
+Så det betyr at vi faktisk kan lure fram informasjonen bak `?o` siden vi ikke bruker `_:b0`-adressen direkte, men bruker variabelen `?o`:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -68,7 +70,7 @@ Som faktisk gir:<br>
 
 Med andre ord – fagkoden AKT2002 sin kobling til opplæringsfaget AKT2Z02 er gyldig fra 01.08.2007 og til 31.07.2015.
 
-Merk deg hele strengen som begynner med "_:". Hvis du gjør samme spørring senere i dag, eller i morgen, vil denne strengen ikke være lik. Det er en midlertidig "referanse" som oppstår når du vil ha fram det som er bak den blanke noden.
+Merk deg strengen som begynner med `_:`, for eksempel `_:b0`. Det er bare en midlertidig "referanse" i resultatet av akkurat denne spørringen. Navnet kan bli noe annet, for eksempel `_:b3`, i en annen spørring eller en senere kjøring. Det er altså ikke noe vi kan lagre og bruke senere, men en referanse som oppstår når du vil ha fram det som er bak den blanke noden.
 
 Jeg har skrevet en egen artikkel i wikien som handler om blanke noder i Grep: [[Blanke noder for gyldighetsinformasjon i referanseobjekter]]. Les denne og kom tilbake. Se på det som en del av kurset.
 
