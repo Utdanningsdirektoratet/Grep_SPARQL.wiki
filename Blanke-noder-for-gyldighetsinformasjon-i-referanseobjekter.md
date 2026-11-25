@@ -3,6 +3,8 @@
 > * Referanseobjekter: json-objekt `{...}` som refererer til et annet objekt. 
 > * Blanke noder: "verdier" i sparql-retur som begynner med `_:`. Se nærmere forklaring nedenfor
 
+> **Varsel om mulig feil i dataene:** Det ser ut til å være en feil i SPARQL-tjenestene, både i Beta og i Prod, slik at hver blank node for gyldighet finnes flere ganger med samme innhold. Kildedataene er riktige, så feilen oppstår trolig i overføringen til SPARQL-motoren. Spørringene i denne artikkelen kan derfor gi to eller tre ganger så mange rader som beskrevet, for eksempel to eller tre blanke noder (`_:b0`, `_:b1` og så videre) i stedet for én, og et større antall treff i den tunge spørringen nedenfor. Vi har opprettet en sak på dette. Eksemplene er beskrevet slik de skal bli, med én kopi per blank node.
+
 
 I artikkelen [Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON VS JSON LD](Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD) sier vi at vi i json-ld, og dermed også RDF/SPARQL, kun viser URIen til en referanse. Resten av informasjonen ligger uansett i objektet det refereres til. Men vi har ett unntak, og det er når gyldighetsinformasjonen til referanseobjektet er en egenskap for koblingen, og ikke for de tilkoblede objektene i seg selv. Vi snakker om gyldighet for koblingen.
 
@@ -79,7 +81,7 @@ select * where {
 Denne spørringen gir følgende resultat:
 |   |opplaeringsfag|bnode|p|o|
 |:--|:--|:--|:--|:--|
-|1|d:ADI2Z01|_:genid-10f4a3c6b9d84524849533717f532132-b1|u:gyldig-til|"2021-07-31T00:00:00"|
+|1|d:ADI2Z01|_:b0|u:gyldig-til|"2021-07-31T00:00:00"|
 
 Legg merke til at verdien for ?bnode i dette resultatet ikke nødvendigvis er det samme som du vil få når du kjører samme spørring. Det er fordi verdien (referansen) til den blanke noden blir generert av sparql-motoren (er altså ikke noe vi selv vedlikeholder). Derfor kan vi ikke referere direkte til disse i spørringer. De oppstår fra gang til gang, og viser bare til verdier som ligger bak. Men – og det er selve meningen med blanke noder – vi får tak i informasjonen bak de blanke nodene hvis vi lokker på dem via variabler, som i dette eksempelet "?bnode" som holder på informasjonen vi er ute etter: "u:gyldig-til" som her gir "2021-07-31T00:00:00").
 
@@ -102,7 +104,7 @@ Her ser vi at vi har en variabel ?gyldighetskobling som vi i regex-filteret bind
 
 Vi har også med et filter: `FILTER isBlank(?bnode)` som gjør at vi kan tvinge sparql til kun å evaluere trippelen nederst (der både subjekt, predikat og objekt er variabler) til at ?bnode faktisk er blanke noder (da hopper vi over alle navngitte predikater, og sparer litt tid).
 
-> Jeg har nederst satt "LIMIT 100", for dette gir like mange treff (i skrivende stund 9 745) som det er koblinger mellom fagkoder og opplæringsfag ganger antall gyldig-fra og/eller -til. Dette er altså en ganske tung spørring, så ikke kjør denne spørringen i produksjonsmiljøet uten at du enten bruker LIMIT (som i eksempelet over), paginerer (kombo av LIMIT og OFFSET) eller kun tar utgangspunkt i et mindre utvalg av fagkoder (f.eks ikke-utgåtte fagkoder, knyttet til en læreplan e.l.). Her kan spørringen fort bruke minutter, og ikke fraksjoner av et sekund som vi liker å holde oss til. Vi har selv ikke testet dette med Curl. Det er mulig man sparer noen sekunder da. Moralen er: Bruk med forsiktighet!
+> Jeg har nederst satt "LIMIT 100", for dette gir like mange treff (i dag litt over 10 000) som det er koblinger mellom fagkoder og opplæringsfag ganger antall gyldig-fra og/eller -til. Dette er altså en ganske tung spørring, så ikke kjør denne spørringen i produksjonsmiljøet uten at du enten bruker LIMIT (som i eksempelet over), paginerer (kombo av LIMIT og OFFSET) eller kun tar utgangspunkt i et mindre utvalg av fagkoder (f.eks ikke-utgåtte fagkoder, knyttet til en læreplan e.l.). Her kan spørringen fort bruke minutter, og ikke fraksjoner av et sekund som vi liker å holde oss til. Vi har selv ikke testet dette med Curl. Det er mulig man sparer noen sekunder da. Moralen er: Bruk med forsiktighet!
 
 
 <!---
