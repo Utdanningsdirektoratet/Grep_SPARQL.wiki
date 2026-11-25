@@ -1,5 +1,5 @@
 # Velkommen til Greps SPARQL-wiki!
-> <img align="left" width="150" src="https://github.com/Utdanningsdirektoratet/KL06-LK20-public/blob/master/wiki-img/udir-logo_med_undertekst_w150.png">
+> <img align="left" width="150" src="https://raw.githubusercontent.com/wiki/Utdanningsdirektoratet/Grep_SPARQL/bilder/udir-logo_med_undertekst_w150.png">
 > Denne wikien handler om Greps SPARQL-tjeneste. Om Grep generelt og Greps REST-API, se <a href="https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki">Greps REST-wiki</a>.
 >
 > Grep er den nasjonale databasen for fag, læreplaner og opplæringstilbud i grunnopplæringen. Alle fastsatte læreplaner i Kunnskapsløftet legges inn i Grep. I tillegg finnes kodeverk og informasjon om fag i grunnskole og videregående opplæring (vgo), inkludert vurderingsordninger, samt fag- og vitnemålsmerknader til bruk i dokumentasjon av opplæringen.
@@ -14,6 +14,6 @@ I denne wikien vil vi gi informasjon om [[hvordan du kan bruke Greps SPARQL-tjen
 
 Vi legger også ut noen artikler om utvalgte temaer og problemstillinger som du finner i høyremenyen under "Artikler". Mange artikler i [REST-wikien](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki) er også aktuelle for de som bruker SPARQL. Dataene er de samme, og stort sett også datamodellen.
 
-Delta gjerne også i vårt lille [[Slack-samfunn|https://join.slack.com/t/data-udir-no-kl06/shared_invite/zt-6i746mfa-9UZ66SuquKrFYEvWvK~0Eg]], der du kan kommunisere direkte med oss (og andre brukere), eller følge med på [[#varslinger|https://data-udir-no-kl06.slack.com/archives/CEK0XT708]]. Der har vi også en egen kanal vi har kalt [[#sparql_og_ontologi|https://data-udir-no-kl06.slack.com/archives/CEGU1PHPU]].
+Delta gjerne også i vårt lille [[Slack-samfunn|https://join.slack.com/t/data-udir-no-kl06/shared_invite/zt-4gyicqzjm-exGfMhF0R7P5gZg1zvn8wA]], der du kan kommunisere direkte med oss (og andre brukere), eller følge med på [[#varslinger|https://data-udir-no-kl06.slack.com/archives/CEK0XT708]]. Der har vi også en egen kanal vi har kalt [[#sparql_og_ontologi|https://data-udir-no-kl06.slack.com/archives/CEGU1PHPU]].
 
 Er du nysgjerrig på SPARQL, ta gjerne en titt på dette kurset: [Søk i Grep med hjelp av SPARQL](SPARQL%E2%80%90kurs)
