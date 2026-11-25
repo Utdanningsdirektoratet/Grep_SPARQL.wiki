@@ -54,9 +54,13 @@ Og får:<br>
 ![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/226a0e15-26dc-45b3-b0c5-7dd65d094f84)<br>
 
 Men la oss se nærmere på filteret vi har brukt.<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/aa07bacc-ec39-4bf9-af47-59f59fc9670d)<br>
-For det første, kaller vi på funksjonen `FILTER`, og filteret vi skriver, er innenfor parentesene som her er markert med grønt.<br>
-Den grønne parentesen starter med `LANG`, som indikerer at det vi vil filtrere på, er språk. RDF har sin måte å indikere at en tekststreng er på et gitt språk, nemlig ved å legge til en "<SUP>@</SUP>" med en språkkode etter seg. 
+
+```SPARQL
+    FILTER(LANG(?tittel)="nob")
+```
+
+For det første, kaller vi på funksjonen `FILTER`, og filteret vi skriver, er innenfor parentesene etter `FILTER`.<br>
+Innenfor dem starter vi med `LANG`, som indikerer at det vi vil filtrere på, er språk. RDF har sin måte å indikere at en tekststreng er på et gitt språk, nemlig ved å legge til en "<SUP>@</SUP>" med en språkkode etter seg. 
 
 > Det finnes egne ISO-standarder for språkkoder
 > - <a href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes">ISO 639-1</a>: Kode med to bokstaver som indikerer språk. "no" er norsk, men vi kan også bruke "nb" for bokmål og "nn" for nynorsk. Nordamisk har "se". Lule- og sørsamisk finnes ikke i ISO 639-1.
@@ -75,8 +79,17 @@ Med andre ord – variabelen `?tittel` skal være av LANG "nob": `LANG(?tittel)=
 
 ### En bedre måte å håndtere flere filtre
 Hvis vi i spørringen har flere filtre, kan vi i stedet for å gjenta `FILTER` for hvert filter, legge på et parentes til – et parentes som rommer alle filtrene i spørringen, og hvert filter avsluttes med `&&`, unntatt den siste:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/1291b3c8-0353-4de7-a521-4486d8846c89)<br>
+
+```SPARQL
+  FILTER (
+    (LANG(?tittel)="nob") &&
+    (LANG(?kortform)="nno")
+  )
+```
+
+<br>
 Da ser spørringen slik ut:
+
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -98,7 +111,6 @@ Det vi gjør, er å lage en egen FILTER-blokk innenfor en ny parentes, og legger
 ### Om å møte veggen fordi vi har bedt om for mye (i filteret)
 La oss si at vi også vil ha tittelen på bokmål, og kortformen på nordsamisk:
 ```SPARQL
-```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 
@@ -107,7 +119,7 @@ select *  where {
                   u:kortform ?kortform .
     FILTER(
         (LANG(?tittel)="nob") &&
-        (LANG(?tittel)="sme")
+        (LANG(?kortform)="sme")
     )
 }
 ```
@@ -134,7 +146,7 @@ Se [fasit](#fasit-øvelse-1-gi-meg-tittelen-på-nordsamisk-og-kortformen-på-bok
 
 ### Spre språkene utover i tabell-radene
 La oss si at vi ønsker et slikt resultat:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/52105005-1525-4e08-90c5-30334ff5ae6f)<br>
+![image](bilder/fuseki_resultat_spraak_sideveis.png)<br>
 Det er flere måter å få til dette på, men en av dem er å først lage alle de variablene vi ønsker oss i SELECT-delen, og deretter be om dem i spørringen på denne måten:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -171,7 +183,7 @@ select ?s where {
     FILTER regex(str(?o), "Musihka oahppoplána sámegillii", "i")
 }
 ```
-Da får vi som resultat, den læreplanen vi nettopp så, d:MUS02-02.
+Da får vi som resultat to læreplaner, blant dem den vi nettopp så, `d:MUS02-02`. Den andre er `d:MUS02-03`.
 
 Hva om vi forenkler strengen litt, men spør om litt mer info i spørringen, og i tillegg ber om en rekkefølge. Kan du se hva vi spør etter her?
 
@@ -197,7 +209,7 @@ Vi tar det trinn for trinn:<br>
 - Modifikatorer: `ORDER BY`: vi ønsker at tabellen skal sorteres omvendt alfabetisk for ?type (DESC= descending), og deretter ?s (vanlig alfabetisk orden)
 
 Vi får da noe sånt i retur:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/927cc4b1-4d14-4d97-af5b-a96c4ed258c9)
+![image](bilder/GraphDB_spraak_i_txt_01.png)
 
 
 #### Øvelse 2
@@ -283,7 +295,7 @@ ORDER BY ?s
 LIMIT 100
 ```
 
-> Hvis du finner ressurser på nettet som handler om regex, så kan du prøve deg fram her. Du vil da finne at noen av dem er skrevet i en annen kontekst (utenfor SPARQL, og utenfor GrpahDB), så kanskje de ikke kan overføres direkte hit. Men hovedprinsippene i regex skal kunne fungere. Jeg vil uansett love deg at timene vil fly. Definitivt et eget kaninhull...
+> Hvis du finner ressurser på nettet som handler om regex, så kan du prøve deg fram her. Du vil da finne at noen av dem er skrevet i en annen kontekst (utenfor SPARQL), så kanskje de ikke kan overføres direkte hit. Men hovedprinsippene i regex skal kunne fungere. Jeg vil uansett love deg at timene vil fly. Definitivt et eget kaninhull...
 
 <br><br><br>
 
