@@ -8,7 +8,7 @@
 # Del 9: UNION og delspørringer
 ## Hva er UNION og delspørringer, og hva er forskjellen? 
 ### UNION
-<img width="400" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/union2.png?raw=true"><br>
+<img width="400" src="bilder/union2.png"><br>
 Operatoren `UNION` kombinerer resultatene av to eller flere alternative mønstre i en spørring. Det returnerer alle resultater som matcher noen av de spesifiserte mønstrene. UNION opererer på lik linje og inkluderer alle resultater fra hvert mønster, inkludert overlappende og unike resultater.
 
 Dette krever et eksempel for å gjøre det klarere:
@@ -33,7 +33,7 @@ I denne spørringen:
 - `UNION` kombinerer resultatene fra begge mønstrene til ett samlet resultatsett.
 
 ### Delspørring (subquery)
-<img width="300" src="https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/delspoerring2.png?raw=true"><br>
+<img width="300" src="bilder/delspoerring2.png"><br>
 En delspørring i SPARQL er en spørring innenfor en større spørring. Den brukes til å beregne midlertidige resultater som deretter kan brukes i hovedspørringen. Delspørringer kan brukes til å filtrere eller gruppere data før de endelige resultatene blir returnert.
 
 Her er et eksempel:
@@ -43,14 +43,14 @@ PREFIX ex: <http://eksempel.no/>
 SELECT ?ting ?avgPris   # gjennomsnittspris
 WHERE {
   {
-    SELECT ?item (AVG(?pris) AS ?avgPris)
+    SELECT ?ting (AVG(?pris) AS ?avgPris)
     WHERE {
-      ?item ex:egenskap1 "verdi1" ;
+      ?ting ex:egenskap1 "verdi1" ;
             ex:pris ?pris .
     }
     GROUP BY ?ting
   }
-  ?item ex:kategori "kategori1" .
+  ?ting ex:kategori "kategori1" .
 }
 
 ```
@@ -84,7 +84,7 @@ Hovedspørringen filtrerer resultatene ytterligere for å inkludere bare de `?ti
 - Delspørringer brukes når du trenger å utføre mellomliggende beregninger eller filtrering før du bestemmer de endelige resultatene.
 
 #### Resultatsett
-- UNION returnerer alle unike resultater fra alle alternative mønstre.
+- UNION returnerer alle resultater fra alle alternative mønstre. Like rader beholdes, med mindre du bruker `DISTINCT`.
 - Delspørringer lager et midlertidig resultatsett som hovedspørringen kan operere på.
 
 
@@ -127,7 +127,7 @@ SELECT DISTINCT ?soeketekst ?type ?lpTittel WHERE {
     UNION
     {
         ?laereplan a u:laereplan_lk20 ;
-                   u:u:fagets-relevans ?soeketekst ;
+                   u:fagets-relevans ?soeketekst ;
                    u:kode ?kode ;
                    u:tittel ?lpTittel ;
                    u:grep-type ?type ;
@@ -178,14 +178,14 @@ WHERE {
 ```
 I denne spørringen:
 - Delspørring: Den indre spørringen (`SELECT ?fagkode WHERE { ?fagkode a u:fagkode ; u:kode "MAT0008" . }`) finner fagkoder som har en bestemt kode, i dette tilfellet "MAT0008".
-- Hovedspørring: Den ytre spørringen bruker resultatene fra delspørringen for å finne læreplaner (av type `u:laereplan_lk20`) som refererer til disse fagkodene via kompetansemålsett (her har vi brukt property path som vi så på i [del 6](SPARQL%E2%80%90kurs-%E2%80%90-del-6).
+- Hovedspørring: Den ytre spørringen bruker resultatene fra delspørringen for å finne læreplaner (av type `u:laereplan_lk20`) som refererer til disse fagkodene via kompetansemålsett (her har vi brukt property path som vi så på i [del 6](SPARQL%E2%80%90kurs-%E2%80%90-del-6)).
 
 Dette kan være et eksempel på hvordan du kan bruke delspørringer til å strukturere en kompleks spørring (og i en reell setting, ville kanskje den indre spørringen vært mer kompleks). Eksempelet kan likevel gi deg en idé om hvordan du kan bryte ned en problemstilling i mindre deler og bygge den opp igjen for å få det ønskede resultatet.
 
 
 
 ## Oppsummering del 9
-I denne delen av kurset lærer vi om UNION og delspørringer i SPARQL. UNION brukes til å kombinere resultatene fra flere mønstre i en spørring, slik at du får et samlet resultatsett som inkluderer alle unike treff fra hvert mønster. Delspørringer derimot, brukes til å lage midlertidige resultater som videre kan brukes i hovedspørringen for filtrering eller beregninger. Vi har sett eksempler på begge teknikkene i bruk, noe som viser hvordan du kan strukturere komplekse spørringer mer effektivt ved hjelp av disse verktøyene.
+I denne delen av kurset lærer vi om UNION og delspørringer i SPARQL. UNION brukes til å kombinere resultatene fra flere mønstre i en spørring, slik at du får et samlet resultatsett som inkluderer alle treff fra hvert mønster. Delspørringer derimot, brukes til å lage midlertidige resultater som videre kan brukes i hovedspørringen for filtrering eller beregninger. Vi har sett eksempler på begge teknikkene i bruk, noe som viser hvordan du kan strukturere komplekse spørringer mer effektivt ved hjelp av disse verktøyene.
 
 Denne delen har ikke oppgaver. Det viktigste med denne delen er å forstå hva UNION og delspørringer er, og hvordan de fungerer slik at du lettere kan lese spørringer der dette forekommer, f.eks. i [[Samling av SPARQL-spørringer]]. Men du er selvsagt velkommen til å prøve deg fram.
 
