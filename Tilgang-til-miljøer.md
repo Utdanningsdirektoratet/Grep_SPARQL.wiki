@@ -14,7 +14,7 @@ Produksjonsmiljøet får data fra REST i Prod. hver natt, for tiden ca. i 00:30-
      1. API: [[https://sparql-data.udir.no/repositories/[navn på repo]|https://sparql-data.udir.no/repositories/201906]]
 
 ## Grep-sandkassen (eksternt og eksperimentelt)
-Grep-sandkassen er **ikke** et av Udirs miljøer. Det er et åpent, eksperimentelt SPARQL-endepunkt med en kopi av Grep-dataene, utviklet av Are Mjølsnes utenfor Grep. Den kan endres, være nede eller forsvinne uten varsel, og skal ikke brukes i produksjon. Den kan likevel være nyttig å se på, for eksempel for å prøve ut ontologi og koblinger til andre kunnskapsgrafer. Les mer om hva du finner der i [[Ontologi for Grep]].
+Grep-sandkassen er **ikke** et av Udirs miljøer. Det er et åpent, eksperimentelt SPARQL-endepunkt med en kopi av Grep-dataene, utviklet av Are Mjølsnes (som til daglig jobber med Grep, men miljøet er likevel plassert utenfor). Den kan endres, være nede eller forsvinne uten varsel, og skal ikke brukes i produksjon. Den kan likevel være nyttig å se på, for eksempel for å prøve ut ontologi og koblinger til andre kunnskapsgrafer. Les mer om hva du finner der i [[Ontologi for Grep]].
 
 - Workbench: https://sparql.mjolne.com (velg endepunktet «Sandkassen»)
 - API: https://grep-fuseki-v3.fly.dev/ds/query

@@ -1,3 +1,5 @@
+> **Arkiv:** Dette er en utgått versjon fra 2022, bevart som arkiv. Gå til [[Samling av SPARQL spørringer]] for gjeldende versjon. Spørringene her er ikke oppdatert og kan gi feil mot dagens tjeneste (Apache Jena Fuseki).
+
 > 2022-07-05: Dette er en ny revisjon etter en gjennomgang av alle spørringene på denne siden. Den forrige versjonen kan nås på [[Samling av SPARQL spørringer_gml]]
 
 Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot miljøene

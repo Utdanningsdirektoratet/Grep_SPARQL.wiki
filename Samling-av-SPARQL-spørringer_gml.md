@@ -1,4 +1,4 @@
-> Dette er en utgått versjon. Gå til [[Samling av SPARQL spørringer]]
+> **Arkiv:** Dette er en utgått versjon, bevart som arkiv. Gå til [[Samling av SPARQL spørringer]] for gjeldende versjon. Spørringene her er ikke oppdatert og kan gi feil mot dagens tjeneste (Apache Jena Fuseki).
 
 Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot miljøene
 * Sandkassen: repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql (fyres opp og oppdateres ved behov)

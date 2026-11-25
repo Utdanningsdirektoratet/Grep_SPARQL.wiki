@@ -2,10 +2,10 @@
 
 
 ## Miljøer
-Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot miljøene
-* Sandkassen: repoet "KL06_201906" på http://sandkasse-data.udir.no:7200/sparql (fyres opp og oppdateres ved behov)
-* Beta: https://beta-data.udir.no/kl06/sparql (bruk denne til testing) (data oppdateres nattlig)
-* Produksjon: https://sparql-data.udir.no/sparql (bruk denne kun til produksjonsformål) (data oppdateres nattlig)
+Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot miljøene. Se også [[Tilgang til miljøer]].
+* Beta: https://sparql-beta-data.udir.no/#/dataset/repositories/query (bruk denne til testing) (data oppdateres nattlig)
+* Produksjon: https://sparql-data.udir.no/#/dataset/repositories/query (bruk denne kun til produksjonsformål) (data oppdateres nattlig)
+* Grep-sandkassen er et eksternt og eksperimentelt miljø utenfor Udir (se [[Tilgang til miljøer]])
 
 
 # Innhold
@@ -38,10 +38,10 @@ En annen som også kan anbefales i samme sjanger, er Professur fur Wissensbasier
 
 I tillegg til mye matnyttig (i betydningen praktisk og håndfast), byr han også på en del om grafteori i denne sammenhengen.
 
-Merk at Harald Sack bruker Virtuoso i eksemplene sine, og ikke GraphDB mot dbpedia. Derfor kan det være noen få avvik på hvordan man utformer spørringer. Dette er også greit å vite for de som har brukt forrige versjon av Greps SPARQL-tjeneste, som jo var basert på Virtuoso. Vi har f.eks. funnet at
-- i GraphDB, må du i "FILTER(LANG("... eksplisitt definere "default" for å få default-språket for en språkversjonert streng, og ikke en tom streng ("") som vi gjorde i Virtuoso
-- i GraphDB krever REGEX-filteret "str" for å gjøre om til streng hvis du vil filtrere på noe som er url - f.eks i `"FILTER REGEX(str(?status), "publisert", "i")"` er `?status` i dette tilfellet i utgangspunktet returnert som url, om du ikke som i eksempelet over spesifiserer at du vil ha den som en streng. Dette filteret finner du mange eksempler på i samlingen nedenfor.
-- Når du konkatenerer i SELECT-delen av spørringer, må du i GrapDB sette hele konkateneringsuttrykket i en ytre parentes, slik som i snutten nedenfor:<br>
+Merk at Harald Sack bruker Virtuoso i eksemplene sine, og ikke Apache Jena Fuseki, som er motoren vi bruker. Derfor kan det være noen få avvik på hvordan man utformer spørringer. Dette er også greit å vite for de som har brukt forrige versjon av Greps SPARQL-tjeneste, som jo var basert på Virtuoso. Vi har f.eks. funnet at
+- i Fuseki må du i "FILTER(LANG("... eksplisitt definere "default" for å få default-språket for en språkversjonert streng, og ikke en tom streng ("") som vi gjorde i Virtuoso
+- i Fuseki krever REGEX-filteret "str" for å gjøre om til streng hvis du vil filtrere på noe som er url - f.eks i `"FILTER REGEX(str(?status), "publisert", "i")"` er `?status` i dette tilfellet i utgangspunktet returnert som url, om du ikke som i eksempelet over spesifiserer at du vil ha den som en streng. Dette filteret finner du mange eksempler på i samlingen nedenfor.
+- Når du konkatenerer i SELECT-delen av spørringer, må du i Fuseki sette hele konkateneringsuttrykket i en ytre parentes, slik som i snutten nedenfor:<br>
 ```sparql
 SELECT DISTINCT ?s (concat(group_concat(distinct ?x;separator=', ')) as ?y) ...osv 
 ```
@@ -395,6 +395,8 @@ SELECT ?kode ?tittel WHERE {
 # endring: "u:har-opplaeringsnivaa" har byttet navn til "u:opplaeringsnivaa" for å forenkle, eller bedre matche navngivning i JSON-endepunktet
 ```
 
+> **Merk:** Alle LK06-læreplaner (`u:laereplan`) har nå status utgått, så denne spørringen gir ingen treff i dag. Bytt `u:laereplan` med `u:laereplan_lk20` for å prøve den på LK20.
+
 
 
 ### <a name="xb11g20M"></a>Publiserte "laereplaner" uten erstatter-relasjon ved hjelp av negasjon
@@ -411,6 +413,9 @@ SELECT ?kode ?tittel WHERE {
     FILTER (lang(?tittel) = "default")
 } ORDER BY ?kode
 ```
+
+> **Merk:** Alle LK06-læreplaner (`u:laereplan`) har nå status utgått, så denne spørringen gir ingen treff i dag. Bytt `u:laereplan` med `u:laereplan_lk20` for å prøve den på LK20.
+
 ### <a name="xb11g20z">Engelsk oversettelse av angitt "tittel"</a>
 <SUP>Ref.: <a href="#xb11g20z">xb11g20z</a></SUP>
 ```sparql
@@ -754,6 +759,8 @@ SELECT ?laereplan ?tittel ?merkelappTittel WHERE {
         && (lang(?merkelappTittel) = "default"))
 } ORDER BY ?laereplan ?merkelapp
 ```
+
+> **Merk:** Alle LK06-læreplaner (`u:laereplan`) har nå status utgått, så denne spørringen gir ingen treff i dag. Bytt `u:laereplan` med `u:laereplan_lk20` for å prøve den på LK20.
 
 ### <a name="xb10g57u"></a>Hvilke trinn gjelder læreplanen for?
 <SUP>Ref.: <a href="#xb10g57u">xb10g57u</a></SUP>
