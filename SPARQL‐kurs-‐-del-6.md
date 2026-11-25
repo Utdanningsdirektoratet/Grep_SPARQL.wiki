@@ -5,7 +5,7 @@
 ---
 
 # Del 6: Property paths - om å kaste flyndre med SPARQL
-<img width="500" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Stone_skimming_-Patagonia-9Mar2010.jpg/1280px-Stone_skimming_-Patagonia-9Mar2010.jpg"><br>
+<img width="500" src="bilder/kaste_flyndre.jpg"><br>
 <SUP><a href="https://commons.wikimedia.org/w/index.php?curid=10275490">Av Killy Ridols – Patagonia</a>, CC BY-SA 2.0</SUP>
 
 Det å kaste flyndre på vannet er gøy. Det å kaste flyndre med SPARQL er praktisk. Vi tar utgangspunkt i denne spørringen:
@@ -62,8 +62,8 @@ select  * where {
 	d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder .
 } ORDER BY ?fagkoder
 ```
-Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av proprties. Derav navnet "Proprty Paths". <br>
-![Fra læreplan til fagkoder](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/lp-graf-lp-til-fagkode.png?raw=true)<br>
+Legg merke til det som er markert med rødt i grafen nedenfor. Det illustrerer at egenskapene (propertiene) på rekke og rad i predikat delen (midten) av spørringen  `d:NOR01-06 u:kompetansemaalsett/u:etter-fag/u:fagkode-referanser ?fagkoder` i spørringen utgjør en sti av properties. Derav navnet "Property Paths". <br>
+![Fra læreplan til fagkoder](bilder/lp-graf-lp-til-fagkode.png)<br>
 
 Hvis man skulle spørre om de samme uten å bruke Property Path, ville spørringen se slik ut:
 ```sparql
@@ -119,7 +119,7 @@ I den neste delen skal vi bevege oss inn i de mørkeste avkroker av Grep. Vi ska
 <br><br><br>
 
 ## Fasit, oppgave 1: Fra et gitt kompetansemål til utdanningsprogram med property path
-I denne oppgaven, tvang jeg deg til hele 5 fiskesprett når du skulle kaste flyndre med proprty path (en sti med egenskaper). Her er et forslag til løsning på oppgaven:
+I denne oppgaven, tvang jeg deg til hele 5 fiskesprett når du skulle kaste flyndre med property path (en sti med egenskaper). Her er et forslag til løsning på oppgaven:
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
