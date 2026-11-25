@@ -7,19 +7,24 @@
 # Del 2: Vi gjør oss kjent med Greps SPARQL-tjeneste
 **- og bruker det vi har lært i del 1**
 
-#### 1. Åpne Workbench
-Vi går rett på sak, og går til https://sparql-beta-data.udir.no/sparql. Da kommer du til siden som er Greps implementasjon av et produkt som heter GraphDB, og det du ser, kalles GraphDBs Workbench. Det er her vi som mennesker kan lage og kjøre spørringer, og teste disse mot dataene til Grep. Det å bruke dette som maskiner, kommer vi tilbake til senere (og vi nevner det så vidt lengre nede i denne delen). 
+#### 1. Åpne spørrevinduet
 
-> Vi bruker Beta til testing. Den har dagferske data, akkurat som "Prod."). Som navnet indikerer – [Prod.](https://sparql-data.udir.no/sparql) skal kun brukes til produksjonsformål.
+> Vi bruker Beta til testing. Den har dagferske data, akkurat som "Prod."). Som navnet indikerer – [Prod.](https://sparql-data.udir.no/#/dataset/repositories/query) skal kun brukes til produksjonsformål.
 
-#### 2. Velg riktig repositorium (repo)
-![Velg repository, klikk deretter på "SPARQL"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/001-sparql-intro.png?raw=true)<br>
-Velg repoet "201906" oppe til høyre på siden, og klikk deretter "SPARQL" i venstremenyen hvis den ikke allerede er valgt (du skal ikke logge inn).
+#### 2. Dette bruker vi på siden (og dette ser vi bort fra)
+![Spørrevinduet i Apache Jena Fuseki](bilder/fuseki-sporrevindu.png)<br>
+Siden er Fuseki slik den følger med ut av boksen, og den har langt flere menyvalg enn vi trenger. Ingen av menyvalgene er farlige å klikke på, men de er stort sett støy for oss, og du trenger ikke å lete rundt i dem. Det eneste du skal ha fokus på er dette:
 
-Da får du dette bildet:<br>
-![Side med default-spørring ("gi meg alt du har, men bare 100 forekomster")](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/blob/main/Dokumentasjon/wiki-img/002-sparql-intro.png?raw=true)<br>
-<SUP><i>Spørringen du ser her, betyr: "gi meg alt du har i databasen (?s ?p ?o), men bare 100 forekomster"</i></SUP><br>
-Neste gang du kommer til denne siden, er det ikke sikkert at du er nødt til å velge repo, og klikke på "SPARQL" i venstremenyen, men det er litt avhengig av nettleser og cookies lokalt hos deg.
+* **Spørrevinduet:** det store redigeringsfeltet midt på siden. Her skriver (eller limer) du inn spørringen.
+* **Kjør-knappen:** den store avspillingsknappen (▶) øverst til høyre i redigeringsfeltet. Du kan også trykke `Ctrl`+`Enter`.
+* **Table og Response:** fanene nederst til venstre. *Table* viser resultatet som en tabell, og *Response* viser det rå svaret slik tjenesten leverer det (som JSON-LD).
+* **Nedlasting:** knappen nederst til høyre, som du bruker for å laste ned resultatet som CSV (så kan du åpne det i Excel). CSV er det eneste formatet du kan laste ned.
+
+Resten er støy for oss i dette kurset: menyvalgene øverst (*datasets*, *manage*, *help*), fanene *add data*, *edit* og *info*, *Example Queries*, *Prefixes*-knappene, valgene for *Content Type* og fanen *Geo*. La dem stå.
+
+Det eneste du bør sjekke før du kjører spørringer, er at feltet *SPARQL Endpoint* viser `/repositories/201906`. Det skal det gjøre når du kommer fra lenken over, og da trenger du ikke å velge noe selv.
+
+Spørringen du ser i vinduet fra start, betyr: "gi meg alle tripler (`?sub ?pred ?obj`), men bare 10 av dem".
 
 
 ## Den første spørringen mot Grep
@@ -32,10 +37,10 @@ select * where {
 }
 ```
 Det skal nå se slik ut:<br>
-![Lim inn spørringen og klikk "Run"](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/e5a510d7-91c5-4bf2-924e-a0eaf912b3f1))<br>
-Trykk på knappen "Run", så får du dette resultatet:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/8269106a-bd0f-4404-9108-5ae96738573b)<br>
-<SUP>Den oppmerksomme leser ser at forekomster av ting får prefiksen `d:` i resultatet, selv om du ikke har skrevet det i `PREFIX`-delen. Det er fordi vi har forhåndsdefinert denne prefixen til å være http://psi.udir.no/kl06/ i GraphDB/Workbench for Grep. Vi utdyper dette med prefikser for Grep senere.</SUP> 
+![Spørringen limt inn i spørrevinduet](bilder/fuseki_spoerrevindu_med_spoerring.png)<br>
+Trykk på kjør-knappen (▶, eller `Ctrl`+`Enter`), så får du dette resultatet:<br>
+![image](bilder/fuseki_resultat_aarstrinn.png)<br>
+<SUP>Husk at du selv må skrive `PREFIX`-linjene først i hver spørring. Tjenesten har foreløpig ingen forhåndsdefinerte prefikser for Grep, så `u:` og `d:` kjennes ikke igjen med mindre du har definert dem i spørringen. *Prefixes*-knappene i Fuseki gjelder bare standardprefikser som `rdf` og `rdfs`, ikke Greps egne. Fuseki viser dessuten URIene i sin fulle form i resultatet, for eksempel `<http://psi.udir.no/kl06/aarstrinn10>`. I teksten bruker vi de korte formene, som `d:aarstrinn10`. Vi utdyper prefikser for Grep senere.</SUP> 
 
 I denne spørringen er subjektet en variabel vi har kalt opp etter "subjekt", `?s`. Predikatet er `rdf:type`. Vi vil altså liste opp forekomster av en spesifikk type, nemlig den typen vi har spesifisert på objekt-plassen, `u:aarstrinn`. 
 
@@ -48,9 +53,9 @@ select distinct ?o where {
     ?s rdf:type ?o .
 }
 ```
-Som vi var inne på i del 1, så har vi `SELECT DISTINCT` og vi velger å vise kun `?o`. DISTINCT er nyttig her, for ellers ville vi vist `?o` for alle forekomster av ting som er av en eller annen type. I vårt tilfelle ville vi fått nesten 60 000 treff. Men ved å skrive `SELECT DISTINCT ?s` vår vi (i skrivende stund) 51 treff. Her er et utsnitt av hva vi får:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/54862271-20d6-4b6d-8a1a-ff3bd6c77dec)<br>
-Legg merke til de 7 første treffene som er i [navnerommene](https://en.wikipedia.org/wiki/Namespace) til `rdf:`, `owl:` og `rdfs`. De har ingen praktisk bruk for oss i våre spørringer. I Grep har vi laget et navnerom vi har kalt `u:` som vi i PREFIXen øverst i spørringen har definert som  http://psi.udir.no/ontologi/kl06/. Alle forekomstene av disse listes altså opp under "o" i resultatsettet, sammen med de fra `rdf:` osv.
+Som vi var inne på i del 1, så har vi `SELECT DISTINCT` og vi velger å vise kun `?o`. DISTINCT er nyttig her, for ellers ville vi vist `?o` for alle forekomster av ting som er av en eller annen type. I vårt tilfelle ville vi fått nesten 50 000 treff. Men ved å skrive `SELECT DISTINCT ?o` får vi (i skrivende stund) 44 treff. Her er et utsnitt av hva vi får:<br>
+![image](bilder/fuseki_resultat_typer.png)<br>
+Legg merke til at alle treffene er typer i vårt eget [navnerom](https://en.wikipedia.org/wiki/Namespace), som vi har kalt `u:`. Det har vi i PREFIXen øverst i spørringen definert som http://psi.udir.no/ontologi/kl06/. Typer fra standard-navnerommene som `rdf:`, `rdfs:` og `owl:` er ikke med i resultatsettet.
 
 > Hva er et navnerom i SPARQL?:<br>
 > Tenk deg at du har mange forskjellige dokumenter på datamaskinen din. For å holde orden på dem, legger du dem i mapper. Hver mappe har et navn som hjelper deg å finne dokumentene du leter etter. For eksempel, du har en mappe for "Bilder", en for "Dokumenter", og en annen for "Musikk".
@@ -62,7 +67,7 @@ Legg merke til de 7 første treffene som er i [navnerommene](https://en.wikipedi
 > 
 > På samme måte, i RDF, kan vi har to forskjellige begreper som heter "type". Ved å bruke navnerom, kan vi skille dem fra hverandre. Dette gir mening når du leser de neste par avsnittene. Det som skiller dette fra sammenligningen med mapper, er at vi her snakker om URIer, og ikke lokasjoner på en PC. Det fine med URIer, er også at starten av en URI (domenet), lett kan se hvem som eier dette navnerommet. Dermed er det lettere å avgjøre om dette er en kilde di vil stole på.
 
-Nå passer det faktisk bra å nevne at vi i Grep har vi laget vår egen type-referanse, kalt `u:grep-type` som vi kan skrive i stedet for `rdf:type`. Da får vi alle Grep-typene, uten de fra de andre navnerommene utenfor psi.udir.no. Alle elementer i Grep er da både `rdf:type` og `u:grep-type`. De to gir litt forskjellig svar, alt etter hvilket navnerom du bruker.
+Nå passer det faktisk bra å nevne at vi i Grep har vi laget vår egen type-referanse, kalt `u:grep-type` som vi kan skrive i stedet for `rdf:type`. Alle elementer i Grep har både `rdf:type` og `u:grep-type`, og med samme verdi. De to gir derfor samme svar i Grep i dag.
 
 I spørringene i dette kurset hender det at vi veksler mellom dem, særlig fordi RDF-standarden har definert at vi i stedet for `rdf:` bare kan skrive `a` som i den grammatiske artikkelen "a" i engelsk. Altså som `?s a u:aarstrinn` ("?s is a u:aarstrinn"). Mer semantisk får du det ikke :wink:.
 
@@ -94,16 +99,16 @@ select * where {
 }
 ```
 Her har vi altså forekomsten av noe ("noe" fordi vi i denne spørringen ikke bryr oss om type) på subjektplassen av spørringen, og vi ber om alle `?p` (predikat) og `?o` (objekt) for denne vi nå slår opp direkte. Vi får dette resultatet:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/187b8f7e-91da-4e5a-84f7-34b9f7deb5e5)<br>
+![image](bilder/fuseki_resultat_d_aarstrinn.png)<br>
 Her ser vi alt hva elementet "Tiende årstrinn" har å by på. Studer alle predikat-objekt-parene en liten stund...
 
-Det første vi legger merke til, er at vi ser p-o-paret `rdf:type u:aarstrinn`, og `u:grep-type u:aarstrinn`. Disse kjenner vi nå, men vi ser nå viktigheten av at alle elementene er merket med hva de er. Videre ser vi en del ting som elementet _har_. Vi har ting som id, kode. Id kan enten være en URI, som i dette tilfellet, men også ting som ser slik ut: "e633b624-cdb0-4053-b522-8efc938304e9". Dette kalles UUID. Meningen med id, er uansett at de skal være globalt unike. I SPARQL bruker vi ikke så mye energi på IDer. Vi er mer opptatt av URIer som også er globalt unike identifikatorer. For eksempel ser vi nede i resultatsettet for `d:aarstrinn10` at den har p-o-paret `u:uri d:aartrinn10`. Vi sier da at tiende årstrinn har en egenskap `u:uri` med verdien `d:aarstrinn10`. Det er URIer vi slår opp for å se eller bruke det de har. Det er URIen `d:aarstrinn10` som er "telefonnummeret" til "tiende årstrinn".
+Det første vi legger merke til, er at vi ser p-o-paret `rdf:type u:aarstrinn`, og `u:grep-type u:aarstrinn`. Disse kjenner vi nå, men vi ser nå viktigheten av at alle elementene er merket med hva de er. Videre ser vi en del ting som elementet _har_. Vi har ting som id, kode. Id kan enten være en URI, som i dette tilfellet, men også ting som ser slik ut: "e633b624-cdb0-4053-b522-8efc938304e9". Dette kalles UUID. Meningen med id, er uansett at de skal være globalt unike. I SPARQL bruker vi ikke så mye energi på IDer. Vi er mer opptatt av URIer som også er globalt unike identifikatorer. For eksempel ser vi nede i resultatsettet for `d:aarstrinn10` at den har p-o-paret `u:uri d:aarstrinn10`. Vi sier da at tiende årstrinn har en egenskap `u:uri` med verdien `d:aarstrinn10`. Det er URIer vi slår opp for å se eller bruke det de har. Det er URIen `d:aarstrinn10` som er "telefonnummeret" til "tiende årstrinn".
 
 De som bruker REST-APIet, bruker en annen identifikator for å slå opp elementer (de har en annen "telefonkatalog", om du vil). De bruker egenskapen `u:url-data` (se etter den i resultatet). Det gjør at du kan slå opp json-fila https://beta-data.udir.no/kl06/v201906/aarstrinn/aarstrinn10 i dette tilfellet. Klikk på lenken, så får du se... Og har du en extension til nettleseren din som viser "JSON" pent, så blir det lettere å lese det du får opp,  men det er ikke viktig for dette kurset.
 
 Videre ser vi noen `?o` som har en alfakrøll og språkkoder etter seg. For eksempel: `u:tittel "Tiende årstrinn"`<SUP>`@default`</SUP>. For det første er dette en tekststreng (fordi teksten er mellom anførselstegn), og for det andre har vi markert hvilket språk teksten er på.
 
-> Vi i Grep har diktet opp et språk vi har kalt @default i tillegg til @nob (bokmål), @nno (nynorsk) og @sme (nordsamisk). Hvis språket vi spør etter ikke finnes i triplemønsteret du har i spørringen, kan du alltid bruke @default. Det er hovedspråket som du alltid kan bruke som et fallback-språk. Da får du tekststrengen på det språket elementet er fastsatt på. Dette er særlig viktig for læreplaner og tilhørende elementer. Læreplanen kan være fastsatt på bokmål, men ikke oversatt til nynorsk. Hvis du da spør spesifikt etter nynorsk-teksten, vil du ikke få treff. Da er @default bra å ha.
+> Vi i Grep har diktet opp et språk vi har kalt @default i tillegg til @nob (bokmål), @nno (nynorsk) og @sme (nordsamisk), i tillegg til noen flere. Hvis språket vi spør etter ikke finnes i triplemønsteret du har i spørringen, kan du alltid bruke @default. Det er hovedspråket som du alltid kan bruke som et fallback-språk. Da får du tekststrengen på det språket elementet er fastsatt på. Dette er særlig viktig for læreplaner og tilhørende elementer. Læreplanen kan være fastsatt på bokmål, men ikke oversatt til nynorsk. Hvis du da spør spesifikt etter nynorsk-teksten, vil du ikke få treff. Da er @default bra å ha.
 
 Vi kommer tilbake til det med språk i neste del, men først tar vi med en spørring der vi ikke lister opp alle egenskapene til det årstrinnet vi har slått opp, men velger oss ut noen utvalgte:
 
@@ -125,10 +130,10 @@ select *  where {
 }
 ```
 Vi får dette resultatet:<br>
-![image](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/assets/716899/48d8748e-2855-4b83-8029-96384d92b0cd)<br>
+![image](bilder/fuseki_resultat_d_aarstrinn_kode_tittel.png)<br>
 Vi får tre resultater, fordi hver linje er sant for hvert språk av tittel. Hadde vi filtrert, slik at vi kun ser en av oversettelsene, hadde vi kun fått ett resultat.
 
-Vi ser også at kode er en tekststreng, `"aarstrinn10"`, og at den ikke har definert noe språk.
+Vi ser også at `kode` er en tekststreng, `aarstrinn10`, og at den ikke har definert noe språk. Fuseki viser vanlige tekststrenger uten anførselstegn. Tekster som har en språkkode, slik som tittelen, vises derimot med anførselstegn og `@`-koden bak.
 
 Så ser vi også i spørringen vår, at vi har gjentatt objektet for hver linje i spørringen. Det trenger vi ikke. Spørringen nedenfor er i prinsippet helt lik den over:
 ```SPARQL
@@ -150,9 +155,7 @@ PREFIX u:<http://psi.udir.no/ontologi/kl06/>PREFIX d:<http://psi.udir.no/kl06/>s
 ```
 
 <br><br>
-> Faktisk er det mer slik SPARQL-motoren mottar spørringen. I tillegg en interessant ting – spørringen er en eneste stor URL som vi kan sende over nettet. Klikk på denne lenken (det er den samme spørringen som over), så får du se: https://sparql-beta-data.udir.no/sparql?name=&infer=true&sameAs=true&query=PREFIX%20u%3A%3Chttp%3A%2F%2Fpsi.udir.no%2Fontologi%2Fkl06%2F%3EPREFIX%20d%3A%3Chttp%3A%2F%2Fpsi.udir.no%2Fkl06%2F%3Eselect*where%7Bd%3Aaarstrinn10%20u%3Akode%20%3Fkode%3Bu%3Arekkefoelge%20%3Frekkefoelge%3Bu%3Atittel%20%3Ftittel.%7D
-> 
-> De som kjører SPARQL-spørringer maskinelt i sine applikasjonskoder, bruker en URL som ligner denne, men da en slags API-variant. Dette er beskrevet nærmere i avsnittet "[endepunkt for maskiner](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#endepunkt-for-maskiner)" i artikkelen "Hvordan-bruke-Greps-SPARQL-tjeneste" i denne wikien. Men vi er ikke helt der ennå :wink:
+> De som kjører SPARQL-spørringer maskinelt i sine applikasjonskoder, bruker et eget endepunkt. Dette er beskrevet nærmere i avsnittet "[endepunkt for maskiner](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#endepunkt-for-maskiner)" i artikkelen "Hvordan-bruke-Greps-SPARQL-tjeneste" i denne wikien. Men vi er ikke helt der ennå :wink:
 
 <br><br>
 ### Øvelse 2: Finn en forekomst av en annen Grep-type, og finn ut hva den inneholder
@@ -203,7 +206,7 @@ select distinct ?o where {
     ?s u:grep-type ?o .
 }
 ```
-Vi får nå 44 treff (i skrivende stund), altså bare Grep-typer.<br>
+Vi får nå også 44 treff (i skrivende stund), altså det samme som med `rdf:type`, siden alle typene i Grep er Grep-typer.<br>
 Men legg merke til at vi har fjernet linjen `PREFIX rdf: ...`. Den trenger vi ikke lenger i denne spørringen.
 
 
