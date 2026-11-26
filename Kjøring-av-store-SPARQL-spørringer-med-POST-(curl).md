@@ -7,7 +7,7 @@ HTTP 431 – Request Header Fields Too Large
 ```
 
 Dette betyr to ting:  
-1. Spørringen din er blitt så stor at den overstiger grensen for en HTTP-GET-forespørsel. I våre tester mot Beta gikk 48 000 tegn bra, mens 70 000 tegn ga denne feilen, så det skal mye til. (I GraphDB, som vi brukte tidligere, var grensen bare 2 KB.)  
+1. Spørringen din er blitt så stor at den overstiger grensen for en HTTP-GET-forespørsel. I våre tester gikk 48 000 tegn bra i Beta, mens 70 000 tegn ga denne feilen. I Prod gikk 65 000 tegn bra, mens 67 500 tegn ga feilen, så det skal mye til. (I GraphDB, som vi brukte tidligere, var grensen bare 2 KB.)  
 2. Dette er typisk ikke en spørring som bør kjøres ofte i produksjonsmiljøet – det kan sammenlignes med å kjøre bred last over begge felt på E6 med følgebiler: det tar plass og bremser for andre brukere.  
 
 > ⚠️ **Merk**  
