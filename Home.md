@@ -19,7 +19,7 @@
      FILTER(lang(?tittel) = "default")
    } ORDER BY ?kode LIMIT 5
    ```
-3. **Gå videre.** Prøv eksempelspørringene i [[Samling av SPARQL-spørringer]], eller ta [[SPARQL-kurset|SPARQL%E2%80%90kurs]]. Skal du spørre fra egen kode, se [[Endepunkt for maskiner|Hvordan-bruke-Greps-SPARQL-tjeneste#endepunkt-for-maskiner]].
+3. **Gå videre.** Prøv eksempelspørringene i [[Samling av SPARQL-spørringer]], eller ta [SPARQL-kurset](SPARQL%E2%80%90kurs). Skal du spørre fra egen kode, se [[Endepunkt for maskiner|Hvordan-bruke-Greps-SPARQL-tjeneste#endepunkt-for-maskiner]].
 
 > Bruk Beta til testing. Produksjon og andre miljøer står i [[Tilgang til miljøer]].
 
