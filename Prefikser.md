@@ -45,11 +45,7 @@ Det har kanskje ikke så mye for seg i korte spørringer som dette, men i lange 
 
 Da erstatter "u:" `<http://psi.udir.no/ontologi/kl06/>`, og det som skrives etter "u:", legges til i slutten av strengen, slik at det som sendes ut i spørringen egentlig er `<http://psi.udir.no/ontologi/kl06/aarstrinn>` i eksempelet over.
 
-Man kan gjerne droppe å skrive:
-```sparql
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-```
-siden "rdf:" er en innebygget standard-prefiks for (alle?) SPARQL-grensesnitt. Du vil derfor finne flere spørringer i [[eksempelsamlingen|Samling-av-SPARQL-spørringer]] der "rdf:" er skrevet direkte i spørringen uten innledende PREFIX for den.
+Husk å ta med PREFIX-linjen for "rdf:" når du kjører spørringer mot Fuseki, siden endepunktet ikke legger til prefikser for deg. Alternativt kan du skrive `a` i stedet for `rdf:type`, slik vi gjør i eksempelet nedenfor. Den snarveien er en del av SPARQL-standarden og trenger ingen prefiks.
 
 ### Vi tar også med et eksempel med "d:"
 ```sparql
@@ -59,7 +55,7 @@ PREFIX d: <http://psi.udir.no/kl06/>
 
 SELECT DISTINCT ?lp ?tittel ?status
 WHERE {
-?of rdf:type u:opplaeringsfag;
+?of a u:opplaeringsfag;
     u:fagomraade-referanser d:FOMR404 ;
     u:laereplan-referanse ?lp .
 ?lp u:tittel ?tittel ;

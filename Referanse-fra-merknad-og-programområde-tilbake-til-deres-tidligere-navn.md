@@ -17,7 +17,7 @@ Det er kun utdanningsprogram som har referanse tilbake til det tidligere navnet 
 ## Løsning
 > - Se Python-eksempel nederst på siden
 
-La oss ta utgangspunkt i et eksempel der elementet vi skal se på er gitt, nemlig merknaden [VMM15 i json-visning](https://data.udir.no/kl06/v201906/merknader/VMM15) eller [VMM15 i SPARQL-visning](https://sparql-data.udir.no/resource?uri=http:%2F%2Fpsi.udir.no%2Fkl06%2FVMM15&role=subject). Det vi ønsker i første omgang er å se om VMM15 forekommer i listen over tidligere navn, altså hva de er tidligere navn for. Da kan vi kjøre følgende spørring (for tips om hvordan du kjører SPARQL-spørringer, se [denne veiledningen](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#slik-gjør-du)):
+La oss ta utgangspunkt i et eksempel der elementet vi skal se på er gitt, nemlig merknaden [VMM15 i json-visning](https://data.udir.no/kl06/v201906/merknader/VMM15). Det vi ønsker i første omgang er å se om VMM15 forekommer i listen over tidligere navn, altså hva de er tidligere navn for. Da kan vi kjøre følgende spørring (for tips om hvordan du kjører SPARQL-spørringer, se [[denne veiledningen|Hvordan-bruke-Greps-SPARQL-tjeneste]]):
 
 ```SPARQL
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -67,7 +67,7 @@ Et typisk eksempel på bruk av denne informasjonen kan være å passe på å få
 ![image](https://github.com/user-attachments/assets/768b299b-26eb-4687-915a-6befe12d9706)<br>
 Her ser vi at "tidligere_navn_5" er "tidligere-navn-for" "VMM15", og at denne koblingen (mellom tidl.navn og merknad) er gyldig fra 1.8.2006 til 31.12.2024.
 
-Vi ser også av json-represenatasjonen at dato-informasjonen under egenskapen "gyldighet" er et objekt i objekt, noe som fører til såkalte blanke noder i SPARQL (se mer om bNoder [her](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter)). I praksis blir det bare litt ekstra "lirking" for å få tak i objekt i objekt-informasjonen:
+Vi ser også av json-represenatasjonen at dato-informasjonen under egenskapen "gyldighet" er et objekt i objekt, noe som fører til såkalte blanke noder i SPARQL (se mer om bNoder [[her|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]). I praksis blir det bare litt ekstra "lirking" for å få tak i objekt i objekt-informasjonen:
 
 Vi har _forflatet_ dette JSON-objektet:
 ```JSON 
