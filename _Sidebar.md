@@ -1,8 +1,9 @@
 ![KL06](https://raw.githubusercontent.com/wiki/Utdanningsdirektoratet/Grep_SPARQL/bilder/kl06_bg_246_sparql.png)
 # Meny
-- [[Forsiden|https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki]] <!-- ([[engHome|engHome]]) -->
-- [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]] <!-- ([[eng|engHvordan-bruke-Greps-SPARQL-tjeneste]]) -->
-- [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]] <!-- ([[eng|engSamling-av-SPARQL-spørringer]]) -->
+- [[Forsiden|https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki]]
+- [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]]
+  - [[Tilgang til miljøer]]
+- [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]]
   - [[Noen sparql-tips og triks|SPARQL-–-Noen-utvalgte-tips-og-triks]]
   - [SPARQL-kurs med utgangspunkt i Grep](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL%E2%80%90kurs)
 - [[Videreutvikling]]
