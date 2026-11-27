@@ -7,6 +7,9 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 <!-- - [[Ontologi for Grep]] (under fundering/planlegging/eksperimentering). Fullt mulig vi går for [SKOS](https://data.norge.no/specification/skos-ap-no-begrep/)) -->
 - [[Ontologi for Grep]] (under utprøving. Det er også mulig vi også går for [SKOS](https://data.norge.no/specification/skos-ap-no-begrep/))
 
+## Under arbeid
+- 📅 [[GREPF-3047]] Dubletter av blanke noder for gyldighet (`u:gyldig-fra`/`u:gyldig-til`) i Beta og Prod. Innlasting skal erstatte data, ikke legge til
+
 ## Endringslogg
 > fallende sortering
 <!--- 📅 -->
