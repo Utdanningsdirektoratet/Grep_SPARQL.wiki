@@ -1,5 +1,5 @@
 > Denne siden er en del av [[Videreutvikling]]<br>
-> Status: under arbeid (målinger gjort 2026-11-25)<br>
+> Status: under arbeid (målinger gjort 2026-11-25 og 2026-11-27)<br>
 ---
 # Dubletter av blanke noder for gyldighet i Beta og Prod
 ## Bakgrunn
@@ -14,6 +14,8 @@ Antall blanke noder med både `u:gyldig-fra` og `u:gyldig-til`:
 | Prod | 49 857 | 16 619 | 3 |
 
 Alle 16 619 koblinger har like mange kopier i hvert miljø.
+
+**Utvikling 2026-11-27:** Prod har nå 5 kopier per kobling (3 to dager tidligere), mens Beta fortsatt har 2. Det kommer altså én ny kopi for hver innlasting, og innlastingene i Prod skjer jevnlig mens Beta ikke er lastet på nytt.
 
 ## Konsekvenser
 - Spørringer som går via blanke noder gir flere rader enn forventet.
@@ -31,8 +33,11 @@ SELECT ?b ?fra ?til WHERE {
 }
 ```
 
-## Mulig årsak
-Blanke noder får nye ID-er ved hver innlasting. Hvis data lastes i flere omganger uten at de gamle blanke nodene fjernes, hoper kopiene seg opp. Det kan også være at tømming av gammel database ikke har fjernet alt. Beta ser ut til å være lastet 2 ganger og Prod 3 ganger, mens referansen ble lastet én gang.
+## Sannsynlig årsak
+Blanke noder får nye ID-er ved hver innlasting. Innlastingen legger til data i stedet for å erstatte det som lå der fra før, så kopiene hoper seg opp. Antall kopier tilsvarer antall innlastinger objektet har vært med i: Beta er lastet 2 ganger, Prod 5, og referansen én gang. Nyopprettede fagkoder har færre kopier enn resten (for eksempel `TFU3Z01` med 4 og `TFU3001` med 3), fordi de ikke fantes ved de første innlastingene. Det viser at hver innlasting er en full import, og ikke bare endringer.
+
+## Omfang
+Alle blanke noder i databasen ligger under predikater som starter med `gyldighet-` (kontrollert 2026-11-27, se spørring 5). Dublettene gjelder dermed én type blank node og én feil, ikke flere. Det gjelder både gyldighetsnoder med fra og til og noder uten `u:gyldig-fra` (åpne perioder, 26 925 stk i Prod, som også har 5 kopier hver).
 
 ## Ønsket løsning
 Fjern dublettene, og sørg for at innlasting erstatter dataene (inkludert blanke noder) i stedet for å legge til nye.
@@ -88,6 +93,42 @@ WHERE {
   FILTER isBlank(?b)
 }
 ORDER BY ?s ?p
+```
+
+### 4. Dubletter per predikat (alle blanke noder)
+Sammenligner antall blanke noder med antall unike kombinasjoner av (subjekt, innhold), per predikat. Etter fiks skal den gi 0 rader. Den er tung i Prod, så kjør den helst først i Beta eller sandkassen.
+```sparql
+SELECT ?p
+       (COUNT(*) AS ?blankeNoder)
+       (COUNT(DISTINCT CONCAT(STR(?s), "|", ?sig)) AS ?unike)
+WHERE {
+  {
+    SELECT ?s ?p ?b
+           (GROUP_CONCAT(CONCAT(STR(?p2), "=", STR(?o2)); separator="|") AS ?sig)
+    WHERE {
+      ?s ?p ?b .
+      FILTER isBlank(?b)
+      ?b ?p2 ?o2 .
+      FILTER (!isBlank(?o2))
+    }
+    GROUP BY ?s ?p ?b
+  }
+}
+GROUP BY ?p
+HAVING (COUNT(*) > COUNT(DISTINCT CONCAT(STR(?s), "|", ?sig)))
+ORDER BY DESC(?blankeNoder)
+```
+Rekkefølgen i `GROUP_CONCAT` er ikke garantert, så identiske noder med egenskapene i ulik rekkefølge kan telles som forskjellige. Noder som bare har blanke barn er ikke med.
+
+### 5. Finnes det blanke noder utenfor `gyldighet-*`?
+Forventet resultat er 0, og det er også det som er målt.
+```sparql
+SELECT (COUNT(*) AS ?n)
+WHERE {
+  ?s ?p ?b .
+  FILTER isBlank(?b)
+  FILTER (!STRSTARTS(STR(?p), "http://psi.udir.no/ontologi/kl06/gyldighet-"))
+}
 ```
 
 ## Inntil videre
