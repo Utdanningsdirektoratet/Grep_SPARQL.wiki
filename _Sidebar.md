@@ -1,20 +1,23 @@
 ![KL06](https://raw.githubusercontent.com/wiki/Utdanningsdirektoratet/Grep_SPARQL/bilder/kl06_bg_246_sparql.png)
 # Meny
 - [[Forsiden|https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki]]
-- [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]]
+- **Kom i gang**
+  - [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]]
   - [[Tilgang til miljøer]]
-- [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]]
+- **Eksempler og læring**
+  - [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]]
   - [[Noen sparql-tips og triks|SPARQL-–-Noen-utvalgte-tips-og-triks]]
   - [SPARQL-kurs med utgangspunkt i Grep](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL%E2%80%90kurs)
-- [[Videreutvikling]]
-- [[Ta kontakt med oss]]
-### Fra REST-wikien (nyttig også her)
-- Typer og egenskaper
-   - [Liste over alle typene i Grep](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/liste-over-alle-typene-i-Grep)
-   - [Liste over properties/egenskaper i Grep](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/liste_properties)
-### Artikler
-- [[Prefikser]]
-- [[Forflatning og oppløfting|Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]
-- [[Blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]
-- [[Referanse fra merknad og programområde tilbake til deres tidligere navn]]
-- [[Ontologi for Grep (eksperimentelt)|Ontologi for Grep]]
+- **Datamodellen**
+  - [[Prefikser]]
+  - [[Forflatning og oppløfting|Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]
+  - [[Blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]
+  - [[Referanse fra merknad og programområde tilbake til deres tidligere navn]]
+  - [[Ontologi for Grep (eksperimentelt)|Ontologi for Grep]]
+  - Fra REST-wikien: [Typer](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/liste-over-alle-typene-i-Grep) og [Egenskaper](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/liste_properties)
+- **Om Grep**
+  - [[Videreutvikling]]
+- **Kontakt**
+  - [[Ta kontakt med oss]]
+  - [e-post](mailto:teknisk.grep@udir.no)
+  - [Slack](https://join.slack.com/t/data-udir-no-kl06/shared_invite/zt-4gyicqzjm-exGfMhF0R7P5gZg1zvn8wA)
