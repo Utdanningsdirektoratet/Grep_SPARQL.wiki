@@ -1,3 +1,5 @@
+> For English, see [[Running large SPARQL queries with POST (curl)|engKjøring-av-store-SPARQL-spørringer-med-POST-(curl)]]
+
 – **Hvordan unngå feilen “Request Header Fields Too Large” (HTTP 431)**
 
 Hvis du kjører en veldig stor spørring som sendes som HTTP GET (for eksempel fra nettleseren), kan du i sjeldne tilfeller få feilmeldingen:  

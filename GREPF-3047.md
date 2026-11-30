@@ -1,5 +1,5 @@
 > Denne siden er en del av [[Videreutvikling]]<br>
-> Status: under arbeid (målinger gjort 2026-11-25 og 2026-11-27)<br>
+> Status: under arbeid (målinger gjort 2026-11-25, 2026-11-27 og 2026-11-30)<br>
 ---
 # Dubletter av blanke noder for gyldighet i Beta og Prod
 ## Bakgrunn
@@ -16,6 +16,8 @@ Antall blanke noder med både `u:gyldig-fra` og `u:gyldig-til`:
 Alle 16 619 koblinger har like mange kopier i hvert miljø.
 
 **Utvikling 2026-11-27:** Prod har nå 5 kopier per kobling (3 to dager tidligere), mens Beta fortsatt har 2. Det kommer altså én ny kopi for hver innlasting, og innlastingene i Prod skjer jevnlig mens Beta ikke er lastet på nytt.
+
+**Utvikling 2026-11-30:** Beta er rettet: alle 16 633 koblinger har 1 kopi (spørring 2). Prod har fortsatt 5 kopier for de 16 619 koblingene, pluss 2 nye koblinger med 1 kopi. Den tunge spørringen i [[Blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]] gir 10 548 rader i Beta og 52 723 i Prod.
 
 ## Konsekvenser
 - Spørringer som går via blanke noder gir flere rader enn forventet.

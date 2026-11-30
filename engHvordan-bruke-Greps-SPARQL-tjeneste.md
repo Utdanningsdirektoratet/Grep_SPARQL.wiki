@@ -8,7 +8,7 @@ The term SPARQL is an acronym for "SPARQL Protocol and RDF Query Language". In o
 Feel free to take a look at the article "[[What is SPARQL?|https://www.ontotext.com/knowledgehub/fundamentals/what-is-sparql/]]" (external link) from Ontotext to learn the basics of SPARQL. Also have a look at [the tips in the introduction to the SPARQL collection](Samling-av-SPARQL-sp%C3%B8rringer#f%C3%B8rst-noen-tips) (in Norwegian) or the page "[Some selected SPARQL tips and tricks](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL-%E2%80%93-Noen-utvalgte-tips-og-triks)" (in Norwegian) if you need help getting started or want to read more about SPARQL in depth. We have also tried to make a course in SPARQL: [Searching Grep with SPARQL](SPARQL%E2%80%90kurs) (in Norwegian).
 
 # What can I find in Grep's SPARQL service?
-In principle, you will find the same data as in the "regular" Grep API (REST/json), but here it is adapted to the RDF format. We have described this in more detail in the article _[[Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]_ (in Norwegian, for those with a special interest :nerd_face:).
+In principle, you will find the same data as in the "regular" Grep API (REST/json), but here it is adapted to the RDF format. We have described this in more detail in the article _[[Flattening of objects and lifting of attributes, JSON vs JSON-LD|engForflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]_ (for those with a special interest :nerd_face:).
 You will also find more information about the "regular" API at https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/engHome.
 
 # Where do I find Grep's SPARQL service?
@@ -84,6 +84,6 @@ The principle is the same as in the Postman example above: send a URL request wi
 Tip: In the Workbench you will find a share button next to the run button. It gives you a ready-made curl command for the query you have written.
 
 <br>
-See also [[Kjøring av store SPARQL-spørringer med POST (curl)]] (running large SPARQL queries with POST, in Norwegian).
+See also [[Running large SPARQL queries with POST (curl)|engKjøring-av-store-SPARQL-spørringer-med-POST-(curl)]].
 <br><br>
 Also check out this [[YouTube video of Prof. Dr. Harald Sack, where he talks about, among other things, different "SPARQL Output Formats"|https://youtu.be/73c0if13l-4?t=72]] (1:12–7:10). So not just JSON...

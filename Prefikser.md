@@ -1,3 +1,5 @@
+> For English, see [[Prefixes|engPrefikser]]
+
 # De tre vanligste prefiksene vi bruker i spørringene våre:
 
 ```sparql

@@ -36,7 +36,7 @@ All the ways give the same data. Choose according to what you want to do:
 
 The documentation is divided into two GitHub wikis: **this one** deals with the same data as in REST, but as RDF/SPARQL, and the **[REST wiki](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/engHome)** deals with the regular API. If you come from the REST wiki and want to see what a JSON property is called in RDF, you will find it in [Types and properties in Grep; REST vs SPARQL](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/engTyper-og-egenskaper-i-Grep;-REST-vs-SPARQL).
 
-In this wiki we want to give information about [[how you can use Grep's SPARQL service|engHvordan-bruke-Greps-SPARQL-tjeneste]], and [[inform you about changes to the service along the way|Videreutvikling]] (in Norwegian).
+In this wiki we want to give information about [[how you can use Grep's SPARQL service|engHvordan-bruke-Greps-SPARQL-tjeneste]], and [[inform you about changes to the service along the way|engVidereutvikling]].
 
 We also publish some articles on selected topics and issues, which you will find in the menu on the right. Many articles in the [REST wiki](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/engHome) are also relevant for those who use SPARQL. The data is the same, and so, for the most part, is the data model.
 

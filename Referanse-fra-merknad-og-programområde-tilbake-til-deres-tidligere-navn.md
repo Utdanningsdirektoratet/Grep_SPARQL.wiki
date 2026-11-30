@@ -1,9 +1,11 @@
+> For English, see [[Reference from notes and programme areas back to their previous names|engReferanse-fra-merknad-og-programområde-tilbake-til-deres-tidligere-navn]]
+
 ## Bakgrunn
 I Grep har vi en hovedregel om at hvis et element skifter navn, så endrer vi også koden. Med andre ord – vi oppretter da et nytt element med det nye navnet (og evt endret innhold), og setter det gamle til status "utgått" med en erstatter/erstattes-av-referanse. Men det finnes unntak fra denne regelen. Det forekommer nemlig at enkelte elementer kan skifte navn ("tittel") men beholde koden. Da opprettes det et element av typen "tidligere_navn" (se full liste på https://data.udir.no/kl06/v201906/tidligere-navn) som inneholder det gamle navnet. Dette kan kun forekomme på følgende typer elementer:
 
 - Utdanningsprogram (3 forekomster. Disse har referanse tilbake til tidl. navn)
 - Programområde (1 forekomst)
-- Merknad (8 forekomster)
+- Merknad (11 forekomster)
 
 
 Eksempler:
@@ -31,9 +33,9 @@ Da får vi dette resultatet:<br>
 ![{01D29484-2CCF-4F54-AF02-D6B7DE2D6B1C}](https://github.com/user-attachments/assets/a43c2a31-63fa-45c8-bc7f-3e543eb90403)
 
 Først en kjapp forklaring på denne spørringen:<br>
-Alle SPARQL-spørringer består av tre ledd: Subjekt, predikat, objekt (og i den rekkefølgen). I spørringen over er "d:VMM15" subjekt, "^tidligere-navn-for" er predikat, og variabelen "?tidligereNavn" er objektet vi er på jakt etter.
+Alle tripler, og dermed også trippelmønstrene i en SPARQL-spørring, består av tre ledd: subjekt, predikat og objekt (i den rekkefølgen). I spørringen over er "d:VMM15" subjekt, "^tidligere-navn-for" er predikat, og variabelen "?tidligereNavn" er objektet vi er på jakt etter.
 
-Caret-tegnat ("^") foran predikatet i spørringen er en indikator for at vi spør reversert (baklengs). Det vi egentlig gjør, er å spørre: Hvilke subjekter i databasen har prediktatet "u:tidligere-navn" der "VMM15" er objekt. Det er bare det at vi har satt "VMM15" på objekt-plassen, for det er den vi kjenner. 
+Caret-tegnet ("^") foran predikatet i spørringen er en indikator for at vi spør reversert (baklengs). Det vi egentlig gjør, er å spørre: Hvilke subjekter i databasen har predikatet "u:tidligere-navn-for" der "VMM15" er objekt. Det er bare det at vi har satt "VMM15" på objekt-plassen, for det er den vi kjenner. 
 
 Vi kan spørre riktig vei slik:
 
@@ -67,25 +69,23 @@ Et typisk eksempel på bruk av denne informasjonen kan være å passe på å få
 ![image](https://github.com/user-attachments/assets/768b299b-26eb-4687-915a-6befe12d9706)<br>
 Her ser vi at "tidligere_navn_5" er "tidligere-navn-for" "VMM15", og at denne koblingen (mellom tidl.navn og merknad) er gyldig fra 1.8.2006 til 31.12.2024.
 
-Vi ser også av json-represenatasjonen at dato-informasjonen under egenskapen "gyldighet" er et objekt i objekt, noe som fører til såkalte blanke noder i SPARQL (se mer om bNoder [[her|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]). I praksis blir det bare litt ekstra "lirking" for å få tak i objekt i objekt-informasjonen:
+Vi ser også av json-representasjonen at dato-informasjonen under egenskapen "gyldighet" er et objekt i objekt, noe som fører til såkalte blanke noder i SPARQL (se mer om bNoder [[her|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]). I praksis blir det bare litt ekstra "lirking" for å få tak i objekt i objekt-informasjonen:
 
 Vi har _forflatet_ dette JSON-objektet:
-```JSON 
-"gyldighet" {
-     "gyldig-fra": "2006-08-01T00:00:00"
-   }, 
-   {
+```JSON
+"gyldighet": {
+     "gyldig-fra": "2006-08-01T00:00:00",
      "gyldig-til": "2024-12-31T00:00:00"
    }
-``` 
+```
 
-til at det ser slik ut ut i graf-databasen:
+til at det ser slik ut i graf-databasen:
 
 | Subjekt    | Predikat | Objekt |
 | -------- | ------- | ------- |
-| d:tidligere_navn_5  | u:gyldighet-tidligere-navn-for-VMM15    | _:genid-8cd0b7bdb8c548ed9b6800e9dc613d422528108-b0 |
+| d:tidligere_navn_5  | u:gyldighet-tidligere-navn-for-VMM15    | _:b0 |
 
-Gyldighetsinformasjonen ligger skjult under den blanke noden i Objekt, og siden en blank node ikke er en URI vi kan slå opp direkte, kan vi likevel se hva som er bak den ved å spørre skik:
+Gyldighetsinformasjonen ligger skjult under den blanke noden i Objekt, og siden en blank node ikke er en URI vi kan slå opp direkte, kan vi likevel se hva som er bak den ved å spørre slik:
 
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -99,7 +99,7 @@ select * where {
 Som gir: <br>
 ![{1E1C5609-D222-46CB-955D-25BD0E313735}](https://github.com/user-attachments/assets/a20c9300-ea9d-4e7f-9c80-72e8a25ac087)<br>
 
-Men for alle praktiske formål, er det i utgangspunktet tungvint at predikatet har en gitt VMM-kode (u:gyldighet-tidligere-navn-for-VMM15). Vi gjør derfor moen knep for å generalisere:
+Men for alle praktiske formål, er det i utgangspunktet tungvint at predikatet har en gitt VMM-kode (u:gyldighet-tidligere-navn-for-VMM15). Vi gjør derfor noen knep for å generalisere:
 
 ```SPARQL
 PREFIX d: <http://psi.udir.no/kl06/>
@@ -182,7 +182,7 @@ Med andre ord – noen har og andre har ikke tidligere navn-informasjon
 
 ## Løsning ved hjelp av Python
 Nedenfor følger et eksempel på et scenario der vi ønsker å liste opp alle merknader men kun returnere titler slik de var på en gitt dato (01.01.2007).
-Jeg som skriver dette har begrenset kunnskap om Python, men jeg ba CharGPT om hjelp til å lage et script som gjør følgende:
+Jeg som skriver dette har begrenset kunnskap om Python, men jeg ba ChatGPT om hjelp til å lage et script som gjør følgende:
 
 **Henter data:**<br>
 Scriptet henter data fra to REST-endepunkter: ett for "merknader" og ett for "tidligere navn".
@@ -299,6 +299,7 @@ def main():
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
+    main()
 ```
 
 Kjøring av scriptet gir et resultat som ser slik ut (utsnitt):<br>

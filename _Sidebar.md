@@ -9,14 +9,14 @@
   - [[Noen sparql-tips og triks|SPARQL-–-Noen-utvalgte-tips-og-triks]]
   - [SPARQL-kurs med utgangspunkt i Grep](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL%E2%80%90kurs)
 - **Datamodellen / Data model**
-  - [[Prefikser]]
-  - [[Forflatning og oppløfting|Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]
-  - [[Blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]
-  - [[Referanse fra merknad og programområde tilbake til deres tidligere navn]]
-  - [[Ontologi for Grep (eksperimentelt)|Ontologi for Grep]]
+  - [[Prefikser]] · [[en|engPrefikser]]
+  - [[Forflatning og oppløfting|Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]] · [[en|engForflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD]]
+  - [[Blanke noder for gyldighetsinformasjon i referanseobjekter|Blanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]] · [[en|engBlanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]
+  - [[Referanse fra merknad og programområde tilbake til deres tidligere navn]] · [[en|engReferanse-fra-merknad-og-programområde-tilbake-til-deres-tidligere-navn]]
+  - [[Ontologi for Grep (eksperimentelt)|Ontologi for Grep]] · [[en|engOntologi-for-Grep]]
   - Fra REST-wikien / From the REST wiki: [Typer](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/liste-over-alle-typene-i-Grep) · [en](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/engListe-over-alle-typene-i-Grep) og [Egenskaper](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/liste_properties) · [en](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/engliste_properties)
 - **Om Grep / About Grep**
-  - [[Videreutvikling]]
+  - [[Videreutvikling]] · [[en|engVidereutvikling]]
 - **Kontakt / Contact**
   - [[Ta kontakt med oss]] · [[en|engTa-kontakt-med-oss]]
   - [e-post / email](mailto:teknisk.grep@udir.no)

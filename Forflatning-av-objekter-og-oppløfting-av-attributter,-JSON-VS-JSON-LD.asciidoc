@@ -1,7 +1,9 @@
-> Se artikkelen https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/om-vurderingsordning-i-REST-og-RDF[Om vurderingsordning i REST og RDF] i REST-wikiwn vår for å se hvordan dette er løst i hhv. REST og RDF for fagkoder.
+> For English, see https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/engForflatning-av-objekter-og-oppl%C3%B8fting-av-attributter,-JSON-VS-JSON-LD[Flattening of objects and lifting of attributes, JSON vs JSON-LD]
+
+> Se artikkelen https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/om-vurderingsordning-i-REST-og-RDF[Om vurderingsordning i REST og RDF] i REST-wikien vår for å se hvordan dette er løst i hhv. REST og RDF for fagkoder.
 
 
-> Vi har også skrevet litt om fravær av forflatning og oppløfting av attributter for "vurderingsordningser-kapittelet" i læreplanen (LK20). Se: https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/vurderingsordninger-kapittel["vurderingsordninger-kapittel"] som handler om hvordan vi kan takle flere lag av blanke noder når objekter ikke er forflatet og løftet opp slik det er beskrevet nedenfor.
+> Vi har også skrevet litt om fravær av forflatning og oppløfting av attributter for "vurderingsordninger-kapittelet" i læreplanen (LK20), slik det var før GREPF-1228 i mai 2024. Nå er også det kapittelet forflatet. Se: https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/vurderingsordninger-kapittel["vurderingsordninger-kapittel"] som handler om hvordan vi kan takle flere lag av blanke noder når objekter ikke er forflatet og løftet opp slik det er beskrevet nedenfor.
 
 Som kjent er .json default-formatet for REST-kall mot Grep. Dette formatet gir en hierarkisk struktur som du kan traversere gjennom når du bruker dataene til å skape noe med f.eks. javascript.
 
@@ -11,24 +13,24 @@ Da vi skulle gjenskape disse dataene i et RDF SPARQL-endepunkt (triple store), m
 
 Dataene lagres da gjennom en rekke statements (påstander/erklæringer) av typen 
 [quote]
-d:NOR01-06 rdf:type u:laereplan_lk20 .
+d:NOR01-08 rdf:type u:laereplan_lk20 .
 
-(altså at NOR01-06 er av typen 'laereplan_lk20', og f.eks d:NOR01-06 u:tittel "Læreplan i norsk" osv., som vist i tabellen nedenfor:
+(altså at NOR01-08 er av typen 'laereplan_lk20', og f.eks d:NOR01-08 u:tittel "Læreplan i norsk" osv., som vist i tabellen nedenfor:
 
 .triple store
 |===
 |?s |?p |?o
 
-|d:NOR01-06
+|d:NOR01-08
 |rdf:type
 |u:laereplan_lk20
 
-|d:NOR01-06
+|d:NOR01-08
 |u:tittel
 |"Læreplan i norsk"
 |===
 
-("u:" og "d:" i eksemplene er såkalte prefikser som du kan lese mer om på siden link:../Prefikser[Prefikser].
+("u:" og "d:" i eksemplene er såkalte prefikser som du kan lese mer om på siden link:../Prefikser[Prefikser].)
 
 For å enklere få overført dataene fra Grep til vår "triple store" måtte vi derfor konvertere dataene til en flatere struktur. Vi har valgt å gjøre det via formatet JSON-LD. JSON-LD er i prinsippet det samme som vanlig JSON, med unntak av starten av innholdet i .jsonld-fila som bringer inn elementet @context - som gjør det til en Linked Data-fil (derfor LD i JSON-LD). Mer om @context på https://w3c.github.io/json-ld-syntax/#the-context.
 
@@ -74,560 +76,169 @@ Dataene er uansett lagret i objektet "http://psi.udir.no/kl06/nob", og trenger i
 
 
 
-I tabellen nedenfor har vi prøvd å beskrive dette fullt ut for en læreplan. Her har vi også tatt med en kolonne "Type" som blant annet angir hvilken datatype du kan forvente å finne i verdier for disse egenskapene (klikk for å åpne tabellen).
+I tabellen nedenfor viser vi dette for en LK20-læreplan. Kolonnen «JSON (REST)» viser stien til feltet i REST-svaret. Kolonnen «JSON-LD / RDF» viser hva feltet heter i JSON-LD, som også er navnet på egenskapen i RDF (med prefikset `u:`). Kolonnen «Type i RDF» viser hva slags verdi du får i SPARQL. `[]` betyr at feltet er en liste i REST, og at egenskapen kan ha flere verdier i RDF. Tabellen er laget fra dataene for NOR01-08 (og andre LK20-læreplaner for felt som NOR01-08 ikke har), sjekket 30. november 2026 (klikk for å åpne tabellen).
 
-.Åpne tabell 2: Læreplan (LK20)
+.Åpne tabell: Læreplan (LK20)
 [%collapsible]
 ====
-[cols="1,1,2", options="header"] 
-.Læreplan (LK20)
+[cols="2,1,1", options="header"]
+.Læreplan (LK20), JSON (REST) og JSON-LD / RDF
 |===
-|JSON
-|JSON-LD
-|Type
+|JSON (REST)
+|JSON-LD / RDF
+|Type i RDF
 
 |id
 |id
-|String
+|tekst (xsd:string)
 
 |kode
 |kode
-|String
+|tekst (xsd:string)
 
 |uri
-|uri 
-|String (url i sparql)
+|uri
+|URI
 
 |url-data
 |url-data
-|String (url i sparql)
+|URI
 
+|grep-type
+|grep-type (og rdf:type)
+|URI
+
+|status
+|status
+|URI
+
+|sist-endret
+|sist-endret
+|tekst (xsd:string), f.eks. "2026-07-10T12:57:07.7305489"
+
+|tittel.tekst[].verdi
 |tittel
-|-
-|-
+|språkversjonert tekst (én verdi per språk)
 
-|tittel.spraak
-|-
-|-
-
-|tittel.verdi
-|tittel [*]
-|Array av språkversjonert tekst
-
+|kortform[].verdi
 |kortform
-|-
-|-
+|språkversjonert tekst
 
-|kortform.spraak
-|-
-|-
-
-
-|kortform.verdi
-|kortform[*]
-|Array av språkversjonert tekst
-
-|grep-type
-|grep-type
-|String (url i sparql)
-
-|status
-|status
-|String (url i sparql)
-
-|sist-endret
-|sist-endret
-|String (url i sparql)
-
-|sist-endret
-|sist-endret
-|DATETIME ('YYYY-MM-DD hh:mm:ss.fraction')
-
-|fastsettelsesinformasjon
-|-
-|-
+|laereplanstruktur.uri
+|laereplanstruktur
+|URI
 
 |fastsettelsesinformasjon.fastsatt-dato
 |fastsatt-dato
-|DATETIME ('YYYY-MM-DD hh:mm:ss.fraction')
+|tekst (xsd:string), f.eks. "2026-05-20T00:00:00"
 
-|fastsettelsesinformasjon.fastsettelsestekst.spraak
-|-
-|-
-
-|fastsettelsesinformasjon.fastsettelsestekst.verdi
-|fastsettelsestekst [*]
-|Array av språkversjonert tekst
-
-|fastsettelsesinformasjon.fastsatt-spraak
-|-
-|-
-
-|fastsettelsesinformasjon.fastsatt-spraak.kode
-|-
-|-
+|fastsettelsesinformasjon.fastsettelsestekst[].verdi
+|fastsettelsestekst
+|språkversjonert tekst
 
 |fastsettelsesinformasjon.fastsatt-spraak.uri
 |fastsatt-spraak
-|uri-referanse (eksempel: 'http://psi.udir.no/kl06/nob')
+|URI
 
-|fastsettelsesinformasjon.fastsatt-spraak.url-data
-|-
-|-
-
-|fastsettelsesinformasjon.fastsatt-spraak.url-data
-|-
-|-
-
-|fastsettelsesinformasjon.fastsatt-spraak.id
-|-
-|-
-
-|fastsettelsesinformasjon.fastsatt-spraak.grep-type
-|-
-|-
-
-|fastsettelsesinformasjon.fastsatt-spraak.status
-|-
-|-
-
-|fastsatt-dato-overskrift
-|-
-|-
-
+|fagtype[].uri
 |fagtype
-|-
-|-
+|URI
 
-|fagtype.kode
-|-
-|-
-
-
-|fagtype.uri
-|fagtype [*]
-|Array av uri-referanser
-
-|fagtype.url-data
-|-
-|-
-
-|fagtype.tittel
-|-
-|-
-
-|fagtype.gyldighet {...}
-|-
-|-
-
-|fagtype.id
-|-
-|-
-
-|fagtype.grep-type
-|-
-|-
-
-|fagtype.status
-|-
-|-
-
+|tilgjengelige-spraak[].uri
 |tilgjengelige-spraak
-|-
-|-
+|URI
 
-|tilgjengelige-spraak.kode
-|-
-|
-
-|tilgjengelige-spraak.uri
-|tilgjengelige-spraak[*]
-|Array av uri-referanser
-
-|tilgjengelige-spraak.url-data
-|-
-|-
-
-|tilgjengelige-spraak.tittel
-|-
-|-
-
-|tilgjengelige-spraak.gyldighet {...}
-|-
-|-
-
-|tilgjengelige-spraak.id
-|-
-|-
-
-|tilgjengelige-spraak.grep-type
-|-
-|-
-
-|tilgjengelige-spraak.status
-|-
-|-
-
+|opplaeringsnivaa[].uri
 |opplaeringsnivaa
-|-
-|-
+|URI
 
-|opplaeringsnivaa.kode
-|-
-|-
-
-|opplaeringsnivaa.uri
-| [*]
-|Array av uri-referanser
-
-|opplaeringsnivaa.url-data
-|-
-|-
-
-|opplaeringsnivaa.tittel
-|-
-|-
-
-|opplaeringsnivaa.gyldighet {...}
-|-
-|-
-
-|opplaeringsnivaa.id
-|-
-|-
-
-|opplaeringsnivaa.grep-type
-|-
-|-
-
-|opplaeringsnivaa.status
-|-
-|-
-
-|gyldighetsperiode
-|-
-|-
-
-|gyldighetsperiode.gyldig-fra
-|-
-|-
-
-|gyldighetsperiode.gyldig-fra.overskrift
-|-
-|-
+|ordforklaringer[].uri
+|ordforklaringer
+|URI
 
 |gyldighetsperiode.gyldig-fra.dato
 |gyldig-fra
-|DATETIME ('YYYY-MM-DD hh:mm:ss.fraction')
-
-|gyldighetsperiode.gyldig-til
-|-
-|-
-
-|gyldighetsperiode.gyldig-til.overskrift
-|-
-|-
+|tekst (xsd:string)
 
 |gyldighetsperiode.gyldig-til.dato
-|gyldig-fra
-|DATETIME ('YYYY-MM-DD hh:mm:ss.fraction')
+|gyldig-til
+|tekst (xsd:string)
 
+|erstatter[].uri
 |erstatter
-|-
-|-
+|URI
 
-|erstatter.kode
-|-
-|-
-
-|erstatter.uri
-| [*]
-|Array av uri-referanser
-
-|erstatter.url-data
-|-
-|-
-
-|erstatter.tittel
-|-
-|-
-
-|erstatter.gyldighet {...}
-|-
-|-
-
-|erstatter.id
-|-
-|-
-
-|erstatter.grep-type
-|
-|
-
-|erstatter.status
-|-
-|-
-
+|erstattes-av[].uri
 |erstattes-av
-|-
-|-
+|URI
 
-|erstattes-av.kode
-|-
-|-
-
-|erstattes-av.uri
-| [*]
-|Array av uri-referanser
-
-|erstattes-av.url-data
-|-
-|-
-
-|erstattes-av.tittel
-|-
-|-
-
-|erstattes-av.gyldighet {...}
-|-
-|-
-
-|erstattes-av.id
-|-
-|-
-
-|erstattes-av.grep-type
-|
-|
-
-|erstattes-av.status
-|-
-|-
+|opprinnelige-planer[].uri
+|opprinnelige-planer
+|URI
 
 |siste-eksamen
 |siste-eksamen
-|DATETIME ('YYYY-MM-DD hh:mm:ss.fraction')
+|tekst (xsd:string)
 
+|merkelapper[].uri
 |merkelapper
-|-
-|-
+|URI
 
-|merkelapper.kode
-|-
-|-
+|tilleggsopplysninger[].verdi
+|tilleggsopplysninger
+|språkversjonert tekst
 
-|merkelapper.uri
-| [*]
-|Array av uri-referanser
+|om-faget-kapittel.fagets-relevans-og-verdier.fagets-relevans.beskrivelse.tekst[].verdi
+|fagets-relevans
+|språkversjonert tekst
 
-|merkelapper.url-data
-|-
-|-
+|om-faget-kapittel.fagets-relevans-og-verdier.verdier-og-prinsipper.beskrivelse.tekst[].verdi
+|verdier-og-prinsipper
+|språkversjonert tekst
 
-|merkelapper.tittel
-|-
-|-
+|om-faget-kapittel.kjerneelementer-i-faget.kjerneelementer[].uri
+|kjerneelementer
+|URI
 
-|merkelapper.gyldighet {...}
-|-
-|-
+|om-faget-kapittel.tverrfaglige-temaer-i-faget.tverrfaglige-temaer[].referanse.uri
+|tverrfaglige-temaer
+|URI
 
-|merkelapper.id
-|-
-|-
+|om-faget-kapittel.tverrfaglige-temaer-i-faget.tverrfaglige-temaer[].beskrivelse.tekst[].verdi
+|tverrfaglige-temaer-[tema]: -baerekraftig-utvikling, -demokrati-og-medborgerskap, -folkehelse-og-livsmestring
+|språkversjonert tekst
 
-|merkelapper.grep-type
-|
-|
+|om-faget-kapittel.grunnleggende-ferdigheter-i-faget.grunnleggende-ferdigheter[].referanse.uri
+|grunnleggende-ferdigheter
+|URI
 
-|merkelapper.status
-|-
-|-
+|om-faget-kapittel.grunnleggende-ferdigheter-i-faget.grunnleggende-ferdigheter[].beskrivelse.tekst[].verdi
+|grunnleggende-ferdigheter-[ferdighet]: -lese, -skrive, -regne, -muntlig, -digitale
+|språkversjonert tekst
 
-|om-faget-kapittel
-|-
-|-
+|kompetansemaal-kapittel.kompetansemaalsett[].uri
+|kompetansemaalsett
+|URI
 
-|om-faget-kapittel.overskrift {...}
-|-
-|-
-
-|om-faget-kapittel.fagets-relevans-og-verdier
-|-
-|-
-
-|om-faget-kapittel.fagets-relevans-og-verdier-overskrift {...}
-|-
-|-
-
-|om-faget-kapittel.forskrift
-|-
-|-
-
-|om-faget-kapittel.forskrift
-|-
-|-
-
-|om-faget-kapittel.fagets-relevans
-|-
-|-
-
-|om-faget-kapittel.fagets-relevans.beskrivelse
-|-
-|-
-
-|om-faget-kapittel.fagets-relevans.beskrivelse.tekst
-|fagets-relevans [*]
-|Array av språkversjonert tekst
-
-|om-faget-kapittel.fagets-relevans.forklaring []
-|-
-|-
-
-|om-faget-kapittel.fagets-relevans.beskrivelse.forskrift
-|-
-|-
-
-|om-faget-kapittel.verdier-og-prinsipper
-|-
-|-
-
-|om-faget-kapittel.verdier-og-prinsipper.beskrivelse
-|-
-|-
-
-|om-faget-kapittel.verdier-og-prinsipper.beskrivelse.tekst
-|fagets-relevans [*]
-|Array av språkversjonert tekst
-
-|om-faget-kapittel.verdier-og-prinsipper.forklaring []
-|-
-|-
-
-|om-faget-kapittel.verdier-og-prinsipper.beskrivelse.forskrift
-|-
-|-
-
-|om-faget-kapittel.kjerneelementer-i-faget
-|-
-|-
-
-|om-faget-kapittel.kjerneelementer-i-faget.overskrift {...}
-|-
-|-
-
-|om-faget-kapittel.kjerneelementer-i-faget.kjerneelementer []
-|kjerneelementer [*]
-|Array av uri-referanser
-
-|om-faget-kapittel.tverrfaglige-temaer-i-faget
-|-
-|-
-
-|om-faget-kapittel.tverrfaglige-temaer-i-faget.overskrift {...}
-|-
-|-
-
-|om-faget-kapittel.tverrfaglige-temaer-i-faget.kjerneelementer []
-|kjerneelementer [*]
-|Array av uri-referanser
-
-|om-faget-kapittel.grunnleggende-ferdigheter-i-faget
-|-
-|-
-
-|om-faget-kapittel.grunnleggende-ferdigheter-i-faget.overskrift {...}
-|-
-|-
-
-|om-faget-kapittel.grunnleggende-ferdigheter-i-faget.kjerneelementer []
-|kjerneelementer [*]
-|Array av uri-referanser
-
-|kompetansemaal-kapittel
-|-
-|-
-
-|kompetansemaal-kapittel.overskrift {...}
-|-
-|-
-
-|kompetansemaal-kapittel.forkrift
-|-
-|-
-
-|kompetansemaal-kapittel.kompetansemaalsett [
-|-
-|-
-
-|kompetansemaal-kapittel.kompetansemaalsett.kode
-|-
-|-
-
-|kompetansemaal-kapittel.kompetansemaalsett.uri
-| [*]
-|Array av uri-referanser
-
-|kompetansemaal-kapittel.kompetansemaalsett.url-data
-|-
-|-
-
-|kompetansemaal-kapittel.kompetansemaalsett.tittel
-|-
-|-
-
-|kompetansemaal-kapittel.kompetansemaalsett.gyldighet
-|-
-|-
-
-|kompetansemaal-kapittel.kompetansemaalsett.id
-|-
-|-
-
-|kompetansemaal-kapittel.kompetansemaalsett.grep-type
-|-
-|-
-
-|kompetansemaal-kapittel.kompetansemaalsett.status ]
-|-
-|-
+|vurderingsordninger-kapittel.vurderingsordninger[].beskrivelse.tekst[].verdi
+|vurderingsordning-[del]: -standpunkt, -eksamen-elev, -eksamen-privatist, -eksamen-deltaker, -sluttvurdering, -modulvurdering
+|språkversjonert tekst
 
 |vurderingsordning-kapittel
 |-
-|-
+|ikke i bruk (alltid tom)
 
-|vurderingsordning-kapittel.overskrift {...}
+|*.spraak (i tittel, kortform og andre tekster)
 |-
-|-
+|språket blir språkmerket på verdien, f.eks. "Læreplan i norsk"@nob
 
-|vurderingsordning-kapittel.forskrift
-|-
-|-
-
-|vurderingsordning-kapittel.beskrivelse
+|Alle overskrift-, forskrift- og forklaring-felt (f.eks. tittel.forskrift, fastsettelsesinformasjon.fastsatt-dato-overskrift, gyldighetsperiode.gyldig-fra.overskrift, om-faget-kapittel.overskrift)
 |-
 |-
 
-|vurderingsordning-kapittel.beskrivelse.tekst
+|Øvrige felt i referanser: kode, url-data, tittel, gyldighet, id, grep-type, status (f.eks. fagtype[].kode)
 |-
-|-
-
-|vurderingsordning-kapittel.beskrivelse.tekst.spraak
-|-
-|-
-
-|vurderingsordning-kapittel.beskrivelse.tekst.verdi
-|vurderingsordning  [*]
-|Array av språkversjonert tekst
-
-|vurderingsordning-kapittel.forklaring
-|-
-|-
-
-|tilleggsopplysninger
-|tilleggsopplysninger
-|String
-
+|ligger i objektet det refereres til
 |===
 ====
 

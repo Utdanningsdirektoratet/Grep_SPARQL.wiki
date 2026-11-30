@@ -1,3 +1,7 @@
+> For English, see [The examination and assessment chapter](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/engvurderingsordninger-kapittel) (in the REST wiki)
+
+> **Merk (2026-11-30):** Denne artikkelen viser strukturen slik den var før [[GREPF-1228]] (27. mai 2024). Da ble kapittelet forflatet, og `u:vurderingsordninger-kapittel` finnes ikke lenger i RDF. I dag ligger tekstene i egenskapene `u:vurderingsordning-standpunkt`, `u:vurderingsordning-eksamen-elev`, `u:vurderingsordning-eksamen-privatist`, `u:vurderingsordning-eksamen-deltaker`, `u:vurderingsordning-sluttvurdering` og `u:vurderingsordning-modulvurdering` direkte på læreplanen. Se [vurderingsordninger-kapittel i REST-wikien](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/vurderingsordninger-kapittel), som har en egen del om RDF.
+
 # Vurderingsordninger-kapittel i laereplan_lk20
 ---
 > Oppsummering:<br>- Ikke bruk "vurderingsordning", bruk heller "vurderingsordninger-kapittel" i denne versjonen av Grep<br>- "vurderingsordning" forsvinner ved neste versjon av Grep<br>- Ved neste versjon av Grep kan det hende vi restrukturerer hele dette kapittelet<br>- Artikkelen handler også om hvordan vi kan takle flere lag av blanke noder for json-ld-dokumenter som ikke er "[forflatet](Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD)"

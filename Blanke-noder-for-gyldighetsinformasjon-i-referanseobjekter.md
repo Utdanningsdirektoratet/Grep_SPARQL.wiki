@@ -1,9 +1,11 @@
+> For English, see [[Blank nodes for validity information in reference objects|engBlanke-noder-for-gyldighetsinformasjon-i-referanseobjekter]]
+
 > **Forklaring på et par begreper som er brukt i denne artikkelen:**
 > * Gyldighetsinformasjon: Egenskapene "gyldig-fra" og "gyldig-til" med sine dato-verdier (som i json ligger under egenskapen "gyldighet")
 > * Referanseobjekter: json-objekt `{...}` som refererer til et annet objekt. 
 > * Blanke noder: "verdier" i sparql-retur som begynner med `_:`. Se nærmere forklaring nedenfor
 
-> **Varsel om mulig feil i dataene:** Det ser ut til å være en feil i SPARQL-tjenestene, både i Beta og i Prod, slik at hver blank node for gyldighet finnes flere ganger med samme innhold. Kildedataene er riktige, så feilen oppstår trolig i overføringen til SPARQL-motoren. Spørringene i denne artikkelen kan derfor gi to eller tre ganger så mange rader som beskrevet, for eksempel to eller tre blanke noder (`_:b0`, `_:b1` og så videre) i stedet for én, og et større antall treff i den tunge spørringen nedenfor. Vi har opprettet en sak på dette. Eksemplene er beskrevet slik de skal bli, med én kopi per blank node.
+> **Varsel om feil i dataene i Prod:** I produksjonsmiljøet finnes hver blank node for gyldighet flere ganger med samme innhold (fem kopier per 30. november 2026). Beta er rettet og har én kopi. Kildedataene er riktige, så feilen oppstår i innlastingen til SPARQL-motoren. I Prod kan spørringene i denne artikkelen derfor gi flere rader enn beskrevet, for eksempel flere blanke noder (`_:b0`, `_:b1` og så videre) i stedet for én, og et større antall treff i den tunge spørringen nedenfor. Bruk gjerne Beta. Se [[GREPF-3047]]. Eksemplene er beskrevet slik de skal være, med én kopi per blank node.
 
 
 I artikkelen [Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON VS JSON LD](Forflatning-av-objekter-og-oppløfting-av-attributter,-JSON-VS-JSON-LD) sier vi at vi i json-ld, og dermed også RDF/SPARQL, kun viser URIen til en referanse. Resten av informasjonen ligger uansett i objektet det refereres til. Men vi har ett unntak, og det er når gyldighetsinformasjonen til referanseobjektet er en egenskap for koblingen, og ikke for de tilkoblede objektene i seg selv. Vi snakker om gyldighet for koblingen.
@@ -62,7 +64,7 @@ Dette har vi løst slik at informasjonen kan uttrykkes på denne måten (med kun
 
 Disse "triplene" utgjør nå en graf som vi f.eks. kan gjøre spørringer på.
 
-Løsningen vår er med andre ord at vi har "diktet opp" (egentlig: "fått generert") en egen egenskap for gyldighetsinformasjonen til ADI2001 sin kobling til det spesifikke opplæringsfaget ADI2Z01, nemlig "gyldighet-opplaeringsfag-ADI2Z01", som i sin tur holder på både "gyldig-fra" og gyldig-fra, som ligger i en blank node (i eksempelet, "blankNode01). Generelt kan vi si at denne egenskapen er satt sammen slik: `"gyldighet-"+[type element som er tilkoblet *]+"-"+[koden til tilkoblet element]`.<br>
+Løsningen vår er med andre ord at vi har "diktet opp" (egentlig: "fått generert") en egen egenskap for gyldighetsinformasjonen til ADI2001 sin kobling til det spesifikke opplæringsfaget ADI2Z01, nemlig "gyldighet-opplaeringsfag-ADI2Z01", som i sin tur holder på både "gyldig-fra" og "gyldig-til", som ligger i en blank node (i eksempelet, "blankNode01). Generelt kan vi si at denne egenskapen er satt sammen slik: `"gyldighet-"+[type element som er tilkoblet *]+"-"+[koden til tilkoblet element]`.<br>
 > \* = enten type eller forflatet property/egenskap for koblingen
 
 Dette gjør at vi slipper unna med bare ett ledd med blanke noder. Det å håndtere flere lag med blanke noder er svært krevende, og vi har vurdert at selv om vi da får litt "støy" med mange nye unike properties, så oppveier fordelene med det, flere ganger.
@@ -94,13 +96,13 @@ PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 select ?ofKode ?p ?o where { 
     ?fagkode a u:fagkode ;
              u:opplaeringsfag/u:kode ?ofKode;
-             ?gyldigetskobling ?bnode .
+             ?gyldighetskobling ?bnode .
     FILTER isBlank(?bnode)
-    FILTER (regex(str(?gyldigetskobling), ?ofKode))
+    FILTER (regex(str(?gyldighetskobling), ?ofKode))
     ?bnode ?p ?o .
 } LIMIT 100
 ```
-Her ser vi at vi har en variabel ?gyldighetskobling som vi i regex-filteret binder til kun de vi får i retur som har i seg opplæringsfag-koden. Regex-filteret bruker koden til opplæringsfaget som vi to linjer opp har bundet til variabelen ?ofKode. Verdiene du får under ?ofKde er altså det vi bruker i regexfilteret: Vi vil kun ha u:gyldighet-opplaeringsfag-[ett-eller-annet], der [ett-eller-annet] er opplæringsfag-koden.
+Her ser vi at vi har en variabel ?gyldighetskobling som vi i regex-filteret binder til kun de vi får i retur som har i seg opplæringsfag-koden. Regex-filteret bruker koden til opplæringsfaget som vi to linjer opp har bundet til variabelen ?ofKode. Verdiene du får under ?ofKode er altså det vi bruker i regexfilteret: Vi vil kun ha u:gyldighet-opplaeringsfag-[ett-eller-annet], der [ett-eller-annet] er opplæringsfag-koden.
 
 Vi har også med et filter: `FILTER isBlank(?bnode)` som gjør at vi kan tvinge sparql til kun å evaluere trippelen nederst (der både subjekt, predikat og objekt er variabler) til at ?bnode faktisk er blanke noder (da hopper vi over alle navngitte predikater, og sparer litt tid).
 
@@ -129,7 +131,7 @@ select(COUNT(?f)AS ?a)where{?f a u:fagkode;u:opplaeringsfag/u:kode ?of;?kbl ?bn.
 
 
 ### Negativ konsekvens: Støy i søk, for å liste opp alle properties
-En kanskje negativ konsekvens av måten vi har valgt å eksponere koder for elementer i disse gyldighet-...-predikatene, er at hvis du vil søke opp alle egenskaper/properties i løsningen, så får du automatisk også opp alle disse predikatene med "gyldighet-..." i seg. Men etter en høring med brukerne våre, kom vi i felleskap fram til at vi likevel gjør det. Det er viktigere at vi enkelt kan få tak i eventuell gyldighetsinformasjon på koblinger på en enkel måte (vi slipper unna med enda et lag med blanke noder). Derfor – hvis du vil ha et "rent" egenskap/property-resultat når vu vil lage en spørring som ber om alle properties, må vi bruke negasjon i spørringen, f.eks på denne måten:
+En kanskje negativ konsekvens av måten vi har valgt å eksponere koder for elementer i disse gyldighet-...-predikatene, er at hvis du vil søke opp alle egenskaper/properties i løsningen, så får du automatisk også opp alle disse predikatene med "gyldighet-..." i seg. Men etter en høring med brukerne våre, kom vi i felleskap fram til at vi likevel gjør det. Det er viktigere at vi enkelt kan få tak i eventuell gyldighetsinformasjon på koblinger på en enkel måte (vi slipper unna med enda et lag med blanke noder). Derfor – hvis du vil ha et "rent" egenskap/property-resultat når du vil lage en spørring som ber om alle properties, må vi bruke negasjon i spørringen, f.eks på denne måten:
 
 ```sparql
 SELECT DISTINCT ?property

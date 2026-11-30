@@ -1,3 +1,4 @@
+> For English, see [[Experimenting with an ontology for Grep|engOntologi-for-Grep]]<br>
 > Dette temaet har følgende artikler (kronologisk synkende):<br>
 > - [Grep-sandkassen: dokumentasjon ↗](https://sparql.mjolne.com/dokumentasjon?endepunkt=Sandkassen) (gjeldende)<br>
 > - ~~[[Eksperimentering med Ontologi, versjon 0.2]]~~ (Utgått)<br>

@@ -1,0 +1,247 @@
+> For Norwegian, see https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Forflatning-av-objekter-og-oppl%C3%B8fting-av-attributter,-JSON-VS-JSON-LD[Forflatning av objekter og oppløfting av attributter, JSON vs JSON-LD]
+
+= Flattening of objects and lifting of attributes, JSON vs JSON-LD
+
+> See the article https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/om-vurderingsordning-i-REST-og-RDF[Om vurderingsordning i REST og RDF] (in Norwegian) in our REST wiki to see how this is solved in REST and RDF, respectively, for subject codes.
+
+
+> We have also written a little about the absence of flattening and lifting of attributes for the "vurderingsordninger-kapittel" (the assessment chapter) in the curriculum (LK20), as it was before GREPF-1228 in May 2024. That chapter is now flattened too. See: https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/vurderingsordninger-kapittel["vurderingsordninger-kapittel"] (in Norwegian), which is about how we can handle several layers of blank nodes when objects are not flattened and lifted as described below.
+
+As you may know, .json is the default format for REST calls to Grep. This format gives a hierarchical structure that you can traverse when you use the data to build something with, for example, JavaScript.
+
+When we were to recreate this data in an RDF SPARQL endpoint (triple store), we had to keep in mind that the way data is stored in this context is in principle like making a table with three columns: *subject*, *predicate* (or property) and *object* (or value) - or expressed in SPARQL:
+[quote]
+*?s*, *?p*, *?o* .
+
+The data is then stored as a series of statements of the type
+[quote]
+d:NOR01-08 rdf:type u:laereplan_lk20 .
+
+(that is, NOR01-08 is of the type 'laereplan_lk20', and for example d:NOR01-08 u:tittel "Læreplan i norsk" etc., as shown in the table below:
+
+.triple store
+|===
+|?s |?p |?o
+
+|d:NOR01-08
+|rdf:type
+|u:laereplan_lk20
+
+|d:NOR01-08
+|u:tittel
+|"Læreplan i norsk"
+|===
+
+("u:" and "d:" in the examples are so-called prefixes, which you can read more about on the page https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/engPrefikser[Prefixes].)
+
+To make it easier to transfer the data from Grep to our triple store, we therefore had to convert the data to a flatter structure. We chose to do this via the JSON-LD format. JSON-LD is in principle the same as ordinary JSON, except for the start of the content of the .jsonld file, which brings in the element @context - which makes it a Linked Data file (hence the LD in JSON-LD). More about @context at https://w3c.github.io/json-ld-syntax/#the-context.
+
+Furthermore, we have made an automatic routine that "lifts" and "flattens" the hierarchical document structure in JSON, so that the output to JSON-LD, and then the import into the triple database, becomes as "flat" and "data-centric" as possible. Those familiar with RDF and SPARQL will understand that this means we avoid a lot of so-called "blank nodes" (blank nodes are difficult to search). We do not describe this in more detail here, but simply say that there is a good deal of documentation online about RDF, SPARQL and blank nodes. In any case, we have tried to avoid them as best we could, with the exception of "gyldig-fra" and "gyldig-til" (valid from/to) on reference objects. There the blank nodes add value. We have a separate article, https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/engBlanke-noder-for-gyldighetsinformasjon-i-referanseobjekter[Blank nodes for validity information in reference objects], where we go into this in more depth.
+
+
+### Example of "lifting":
+If something looks like this in .json
+[source,json]
+----
+"fastsettelsesinformasjon": {
+   "fastsatt-dato": "2019-11-15T00:00:00",
+   }
+----
+it is changed to this in .jsonld
+[source,jsonld]
+----
+"fastsatt-dato": "2019-11-15T00:00:00",
+----
+Here "fastsatt-dato" (the date of adoption) is lifted from being an object of "fastsettelsesinformasjon" (adoption information) to being a separate property of (in this case) the curriculum in question.
+
+### Example of "flattening":
+If something looks like this in .json
+[source,json]
+----
+"fastsatt-spraak": {
+"kode": "nob",
+"uri": "http://psi.udir.no/kl06/nob",
+"url-data": "https://data.udir.no/kl06/v201906/spraak/nob",
+"tittel": "Bokmål",
+"gyldighet": {
+"gyldig-fra": null,
+"gyldig-til": null
+},
+----
+it is changed to this in .jsonld
+[source,jsonld]
+----
+"fastsatt-spraak": {
+  "uriId": "http://psi.udir.no/kl06/nob"
+----
+The data is stored in the object "http://psi.udir.no/kl06/nob" anyway, and does not need to be repeated here in this curriculum (as in the example). All we need is the reference to http://psi.udir.no/kl06/nob.
+
+
+
+In the table below we show this for an LK20 curriculum. The column "JSON (REST)" shows the path to the field in the REST response. The column "JSON-LD / RDF" shows what the field is called in JSON-LD, which is also the name of the property in RDF (with the prefix `u:`). The column "Type in RDF" shows what kind of value you get in SPARQL. `[]` means that the field is a list in REST, and that the property can have several values in RDF. The table is made from the data for NOR01-08 (and other LK20 curricula for fields that NOR01-08 does not have), checked on 30 November 2026 (click to open the table).
+
+.Open table: Curriculum (LK20)
+[%collapsible]
+====
+[cols="2,1,1", options="header"]
+.Curriculum (LK20), JSON (REST) and JSON-LD / RDF
+|===
+|JSON (REST)
+|JSON-LD / RDF
+|Type in RDF
+
+|id
+|id
+|text (xsd:string)
+
+|kode
+|kode
+|text (xsd:string)
+
+|uri
+|uri
+|URI
+
+|url-data
+|url-data
+|URI
+
+|grep-type
+|grep-type (and rdf:type)
+|URI
+
+|status
+|status
+|URI
+
+|sist-endret
+|sist-endret
+|text (xsd:string), e.g. "2026-07-10T12:57:07.7305489"
+
+|tittel.tekst[].verdi
+|tittel
+|language-tagged text (one value per language)
+
+|kortform[].verdi
+|kortform
+|language-tagged text
+
+|laereplanstruktur.uri
+|laereplanstruktur
+|URI
+
+|fastsettelsesinformasjon.fastsatt-dato
+|fastsatt-dato
+|text (xsd:string), e.g. "2026-05-20T00:00:00"
+
+|fastsettelsesinformasjon.fastsettelsestekst[].verdi
+|fastsettelsestekst
+|language-tagged text
+
+|fastsettelsesinformasjon.fastsatt-spraak.uri
+|fastsatt-spraak
+|URI
+
+|fagtype[].uri
+|fagtype
+|URI
+
+|tilgjengelige-spraak[].uri
+|tilgjengelige-spraak
+|URI
+
+|opplaeringsnivaa[].uri
+|opplaeringsnivaa
+|URI
+
+|ordforklaringer[].uri
+|ordforklaringer
+|URI
+
+|gyldighetsperiode.gyldig-fra.dato
+|gyldig-fra
+|text (xsd:string)
+
+|gyldighetsperiode.gyldig-til.dato
+|gyldig-til
+|text (xsd:string)
+
+|erstatter[].uri
+|erstatter
+|URI
+
+|erstattes-av[].uri
+|erstattes-av
+|URI
+
+|opprinnelige-planer[].uri
+|opprinnelige-planer
+|URI
+
+|siste-eksamen
+|siste-eksamen
+|text (xsd:string)
+
+|merkelapper[].uri
+|merkelapper
+|URI
+
+|tilleggsopplysninger[].verdi
+|tilleggsopplysninger
+|language-tagged text
+
+|om-faget-kapittel.fagets-relevans-og-verdier.fagets-relevans.beskrivelse.tekst[].verdi
+|fagets-relevans
+|language-tagged text
+
+|om-faget-kapittel.fagets-relevans-og-verdier.verdier-og-prinsipper.beskrivelse.tekst[].verdi
+|verdier-og-prinsipper
+|language-tagged text
+
+|om-faget-kapittel.kjerneelementer-i-faget.kjerneelementer[].uri
+|kjerneelementer
+|URI
+
+|om-faget-kapittel.tverrfaglige-temaer-i-faget.tverrfaglige-temaer[].referanse.uri
+|tverrfaglige-temaer
+|URI
+
+|om-faget-kapittel.tverrfaglige-temaer-i-faget.tverrfaglige-temaer[].beskrivelse.tekst[].verdi
+|tverrfaglige-temaer-[topic]: -baerekraftig-utvikling, -demokrati-og-medborgerskap, -folkehelse-og-livsmestring
+|language-tagged text
+
+|om-faget-kapittel.grunnleggende-ferdigheter-i-faget.grunnleggende-ferdigheter[].referanse.uri
+|grunnleggende-ferdigheter
+|URI
+
+|om-faget-kapittel.grunnleggende-ferdigheter-i-faget.grunnleggende-ferdigheter[].beskrivelse.tekst[].verdi
+|grunnleggende-ferdigheter-[skill]: -lese, -skrive, -regne, -muntlig, -digitale
+|language-tagged text
+
+|kompetansemaal-kapittel.kompetansemaalsett[].uri
+|kompetansemaalsett
+|URI
+
+|vurderingsordninger-kapittel.vurderingsordninger[].beskrivelse.tekst[].verdi
+|vurderingsordning-[part]: -standpunkt, -eksamen-elev, -eksamen-privatist, -eksamen-deltaker, -sluttvurdering, -modulvurdering
+|language-tagged text
+
+|vurderingsordning-kapittel
+|-
+|not in use (always empty)
+
+|*.spraak (in tittel, kortform and other texts)
+|-
+|the language becomes the language tag of the value, e.g. "Læreplan i norsk"@nob
+
+|All overskrift, forskrift and forklaring fields (e.g. tittel.forskrift, fastsettelsesinformasjon.fastsatt-dato-overskrift, gyldighetsperiode.gyldig-fra.overskrift, om-faget-kapittel.overskrift)
+|-
+|-
+
+|Other fields in references: kode, url-data, tittel, gyldighet, id, grep-type, status (e.g. fagtype[].kode)
+|-
+|stored in the object that is referred to
+|===
+====
+
+If you have suggestions for improving this description, just get in touch with us, or create an "issue" here on GitHub

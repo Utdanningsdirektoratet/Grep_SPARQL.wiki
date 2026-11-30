@@ -1,3 +1,5 @@
+> For English, see [[Header rows and UTF-8 when importing CSV into Excel|engOverskriftsrader-og-utf-8-ved-import-av-SCV-til-Excel]]
+
 # Overskriftsrader og UTF-8 ved import av CSV til Excel  
 
 Når du laster ned resultater fra Workbench som CSV og åpner dem i Excel, kan to ting ofte skape trøbbel:  
