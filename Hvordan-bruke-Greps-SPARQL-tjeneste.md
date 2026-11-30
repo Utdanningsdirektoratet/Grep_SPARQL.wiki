@@ -1,5 +1,4 @@
-<!--
-> English translation of this article: [[How to Use Grep's SPARQL Service]] -->
+> For English, see [[How to use Grep's SPARQL service|engHvordan-bruke-Greps-SPARQL-tjeneste]]
 
 # Hva er SPARQL?
 Termen SPARQL er et akronym som står for "SPARQL Protocol and RDF Query Language". Med andre ord, et spørrespråk for RDF, eller mer presist et semantisk spørrespråk for databaser for å motta (og manipulere) data som er lagret i formatet Resource Description Framework (RDF). Slike databaser blir ofte kalt "Tripple store" fordi alle data foreligger som "statements"/"påstander" som består av de tre semantiske bestanddelene _subjekt_, _predikat_ og _objekt_ (og i den rekkefølgen).
@@ -18,7 +17,7 @@ Vi har to grensesnitt for å kunne "SPARQLe" Grep-innhold. Ett for mennesker (Wo
 1. [[Workbench (for mennesker)|Hvordan-bruke-Greps-SPARQL-tjeneste#workbench-for-mennesker]]
 2. [[Endepunkt for maskiner|Hvordan-bruke-Greps-SPARQL-tjeneste#endepunkt-for-maskiner]]
 
-I tillegg har vi også et endepunkt der du kan hente ned [full dump av jsonld-filer samlet i en dagfersk zip-fil](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Dump-av-json-og-json-ld) (lenke til REST-wikien) som du f.eks kan importere til ditt eget SPARQL-endepunkt.
+I tillegg har vi også et endepunkt der du kan hente ned [full dump av jsonld-filer samlet i en dagfersk zip-fil](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Dump) (lenke til REST-wikien) som du f.eks kan importere til ditt eget SPARQL-endepunkt.
 
 <a id="graphdb-workbench-for-mennesker"></a>
 
@@ -58,7 +57,7 @@ Du kan også se resultatet som rått svar: fanen "Response" viser svaret slik tj
 ## Endepunkt for maskiner
 Først noen hovedprinsipper:
 1. URL for maskinelt sparql-endepunkt er https://sparql-data.udir.no/repositories/201906 i produksjonsmiljøet, og https://sparql-beta-data.udir.no/repositories/201906 i beta-miljøet (bruk helst Beta til testing). Se også artikkelen om [[miljøene|Tilgang til miljøer]] du kan bruke.
-2. URL Request må ha header Accept:application/json (i den forrige løsningen vår kunne vi legge inn formatet som parameter direkte i url)
+2. Velg format med headeren Accept, f.eks. `application/json`. Uten Accept-header får du JSON (`application/sparql-results+json`). Andre formater som virker er `text/csv`, `text/tab-separated-values` og `application/sparql-results+xml`. (I den forrige løsningen vår kunne formatet legges inn som parameter direkte i URL-en.)
 
 ### Testing i Beta - Eksempler:
 

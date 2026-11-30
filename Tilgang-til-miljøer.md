@@ -1,9 +1,11 @@
+> For English, see [[Access to environments|engTilgang-til-miljøer]]
+
 > _Denne siden hører til [[Hvordan bruke Greps SPARQL-tjeneste]]_
 
 Her er en oversikt over endepunktene til de ulike miljøene for Greps SPARQL-tjeneste:
 
 1. **Beta:**<br>
-Beta-miljøet er det foretrukne testmiljøet. Bruk denne hvis du ønsker å teste ut større spørringer (mens du jobber med spørre-optimalisering).
+Beta-miljøet er det foretrukne testmiljøet. Bruk denne hvis du for eksempel ønsker å teste ut større spørringer.
 Data importeres fra REST i produksjon hver kveld, for tiden ca i 23:30-tiden.
      1. Workbench: https://sparql-beta-data.udir.no/#/dataset/repositories/query
      1. API: [[https://sparql-beta-data.udir.no/repositories/[navn på repo]|https://sparql-beta-data.udir.no/repositories/201906]]

@@ -1,4 +1,6 @@
 # Velkommen til Greps SPARQL-wiki!
+> For English, see [[Welcome to Grep's SPARQL wiki|engHome]]
+
 > <img align="left" width="150" src="https://raw.githubusercontent.com/wiki/Utdanningsdirektoratet/Grep_SPARQL/bilder/udir-logo_med_undertekst_w150.png">
 > Denne wikien handler om Greps SPARQL-tjeneste. Om Grep generelt og Greps REST-API, se <a href="https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki">Greps REST-wiki</a>.
 >
@@ -34,9 +36,9 @@ Alle veiene gir de samme dataene. Velg etter hva du skal gjøre:
 
 Dokumentasjonen ligger i to GitHub-wikier: **denne** handler om de samme dataene som i REST, men som RDF/SPARQL, og **[REST-wikien](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/)** handler om det vanlige APIet. Kommer du fra REST-wikien og vil se hvordan en JSON-egenskap heter i RDF, finner du det i [Typer og egenskaper i Grep; REST vs SPARQL](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Typer-og-egenskaper-i-Grep;-REST-vs-SPARQL).
 
-I denne wikien vil vi gi informasjon om [[hvordan du kan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]], og [[informere om endringer i tjenesten underveis|Endringer-i-Greps-RDF-SPARQL-grensesnitt]].
+I denne wikien vil vi gi informasjon om [[hvordan du kan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]], og [[informere om endringer i tjenesten underveis|Videreutvikling]].
 
-Vi legger også ut noen artikler om utvalgte temaer og problemstillinger som du finner i høyremenyen under "Artikler". Mange artikler i [REST-wikien](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki) er også aktuelle for de som bruker SPARQL. Dataene er de samme, og stort sett også datamodellen.
+Vi legger også ut noen artikler om utvalgte temaer og problemstillinger som du finner i menyen til høyre. Mange artikler i [REST-wikien](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki) er også aktuelle for de som bruker SPARQL. Dataene er de samme, og stort sett også datamodellen.
 
 Delta gjerne også i vårt lille [[Slack-samfunn|https://join.slack.com/t/data-udir-no-kl06/shared_invite/zt-4gyicqzjm-exGfMhF0R7P5gZg1zvn8wA]], der du kan kommunisere direkte med oss (og andre brukere), eller følge med på [[#varslinger|https://data-udir-no-kl06.slack.com/archives/CEK0XT708]]. Der har vi også en egen kanal vi har kalt [[#sparql_og_ontologi|https://data-udir-no-kl06.slack.com/archives/CEGU1PHPU]].
 
