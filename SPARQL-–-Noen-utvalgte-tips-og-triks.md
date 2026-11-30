@@ -1,12 +1,14 @@
+> For English, see [[SPARQL – Some selected tips and tricks|engSPARQL-–-Noen-utvalgte-tips-og-triks]]
+
 > Se også vårt eget kurs i SPARQL: [Søk i Grep med hjelp av SPARQL](SPARQL%E2%80%90kurs). Dette skal forsøksvis passe om du er uten forkunnskaper i emnet.<br>
 
 Den beste måten å bruke denne siden på, er å selv teste spørringene nedenfor i SPARQL-løsningen vår. Gå til https://sparql-beta-data.udir.no/#/dataset/repositories/query og kjør spørringene der, så ser du resultatene. Da er det også lettere å følge og forstå forklaringene. På siden [Hvordan bruke Greps SPARQL-tjeneste](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/Hvordan-bruke-Greps-SPARQL-tjeneste#workbench-for-mennesker) kan du sette deg inn i hvordan du kommer i gang.
 
 ### Innhold:
 - [Det mest grunnleggende](#det-mest-grunnleggende)
-- [Det nest mest grunnnleggende](#det-nest-mest-grunnleggende)
+- [Det nest mest grunnleggende](#det-nest-mest-grunnleggende)
 - [Property Paths - om å kaste flyndre med sparql](#property-paths)
-- [Sorteringskode for læreplan, uavhengig av revisjon](#sorteringskode-for-l%C3%A6repelan-uavhengig-av-revisjon)
+- [Sorteringskode for læreplan, uavhengig av revisjon](#sorteringskode-for-l%C3%A6replan-uavhengig-av-revisjon)
 - [Behandle datoer (gjøre om dato til årstall)](#behandle-datoer-gjøre-om-dato-til-årstall)
 - [Fra liste over typer, hente data fra en tilfeldig forekomst av hver av typene ved hjelp av SAMPLE-funksjonen](#fra-liste-over-typer-hente-data-fra-en-tilfeldig-forekomst-av-hver-av-typene-ved-hjelp-av-sample-funksjonen)
 - [Gyldige kryssløp det kan søkes på i et gitt tidspunkt (et litt vrient SPARQL case)](#gyldige-kryssl%C3%B8p-det-kan-s%C3%B8kes-p%C3%A5-i-et-gitt-tidspunkt-et-litt-vrient-sparql-case)
@@ -31,7 +33,7 @@ PREFIX foaf: \<http://xmlns.com/foaf/0.1/<nocode>></nocode> <br>
 
 
 
-> SPARQL står for  "Simple Protocol and RDF (Resource Description Framework) Query Language".<br>
+> SPARQL står for "SPARQL Protocol and RDF Query Language" (RDF står for Resource Description Framework).<br>
 
 <br>
 
@@ -81,7 +83,7 @@ select * where {
 Da får vi en liste over alle læreplaner som har strengen "Læreplan i Norsk". (`"@nob` angir språk – i dette tilfellet bokmål). Og i resultatet ser vi at denne strengen på objektplassen er verdien for predikatet `u:tittel`, mens subjektet lister opp læreplaner som har nøyaktig denne tittelen. 
 
 
-<a name="q5"></a>Objektet kan være alle mulige datatyper, som string, dato, IRI, integer, boolian osv. I det neste eksempelet er objektet en IRI:
+<a name="q5"></a>Objektet kan være alle mulige datatyper, som string, dato, IRI, integer, boolean osv. I det neste eksempelet er objektet en IRI:
 <br><a href="#q5"><sup>Spørring 5</sup></a>
 ```sparql
 # Spørring 5
@@ -141,10 +143,11 @@ select distinct ?type where {
 ## Det nest mest grunnleggende
 Nå kan vi utvide spørringene for å finne det du vil ha fram i spørringen, men også traversere og spørre videre i objekter som er relatert til det objektet vi ser på. Vi ser også på hvordan vi håndterer språkversjoner av tekststrenger.
 
-<a name="q10"></a>Vi tar utgangspunkt i <a href="#q3">spørring 3, "oppslag på element"</a>. Her bytter vi variabelen `?p` med noe vi fant i resultatet, nemlig `u:tittel`, så kaller vi objekt-variabelen `?tittel`:
+<a name="q10"></a>Vi tar utgangspunkt i <a href="#q2">spørring 2, "oppslag på element"</a>. Her bytter vi variabelen `?p` med noe vi fant i resultatet, nemlig `u:tittel`, så kaller vi objekt-variabelen `?tittel`:
 <br><a href="#q10"><sup>Spørring 10</sup></a>
 ```sparql
 # Spørring 10
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 select * where { 
 	d:NOR01-06 u:tittel ?tittel .
@@ -192,7 +195,7 @@ Resultat:
 |:---:|:---:|:---:|
 |1|"Læreplan i norsk"@default| d:nob |
 
-Legg merke til semikolon og punktum i spørringen over. Vi kan spørre videre på `d:NOR01` ved å bruke `;` på slutten av hver linje helt til vi er ferdige. Da avslutter vi med `.`.
+Legg merke til semikolon og punktum i spørringen over. Vi kan spørre videre på `d:NOR01-06` ved å bruke `;` på slutten av hver linje helt til vi er ferdige. Da avslutter vi med `.`.
 <a name="q13"></a>Men følgende spørring er egentlig helt den samme:
 <br><a href="#q13"><sup>Spørring 13</sup></a>
 ```sparql
@@ -255,7 +258,7 @@ ORDER BY ?lp
 ```
 Husk at vi må spesifisere datatypen vi vil behandle ?tittel med, derfor skriver vi `REGEX(str(` - altså "str" for string (tekststreng). "i"-flagget betyr at vi ikke bryr oss om store og små bokstaver. Vi tar ikke opp mer om regex i denne omgang, men det finnes mange ressurser der ute som handler om det. Regex er noe som kan brukes i mange (alle?) programmerings- og spørrespråk.
 
-> Setningen over om å spesifisere datatype for regex, gjelder ikke alle SPARQL-løsninger. I Apache Jena Fuseki som vi bruker for Grep i dag, må vi gjøre det. I Virtuoso som som vi brukte tidligere, var ikke dette nødvendig (det kan hende dette er innstilling man kan gjøre i bakkant).
+> Setningen over om å spesifisere datatype for regex, gjelder ikke alle SPARQL-løsninger. I Apache Jena Fuseki som vi bruker for Grep i dag, må vi gjøre det. I Virtuoso som vi brukte tidligere, var ikke dette nødvendig (det kan hende dette er innstilling man kan gjøre i bakkant).
 
 <a name="q17"></a>En annen ting vi i Grep ofte bruker regex-filter til, er å filtrere på status – om vi skal returnere enten utgåtte eller publiserte elementer. Ting som er utgått, slettes ikke. Vi bare setter et utgått-stempel på dem.
 
@@ -283,7 +286,7 @@ SELECT DISTINCT * WHERE {
 
 Legg også merke til `||` (OR) i det første regex-filteret. Her sier vi at vi kun er ute etter `?lp` som inneholder "NOR1-" **ELLER** "NOR01-". 
 
-> Kodene til LK06-læreplaner består av tre bokstaver, etterfulgt av ett tall + bindesstrek + to tall (f.eks. NOR1-01), mens LK20-planer har dette mønsteret: Tre bokstaver, etterfulgt av to tall + bindestrek + to tall (f.eks. NOR01-06). Læreplan i norsk har disse revisjonene: NOR1-01, NOR1-02, NOR1-03, NOR1-04, NOR1-05 og så kom fagfornyelsen (LK20) og vi fikk NOR01-06. Siden har det kommet flere revisjoner, som NOR01-07 og NOR01-08.<br><br>De to siste tallene er altså løpenummer for revisjoner/versjoner av en og samme læreplan.<br><br>_Vi har bare måttet legge til en posisjon etter det vi kaller "grunnkoden" ("NOR") fordi vi for noen læreplaner er oppe i 9  ulike varianter av et fag, f.eks. MAT09-01, "Læreplan i matematikk fellesfag vg1 teoretisk (matematikk T)". Hadde vi ikke hatt to tall etter grunnkoden, ville vi fått problemer hvis det skulle dukke opp en tiende variant.<br><br>Dette er selvsagt en av ulempene med å putte menneskelig semantikk i koder. Fordelen er på den andre siden at lærere i hele landet kan kodene på sine fag, og da er det greit at det er et mennskelesbart mønster._
+> Kodene til LK06-læreplaner består av tre bokstaver, etterfulgt av ett tall + bindestrek + to tall (f.eks. NOR1-01), mens LK20-planer har dette mønsteret: Tre bokstaver, etterfulgt av to tall + bindestrek + to tall (f.eks. NOR01-06). Læreplan i norsk har disse revisjonene: NOR1-01, NOR1-02, NOR1-03, NOR1-04, NOR1-05 og så kom fagfornyelsen (LK20) og vi fikk NOR01-06. Siden har det kommet flere revisjoner, som NOR01-07 og NOR01-08.<br><br>De to siste tallene er altså løpenummer for revisjoner/versjoner av en og samme læreplan.<br><br>_Vi har bare måttet legge til en posisjon etter det vi kaller "grunnkoden" ("NOR") fordi vi for noen læreplaner er oppe i 9  ulike varianter av et fag, f.eks. MAT09-01, "Læreplan i matematikk fellesfag vg1 teoretisk (matematikk T)". Hadde vi ikke hatt to tall etter grunnkoden, ville vi fått problemer hvis det skulle dukke opp en tiende variant.<br><br>Dette er selvsagt en av ulempene med å putte menneskelig semantikk i koder. Fordelen er på den andre siden at lærere i hele landet kan kodene på sine fag, og da er det greit at det er et menneskelesbart mønster._
 
 <a name="q17_om_status"></a>
 ### Litt om "status":
@@ -315,6 +318,7 @@ Denne erstatter-relasjonen mellom læreplaner kan vi følge helt fra NOR1-01 og 
 <br><a href="#q19"><sup>Spørring 19</sup></a>
 ```sparql
 # Spørring 19
+PREFIX u: <http://psi.udir.no/ontologi/kl06/>
 PREFIX d: <http://psi.udir.no/kl06/>
 select  * where { 
 	d:NOR01-06 u:tittel ?tittel ;
@@ -371,7 +375,7 @@ select  * where {
 <br><br><br><br>
 
 
-## Sorteringskode for lærepelan, uavhengig av revisjon
+## Sorteringskode for læreplan, uavhengig av revisjon
 > _Her får du to tips i ett:_<br>
 > _Både hvordan du kan binde begge læreplantypene til én variabel, <br>og hvordan du kan sortere lista du da får etter revisjoner av hver plan_<br>
 
@@ -386,7 +390,7 @@ La oss si du har en spørring som lister opp alle læreplaner, uansett "reform" 
 
 Men problemet er at LK20-læreplanene har en ekstra posisjon etter bokstavdelen av koden (i dette tilfellet "NOR"), derfor vil de nyeste i rekken (NOR01-06 og senere) komme først i sorteringen.
 
-Løsningen kan være å kombinere funksjonene ```BIND```, ```BIND(IF``` og konkatinering ```CONCAT```. Vi konstruerer rett og slett vår egen kode vi kan sortere på.
+Løsningen kan være å kombinere funksjonene ```BIND```, ```BIND(IF``` og konkatenering ```CONCAT```. Vi konstruerer rett og slett vår egen kode vi kan sortere på.
 
 <a name="q23"></a>For eksempel slik:
 <br><a href="#q23"><sup>Spørring 23</sup></a>
@@ -410,10 +414,10 @@ SELECT DISTINCT ?kode ?tittel where {
 ```
 Forklaring:
 1. I den første linja etter SELECT-linja spør vi etter verdien for egenskapen 'u:laereplan-referanse' i arrayet (`[]`) av 'opplaeringsfag'. Disse verdiene blir da bundet til variabelen ?lp.<br>Siden 'opplaeringsfag' kan finne på å referere til både LK06- og LK20-planer, er dette en bra metode for å hente ut alle læreplaner, uavhengig av om de er av LK06- eller LK20-typen.
-2. De neste tre linjene henter vi ut `?kode`, `?tittel``` og ```?grep-type``` (den siste for å kunne skille på LK06 og LK20 nedenfor)
+2. De neste tre linjene henter vi ut `?kode`, `?tittel` og `?grepType` (den siste for å kunne skille på LK06 og LK20 nedenfor)
 3. ```BIND(SUBSTR(?kode, 1, 3 ) as ?grunnkode )``` Her henter vi ut de tre første tegnene i læreplankoden og kaller dem ```?grunnkode```.
 4. Den første linja under ```BIND(IF```: Hvis læreplanens 'grep-type' er 'u:laereplan_lk20', henter vi ut ```?kode```, men:
-5. Hvis læreplanen ikke er av LK20-typen i linja over (underforstått, `u:laereplan`) konkatinerer vi slik av vi får ?grunnkode + "0", etterfulgt av resten av koden (?kode) slik at for eksempel "NOR1-01" blir til "NOR01-01", og dermed får den samme formen som LK-20-planen "NOR01-06".
+5. Hvis læreplanen ikke er av LK20-typen i linja over (underforstått, `u:laereplan`) konkatenerer vi slik at vi får ?grunnkode + "0", etterfulgt av resten av koden (?kode) slik at for eksempel "NOR1-01" blir til "NOR01-01", og dermed får den samme formen som LK-20-planen "NOR01-06".
 6. Resultatet av IF-setningen bindes til ?sorteringskode, og denne kan vi bruke i siste linja i spørringen: ```ORDER BY ?sorteringskode```
 
 
@@ -461,7 +465,7 @@ where {
 ORDER BY DESC(?aarstall)
 limit 100 
 ```
-Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:dateTime). Dermed kan vi behandle '?SitEndretDato' i neste linje som en faktisk dato, og videre gjøre det vi får av `?aarstall` om til nettopp årstall (med `BIND(YEAR`-funksjonen). Disse to BIND-operasjonene kan kombineres slik:
+Her passer vi på at `?sistEndretDato` kommer ut som et gyldig datoformat (xsd:dateTime). Dermed kan vi behandle `?sistEndretDato` i neste linje som en faktisk dato, og videre gjøre det vi får av `?aarstall` om til nettopp årstall (med `BIND(YEAR`-funksjonen). Disse to BIND-operasjonene kan kombineres slik:
 <a name="q27"></a>
 <br><a href="#q27"><sup>Spørring 27</sup></a>
 ```SPARQL
@@ -480,7 +484,7 @@ limit 100
 <a name="q28"></a>
 <br><a href="#q28"><sup>Spørring 28</sup></a>
 ## Fra liste over typer, hente data fra en tilfeldig forekomst av hver av typene ved hjelp av SAMPLE-funksjonen
-La oss si at ønsker å se hvordan 'url-data'-verdier er utformet for hver av grep-typene. Først må vi lage en spørring som distinkt (se 'DISTINCT' i spørringen nedenfor) lister opp alle typene i grep. Vi har i Grep en egen property som heter 'grep-type', så vi kan bruke den som predikat i stedet for 'a' eller 'rdf:type':
+La oss si at du ønsker å se hvordan 'url-data'-verdier er utformet for hver av grep-typene. Først må vi lage en spørring som distinkt (se 'DISTINCT' i spørringen nedenfor) lister opp alle typene i grep. Vi har i Grep en egen property som heter 'grep-type', så vi kan bruke den som predikat i stedet for 'a' eller 'rdf:type':
 
 ```SPARQL
 # Spørring 28
@@ -505,7 +509,7 @@ SELECT DISTINCT ?type WHERE {
 }
 ORDER BY ?type
 ```
-Da får vi samme problem som om vi skrev ?s i SELECT-delen. Vi får listet opp 'url-data'verdien for hver og en av forekomstene av ?s. Derfor må vi ty til en annen angrepsvinkel, nemlig SAMPLE-funksjonen:
+Da får vi samme problem som om vi skrev ?s i SELECT-delen. Vi får listet opp 'url-data'-verdien for hver og en av forekomstene av ?s. Derfor må vi ty til en annen angrepsvinkel, nemlig SAMPLE-funksjonen:
 <a name="q30"></a>
 <br><a href="#q30"><sup>Spørring 30</sup></a>
 ```SPARQL

@@ -5,8 +5,8 @@
   - [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]] · [[en|engHvordan-bruke-Greps-SPARQL-tjeneste]]
   - [[Tilgang til miljøer]] · [[en|engTilgang-til-miljøer]]
 - **Eksempler og læring / Examples and learning**
-  - [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]]
-  - [[Noen sparql-tips og triks|SPARQL-–-Noen-utvalgte-tips-og-triks]]
+  - [[SPARQL-eksempler|Samling-av-SPARQL-spørringer]] · [[en|engSamling-av-SPARQL-spørringer]]
+  - [[Noen sparql-tips og triks|SPARQL-–-Noen-utvalgte-tips-og-triks]] · [[en|engSPARQL-–-Noen-utvalgte-tips-og-triks]]
   - [SPARQL-kurs med utgangspunkt i Grep](https://github.com/Utdanningsdirektoratet/Grep_SPARQL/wiki/SPARQL%E2%80%90kurs)
 - **Datamodellen / Data model**
   - [[Prefikser]] · [[en|engPrefikser]]

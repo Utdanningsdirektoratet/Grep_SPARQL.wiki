@@ -142,4 +142,4 @@ WHERE {
     FILTER (!CONTAINS(STR(?property), "gyldighet-"))
 }
 ```
-That is why we have also included this one in the [Collection of SPARQL queries](Samling-av-SPARQL-spørringer#list-opp-alle-properties) (in Norwegian)
+That is why we have also included this one in the [Collection of SPARQL queries](engSamling-av-SPARQL-spørringer#xb10g47z)

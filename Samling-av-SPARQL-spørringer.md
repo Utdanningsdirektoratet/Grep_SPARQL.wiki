@@ -1,4 +1,6 @@
-> 2024-06-15: Dette er en revisjon etter en gjennomgang av alle spørringene etter inntreden av moduslstrukturerte læreplaner (for voksne). Vi benyttet også anledningen til å omstrukturere ved å lage kapitler etter hvilken grep-type som har hovedrollen i spørringen. Noen ganger også etter forholdet mellom to typer (f.eks. fra læreplaner til fagkoder, og omvendt). Vi har også forsynt hver spørring med en referanse ([[egenkomponert UID]]) som gjør det enklere å vise til en spesifikk spørring. <!-- Den forrige versjonen kan nås på [[Samling av SPARQL-spørringer_2022]] -->
+> For English, see [[Collection of SPARQL queries|engSamling-av-SPARQL-spørringer]]
+
+> 2024-06-15: Dette er en revisjon etter en gjennomgang av alle spørringene etter inntreden av modulstrukturerte læreplaner (for voksne). Vi benyttet også anledningen til å omstrukturere ved å lage kapitler etter hvilken grep-type som har hovedrollen i spørringen. Noen ganger også etter forholdet mellom to typer (f.eks. fra læreplaner til fagkoder, og omvendt). Vi har også forsynt hver spørring med en referanse ([[egenkomponert UID]]) som gjør det enklere å vise til en spesifikk spørring. <!-- Den forrige versjonen kan nås på [[Samling av SPARQL-spørringer_2022]] -->
 
 
 ## Miljøer
@@ -30,11 +32,11 @@ Denne siden inneholder eksempler på SPARQL-spørringer som kan testes mot milj�
 Først kan vi nevne at vi har prøvd å lage et kurs i SPARQL: [Søk i Grep med hjelp av SPARQL](SPARQL%E2%80%90kurs).
 
 [Prof. Dr. Harald Sack](https://www.fiz-karlsruhe.de/en/forschung/lebenslauf-prof-dr-harald-sack) fra FIZ Karlsruhe – Leibniz Institute for Information Infrastructure, har laget et par foredragsserier på Youtube som kan anbefales for de som ønsker å gå i dybden:
-- [Linked Data Engenering (Semantic Web) OpenHPI](https://www.youtube.com/playlist?list=PLoOmvuyo5UAfY6jb46jCpMoqb-dbVewxg) (45 videoer fra 2019)
-- [Knowledge Engeneering with Semantic Web Technologies](https://www.youtube.com/playlist?list=PLoOmvuyo5UAcBXlhTti7kzetSsi1PpJGR) (70 videoer fra 2019)
+- [Linked Data Engineering (Semantic Web) OpenHPI](https://www.youtube.com/playlist?list=PLoOmvuyo5UAfY6jb46jCpMoqb-dbVewxg) (45 videoer fra 2019)
+- [Knowledge Engineering with Semantic Web Technologies](https://www.youtube.com/playlist?list=PLoOmvuyo5UAcBXlhTti7kzetSsi1PpJGR) (70 videoer fra 2019)
 
-En annen som også kan anbefales i samme sjanger, er Professur fur Wissensbasierte Systeme, Markus Krötzsh fra Technische Universität Dresden. Han har blant annet delt denne spillelisten:
-- [Knowledgde Graphs (lecture)](https://www.youtube.com/playlist?list=PLar5iR7mhb4dJHDSjmeo6W7HomHBSZf9t) (33 videoer, februar 2021)
+En annen som også kan anbefales i samme sjanger, er Professur für Wissensbasierte Systeme, Markus Krötzsch fra Technische Universität Dresden. Han har blant annet delt denne spillelisten:
+- [Knowledge Graphs (lecture)](https://www.youtube.com/playlist?list=PLar5iR7mhb4dJHDSjmeo6W7HomHBSZf9t) (33 videoer, februar 2021)
 
 I tillegg til mye matnyttig (i betydningen praktisk og håndfast), byr han også på en del om grafteori i denne sammenhengen.
 
@@ -50,7 +52,7 @@ Vi håper ikke de innledende linjene var avskrekkende. Det meste i videoene nevn
 
 </details>
 
-Du er kanskje vant til å se at alle variabler skrives med `?` foran, som i `?s ?p ?o`. Men i de tilfellene vi ikke bryr oss om hva som er bak variabelen, kan vi bruke variablene anonymt ved å bruke symbolet for "array"/liste, nemlig `[]`. Vi kaller ikke på innholdet, men det må uansett representeres av noe i enten subjekt-plassen og/eller i objektplassen trippelen. Derfor er f.eks `[] u:grep-type []` en gyldig triple, og den betyr "_alt `[`hva som helst`]` som er `u:grep-type` `[`hva som helst`]`, vi bryr oss verken om hva subjektet eller objektet er, bare at det er noe...._"
+Du er kanskje vant til å se at alle variabler skrives med `?` foran, som i `?s ?p ?o`. Men i de tilfellene vi ikke bryr oss om hva som er bak variabelen, kan vi bruke variablene anonymt ved å bruke symbolet for "array"/liste, nemlig `[]`. Vi kaller ikke på innholdet, men det må uansett representeres av noe i enten subjekt-plassen og/eller i objektplassen i trippelen. Derfor er f.eks `[] u:grep-type []` en gyldig triple, og den betyr "_alt `[`hva som helst`]` som er `u:grep-type` `[`hva som helst`]`, vi bryr oss verken om hva subjektet eller objektet er, bare at det er noe...._"
 
 
 
@@ -136,7 +138,7 @@ FILTER (!CONTAINS(STR(?property), "gyldighet-"))
 ```sparql
 PREFIX d: <http://psi.udir.no/kl06/>
 SELECT * WHERE {
-    d:NOR01-06 ?p ?o
+    d:NOR01-08 ?p ?o
 }
 ```
 ## Statistikk
@@ -288,11 +290,11 @@ SELECT (COUNT(DISTINCT ?o ) AS ?antallObjektnoder) {
 ### Viktig informasjon om læreplan i Grep
 I Grep har vi to grep-typer som representerer læreplaner i Kunnskapsløftet:
 <ol>
-  <li><b>'laereplan'</b>: Lærpelaner i Kunnskapsløftet LK06 som var gyldige fra 2006, og til og med overgangen til "fagfdornyelsen" (våren 2023)</li>
-  <li><b>laereplan_lk20'</b>: Lærpelaner i Kunnskapsløftet LK20, "fagfornyelsen" som var gyldige fra 2020 (noe overlapp med LK06 i overgangen)</li>
+  <li><b>'laereplan'</b>: Læreplaner i Kunnskapsløftet LK06 som var gyldige fra 2006, og til og med overgangen til "fagfornyelsen" (våren 2023)</li>
+  <li><b>'laereplan_lk20'</b>: Læreplaner i Kunnskapsløftet LK20, "fagfornyelsen" som var gyldige fra 2020 (noe overlapp med LK06 i overgangen)</li>
      <ol>
       <li>Egenskapen 'laereplanstruktur' med verdien <a href="https://data.udir.no/kl06/v201906/laereplanstruktur/laereplanstruktur_1">laereplanstruktur_1</a> angir de "vanlige" læreplanene (uri i SPARQL: <a  href="http://psi.udir.no/kl06/laereplanstruktur_1">laereplanstruktur_1</a>).</li>
-      <li>Egenskapen 'laereplanstruktur' med verdien <a href="https://data.udir.no/kl06/v201906/laereplanstruktur/laereplanstruktur_2">laereplanstruktur_2</a> angir de moduslstrukturerte læreplanene som blir innført høsten 2024 (uri i SPARQL: <a href="http://psi.udir.no/kl06/laereplanstruktur_2">laereplanstruktur_2</a>).</li>
+      <li>Egenskapen 'laereplanstruktur' med verdien <a href="https://data.udir.no/kl06/v201906/laereplanstruktur/laereplanstruktur_2">laereplanstruktur_2</a> angir de modulstrukturerte læreplanene som blir innført høsten 2024 (uri i SPARQL: <a href="http://psi.udir.no/kl06/laereplanstruktur_2">laereplanstruktur_2</a>).</li>
     </ol>
   </li>
 </ol>
@@ -307,7 +309,7 @@ select * where {
        u:laereplanstruktur d:laereplanstruktur_2
 }
 ```
-<SUP>_Denne spørringen spesifiser at læreplanene som listes i resultatet skal være modulstrukturert. Hvis du vil ha de "vanlige", skriver du heller `d:laereplanstruktur_1`_
+<SUP>_Denne spørringen spesifiserer at læreplanene som listes i resultatet skal være modulstrukturert. Hvis du vil ha de "vanlige", skriver du heller `d:laereplanstruktur_1`_
 
 <a name="xb10g51d"></a>
 
@@ -342,7 +344,7 @@ SELECT ?tittel ?kode WHERE {
 
 <a name="xd11g22k"></a>
 
-### Hvilke predikater har LK06- og LK20-lærpelaner felles?
+### Hvilke predikater har LK06- og LK20-læreplaner felles?
 Læreplaner av LK06-typen og LK20-typen har mange egenskaper som er ulike, men også en del som er like. Her er en spørring som viser hvilke (hvis vi holder oss til RDF-terminologien) "predikater" de begge har:<br>
 <SUP>Ref.: <a href="#xd11g22k">xd11g22k</a></SUP>
 ```SPARQL
@@ -427,7 +429,7 @@ SELECT *
     FILTER langMatches(lang(?tittel), "eng" )
 }
 ```
-### <a name="xb10g53b">Tekstsøk i mutiple tekstfelt i LK06-planer</a> (LP-tittel. formålkapittelet, kompetansemål)
+### <a name="xb10g53b">Tekstsøk i flere tekstfelt i LK06-planer</a> (LP-tittel. formålkapittelet, kompetansemål)
 <SUP>Ref.: <a href="#xb10g53b">xb10g53b</a></SUP>
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>
@@ -475,7 +477,7 @@ SELECT DISTINCT ?soeketekst ?data ?type ?lptittel WHERE {
 } ORDER BY ?type ?data
 ```
 
-### <a name="xb10g53q">Tekstsøk i mutiple tekstfelt, en litt mer generisk versjon</a>
+### <a name="xb10g53q">Tekstsøk i flere tekstfelt, en litt mer generisk versjon</a>
 <SUP>Ref.: <a href="#xb10g53q">xb10g53q</a></SUP>
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -494,7 +496,7 @@ SELECT DISTINCT ?s ?tittel ?type ?soeketekst ?tekstFor ?tilhoererLaereplan ?laer
         && (regex(?soeketekst, "digital dømmekraft", "i")
         && (regex(str(?status), "publisert", "i")
         )))
-} ORDER BY ?tilhoererLaereplan ?S
+} ORDER BY ?tilhoererLaereplan ?s
 ```
 
 
@@ -599,7 +601,7 @@ select distinct ?lp ?lpTittel ?kmsKode ?kmsTittel ?km ?tittel  where {
 ```
 
 ### <a name="xb10g54U"></a>List kompetansemål (LK20), vis default-språk, men tving nordsamisk til å vise bokmål
-Legg spesielt merke til avsnittet der vi binder nordsamisk (@sme) til bokmål (@nob). I denne spørringen har vi i tillegg listet opp tilgjengelige språk som tilhørende læreplan har (kolonnen helt til høyre i resultatet). Av kapasitetshensyn har vi også satt en LIMIT på 1000, men denne kan fjernes ved ved faktisk bruk (10.386 rader i skrivende stund).<br>
+Legg spesielt merke til avsnittet der vi binder nordsamisk (@sme) til bokmål (@nob). I denne spørringen har vi i tillegg listet opp tilgjengelige språk som tilhørende læreplan har (kolonnen helt til høyre i resultatet). Av kapasitetshensyn har vi også satt en LIMIT på 1000, men denne kan fjernes ved faktisk bruk (15 240 rader per 30. november 2026).<br>
 <SUP>Ref.: <a href="#xb10g54U">xb10g54U</a></SUP>
 ```sparql
 # Alle kompetansemål (LK20) sortert etter læreplan, kompetansemålsett og rekkefølgen til kompetansemålet innenfor hvert  kompetansemålsett
@@ -1101,7 +1103,7 @@ SELECT DISTINCT ?trinn WHERE {
 d:NOR1Z37 u:tilhoerende-kompetansemaalsett/u:etter-aarstrinn ?trinn .
 }
 ```
-### <a name="xb11g02n"></a>List kompetansemål for en gitt læreplan (sortert på trinn og kompetansemålsett
+### <a name="xb11g02n"></a>List kompetansemål for en gitt læreplan (sortert på trinn og kompetansemålsett)
 <SUP>Ref.: <a href="#xb11g02n">xb11g02n</a></SUP>
 ```sparql
 PREFIX u: <http://psi.udir.no/ontologi/kl06/>
@@ -1109,7 +1111,7 @@ PREFIX kode: <http://psi.udir.no/kl06/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX d: <http://psi.udir.no/kl06/>
 SELECT DISTINCT ?trinn ?kms ?km ?kmtittel WHERE {
-    ?km u:tilhoerer-laereplan d:NOR01-06 ;
+    ?km u:tilhoerer-laereplan d:NOR01-08 ;
         u:tittel ?kmtittel ;
         u:rekkefoelge ?kmOrder ; # denne linjen fjernes hvis LK06-plan
         u:tilhoerer-kompetansemaalsett ?kms .
@@ -1220,7 +1222,7 @@ SELECT ?laereplan ?lpTittel WHERE {
 } ORDER BY  ?laereplan
 ```
 
-### <a name="xb11g03P"></a>Hent alle opplæringsfag for prograomområde med presisering av fagtype
+### <a name="xb11g03P"></a>Hent alle opplæringsfag for programområde med presisering av fagtype
 <SUP>Ref.: <a href="#xb11g03P">xb11g03P</a></SUP>
 ```sparql
 PREFIX u:<http://psi.udir.no/ontologi/kl06/>

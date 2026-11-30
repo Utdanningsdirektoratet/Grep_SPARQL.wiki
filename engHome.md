@@ -21,7 +21,7 @@
      FILTER(lang(?tittel) = "default")
    } ORDER BY ?kode LIMIT 5
    ```
-3. **Move on.** Try the example queries in [[Collection of SPARQL queries|Samling-av-SPARQL-spørringer]] (in Norwegian), or take the [SPARQL course](SPARQL%E2%80%90kurs) (in Norwegian). If you want to query from your own code, see [[Endpoint for machines|engHvordan-bruke-Greps-SPARQL-tjeneste#endpoint-for-machines]].
+3. **Move on.** Try the example queries in [[Collection of SPARQL queries|engSamling-av-SPARQL-spørringer]], or take the [SPARQL course](SPARQL%E2%80%90kurs) (in Norwegian). If you want to query from your own code, see [[Endpoint for machines|engHvordan-bruke-Greps-SPARQL-tjeneste#endpoint-for-machines]].
 
 > Use Beta for testing. Production and other environments are listed in [[Access to environments|engTilgang-til-miljøer]].
 
@@ -30,7 +30,7 @@ All the ways give the same data. Choose according to what you want to do:
 
 | You want to … | Use | Start here |
 |---|---|---|
-| ask questions across the data and find connections (semantic graph search) | **SPARQL** (this wiki) | [[How to use Grep's SPARQL service|engHvordan-bruke-Greps-SPARQL-tjeneste]] |
+| ask questions across the data and find connections (semantic graph search) | **SPARQL** (this wiki) | [[How to use Grep's SPARQL service\|engHvordan-bruke-Greps-SPARQL-tjeneste]] |
 | build a web service or app that fetches curricula and code lists | **REST (json)** | [Grep's REST wiki](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/engREST-(json)) |
 | load the whole dataset into your own database | **Dump** (zip, updated every night) | [Dump](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/engDump) |
 

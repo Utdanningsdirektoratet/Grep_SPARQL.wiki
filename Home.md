@@ -30,7 +30,7 @@ Alle veiene gir de samme dataene. Velg etter hva du skal gjøre:
 
 | Du vil … | Bruk | Start her |
 |---|---|---|
-| stille spørsmål på tvers av data og finne sammenhenger (semantisk graf-søk) | **SPARQL** (denne wikien) | [[Hvordan bruke Greps SPARQL-tjeneste|Hvordan-bruke-Greps-SPARQL-tjeneste]] |
+| stille spørsmål på tvers av data og finne sammenhenger (semantisk graf-søk) | **SPARQL** (denne wikien) | [[Hvordan bruke Greps SPARQL-tjeneste\|Hvordan-bruke-Greps-SPARQL-tjeneste]] |
 | bygge en nettjeneste eller app som henter læreplaner og kodeverk | **REST (json)** | [Greps REST-wiki](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/REST-(json)) |
 | laste hele datasettet til din egen database | **Dump** (zip, oppdatert hver natt) | [Dump](https://github.com/Utdanningsdirektoratet/KL06-LK20-public/wiki/Dump) |
 
