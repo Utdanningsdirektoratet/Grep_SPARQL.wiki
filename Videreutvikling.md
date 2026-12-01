@@ -11,6 +11,7 @@ Vi jobber kontinuerlig med å videreutvikle Grep. Mye av det vi gjør er ikke di
 
 ## Under arbeid
 - 📅 [[GREPF-3047]] Dubletter av blanke noder for gyldighet (`u:gyldig-fra`/`u:gyldig-til`) i Beta og Prod. Innlasting skal erstatte data, ikke legge til
+- 📅 [[GREPF-3056]] Gyldighet på enkelte koblinger (`benyttes-paa-aarstrinn`, `relaterte-fag`, `tilknyttede-*` og `merkelapper`) kommer ikke med i JSON-LD og SPARQL
 
 ## Endringslogg
 > fallende sortering

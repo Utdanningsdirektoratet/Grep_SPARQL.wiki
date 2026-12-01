@@ -12,6 +12,7 @@ We are continuously developing Grep. Much of what we do is not directly visible 
 
 ## Work in progress
 - 📅 [[GREPF-3047]] Duplicates of blank nodes for validity (`u:gyldig-fra`/`u:gyldig-til`) in Beta and Prod. Loading should replace data, not add to it
+- 📅 [[GREPF-3056]] Validity on some links (`benyttes-paa-aarstrinn`, `relaterte-fag`, `tilknyttede-*` and `merkelapper`) is missing from JSON-LD and SPARQL
 
 ## Change log
 > descending order
